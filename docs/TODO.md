@@ -4,7 +4,44 @@ The one list of open work. **Keep it current:** whoever finishes, starts or disc
 same change (Claude: the `update-todo` skill). Newest decisions on top of each group; done items move to *Done* with
 the date, and *Done* keeps only the last 30 days (git history has the rest).
 
-Last updated: 2026-11-20 (k3s system images in the Iran mirror after staging lost its pause image)
+Last updated: 2026-11-28 (the owner's reminder list added: «Reminders for the owner»)
+
+## Reminders for the owner (from the owner's list, 2026-11-28)
+Things the owner or the client said "later" or "remind me" about. **Claude: bring these up** when the owner asks
+"what's next?", at the start of a new piece of work, and before launch. Remove an item once it is answered or done.
+
+**The owner/client said they would tell us later**
+- [ ] The source for the world prices of all 7 metals (said 25 and 27 Aban); then see whether it can be automatic.
+      The world price of iron: "I'll fix it myself later".
+- [ ] Iran Broker: the owner is checking the legal side.
+- [ ] **The full SEO prompt**: promised "when the site is complete" (5 Aban, reminded 11 Aban). It is time now.
+- [ ] Address and phone for the footer and the contact page; Telegram, Bale, Eitaa and WhatsApp links (icons are ready,
+      only the links go into the admin's «تنظیمات سایت»).
+- [ ] SMS pricing: "remove the cap, I'll say later why and what I want to do". The reason is still to come.
+- [ ] Calculator formulas: "I need to work on it more" (the calculator is on staging only).
+- [ ] Moving the videos to Aparat: the owner will say when.
+
+**The owner does it themselves**
+- [ ] On the main site's admin, delete the demo content: fake analyses and news, fake auctions, the fake world prices of
+      brass, iron and cast iron («پاک کردن داده‌ها»), and the test staff accounts.
+- [ ] Check the renewal and end-of-plan reminder SMS arrive (said "I'll check later"). Note: the Done list says the
+      client confirmed them on 2026-11-08; ask the owner which is right.
+- [ ] Test the idle sign-out: after 3 hours without using the site it asks to sign in again (remind was asked for 30 Aban).
+- [ ] Zarinpal merchant id; Claude connects the gateway when it comes.
+
+**Left for the future**
+- [ ] The «اعلام بار» page (buyer meets seller, no liability): "in the next month or two". Out of v1 (SCOPE §4) until then.
+- [ ] SMS for a new auction of the user's metal: "not now".
+- [ ] alanfelez.com is the owner's: suggest it stays pointed at alanfelez.ir.
+
+**Claude owes**
+- [ ] A picture guide to the admin panel: adding an auction and uploading fundamental and technical analyses (asked 13 Aban).
+
+**Mahdi's (technical owner)**
+- [ ] Video storage in ArvanCloud (text given to him; buckets exist, the upload test is left, see *Waiting on the owner*).
+- [ ] Stop other sites from scraping our prices ("I'll tell Mahdi").
+- [ ] Old server and registry, Sealed Secrets key offline, GitHub Pro, GitHub access for the other developer
+      (also under *Waiting on the owner*).
 
 ## Now (in progress)
 - [ ] Postgres AppArmor fix (`fix/postgres-apparmor`): Ubuntu 26.04 AppArmor blocked signals inside the Postgres pod, so the
