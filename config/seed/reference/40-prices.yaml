@@ -9,13 +9,13 @@ version: 1
 datasets:
   - name: products
     rows:
-      - { slug: aluminum-ingot,      metal: aluminum,  category: intermediate, name_fa: شمش آلومینیوم,        name_en: Aluminum ingot,      sort: 10 }
+      - { slug: aluminum-ingot,      metal: aluminum,  category: intermediate, name_fa: آلومینیوم,            name_en: Aluminum,            sort: 10 }
       - { slug: aluminum-soft-scrap, metal: aluminum,  category: scrap,        name_fa: ضایعات آلومینیوم نرم, name_en: Soft aluminum, sort: 11 }
       - { slug: copper-red,          metal: copper,    category: scrap,        name_fa: مس کابلی قرمز,        name_en: Red cable copper,          sort: 500 }
-      - { slug: copper-cathode,      metal: copper,    category: raw,          name_fa: مس کاتد,              name_en: Copper cathode,      sort: 22 }
+      - { slug: copper-cathode,      metal: copper,    category: raw,          name_fa: مس,                   name_en: Copper,              sort: 22 }
       - { slug: brass-yellow,        metal: brass,     category: raw,          name_fa: برنج,                 name_en: Brass,        sort: 30 }
-      - { slug: zinc-ingot,          metal: zinc,      category: raw,          name_fa: شمش روی,              name_en: Zinc ingot,          sort: 40 }
-      - { slug: lead-ingot,          metal: lead,      category: raw,          name_fa: شمش سرب,              name_en: Lead ingot,          sort: 50 }
+      - { slug: zinc-ingot,          metal: zinc,      category: raw,          name_fa: روی,                  name_en: Zinc,                sort: 40 }
+      - { slug: lead-ingot,          metal: lead,      category: raw,          name_fa: سرب,                  name_en: Lead,                sort: 50 }
       - { slug: rebar-16,            metal: iron,      category: intermediate, name_fa: آهن,                  name_en: Iron,         sort: 60 }
       - { slug: cast-iron-scrap,     metal: cast-iron, category: scrap,        name_fa: چدن,                  name_en: Cast iron,     sort: 70 }
 

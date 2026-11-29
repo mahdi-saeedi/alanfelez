@@ -12,8 +12,10 @@ Last updated: 2026-11-20 (k3s system images in the Iran mirror after staging los
       Production moves to the new 50 GB server `alanfelez-production-2` (185.226.116.217) on 2026-11-08 with this fix:
       the database starts from the old server's backups and backs up to `production-2/`. After the move: delete the old
       server 188.121.120.201 (keep it off for 2 days), its GitHub deploy key, and add bootstrap.sh's SSH/inotify hardening.
-- [ ] World prices of brass, iron and cast iron: **placeholder** points (migration 00028, made-up, 30 days) so the charts
-      show; the client voids them in the admin and enters real prices.
+- [ ] World prices: migration 00061 (`feat/world-price-history`) loads about five years for all seven metals and rejects
+      the made-up points of 00028. Older parts are weekly values read off the client's charts (approximate); cast iron
+      has **one real price only** (456.4 on 2026-11-29): the client is looking for its real history (SMM) and the
+      aluminium, copper, zinc and brass daily files should be refreshed from time to time until a source is automatic.
 - [ ] Client to test the idle sign-out (3 hours untouched → «ورود دوباره» asks for the password or code).
 
 ## Next (no one else needed)
