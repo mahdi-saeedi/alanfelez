@@ -14,7 +14,9 @@ Last updated: 2026-11-20 (k3s system images in the Iran mirror after staging los
       server 188.121.120.201 (keep it off for 2 days), its GitHub deploy key, and add bootstrap.sh's SSH/inotify hardening.
 - [ ] World prices: migration 00061 loads about five years for all seven metals and rejects the made-up points of 00028;
       00062 also rejects every price staff typed in by hand for these seven series (client's decision, 2026-11-29). Older parts are weekly values read off the client's charts (approximate); cast iron
-      has **one real price only** (456.4 on 2026-11-29): the client is looking for its real history (SMM) and the
+      has **one real price only** (456.4 on 2026-11-29): on staging and locally migration 00063 adds a **demo** history
+      (source «داده نمایشی», not market data, never on production); when the client brings the real history (SMM), reject
+      those demo points of `cast-iron-scrap-global` in a migration. The client is looking for it and the
       aluminium, copper, zinc and brass daily files should be refreshed from time to time until a source is automatic.
 - [ ] Client to test the idle sign-out (3 hours untouched → «ورود دوباره» asks for the password or code).
 
