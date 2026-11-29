@@ -40,7 +40,14 @@ export async function PricesView({ locale, metal, query, title, subtitle }: { lo
   // Tabs from what the caller can see (names come localized from the API).
   // All seven metals in the client's order (2026-11-02), also those with no price yet (their table is empty until then).
   const metals: Tab[] = metalList.length ? metalList.map((m) => ({ slug: m.slug, name: m.name })) : unique(all.items.map((r) => r.series.metal));
-  const categories: Tab[] = cats.data?.items ?? unique(all.items.map((r) => r.series.category));
+  const allCategories: Tab[] = cats.data?.items ?? unique(all.items.map((r) => r.series.category));
+  // On a metal's page, only the categories that metal has products in (zinc scrap is hidden, so zinc has no «ضایعات» tab).
+  // Locked series count too (a free visitor still sees them as 🔒 rows). The chosen category stays so its link never vanishes.
+  const metalCategories = new Set(
+    [...all.items.map((r) => r.series), ...(all.lockedSeries ?? [])].filter((s) => s.metal.slug === metal).map((s) => s.category.slug),
+  );
+  const categories: Tab[] =
+    metal && metalCategories.size ? allCategories.filter((c) => (c.slug !== undefined && metalCategories.has(c.slug)) || c.slug === category) : allCategories;
   const rows = filtered.items;
   const latest = rows.map((r) => r.observedAt).filter(Boolean).sort().at(-1);
   const marketTabs: Tab[] = (markets.data?.items ?? []).map((m) => ({ slug: m.slug, name: m.name }));
