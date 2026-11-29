@@ -24,8 +24,10 @@ WHERE s.id = p.series_id AND src.id = p.source_id AND s.slug IN ('aluminum-lme',
 UPDATE market.sources SET config = config #- '{series,aluminum-lme}' #- '{series,copper-lme}' #- '{series,zinc-lme}' #- '{series,lead-lme}'
 WHERE slug = 'demo';
 
-CREATE TEMP TABLE world_history (series text NOT NULL, d date NOT NULL, usd numeric(10, 2) NOT NULL) ON COMMIT DROP;
-INSERT INTO world_history (series, d, usd) VALUES
+INSERT INTO market.price_points (series_id, observed_at, price_minor, source_id, is_manual)
+SELECT s.id, (w.d::date + time '12:00') AT TIME ZONE 'Asia/Tehran', round(w.usd::numeric * 100)::bigint,
+       (SELECT id FROM market.sources WHERE slug = 'world-price'), true
+FROM (VALUES
   ('aluminum-lme', '2021-12-03', 2607.39),
   ('aluminum-lme', '2021-12-10', 2600.99),
   ('aluminum-lme', '2021-12-17', 2731.97),
@@ -3320,17 +3322,13 @@ INSERT INTO world_history (series, d, usd) VALUES
   ('rebar-16-global', '2026-11-06', 91.47),
   ('rebar-16-global', '2026-11-13', 90.74),
   ('rebar-16-global', '2026-11-20', 90.74),
-  ('cast-iron-scrap-global', '2026-11-29', 456.40);
-
-INSERT INTO market.price_points (series_id, observed_at, price_minor, source_id, is_manual)
-SELECT s.id, (w.d + time '12:00') AT TIME ZONE 'Asia/Tehran', round(w.usd * 100)::bigint,
-       (SELECT id FROM market.sources WHERE slug = 'world-price'), true
-FROM world_history w
+  ('cast-iron-scrap-global', '2026-11-29', 456.40)
+) AS w (series, d, usd)
 JOIN market.price_series s ON s.slug = w.series
 WHERE NOT EXISTS (
   SELECT 1 FROM market.price_points q
   WHERE q.series_id = s.id AND q.status = 'published'
-    AND (q.observed_at AT TIME ZONE 'Asia/Tehran')::date = w.d)
+    AND (q.observed_at AT TIME ZONE 'Asia/Tehran')::date = w.d::date)
 ON CONFLICT (series_id, observed_at) DO NOTHING;
 
 -- The type column shows the metal's name («آلومینیوم», not «شمش آلومینیوم»), as the client asked.
