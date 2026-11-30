@@ -10,7 +10,7 @@ datasets:
   - name: products
     rows:
       - { slug: aluminum-ingot,      metal: aluminum,  category: intermediate, name_fa: آلومینیوم,            name_en: Aluminum,            sort: 10 }
-      - { slug: aluminum-soft-scrap, metal: aluminum,  category: scrap,        name_fa: ضایعات آلومینیوم نرم, name_en: Soft aluminum, sort: 11 }
+      - { slug: aluminum-soft-scrap, metal: aluminum,  category: scrap,        name_fa: ضایعات آلومینیوم نرم درهم, name_en: Mixed soft aluminum scrap, sort: 11 }
       - { slug: copper-red,          metal: copper,    category: scrap,        name_fa: مس کابلی قرمز,        name_en: Red cable copper,          sort: 500 }
       - { slug: copper-cathode,      metal: copper,    category: raw,          name_fa: مس,                   name_en: Copper,              sort: 22 }
       - { slug: brass-yellow,        metal: brass,     category: raw,          name_fa: برنج,                 name_en: Brass,        sort: 30 }
