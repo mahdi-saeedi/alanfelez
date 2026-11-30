@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { formatDate, formatTime, type Locale } from "@alanfelez/ui/format";
+import { splitAtGaps } from "./chart-gaps";
 
 export type ChartPoint = { t: string; v: number };
 
@@ -59,9 +60,15 @@ export function AreaChart({ points, locale, intraday, format }: { points: ChartP
     const t1 = Date.parse(last.t);
     const x = (t: string) => PAD.left + ((Date.parse(t) - t0) / (t1 - t0 || 1)) * (w - PAD.left - PAD.right);
     const y = (v: number) => PAD.top + (1 - (v - lo) / (hi - lo || 1)) * (H - PAD.top - PAD.bottom);
-    const line = points.map((p, i) => `${i ? "L" : "M"}${x(p.t).toFixed(1)},${y(p.v).toFixed(1)}`).join(" ");
-    const area = `${line} L${x(last.t).toFixed(1)},${H - PAD.bottom} L${PAD.left},${H - PAD.bottom} Z`;
-    return { x, y, line, area, ticks, last, up: last.v >= first.v };
+    // A hole of more than 30 days in the data is left empty (the line is cut), a shorter one is joined (chart-gaps.ts).
+    const segments = splitAtGaps(points);
+    const base = (H - PAD.bottom).toFixed(1);
+    const draw = (seg: ChartPoint[]) => seg.map((p, i) => `${i ? "L" : "M"}${x(p.t).toFixed(1)},${y(p.v).toFixed(1)}`).join(" ");
+    const runs = segments.filter((s) => s.length > 1);
+    const line = runs.map(draw).join(" ");
+    const area = runs.map((s) => `${draw(s)} L${x(s[s.length - 1]!.t).toFixed(1)},${base} L${x(s[0]!.t).toFixed(1)},${base} Z`).join(" ");
+    const lone = segments.filter((s) => s.length === 1).map((s) => s[0]!);
+    return { x, y, line, area, lone, ticks, last, up: last.v >= first.v };
   }, [points, w, H, narrow, PAD.left, PAD.right, PAD.top, PAD.bottom]);
 
   if (!geo) return null;
@@ -123,6 +130,10 @@ export function AreaChart({ points, locale, intraday, format }: { points: ChartP
           strokeLinejoin="round"
           strokeLinecap="round"
         />
+        {/* A day with a price alone between two holes: a dot, since a line needs two points. */}
+        {geo.lone.map((p) => (
+          <circle key={p.t} cx={geo.x(p.t)} cy={geo.y(p.v)} r="2.5" className={tone === "up" ? "fill-up" : "fill-down"} />
+        ))}
         {/* The latest price: a dot at the end of the line and a dashed level across. */}
         <line x1={PAD.left} x2={w - PAD.right} y1={lastY} y2={lastY} className={tone === "up" ? "stroke-up" : "stroke-down"} strokeOpacity="0.35" strokeDasharray="2 4" />
         <circle cx={geo.x(geo.last.t)} cy={lastY} r="4" className={tone === "up" ? "fill-up" : "fill-down"} stroke="white" strokeWidth="2" />
