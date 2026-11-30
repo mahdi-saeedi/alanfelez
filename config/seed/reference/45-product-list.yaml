@@ -78,18 +78,19 @@ datasets:
       - { slug: iron-wire, metal: iron, category: intermediate, name_fa: مفتول آهن, name_en: Steel wire rod, sort: 406, active: false }
       - { slug: iron-special, metal: iron, category: scrap, name_fa: آهن ویژه, name_en: Special scrap, sort: 500 }
       - { slug: iron-super-special, metal: iron, category: scrap, name_fa: آهن سوپر ویژه, name_en: Super special scrap, sort: 501 }
-      - { slug: iron-grade-1, metal: iron, category: scrap, name_fa: آهن درجه 1, name_en: Grade 1 scrap, sort: 502 }
-      - { slug: iron-grade-2, metal: iron, category: scrap, name_fa: آهن درجه 2, name_en: Grade 2 scrap, sort: 503 }
+      - { slug: iron-heavy, metal: iron, category: scrap, name_fa: آهن سنگین, name_en: Heavy scrap, sort: 499 }
+      - { slug: iron-grade-1, metal: iron, category: scrap, name_fa: آهن درجه 1, name_en: Grade 1 scrap, sort: 502, active: false }
+      - { slug: iron-grade-2, metal: iron, category: scrap, name_fa: آهن درجه 2, name_en: Grade 2 scrap, sort: 503, active: false }
       - { slug: iron-galvanized, metal: iron, category: scrap, name_fa: گالوانیزه, name_en: New galvanized, sort: 504 }
       - { slug: iron-alloy, metal: iron, category: scrap, name_fa: آهن آلیاژی, name_en: Alloy scrap, sort: 505 }
       - { slug: iron-pressed-body, metal: iron, category: scrap, name_fa: پرسی بدنه, name_en: Pressed body scrap, sort: 506, active: false }
       - { slug: iron-loose-turnings, metal: iron, category: scrap, name_fa: سفاله پوشالی, name_en: Loose turnings, sort: 507 }
       - { slug: iron-mechanical, metal: iron, category: scrap, name_fa: مکانیکی و ته کارگاهی, name_en: Mechanical and shop scrap, sort: 508, active: false }
-      - { slug: iron-oily-sheet, metal: iron, category: scrap, name_fa: فله ورقی روغن, name_en: Oily loose sheet, sort: 509, active: false }
+      - { slug: iron-oily-sheet, metal: iron, category: scrap, name_fa: روغنی, name_en: Oily scrap, sort: 509 }
       - { slug: iron-pressed-car, metal: iron, category: scrap, name_fa: پرسی خودرو, name_en: Pressed car scrap, sort: 510, active: false }
       - { slug: iron-light, metal: iron, category: scrap, name_fa: آهن سبک, name_en: Light scrap, sort: 506 }
       - { slug: iron-tin-new, metal: iron, category: scrap, name_fa: فله حلب نو, name_en: New loose tinplate, sort: 508 }
-      - { slug: iron-tin-old, metal: iron, category: scrap, name_fa: فله حلب کهنه, name_en: Old loose tinplate, sort: 509 }
+      - { slug: iron-tin-old, metal: iron, category: scrap, name_fa: فله حلب کهنه, name_en: Old loose tinplate, sort: 509, active: false }
       - { slug: iron-doors, metal: iron, category: scrap, name_fa: درب و پنجره آهنی, name_en: Iron doors and windows, sort: 510 }
       - { slug: iron-chip-turnings, metal: iron, category: scrap, name_fa: سوفاله ناخنی, name_en: Chip turnings, sort: 511 }
 
@@ -166,18 +167,19 @@ datasets:
       - { slug: iron-wire-free, product: iron-wire, market: free, currency: IRR, unit: kg, is_base: false, sort: 406, active: false }
       - { slug: iron-special-free, product: iron-special, market: free, currency: IRR, unit: kg, is_base: false, sort: 500 }
       - { slug: iron-super-special-free, product: iron-super-special, market: free, currency: IRR, unit: kg, is_base: false, sort: 501 }
-      - { slug: iron-grade-1-free, product: iron-grade-1, market: free, currency: IRR, unit: kg, is_base: false, sort: 502 }
-      - { slug: iron-grade-2-free, product: iron-grade-2, market: free, currency: IRR, unit: kg, is_base: false, sort: 503 }
+      - { slug: iron-heavy-free, product: iron-heavy, market: free, currency: IRR, unit: kg, is_base: false, sort: 499 }
+      - { slug: iron-grade-1-free, product: iron-grade-1, market: free, currency: IRR, unit: kg, is_base: false, sort: 502, active: false }
+      - { slug: iron-grade-2-free, product: iron-grade-2, market: free, currency: IRR, unit: kg, is_base: false, sort: 503, active: false }
       - { slug: iron-galvanized-free, product: iron-galvanized, market: free, currency: IRR, unit: kg, is_base: false, sort: 504 }
       - { slug: iron-alloy-free, product: iron-alloy, market: free, currency: IRR, unit: kg, is_base: false, sort: 505 }
       - { slug: iron-pressed-body-free, product: iron-pressed-body, market: free, currency: IRR, unit: kg, is_base: false, sort: 506, active: false }
       - { slug: iron-loose-turnings-free, product: iron-loose-turnings, market: free, currency: IRR, unit: kg, is_base: false, sort: 507 }
       - { slug: iron-mechanical-free, product: iron-mechanical, market: free, currency: IRR, unit: kg, is_base: false, sort: 508, active: false }
-      - { slug: iron-oily-sheet-free, product: iron-oily-sheet, market: free, currency: IRR, unit: kg, is_base: false, sort: 509, active: false }
+      - { slug: iron-oily-sheet-free, product: iron-oily-sheet, market: free, currency: IRR, unit: kg, is_base: false, sort: 509 }
       - { slug: iron-pressed-car-free, product: iron-pressed-car, market: free, currency: IRR, unit: kg, is_base: false, sort: 510, active: false }
       - { slug: iron-light-free, product: iron-light, market: free, currency: IRR, unit: kg, is_base: false, sort: 511 }
       - { slug: iron-tin-new-free, product: iron-tin-new, market: free, currency: IRR, unit: kg, is_base: false, sort: 512 }
-      - { slug: iron-tin-old-free, product: iron-tin-old, market: free, currency: IRR, unit: kg, is_base: false, sort: 513 }
+      - { slug: iron-tin-old-free, product: iron-tin-old, market: free, currency: IRR, unit: kg, is_base: false, sort: 513, active: false }
       - { slug: iron-doors-free, product: iron-doors, market: free, currency: IRR, unit: kg, is_base: false, sort: 514 }
       - { slug: iron-chip-turnings-free, product: iron-chip-turnings, market: free, currency: IRR, unit: kg, is_base: false, sort: 515 }
       - { slug: copper-cathode-free, product: copper-cathode, market: free, currency: IRR, unit: ton, is_base: false, sort: 399, active: false }
