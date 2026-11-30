@@ -16,7 +16,7 @@ datasets:
       - { slug: aluminum-ring, metal: aluminum, category: scrap, name_fa: ضایعات رینگ آلومینیومی, name_en: Aluminum wheels, sort: 505 }
       - { slug: aluminum-piston, metal: aluminum, category: scrap, name_fa: ضایعات پیستون و سرسیلندر, name_en: Piston, sort: 506 }
       - { slug: aluminum-cylinder-head, metal: aluminum, category: scrap, name_fa: سرسیلندر, name_en: Cylinder head, sort: 502, active: false }
-      - { slug: aluminum-dry, metal: aluminum, category: scrap, name_fa: ضایعات آلومینیوم خشک, name_en: Hard aluminum, sort: 503 }
+      - { slug: aluminum-dry, metal: aluminum, category: scrap, name_fa: ضایعات آلومینیوم خشک درهم, name_en: Mixed hard aluminum scrap, sort: 503 }
       - { slug: aluminum-can, metal: aluminum, category: scrap, name_fa: ضایعات قوطی رانی, name_en: Cans, sort: 504 }
       - { slug: aluminum-dry-turnings, metal: aluminum, category: scrap, name_fa: سوفاله آلومینیوم خشک, name_en: Hard aluminum turnings, sort: 509 }
       - { slug: aluminum-utensil, metal: aluminum, category: scrap, name_fa: ضایعات آلومینیوم ظرفی, name_en: Utensil aluminum, sort: 502 }
