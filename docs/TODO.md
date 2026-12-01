@@ -4,7 +4,7 @@ The one list of open work. **Keep it current:** whoever finishes, starts or disc
 same change (Claude: the `update-todo` skill). Newest decisions on top of each group; done items move to *Done* with
 the date, and *Done* keeps only the last 30 days (git history has the rest).
 
-Last updated: 2026-11-20 (k3s system images in the Iran mirror after staging lost its pause image)
+Last updated: 2026-12-01 (scrap price history, eighth file)
 
 ## Now (in progress)
 - [ ] Postgres AppArmor fix (`fix/postgres-apparmor`): Ubuntu 26.04 AppArmor blocked signals inside the Postgres pod, so the
@@ -86,6 +86,7 @@ Last updated: 2026-11-20 (k3s system images in the Iran mirror after staging los
 - [ ] Google Search Console + Bing: verify the domain (DNS TXT), submit the sitemap.
 
 ## Done (last 30 days)
+- 2026-12-01 Scrap history, eighth file («قیمت ضایعات فلزی هویدا», owner of the channel agreed by phone): migration 00079 adds 1,865 prices (2025-03-18 to 2026-12-01, 10 series: red and melted copper, soft/dry aluminium, can, piston, ring, brass radiator, white brass, soft lead) on days that had no price; one digit typo corrected, far-off prices left out.
 - 2026-11-20 Raw materials priced per ton (client + owner): migration 00059 moves every Toman series of a raw-materials
   product (market and IME) to Rial/ton, its stored prices, previous closes and alert thresholds ×1000. The site and the
   admin show each series in its own unit («تومان/تن»); the chart opens per ton for them; the daily Excel file's «واحد»
