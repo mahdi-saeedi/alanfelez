@@ -4,7 +4,7 @@ The one list of open work. **Keep it current:** whoever finishes, starts or disc
 same change (Claude: the `update-todo` skill). Newest decisions on top of each group; done items move to *Done* with
 the date, and *Done* keeps only the last 30 days (git history has the rest).
 
-Last updated: 2026-12-01 (scrap price history, eighth file)
+Last updated: 2026-12-01 (scrap price history, ninth file; lead scrap is four products)
 
 ## Now (in progress)
 - [ ] Postgres AppArmor fix (`fix/postgres-apparmor`): Ubuntu 26.04 AppArmor blocked signals inside the Postgres pod, so the
@@ -18,7 +18,7 @@ Last updated: 2026-12-01 (scrap price history, eighth file)
       (approximate). Cast iron is SMM «Foundry Pig Iron Z18» daily averages from the client's download (00064; 00063's
       demo history was only for staging and is deleted by it); the Q12 price 456.4 is another grade and was rejected.
       Refresh the aluminium, copper, zinc, brass and cast iron daily files from time to time until a source is automatic.
-- [ ] Scrap price history (client, 2026-12-01): migrations 00069–00079 load it from the client's channel files (real data only). The client checks all of it on staging, then says «بفرست روی سایت اصلی» (production gets every scrap-history migration together). Left: iron scrap (the client brings fuller files; the eighth file's iron table of 7 items is set aside for that step), products with few or no prices (list given to the client 2026-12-01) and file names with no site product.
+- [ ] Scrap price history (client, 2026-12-01): migrations 00069–00081 load it from the client's channel files (real data only). The client checks all of it on staging, then says «بفرست روی سایت اصلی» (production gets every scrap-history migration together). Left: iron scrap (the client brings fuller files; the eighth file's iron table of 7 items is set aside for that step), products with few or no prices (list given to the client 2026-12-01) and file names with no site product.
 - [ ] Client to test the idle sign-out (3 hours untouched → «ورود دوباره» asks for the password or code).
 
 ## Next (no one else needed)
@@ -87,6 +87,7 @@ Last updated: 2026-12-01 (scrap price history, eighth file)
 - [ ] Google Search Console + Bing: verify the domain (DNS TXT), submit the sitemap.
 
 ## Done (last 30 days)
+- 2026-12-01 Lead scrap is four products (client): «ضایعات سرب نرم», «ضایعات سرب خشک», «باتری خشک», «باتری موتوری» (00080 shows the two battery products again and hides «ضایعات باتری سربی» and «ضایعات لوله و ورق سربی»; owner OK needed before the main site). Scrap history, ninth file («فلزات رنگی مهدی دانش») and the batteries from all files: 00081 adds 2,350 prices for 18 series (batteries: 643 and 621 days since 2022-11 from the Parseh file, the other channels only where they agree).
 - 2026-12-01 Scrap history, eighth file («قیمت ضایعات فلزی هویدا», owner of the channel agreed by phone): migration 00079 adds 1,865 prices (2025-03-18 to 2026-12-01, 10 series: red and melted copper, soft/dry aluminium, can, piston, ring, brass radiator, white brass, soft lead) on days that had no price; one digit typo corrected, far-off prices left out.
 - 2026-11-20 Raw materials priced per ton (client + owner): migration 00059 moves every Toman series of a raw-materials
   product (market and IME) to Rial/ton, its stored prices, previous closes and alert thresholds ×1000. The site and the
