@@ -18,6 +18,7 @@ Last updated: 2026-12-01 (scrap price history, eighth file)
       (approximate). Cast iron is SMM «Foundry Pig Iron Z18» daily averages from the client's download (00064; 00063's
       demo history was only for staging and is deleted by it); the Q12 price 456.4 is another grade and was rejected.
       Refresh the aluminium, copper, zinc, brass and cast iron daily files from time to time until a source is automatic.
+- [ ] Scrap price history (client, 2026-12-01): migrations 00069–00079 load it from the client's channel files (real data only). The client checks all of it on staging, then says «بفرست روی سایت اصلی» (production gets every scrap-history migration together). Left: iron scrap (the client brings fuller files; the eighth file's iron table of 7 items is set aside for that step), products with few or no prices (list given to the client 2026-12-01) and file names with no site product.
 - [ ] Client to test the idle sign-out (3 hours untouched → «ورود دوباره» asks for the password or code).
 
 ## Next (no one else needed)
