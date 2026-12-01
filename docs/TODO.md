@@ -4,7 +4,7 @@ The one list of open work. **Keep it current:** whoever finishes, starts or disc
 same change (Claude: the `update-todo` skill). Newest decisions on top of each group; done items move to *Done* with
 the date, and *Done* keeps only the last 30 days (git history has the rest).
 
-Last updated: 2026-12-01 (scrap price history follow-up: black copper, heavy iron, tin, cast iron)
+Last updated: 2026-12-01 (scrap price history: holes filled by price relations)
 
 ## Now (in progress)
 - [ ] Postgres AppArmor fix (`fix/postgres-apparmor`): Ubuntu 26.04 AppArmor blocked signals inside the Postgres pod, so the
@@ -18,7 +18,7 @@ Last updated: 2026-12-01 (scrap price history follow-up: black copper, heavy iro
       (approximate). Cast iron is SMM «Foundry Pig Iron Z18» daily averages from the client's download (00064; 00063's
       demo history was only for staging and is deleted by it); the Q12 price 456.4 is another grade and was rejected.
       Refresh the aluminium, copper, zinc, brass and cast iron daily files from time to time until a source is automatic.
-- [ ] Scrap price history (client, 2026-12-01): migrations 00069–00084 load it from the client's channel files (real data only). The client checks all of it on staging, then says «بفرست روی سایت اصلی» (production gets every scrap-history migration together). Left: the eleventh file's cast iron «چدن» (priced like heavy iron, 16 % above the tenth file's: which product?), «لوله مس» (file 10's is 1.7 times higher), the 7-week hole 2026-02-28 to 04-16 in every series, products with no price (brass fittings, the cast iron scrap) and file names with no site product.
+- [ ] Scrap price history (client, 2026-12-01): migrations 00069–00085 load it from the client's channel files (real data only). The client checks all of it on staging, then says «بفرست روی سایت اصلی» (production gets every scrap-history migration together). Left: the eleventh file's cast iron «چدن» (priced like heavy iron, 16 % above the tenth file's: which product?), «لوله مس» (file 10's is 1.7 times higher), the 7-week hole 2026-02-28 to 04-16 in every series, products with no price (brass fittings, the cast iron scrap) and file names with no site product.
 - [ ] Client to test the idle sign-out (3 hours untouched → «ورود دوباره» asks for the password or code).
 
 ## Next (no one else needed)
@@ -87,6 +87,7 @@ Last updated: 2026-12-01 (scrap price history follow-up: black copper, heavy iro
 - [ ] Google Search Console + Bing: verify the domain (DNS TXT), submit the sitemap.
 
 ## Done (last 30 days)
+- 2026-12-01 Scrap holes filled by relations (client: all scrap of one metal is tied by a percentage): 00085 fills every hole longer than 30 days from the steadiest product of the same metal (ratio from the days both have a price around the hole, moved in a straight line), only on days the reference has a real price; the aluminium turnings are extended back to 2022-10 (soft = 0.72 x can, dry = 0.818 x dry scrap, ±12-14 %). Holes with no reference price stay (the shared 2026-02-28..04-16 one; 2024-09..2025-06 and 2025-09..2026-01 of the iron files mostly). Owner OK needed before the main site.
 - 2026-12-01 Scrap history follow-up (client answers): 00084 builds «مس کابلی سیاه» = red cable copper − 0.67 % where no post exists, puts the eleventh file's «سنگین» in both «آهن سنگین» and «درب و پنجره آهنی», replaces «فله حلب نو» with the eleventh file's «حلب نو (شرکتی)» (the old prices are rejected, 151 rows kept as rejected) and loads cast iron «ریز بار» (tenth file) and «سوفاله چدن» (eleventh file). Owner OK needed before the main site.
 - 2026-12-01 Scrap history, tenth and eleventh files: 00082 fills the thin series from files 10 and the others (yellow and mixed brass, armature, black and telecom copper, red copper 2023, profile aluminium, hard lead, brass turnings) and builds «دم قیچی برنجی» = yellow brass + 10 % and «مس آسیابی» = melted copper + 1.85 % where no post exists (client's rule; the files' own ratios are 1.107 and 1.049); 00083 loads the iron scrap from the eleventh file (daily since 2023-01-01) and the tenth file's iron table. Owner OK needed before the main site.
 - 2026-12-01 Lead scrap is four products (client): «ضایعات سرب نرم», «ضایعات سرب خشک», «باتری خشک», «باتری موتوری» (00080 shows the two battery products again and hides «ضایعات باتری سربی» and «ضایعات لوله و ورق سربی»; owner OK needed before the main site). Scrap history, ninth file («فلزات رنگی مهدی دانش») and the batteries from all files: 00081 adds 2,350 prices for 18 series (batteries: 643 and 621 days since 2022-11 from the Parseh file, the other channels only where they agree).
