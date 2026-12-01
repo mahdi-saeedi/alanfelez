@@ -248,6 +248,7 @@
     "historyCta": "Open the price chart →",
     "noData": "—",
     "empty": "No prices for this filter yet.",
+    "brassNoIme": "No brass product is offered on the Iran Mercantile Exchange: brass is an alloy and it is traded on the open market. See the brass prices under «Market».",
     "lockedRows": "{count, plural, one {# more row} other {# more rows}} (every product, domestic and global markets) with the {plan} plan",
     "info": "Prices are for information only.",
     "live": "Live",
