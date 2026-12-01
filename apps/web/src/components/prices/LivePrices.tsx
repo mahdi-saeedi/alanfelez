@@ -33,7 +33,7 @@ function fromRows(rows: Row[]): Record<string, Live> {
  * (re)connect starts with a snapshot, so nothing is missed. Bursts are applied once per animation frame.
  */
 export function LivePricesProvider({ initial, children }: { initial: Row[]; children: ReactNode }) {
-  const [state, setState] = useState<State>(() => ({ live: fromRows(initial), connected: false }));
+  const [state, setState] = useState<State>(() => ({ live: fromRows(initial), connected: true })); // «Reconnecting…» only after a real connection error, not while the first connection opens
   const pending = useRef<Event[]>([]);
   const frame = useRef<number | null>(null);
 
