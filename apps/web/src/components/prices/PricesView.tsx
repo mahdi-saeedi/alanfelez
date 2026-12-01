@@ -125,7 +125,7 @@ export async function PricesView({ locale, metal, query, title, subtitle }: { lo
           </div>
         </div>
 
-        <aside className="space-y-4">
+        <aside className="min-w-0 space-y-4">
           <Movers rows={all.items} />
           <section className="rounded-card border border-border bg-surface p-4 shadow-soft">
             <h2 className="mb-2 text-sm font-bold">{t("sources")}</h2>
