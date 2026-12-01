@@ -11,9 +11,10 @@ function norm(s: string) {
 
 /**
  * The chart page's product field with a search (client, 2026-11-20: a metal now has a hundred products and more).
- * A button shows the chosen product; it opens a search box over all the metal's products (every category), and a pick
- * sets the form's `series` and `cat` and submits it, like the other selects. Without JavaScript the form keeps working
- * through the hidden `series` field and the category select.
+ * A button shows the chosen product; it opens a search box over the products it is given (the chosen category's: the
+ * page passes only those, client 2026-12-01), and a pick sets the form's `series` and `cat` and submits it, like the
+ * other selects. Without JavaScript the form keeps working through the hidden `series` field and the category select.
+ * The category line under each product only shows when the list mixes categories.
  */
 export function ProductPicker({ name, value, label, options, searchLabel, emptyLabel }: {
   name: string; value: string; label: string; options: PickerOption[]; searchLabel: string; emptyLabel: string;
@@ -26,10 +27,11 @@ export function ProductPicker({ name, value, label, options, searchLabel, emptyL
   const hidden = useRef<HTMLInputElement>(null);
   const listId = useId();
   const current = options.find((o) => o.slug === value);
+  const mixed = useMemo(() => new Set(options.map((o) => o.cat)).size > 1, [options]);
   const shown = useMemo(() => {
     const words = norm(q).split(" ").filter(Boolean);
-    return words.length ? options.filter((o) => words.every((w) => norm(`${o.label} ${o.catLabel}`).includes(w))) : options;
-  }, [q, options]);
+    return words.length ? options.filter((o) => words.every((w) => norm(mixed ? `${o.label} ${o.catLabel}` : o.label).includes(w))) : options;
+  }, [q, options, mixed]);
 
   useEffect(() => {
     if (!open) return;
@@ -96,7 +98,7 @@ export function ProductPicker({ name, value, label, options, searchLabel, emptyL
                 className={`cursor-pointer px-3 py-2 text-sm ${i === active ? "bg-gold/10" : ""} ${o.slug === value ? "font-bold text-gold-dark" : "text-text"}`}
               >
                 <span className="block">{o.label}</span>
-                <span className="block text-[11px] text-text-3">{o.catLabel}</span>
+                {mixed && <span className="block text-[11px] text-text-3">{o.catLabel}</span>}
               </li>
             ))}
           </ul>
