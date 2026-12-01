@@ -254,19 +254,20 @@ export default async function ChartPage({ params, searchParams }: Params) {
             <AutoSubmitSelect name="cat" value={cat} label={t("category")}>
               {cats.map((c) => <option key={c} value={c}>{t(`categories.${c}`)}</option>)}
             </AutoSubmitSelect>
-            {/* With a search over all the metal's products (client, 2026-11-20: too many to scroll through). */}
+            {/* With a search (client, 2026-11-20: too many to scroll through), over the products of the chosen category
+                only (client, 2026-12-01: «scrap» opens only the scrap products). */}
             <ProductPicker
               name="series"
               value={row.series.slug}
               label={t("product")}
               searchLabel={t("productSearch")}
               emptyLabel={t("productNoMatch")}
-              options={CATS.flatMap((c) => inMetal.filter((r) => catOf(r) === c).map((r) => ({
+              options={products.map((r) => ({
                 slug: r.series.slug,
                 label: `${r.series.product.name} — ${r.series.market.name}${chartLocked(r) ? ` (${t("lockedOption", { plan: lockedPlanName || tl("plan.silver") })})` : ""}`,
-                cat: c,
-                catLabel: t(`categories.${c}`),
-              })))}
+                cat,
+                catLabel: t(`categories.${cat}`),
+              }))}
             />
             {!usd && (
               <AutoSubmitSelect name="unit" value={unit} label={t("unit")}>
