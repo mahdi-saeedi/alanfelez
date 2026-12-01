@@ -95,7 +95,8 @@ export async function PricesView({ locale, metal, query, title, subtitle }: { lo
             {rows.length || lockedSeries.length ? (
               <PriceTable rows={rows} locked={lockedSeries.slice(0, LOCKED_ROWS)} plan={plan} grouped={!!metal} />
             ) : (
-              <p className="p-8 text-center text-text-2">{t("empty")}</p>
+              /* Brass is an alloy: nothing of it is offered on the IME (client, 2026-12-01), so choosing that market says so. */
+              <p className="p-8 text-center text-text-2">{metal === "brass" && market === "ime" ? t("brassNoIme") : t("empty")}</p>
             )}
             {filtered.lockedCount > 0 && filtered.lockedFeature && (
               <Link href="/plans" className="flex items-center gap-3 border-t border-border bg-gold/5 px-4 py-3 text-sm hover:bg-gold/10">
