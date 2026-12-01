@@ -4,7 +4,7 @@ The one list of open work. **Keep it current:** whoever finishes, starts or disc
 same change (Claude: the `update-todo` skill). Newest decisions on top of each group; done items move to *Done* with
 the date, and *Done* keeps only the last 30 days (git history has the rest).
 
-Last updated: 2026-12-01 (scrap price history: cast iron family and thin series by ratios)
+Last updated: 2026-12-01 (scrap price spikes repaired; aluminium IME minerals; group names)
 
 ## Now (in progress)
 - [ ] Postgres AppArmor fix (`fix/postgres-apparmor`): Ubuntu 26.04 AppArmor blocked signals inside the Postgres pod, so the
@@ -18,7 +18,7 @@ Last updated: 2026-12-01 (scrap price history: cast iron family and thin series 
       (approximate). Cast iron is SMM «Foundry Pig Iron Z18» daily averages from the client's download (00064; 00063's
       demo history was only for staging and is deleted by it); the Q12 price 456.4 is another grade and was rejected.
       Refresh the aluminium, copper, zinc, brass and cast iron daily files from time to time until a source is automatic.
-- [ ] Scrap price history (client, 2026-12-01): migrations 00069–00088 load it from the client's channel files (real data only). The client checks all of it on staging, then says «بفرست روی سایت اصلی» (production gets every scrap-history migration together). Left: «لوله مس» (file 10's is 1.7 times higher), the 7-week hole 2026-02-28 to 04-16 in every series, products with no price (brass fittings, the cast iron scrap) and file names with no site product.
+- [ ] Scrap price history (client, 2026-12-01): migrations 00069–00090 load it from the client's channel files (real data only). The client checks all of it on staging, then says «بفرست روی سایت اصلی» (production gets every scrap-history migration together). Left: «لوله مس» (file 10's is 1.7 times higher), the 7-week hole 2026-02-28 to 04-16 in every series, products with no price (brass fittings, the cast iron scrap) and file names with no site product.
 - [ ] Client to test the idle sign-out (3 hours untouched → «ورود دوباره» asks for the password or code).
 
 ## Next (no one else needed)
@@ -87,6 +87,7 @@ Last updated: 2026-12-01 (scrap price history: cast iron family and thin series 
 - [ ] Google Search Console + Bing: verify the domain (DNS TXT), submit the sitemap.
 
 ## Done (last 30 days)
+- 2026-12-01 Scrap chart spikes (client: «a price that changes by more than 10 % in one day is wrong; use the other scrap of the same metal and a ratio»): 00090 keeps, per scrap series, the largest set of days without a jump over 10 % (the series' main source file counts four times, so one metal's series agree where two files disagree, e.g. Parseh and Hoveida in April–May 2025), replaces the other days (1,294) with the ratio estimate from the same metal's clean series and rejects those with no clean reference (886); plus a generic rule for a lone spike (a day more than 10 % from both neighbours). Checked on a rebuilt database: no jump over the limit remains. 00089: the IME aluminium oxide and hydroxide move from «مواد اولیه معدنی» to the IME rows on top, and the boxes «آلومینیوم نرم/خشک» become «ضایعات آلومینیوم نرم/خشک». Client allowed shipping and publishing this without further OK. Left: the IME copper low-grade slag (سرباره) is still under «مواد اولیه معدنی»; the same move is a one-line change if the client wants it.
 - 2026-12-01 Chart page filters (client): the «محصول» list opens only the products of the chosen category (scrap shows only scrap products); the search stays, inside that category (it used to span every category, 2026-11-20).
 - 2026-12-01 No SMS when the scrap history goes to the main site (client): 00088, last in the release, sets the scrap series' latest-price updated_at to three days ago and moves the price-update cursors up to it, so neither the «updated» SMS nor the ±10 % alert fires for the imported prices. Run it again after any later migration that loads prices into scrap series.
 - 2026-12-01 Cast iron family by the client's ratios and thin scrap series completed (client): 00087 builds ductile large/small, small, turnings and ni-hard as the large cast iron x 0.94216 / 1.07893 / 0.99129 / 0.85316 / 2.17305 (the client's prices of one day), and completes the iron scrap, the copper armature and pipe scrap, the aluminium turnings and radiator from the steadiest product of the same metal (local ratio over 45 days; estimates before the first real price). The large cast iron stays at the files' level (73,000 Toman; the client's 65,806 is 11 % lower), so the others sit about 11 % above the prices the client quoted, by the client's decision. Owner OK needed before the main site.
