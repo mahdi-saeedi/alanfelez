@@ -118,8 +118,8 @@ export default async function ChartPage({ params, searchParams }: Params) {
   );
   const catLabel = (c: Cat) => t(`categories.${c}`);
   const groups = groupByMetalAndCategory(all, catLabel);
-  // «ویژه‌ی نقره‌ای» on products whose price is locked, and (free plans) on non-world products, whose chart is locked.
-  const chartLocked = (r: PriceRow) => lockedSlugs.has(r.series.slug) || (!chartsAll && r.series.market.scope !== "global");
+  // «ویژه‌ی نقره‌ای» on products whose price is locked, and (free plans) on market products: the history of world and IME prices is open to all (client, 2026-12-01).
+  const chartLocked = (r: PriceRow) => lockedSlugs.has(r.series.slug) || (!chartsAll && r.series.market.scope !== "global" && r.series.market.slug !== "ime");
   const optionName = (r: PriceRow) =>
     `${r.series.product.name} — ${r.series.market.name}${chartLocked(r) ? ` (${t("lockedOption", { plan: lockedPlanName || tl("plan.silver") })})` : ""}`;
   const slotQuery = Object.fromEntries(SLOTS.map((k, i) => [k, picked[i]!]));

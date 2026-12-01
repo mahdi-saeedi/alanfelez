@@ -371,7 +371,7 @@
   "features": {
     "prices_base": "Global metal prices and IME prices",
     "prices_full": "Day prices of products",
-    "chart_basic": "Global metal charts",
+    "chart_basic": "World and exchange price charts",
     "chart_full": "Product charts and history",
     "news_read": "News and fundamental analysis",
     "analysis_read": "Technical analysis",

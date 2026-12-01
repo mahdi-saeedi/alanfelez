@@ -35,8 +35,8 @@ type Feature string
 const (
 	PricesBase      Feature = "prices.base"      // 7 base metals (ticker, home cards)
 	PricesFull      Feature = "prices.full"      // every product, market and source
-	ChartBasic      Feature = "chart.basic"      // charts of world prices with limited history
-	ChartFull       Feature = "chart.full"       // full history, and the history of IME and market prices
+	ChartBasic      Feature = "chart.basic"      // charts of world prices and of the Iran Mercantile Exchange, full history (open to everyone: client, 2026-12-01)
+	ChartFull       Feature = "chart.full"       // the history of market prices («بازار»: scrap, intermediate products, raw materials)
 	NewsRead        Feature = "news.read"        // fundamental news (Silver since 2026-10-30)
 	AnalysisRead    Feature = "analysis.read"    // expert market analysis
 	ForecastRead    Feature = "forecast.read"    // price forecast scenarios
@@ -99,7 +99,17 @@ const (
 )
 
 var limits = map[LimitKey]map[Tier]int{
-	ChartHistoryDays: {Free: 30, Silver: 0, Gold: 0},
+	// Unlimited for everyone since 2026-12-01 (client): the history that is open to the free plan (world and IME prices, see
+	// OpenHistory) has no range limit; the history of market prices stays behind ChartFull.
+	ChartHistoryDays: {Free: 0, Silver: 0, Gold: 0},
+}
+
+// OpenHistory reports whether the chart history of a series is open to every plan, anonymous visitors included (client,
+// 2026-12-01: «the history of the exchange and of the world prices is open to free users too»): the world prices (scope
+// "global") and the Iran Mercantile Exchange (market "ime"). The history of the market prices («بازار») stays Silver
+// (ChartFull), since with it a free user could rebuild the day-by-day domestic prices (client, 2026-10-28).
+func OpenHistory(marketSlug, marketScope string) bool {
+	return marketScope == "global" || marketSlug == "ime"
 }
 
 // Limit returns the value of limit k for tier t (0 = unlimited). Unknown tiers get the Free value.
