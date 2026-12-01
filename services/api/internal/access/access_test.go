@@ -52,7 +52,7 @@ func TestAllowed_DenyByDefault(t *testing.T) {
 }
 
 func TestLimit_ChartHistory(t *testing.T) {
-	cases := map[Tier]int{Free: 30, Silver: 0, Gold: 0, Tier("unknown"): 30}
+	cases := map[Tier]int{Free: 0, Silver: 0, Gold: 0, Tier("unknown"): 0}
 	for tier, want := range cases {
 		if got := Limit(tier, ChartHistoryDays); got != want {
 			t.Errorf("Limit(%s) = %d, want %d", tier, got, want)
@@ -83,6 +83,23 @@ func TestHigherTierIncludesLowerTier(t *testing.T) {
 			if Limit(higher, k) != 0 && (Limit(lower, k) == 0 || Limit(higher, k) < Limit(lower, k)) {
 				t.Errorf("limit %s: %s gets %d, less than %s's %d", k, higher, Limit(higher, k), lower, Limit(lower, k))
 			}
+		}
+	}
+}
+
+func TestOpenHistory(t *testing.T) {
+	cases := []struct {
+		market, scope string
+		want          bool
+	}{
+		{"world-price", "global", true},
+		{"ime", "domestic", true},
+		{"free", "domestic", false},
+		{"iran-iron-market", "domestic", false},
+	}
+	for _, c := range cases {
+		if got := OpenHistory(c.market, c.scope); got != c.want {
+			t.Errorf("OpenHistory(%q, %q) = %v, want %v", c.market, c.scope, got, c.want)
 		}
 	}
 }

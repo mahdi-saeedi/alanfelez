@@ -221,16 +221,19 @@ func TestLockedSeriesNeverReachTheFreeTier(t *testing.T) {
 		}
 	}
 
-	// Non-base history is locked for free; so is IME history (client, 2026-10-28: the free plan charts world prices
-	// only), and a range beyond 30 days.
+	// Non-base history is locked for free, and so is the history of market prices (client, 2026-10-28); the history of the
+	// exchange and of the world prices is open to free users, every range (client, 2026-12-01).
 	if st, body, _ := e.call(http.MethodGet, "/v1/series/copper-telecom-free/points", "user", nil); st != 403 || body["code"] != "FEATURE_LOCKED" || body["feature"] != "prices.full" || body["requiredPlan"] != "silver" {
 		t.Fatalf("free non-base history: %d %v", st, body)
 	}
-	if st, body, _ := e.call(http.MethodGet, "/v1/series/aluminum-ingot-ime/points?range=1M", "", nil); st != 403 || body["feature"] != "chart.full" || body["requiredPlan"] != "silver" {
+	if st, body, _ := e.call(http.MethodGet, "/v1/series/aluminum-ingot-ime/points?range=MAX", "", nil); st != 200 || body["series"].(map[string]any)["slug"] != "aluminum-ingot-ime" {
 		t.Fatalf("free IME history: %d %v", st, body)
 	}
-	if st, body, _ := e.call(http.MethodGet, "/v1/series/copper-lme/points?range=3M", "", nil); st != 403 || body["feature"] != "chart.full" {
-		t.Fatalf("free 3M: %d %v", st, body)
+	if st, body, _ := e.call(http.MethodGet, "/v1/series/copper-lme/points?range=MAX", "", nil); st != 200 {
+		t.Fatalf("free world MAX: %d %v", st, body)
+	}
+	if st, body, _ := e.call(http.MethodGet, "/v1/series/copper-red-free/points?range=1M", "", nil); st != 403 || body["code"] != "FEATURE_LOCKED" {
+		t.Fatalf("free market history must stay locked: %d %v", st, body)
 	}
 	if st, body, _ := e.call(http.MethodGet, "/v1/series/copper-lme/points?range=1M", "", nil); st != 200 || body["series"].(map[string]any)["slug"] != "copper-lme" {
 		t.Fatalf("free world 1M: %d %v", st, body)
