@@ -340,10 +340,12 @@
     "category": "Category",
     "categories": {
       "global": "Global price",
+      "ime": "Iran Mercantile Exchange",
       "intermediate": "Intermediate products",
       "scrap": "Scrap",
       "raw": "Mineral raw materials (domestic)"
     },
+    "rangeWidened": "No exchange trade in the «{asked}» range; showing «{shown}».",
     "lockedOption": "{plan} plan",
     "relatedTitle": "{metal} analysis",
     "relatedAll": "All {metal} analysis →",
