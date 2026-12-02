@@ -18,7 +18,7 @@ const NARROW = 520; // below this width (phones): compact axis labels, a taller 
  * Drawn at the container's real pixel size (not a scaled-down picture), so the labels stay readable on phones; a
  * vertical swipe still scrolls the page (touch-action: pan-y).
  */
-export function AreaChart({ points, locale, intraday, format, metal }: { points: ChartPoint[]; locale: Locale; intraday: boolean; format: "int" | "usd"; metal?: string }) {
+export function AreaChart({ points, locale, intraday, format, metal, dash }: { points: ChartPoint[]; locale: Locale; intraday: boolean; format: "int" | "usd"; metal?: string; dash?: string }) {
   // A metal's own colour when given (client, 2026-12-02); else green or red by the direction.
   const own = metal ? (LOOKS[metal] ?? NEUTRAL).chart : undefined;
   const id = useId().replace(/:/g, "");
@@ -64,7 +64,10 @@ export function AreaChart({ points, locale, intraday, format, metal }: { points:
     const y = (v: number) => PAD.top + (1 - (v - lo) / (hi - lo || 1)) * (H - PAD.top - PAD.bottom);
     const line = points.map((p, i) => `${i ? "L" : "M"}${x(p.t).toFixed(1)},${y(p.v).toFixed(1)}`).join(" ");
     const area = `${line} L${x(last.t).toFixed(1)},${H - PAD.bottom} L${PAD.left},${H - PAD.bottom} Z`;
-    return { x, y, line, area, ticks, last, up: last.v >= first.v };
+    let iHi = 0;
+    let iLo = 0;
+    points.forEach((p, i) => { if (p.v > points[iHi]!.v) iHi = i; if (p.v < points[iLo]!.v) iLo = i; });
+    return { x, y, line, area, ticks, last, up: last.v >= first.v, iHi, iLo };
   }, [points, w, H, narrow, PAD.left, PAD.right, PAD.top, PAD.bottom]);
 
   if (!geo) return null;
@@ -129,6 +132,25 @@ export function AreaChart({ points, locale, intraday, format, metal }: { points:
         />
         {/* The latest price: a dot at the end of the line and a dashed level across. */}
         <line x1={PAD.left} x2={w - PAD.right} y1={lastY} y2={lastY} stroke={own} className={own ? undefined : tone === "up" ? "stroke-up" : "stroke-down"} strokeOpacity="0.35" strokeDasharray="2 4" />
+        {/* The metal's colour: a soft halo behind the last point, a price tag on it, rings on the highest and lowest points (client, 2026-12-02). */}
+        {own && <circle cx={geo.x(geo.last.t)} cy={lastY} r="10" fill={own} opacity="0.18" />}
+        {own && [geo.iHi, geo.iLo].filter((i, k, a) => i !== points.length - 1 && a.indexOf(i) === k).map((i) => (
+          <g key={i}>
+            <circle cx={geo.x(points[i]!.t)} cy={geo.y(points[i]!.v)} r="4" fill="white" stroke={own} strokeWidth="2" />
+            <text x={Math.min(Math.max(geo.x(points[i]!.t), PAD.left + 30), w - PAD.right - 30)} y={geo.y(points[i]!.v) + (i === geo.iHi ? -9 : 18)} textAnchor="middle" className="fill-text-2 text-[10px] tabular-nums sm:text-[11px]">{fmt.full(points[i]!.v)}</text>
+          </g>
+        ))}
+        {own && (() => {
+          const txt = fmt.full(geo.last.v);
+          const tw = txt.length * 7 + 16;
+          const tx = Math.min(Math.max(geo.x(geo.last.t) - tw + 6, PAD.left), w - PAD.right - tw);
+          return (
+            <g>
+              <rect x={tx} y={lastY - 34} width={tw} height="22" rx="7" fill={own} />
+              <text x={tx + tw / 2} y={lastY - 19} textAnchor="middle" className="fill-white text-[11px] font-bold tabular-nums sm:text-xs">{txt}</text>
+            </g>
+          );
+        })()}
         <circle cx={geo.x(geo.last.t)} cy={lastY} r="4" fill={own} className={own ? undefined : tone === "up" ? "fill-up" : "fill-down"} stroke="white" strokeWidth="2" />
         {h && (
           <g>

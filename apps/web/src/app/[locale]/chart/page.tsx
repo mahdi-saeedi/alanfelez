@@ -16,6 +16,7 @@ import { Locked, LockIcon } from "@/components/Locked";
 import { InsightCard } from "@/components/content/InsightCard";
 import { getArticles, getMetals } from "@/lib/content";
 import { PhoneFold } from "@/components/PhoneFold";
+import { LOOKS, NEUTRAL } from "@/components/prices/metal-colors";
 
 export const dynamic = "force-dynamic";
 
@@ -170,7 +171,8 @@ export default async function ChartPage({ params, searchParams }: Params) {
             key={r}
             href={chartHref({ range: r })}
             aria-current={r === range ? "page" : undefined}
-            className={`flex min-h-10 shrink-0 items-center rounded-md px-3.5 py-1 text-xs font-bold sm:min-h-0 sm:px-3 ${r === range ? "bg-graphite text-white" : "text-text-2 hover:bg-surface-2"}`}
+            className={`flex min-h-10 shrink-0 items-center rounded-md px-3.5 py-1 text-xs font-bold sm:min-h-0 sm:px-3 ${r === range ? "text-white" : "text-text-2 hover:bg-surface-2"}`}
+            style={r === range ? { background: (LOOKS[row.series.metal.slug] ?? NEUTRAL).chart } : undefined}
           >
             {t(`ranges.${r}`)}
           </Link>
@@ -317,7 +319,7 @@ export default async function ChartPage({ params, searchParams }: Params) {
               {lockedPlan ? (
                 <Locked plan={lockedPlan} title={`${row.series.product.name} — ${row.series.market.name}`}>{lockedText(lockedPlan, historyOnly)}</Locked>
               ) : points.length > 1 ? (
-                <AreaChart points={points} locale={locale} intraday={range === "1D" || range === "1W"} format={usd ? "usd" : "int"} metal={row.series.metal.slug} />
+                <AreaChart points={points} locale={locale} intraday={range === "1D" || range === "1W"} format={usd ? "usd" : "int"} metal={row.series.metal.slug} dash={row.series.market.slug === "ime" ? "8 6" : row.series.category.slug === "scrap" ? "1 6" : undefined} />
               ) : (
                 <p className="py-16 text-center text-text-2">{t("noHistory")}</p>
               )}

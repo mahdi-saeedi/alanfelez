@@ -38,7 +38,8 @@ const SHAPES: Record<ProductKind, ReactNode> = {
 
 export function ProductIcon({ name, slug, metal, className = "h-8 w-8" }: { name: string; slug?: string; metal: string; className?: string }) {
   const kind = productKind(name, slug);
-  if (!kind) return <MetalIcon slug={metal} className={className} />;
+  // The metal itself (its world price, an ingot of it): the coloured ingot with the chemical symbol, as on the home page.
+  if (!kind || kind === "world" || kind === "ingot") return <MetalIcon slug={metal} className={className} />;
   return (
     <svg viewBox="0 0 32 32" className={`shrink-0 ${className}`} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden focusable="false">
       {SHAPES[kind]}
