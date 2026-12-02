@@ -371,8 +371,8 @@ export function PriceTable({ rows, locked = [], plan = "", display = {}, grouped
   const nextSort: Record<Sort, Sort> = { "": "up", up: "down", down: "" };
   const arrow = sort === "up" ? "↓" : sort === "down" ? "↑" : "↕";
   const items: Item[] = [...shown.map((row) => ({ kind: "row" as const, row })), ...shownLocked.map((s) => ({ kind: "locked" as const, s }))];
-  // A sort by change mixes the groups, so it shows one flat list.
-  const sections = grouped && !sort ? sectionsOf(items, (category) => t("otherGroup", { category })) : [{ key: "all", items } as Section];
+  // One metal shown: a sort by change orders the products inside each box, the boxes stay (client, 2026-12-02).
+  const sections = grouped ? sectionsOf(items, (category) => t("otherGroup", { category })) : [{ key: "all", items } as Section];
   const count = (n: number) => t("groupCount", { n });
   const seriesOf = (it: Item) => (it.kind === "row" ? it.row.series : it.s);
   // A search shows the matching products themselves, so every box with a match is open.
