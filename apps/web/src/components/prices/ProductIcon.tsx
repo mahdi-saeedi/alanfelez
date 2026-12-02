@@ -21,7 +21,7 @@ const SHAPES: Record<ProductKind, ReactNode> = {
   channel: <path d="M7 6h19v5.5H13v9h13V26H7z" />,
   rebar: <><rect x="2" y="12.5" width="28" height="7" rx="3.5" transform="rotate(-35 16 16)" /><g transform="rotate(-35 16 16)"><path d="M8 12.5v7M12 12.5v7M16 12.5v7M20 12.5v7M24 12.5v7" /></g></>,
   flat: <><rect x="4" y="8" width="24" height="16" rx="1.5" /><path d="M4 13.3h24M4 18.7h24M10 8v16M16 8v16M22 8v16" /></>,
-  coil: <><circle cx="14" cy="15" r="10.5" /><circle cx="14" cy="15" r="6.8" /><circle cx="14" cy="15" r="2.6" /><path d="M14 4.5a10.5 10.5 0 0 1 9.6 6.4" /><path d="M20 22.5l9 4.5M22.5 19.5l7 3.5M29 27v-4" /></>,
+  coil: <><circle cx="11" cy="12" r="8" /><circle cx="11" cy="12" r="4.6" /><circle cx="11" cy="12" r="1.6" /><path d="M2 26h22l5-6H11" /></>,
   pipe: <g transform="rotate(-30 16 16)"><path d="M5 11h19a2.5 5 0 0 1 0 10H5z" /><ellipse cx="5" cy="16" rx="2.5" ry="5" /><ellipse cx="24" cy="16" rx="1.2" ry="2.6" /></g>,
   profile: <><rect x="3" y="12" width="17" height="16" rx="1.5" /><rect x="6.4" y="15.4" width="10.2" height="9.2" rx=".8" /><path d="M11.5 15.4v9.2M6.4 20h10.2" /><path d="M3 12l7-6h17M20 12l7-6M27 6v16l-7 6" /></>,
   cathode: <><path d="M4 8h24M11 8v3M21 8v3" /><rect x="8" y="11" width="16" height="16" rx="1" /><path d="M12 16h8M12 20h8" /></>,
