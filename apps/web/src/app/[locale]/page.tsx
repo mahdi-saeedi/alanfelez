@@ -168,7 +168,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: "
                 return (
                   <li key={m.slug}>
                     {r ? (
-                      <PriceCard row={r} />
+                      <PriceCard row={r} spark={heroItems.find((h) => h.metal === m.slug)?.chart?.points} />
                     ) : (
                       <PriceCardSoon slug={m.slug} name={m.name} label={t("home.globalSoon")} />
                     )}
