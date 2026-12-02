@@ -6,7 +6,7 @@ export type ProductKind =
   | "world" | "battery" | "rail" | "pellet" | "sponge" | "slab" | "billet" | "beam" | "angle" | "channel" | "rebar"
   | "flat" | "coil" | "pipe" | "profile" | "cathode" | "wire" | "powder" | "ore" | "turnings" | "radiator" | "fitting"
   | "wheel" | "ingot" | "can" | "scrap"
-  | "billetwire" | "softmix" | "dishes" | "profilebranch" | "softwarf" | "drywarf" | "pistonhead" | "drymix" | "concentrate" | "meltcopper" | "telecom" | "armature" | "cement" | "shaft" | "whitebrass"
+  | "millpowder" | "billetwire" | "softmix" | "dishes" | "profilebranch" | "softwarf" | "drywarf" | "pistonhead" | "drymix" | "concentrate" | "meltcopper" | "telecom" | "armature" | "cement" | "shaft" | "whitebrass"
   | "sheets" | "rocks" | "slagpour" | "soilheap" | "leadsoft" | "leaddry" | "motobattery" | "clippings" | "yellowbrass" | "ciswarf" | "nihard" | "bloom" | "plainrod" | "heavyiron" | "woolswarf" | "chipswarf" | "window" | "lightiron" | "brassmix" | "ciSmall" | "ciLarge" | "ductSmall" | "ductLarge" | "special" | "superspecial" | "galv" | "alloyiron" | "oilsheet" | "tinplate";
 
 const RULES: [ProductKind, RegExp][] = [
@@ -48,7 +48,7 @@ const RULES: [ProductKind, RegExp][] = [
   ["bloom", /بلوم|\bbloom/],
   ["window", /درب و پنجره|doors? and windows?/],
   ["rocks", /کلوخه|\blumps?\b/],
-  ["powder", /مس آسیابی|milled copper/],
+  ["millpowder", /مس آسیابی|milled copper/],
   ["meltcopper", /مس ذوبی|melted copper/],
   ["telecom", /مس مخابراتی|telecom copper/],
   ["armature", /مس آرمیچری|armature/],
