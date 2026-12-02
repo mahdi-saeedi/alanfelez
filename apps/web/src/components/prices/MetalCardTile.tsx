@@ -8,7 +8,7 @@ import { cardLook } from "./metal-colors";
 export function MetalCardTile({ slug, name }: { slug: string; name: string }) {
   const look = cardLook(slug);
   const len = look.symbol?.length ?? 0;
-  const size = len <= 2 ? "text-[34px]" : len === 3 ? "text-[28px]" : "text-[22px]";
+  const size = len <= 3 ? "text-[34px]" : "text-[30px]";
   return (
     <div
       className="relative mx-auto grid h-[104px] w-full max-w-[112px] place-items-center rounded-2xl border-[2.5px]"
