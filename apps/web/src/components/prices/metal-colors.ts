@@ -41,7 +41,8 @@ export function cardLook(slug: string): { from: string; to: string; edge: string
     from: slug === "copper" ? "#dc9360" : mid,
     to: slug === "copper" ? "#c27843" : low,
     edge: slug === "aluminum" || slug === "zinc" ? "#14171c" : darken(deep, 0.55),
-    ink: l.ink,
+    // Iron: a dark name and symbol (client, 2026-12-02): the tiles no longer alternate white and dark text as much.
+    ink: slug === "iron" ? "#1f1712" : l.ink,
     symbol: l.symbol,
     z: l.z,
     glow: l.line,
