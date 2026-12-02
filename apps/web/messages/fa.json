@@ -340,11 +340,13 @@
     "category": "دسته‌بندی",
     "categories": {
       "global": "قیمت جهانی",
+      "ime": "بورس کالای ایران",
       "intermediate": "محصولات میانی",
       "scrap": "ضایعات",
       "raw": "مواد اولیه معدنی (بازار داخلی)"
     },
     "lockedOption": "ویژه‌ی {plan}",
+    "rangeWidened": "در بازهٔ «{asked}» معامله‌ای در بورس کالا ثبت نشده است؛ بازهٔ «{shown}» نشان داده می‌شود.",
     "relatedTitle": "تحلیل‌های {metal}",
     "relatedAll": "همه‌ی تحلیل‌های {metal} ←",
     "viewLabel": "نوع نمایش",
