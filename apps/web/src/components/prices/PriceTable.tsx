@@ -301,7 +301,7 @@ function GroupLine({ row, display }: { row: Row; display: PriceDisplay }) {
       <Link href={{ pathname: "/chart", query: { series: s.slug } }} title={t("openChart")}
         className={`group grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-1 px-4 py-2.5 text-sm hover:bg-gold/5 md:py-3 ${LINE_COLS}`}>
         <span className="flex min-w-0 items-center gap-2 font-semibold">
-          <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-border-strong md:ms-3 md:h-2 md:w-2" />
+          <ProductIcon name={s.product.name} slug={s.slug} metal={s.metal.slug} className="h-7 w-7 text-silver md:ms-2" />
           <span className="min-w-0 group-hover:text-gold-dark">{s.product.name}</span>
           <ChartIcon />
         </span>
@@ -327,7 +327,7 @@ function GroupLockedLine({ s, plan }: { s: Series; plan: string }) {
   return (
     <li className="flex items-center justify-between gap-3 border-t border-border bg-gold/[0.03] px-4 py-2.5 text-sm text-text-2">
       <span className="flex min-w-0 items-center gap-2">
-        <span aria-hidden className="h-1.5 w-1.5 shrink-0 rounded-full bg-border-strong md:ms-3 md:h-2 md:w-2" />
+        <ProductIcon name={s.product.name} slug={s.slug} metal={s.metal.slug} className="h-7 w-7 text-silver opacity-70 md:ms-2" />
         <span className="truncate">{s.product.name}</span>
       </span>
       <Link href="/plans" className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-gold/50 px-2.5 py-0.5 text-xs font-bold text-gold-dark hover:bg-gold/10">
@@ -435,6 +435,7 @@ export function PriceTable({ rows, locked = [], plan = "", display = {}, grouped
             className={`flex w-full flex-wrap items-center gap-x-3 gap-y-1.5 px-3 py-3 text-start sm:px-4 ${isOpen ? "bg-graphite text-white" : "hover:bg-surface-2"}`}>
             <Chevron open={isOpen} />
             <span className="flex min-w-0 flex-1 flex-wrap items-center gap-2">
+              <ProductIcon name={sec.title ?? ""} metal={s0.metal.slug} className={`h-7 w-7 ${isOpen ? "text-white/80" : "text-silver"}`} />
               <span className="text-base font-extrabold">{sec.title}</span>
               {oneMarket && <MarketBadge s={s0} />}
               <span className={`text-xs ${isOpen ? "text-white/60" : "text-text-3"}`}>{count(sum.count)}</span>
