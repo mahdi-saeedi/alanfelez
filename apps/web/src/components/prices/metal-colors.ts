@@ -25,3 +25,25 @@ export const LOOKS: Record<string, Look> = {
 };
 
 export const NEUTRAL: Look = { chart: "#64748b", top: "#dfe2e6", front: "#b4bac2", edge: "#8d949d", ink: "#3d4450", line: "#cbd5e1", tile: ["#f4f5f7", "#dfe2e6", "#b4bac2", "#8d949d"] };
+
+const darken = (hex: string, f: number) =>
+  "#" + [1, 3, 5].map((i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * (1 - f)).toString(16).padStart(2, "0")).join("");
+
+/**
+ * The home price card's metal tile (client, 2026-12-02, the approved dark card): the metal's own colour from top to
+ * bottom with no bright corner, a dark outline (near black for the two light metals) and the line colour of the dark
+ * background for the halo and the bar. Copper is a calmer, richer orange, not the pale tile colour.
+ */
+export function cardLook(slug: string): { from: string; to: string; edge: string; ink: string; symbol?: string; z?: number; glow: string } {
+  const l = LOOKS[slug] ?? NEUTRAL;
+  const [, mid, low, deep] = l.tile ?? NEUTRAL.tile!;
+  return {
+    from: slug === "copper" ? "#dc9360" : mid,
+    to: slug === "copper" ? "#c27843" : low,
+    edge: slug === "aluminum" || slug === "zinc" ? "#14171c" : darken(deep, 0.55),
+    ink: l.ink,
+    symbol: l.symbol,
+    z: l.z,
+    glow: l.line,
+  };
+}
