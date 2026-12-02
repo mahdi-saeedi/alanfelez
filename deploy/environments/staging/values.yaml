@@ -9,10 +9,10 @@ global:
   imageRegistry: registry-b73b5f9c02-alanfelez.apps.ir-central1.arvancaas.ir/alanfelez # ArvanCloud Container Registry host, see docs/guides/DEPLOYMENT.md §3
   imagePullSecrets: [] # the node itself logs in to the registry (/etc/rancher/k3s/registries.yaml)
 images:
-  api: {repository: api, tag: "sha-91793f3c5c3f"}
-  web: {repository: web, tag: "sha-91793f3c5c3f"}
-  keycloak: {repository: keycloak, tag: "sha-91793f3c5c3f"}
-  admin: {repository: admin, tag: "sha-91793f3c5c3f"}
+  api: {repository: api, tag: "sha-4d0253949a7d"}
+  web: {repository: web, tag: "sha-4d0253949a7d"}
+  keycloak: {repository: keycloak, tag: "sha-4d0253949a7d"}
+  admin: {repository: admin, tag: "sha-4d0253949a7d"}
 api:
   replicas: 1 # small staging server (2 CPU / 4 GB)
   seedProfiles: reference,demo
