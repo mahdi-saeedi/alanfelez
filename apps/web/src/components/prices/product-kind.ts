@@ -6,10 +6,19 @@ export type ProductKind =
   | "world" | "battery" | "rail" | "pellet" | "sponge" | "slab" | "billet" | "beam" | "angle" | "channel" | "rebar"
   | "flat" | "coil" | "pipe" | "profile" | "cathode" | "wire" | "powder" | "ore" | "turnings" | "radiator" | "fitting"
   | "wheel" | "ingot" | "can" | "scrap"
-  | "concentrate" | "meltcopper" | "telecom" | "armature" | "cement" | "shaft" | "whitebrass";
+  | "billetwire" | "softmix" | "dishes" | "profilebranch" | "softwarf" | "drywarf" | "pistonhead" | "drymix" | "concentrate" | "meltcopper" | "telecom" | "armature" | "cement" | "shaft" | "whitebrass";
 
 const RULES: [ProductKind, RegExp][] = [
   ["world", /قیمت جهانی|world price/],
+  ["pistonhead", /پیستون|piston/],
+  ["drywarf", /سوفاله آلومینیوم خشک|hard aluminum turnings|dry aluminum turnings/],
+  ["softwarf", /سوفاله آلومینیوم نرم|soft aluminum turnings/],
+  ["can", /قوطی رانی|\bcans?\b|\bubc\b|\bbeverage/],
+  ["billetwire", /بیلت و مفتول|billet and wire/],
+  ["profilebranch", /پروفیل و شاخه|profile \(extrusion\)|profile and branch/],
+  ["dishes", /ظرفی|utensil/],
+  ["drymix", /آلومینیوم خشک|hard aluminum scrap|mixed hard/],
+  ["softmix", /آلومینیوم نرم|soft aluminum scrap|mixed soft/],
   ["meltcopper", /مس ذوبی|melted copper/],
   ["telecom", /مس مخابراتی|telecom copper/],
   ["armature", /مس آرمیچری|armature/],
