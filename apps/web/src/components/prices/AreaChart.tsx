@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { formatDate, formatTime, type Locale } from "@alanfelez/ui/format";
+import { LOOKS, NEUTRAL } from "./metal-colors";
 
 export type ChartPoint = { t: string; v: number };
 
@@ -17,7 +18,9 @@ const NARROW = 520; // below this width (phones): compact axis labels, a taller 
  * Drawn at the container's real pixel size (not a scaled-down picture), so the labels stay readable on phones; a
  * vertical swipe still scrolls the page (touch-action: pan-y).
  */
-export function AreaChart({ points, locale, intraday, format }: { points: ChartPoint[]; locale: Locale; intraday: boolean; format: "int" | "usd" }) {
+export function AreaChart({ points, locale, intraday, format, metal }: { points: ChartPoint[]; locale: Locale; intraday: boolean; format: "int" | "usd"; metal?: string }) {
+  // A metal's own colour when given (client, 2026-12-02); else green or red by the direction.
+  const own = metal ? (LOOKS[metal] ?? NEUTRAL).chart : undefined;
   const id = useId().replace(/:/g, "");
   const box = useRef<HTMLDivElement>(null);
   const [w, setW] = useState(DEFAULT_W);
@@ -96,8 +99,8 @@ export function AreaChart({ points, locale, intraday, format }: { points: ChartP
       >
         <defs>
           <linearGradient id={`g${id}`} x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0%" className={geo.up ? "[stop-color:var(--color-up)]" : "[stop-color:var(--color-down)]"} stopOpacity="0.2" />
-            <stop offset="100%" className={geo.up ? "[stop-color:var(--color-up)]" : "[stop-color:var(--color-down)]"} stopOpacity="0" />
+            <stop offset="0%" stopColor={own} className={own ? undefined : geo.up ? "[stop-color:var(--color-up)]" : "[stop-color:var(--color-down)]"} stopOpacity="0.2" />
+            <stop offset="100%" stopColor={own} className={own ? undefined : geo.up ? "[stop-color:var(--color-up)]" : "[stop-color:var(--color-down)]"} stopOpacity="0" />
           </linearGradient>
         </defs>
         {geo.ticks.map((v) => (
@@ -118,18 +121,19 @@ export function AreaChart({ points, locale, intraday, format }: { points: ChartP
           d={geo.line}
           pathLength={2000}
           strokeDasharray="2000"
-          className={`fill-none animate-draw ${tone === "up" ? "stroke-up" : "stroke-down"}`}
+          stroke={own}
+          className={`fill-none animate-draw ${own ? "" : tone === "up" ? "stroke-up" : "stroke-down"}`}
           strokeWidth="2.2"
           strokeLinejoin="round"
           strokeLinecap="round"
         />
         {/* The latest price: a dot at the end of the line and a dashed level across. */}
-        <line x1={PAD.left} x2={w - PAD.right} y1={lastY} y2={lastY} className={tone === "up" ? "stroke-up" : "stroke-down"} strokeOpacity="0.35" strokeDasharray="2 4" />
-        <circle cx={geo.x(geo.last.t)} cy={lastY} r="4" className={tone === "up" ? "fill-up" : "fill-down"} stroke="white" strokeWidth="2" />
+        <line x1={PAD.left} x2={w - PAD.right} y1={lastY} y2={lastY} stroke={own} className={own ? undefined : tone === "up" ? "stroke-up" : "stroke-down"} strokeOpacity="0.35" strokeDasharray="2 4" />
+        <circle cx={geo.x(geo.last.t)} cy={lastY} r="4" fill={own} className={own ? undefined : tone === "up" ? "fill-up" : "fill-down"} stroke="white" strokeWidth="2" />
         {h && (
           <g>
             <line x1={geo.x(h.t)} x2={geo.x(h.t)} y1={PAD.top} y2={H - PAD.bottom} className="stroke-border-strong" />
-            <circle cx={geo.x(h.t)} cy={geo.y(h.v)} r="5" className={tone === "up" ? "fill-up" : "fill-down"} stroke="white" strokeWidth="2" />
+            <circle cx={geo.x(h.t)} cy={geo.y(h.v)} r="5" fill={own} className={own ? undefined : tone === "up" ? "fill-up" : "fill-down"} stroke="white" strokeWidth="2" />
           </g>
         )}
       </svg>

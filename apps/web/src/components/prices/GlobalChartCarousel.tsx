@@ -80,7 +80,7 @@ export function GlobalChartCarousel({ items, metals = [], soonLabel = "", locale
             {labels.change} {cur.change && <span className={`font-bold ${cur.up ? "text-up" : "text-down"}`} dir="ltr">{cur.change}</span>}
           </div>
         </div>
-        <AreaChart key={cur.slug} points={cur.points} locale={locale} intraday={false} format="usd" />
+        <AreaChart key={cur.slug} points={cur.points} locale={locale} intraday={false} format="usd" metal={cur.metal} />
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-text-3">
           <span>{labels.source.replace("{source}", cur.source).replace("{time}", cur.updated)}</span>
           <Link href={{ pathname: "/chart", query: { metal: cur.metal, cat: "global", series: cur.slug } }} className="font-bold text-gold-dark hover:text-gold">

@@ -317,7 +317,7 @@ export default async function ChartPage({ params, searchParams }: Params) {
               {lockedPlan ? (
                 <Locked plan={lockedPlan} title={`${row.series.product.name} — ${row.series.market.name}`}>{lockedText(lockedPlan, historyOnly)}</Locked>
               ) : points.length > 1 ? (
-                <AreaChart points={points} locale={locale} intraday={range === "1D" || range === "1W"} format={usd ? "usd" : "int"} />
+                <AreaChart points={points} locale={locale} intraday={range === "1D" || range === "1W"} format={usd ? "usd" : "int"} metal={row.series.metal.slug} />
               ) : (
                 <p className="py-16 text-center text-text-2">{t("noHistory")}</p>
               )}
