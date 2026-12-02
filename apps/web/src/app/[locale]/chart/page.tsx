@@ -77,7 +77,8 @@ export default async function ChartPage({ params, searchParams }: Params) {
   const cat = cats.find((c) => c === q.cat) ?? (asked.series.metal.slug === metal ? catOf(asked) : cats[0]!);
   const products = inMetal.filter((r) => catOf(r) === cat);
   const row = products.find((r) => r.series.slug === q.series) ?? products.find((r) => !lockedSlugs.has(r.series.slug)) ?? products[0]!;
-  const range: Range = RANGES.includes(q.range as Range) ? (q.range as Range) : "1M";
+  const askedRange: Range = RANGES.includes(q.range as Range) ? (q.range as Range) : "1M";
+  let range: Range = askedRange;
   const usd = row.series.currency === "USD";
   // A series priced per ton (raw materials, client 2026-11-20) opens per ton; the select can still switch.
   const unit: UnitOpt = usd ? "usd-ton" : UNITS.includes(q.unit as (typeof UNITS)[number]) ? (q.unit as UnitOpt) : row.series.unit === "ton" ? "toman-ton" : "toman-kg";
@@ -85,7 +86,22 @@ export default async function ChartPage({ params, searchParams }: Params) {
   const limit = ent?.limits["chart.history_days"] ?? 30;
   const rangeAllowed = (r: Range) => limit === 0 || (RANGE_DAYS[r] > 0 && RANGE_DAYS[r] <= limit);
 
-  const history = await getHistory(locale, row.series.slug, range);
+  let history = await getHistory(locale, row.series.slug, range);
+  // An exchange price trades now and then: when the asked range holds no trade, the next wider range that does is shown (and
+  // said so) instead of «no history» (client, 2026-12-02: the aluminium oxide chart was empty on 1M though it has years of trades).
+  const thin = (h: typeof history) => "data" in h && !!h.data && h.data.points.length < 2;
+  if (row.series.market.slug === "ime" && thin(history)) {
+    for (const wider of RANGES.slice(RANGES.indexOf(range) + 1)) {
+      if (!rangeAllowed(wider)) continue;
+      const h = await getHistory(locale, row.series.slug, wider);
+      if ("data" in h && h.data && h.data.points.length > 1) {
+        range = wider;
+        history = h;
+        break;
+      }
+    }
+  }
+  const widened = range !== askedRange;
   const points =
     "data" in history && history.data
       ? history.data.points.map((p) => ({ t: p.t, v: Number(displayAmount({ amount: p.amount, currency: row.series.currency, unit: row.series.unit }, display)) }))
@@ -305,6 +321,7 @@ export default async function ChartPage({ params, searchParams }: Params) {
               ) : (
                 <p className="py-16 text-center text-text-2">{t("noHistory")}</p>
               )}
+              {widened && !lockedPlan && points.length > 1 && <p className="mt-3 text-xs text-text-2">{t("rangeWidened", { asked: t(`ranges.${askedRange}`), shown: t(`ranges.${range}`) })}</p>}
               <p className="mt-3 text-xs text-text-3">
                 {t("source", { source: row.source ?? row.series.market.name, time: "" })}
                 <LiveUpdated slug={row.series.slug} fallback={row.observedAt} />
@@ -402,11 +419,13 @@ function statsOf(vs: number[]) {
   };
 }
 
-/** Picker categories, in this order: a global price is its own category whatever its product. */
-const CATS = ["global", "intermediate", "scrap", "raw"] as const;
+/** Picker categories, in this order: a global price is its own category whatever its product, and so are the Iran
+ *  Mercantile Exchange rows (client, 2026-12-02: «the exchange is missing from the categories of the chart»). */
+const CATS = ["global", "ime", "intermediate", "scrap", "raw"] as const;
 type Cat = (typeof CATS)[number];
 function catOf(r: PriceRow): Cat {
   if (r.series.market.scope === "global") return "global";
+  if (r.series.market.slug === "ime") return "ime";
   const c = r.series.category.slug;
   return c === "intermediate" || c === "scrap" ? c : "raw";
 }
