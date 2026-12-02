@@ -9,6 +9,7 @@ import { LockIcon } from "@/components/LockIcon";
 import { useLive } from "./LivePrices";
 import { ChangePill } from "./ChangePill";
 import { MetalIcon } from "./MetalIcon";
+import { ProductIcon } from "./ProductIcon";
 
 type Row = Schemas["PriceRow"];
 type Series = Schemas["SeriesRef"];
@@ -82,6 +83,7 @@ function PriceRowView({ row, display, child }: { row: Row; display: PriceDisplay
       </td>
       <td className="px-4 py-3">
         <Link href={chart} title={t("openChart")} className="inline-flex items-center gap-1.5 group-hover:text-gold-dark" onClick={(e) => e.stopPropagation()}>
+          <ProductIcon name={s.product.name} slug={s.slug} metal={s.metal.slug} className="h-6 w-6 text-silver" />
           {s.product.name}
           <ChartIcon />
         </Link>
@@ -111,7 +113,7 @@ function LockedRowView({ s, plan, display }: { s: Series; plan: string; display:
           {s.metal.name}
         </span>
       </td>
-      <td className="px-4 py-3">{s.product.name}</td>
+      <td className="px-4 py-3"><span className="inline-flex items-center gap-1.5"><ProductIcon name={s.product.name} slug={s.slug} metal={s.metal.slug} className="h-6 w-6 text-silver" />{s.product.name}</span></td>
       <td className="px-4 py-3">
         <Link href="/plans" className="inline-flex items-center gap-1.5 rounded-full border border-gold/50 px-2.5 py-0.5 text-xs font-bold text-gold-dark hover:bg-gold/10">
           <LockIcon className="h-4 w-4" />
@@ -141,7 +143,7 @@ function PriceCardView({ row, display, child }: { row: Row; display: PriceDispla
       <Link href={{ pathname: "/chart", query: { series: s.slug } }} className="group block px-4 py-3 active:bg-surface-2">
         <div className="flex items-start justify-between gap-3">
           <span className="flex min-w-0 items-center gap-3">
-            <MetalIcon slug={s.metal.slug} className="h-10 w-10" />
+            <ProductIcon name={s.product.name} slug={s.slug} metal={s.metal.slug} className="h-9 w-9 text-silver" />
             <span className="min-w-0">
               <span className="flex items-center gap-1.5 font-bold"><span className="truncate">{s.product.name}</span><ChartIcon /></span>
               <span className="text-xs text-text-3">{s.metal.name} · {unit(s, display)}</span>
@@ -165,7 +167,7 @@ function LockedCardView({ s, plan }: { s: Series; plan: string }) {
     <li className="bg-gold/[0.03] px-4 py-3">
       <div className="flex items-center justify-between gap-3">
         <span className="flex min-w-0 items-center gap-3">
-          <MetalIcon slug={s.metal.slug} className="h-10 w-10 opacity-70" />
+          <ProductIcon name={s.product.name} slug={s.slug} metal={s.metal.slug} className="h-9 w-9 text-silver opacity-70" />
           <span className="min-w-0">
             <span className="block truncate font-bold text-text-2">{s.product.name}</span>
             <span className="text-xs text-text-3">{s.metal.name} · {s.market.name}</span>
@@ -517,6 +519,7 @@ export function PriceTable({ rows, locked = [], plan = "", display = {}, grouped
         <td className="px-4 py-3">
           <span className="flex items-center gap-2 font-extrabold">
             <Chevron open={isOpen} />
+            <ProductIcon name={name} metal={s0.metal.slug} className="h-6 w-6 opacity-80" />
             {name}
             <span className={`text-xs font-normal ${isOpen ? "text-white/60" : "text-text-3"}`}>({count(sum.count)})</span>
           </span>
