@@ -4,7 +4,7 @@
 // Nothing matched = the caller falls back to the metal's ingot.
 export type ProductKind =
   | "world" | "battery" | "rail" | "pellet" | "sponge" | "slab" | "billet" | "beam" | "angle" | "channel" | "rebar"
-  | "coil" | "pipe" | "profile" | "cathode" | "wire" | "powder" | "ore" | "turnings" | "radiator" | "fitting"
+  | "flat" | "coil" | "pipe" | "profile" | "cathode" | "wire" | "powder" | "ore" | "turnings" | "radiator" | "fitting"
   | "wheel" | "ingot" | "can" | "scrap";
 
 const RULES: [ProductKind, RegExp][] = [
@@ -19,20 +19,21 @@ const RULES: [ProductKind, RegExp][] = [
   ["angle", /نبشی|\bangle/],
   ["channel", /ناودانی|\bchannel/],
   ["rebar", /میلگرد|سبد|کلاف|\brebar|\bbars?\b|ribbed|\bgirder/],
+  ["flat", /تسمه|\bflat bars?|\bstrips?\b/],
   ["coil", /ورق|\bsheets?\b|\bplates?\b|\bcoils?\b|\bstrip|حلب|tin plate|فویل|\bfoil/],
   ["pipe", /لوله|\bpipes?\b|\btubes?\b|\btubing/],
   ["profile", /قوطی|پروفیل|\bprofiles?\b|\bsections?\b|\bsquare|پنجره|\bwindow|\bframe|درب/],
   ["cathode", /کاتد|\bcathode/],
   ["wire", /مفتول|سیم|\bwires?\b|\brods?\b|\bcables?\b|کابل|شاخه|\bbranch/],
-  ["powder", /اکسید|هیدروکسید|\boxide|\bhydroxide|\bpowder|\balumina|آلومینا|پودر|\bdust|فلوراید|fluoride/],
-  ["ore", /سرباره|\bslag|\bdross|خاک|\bore\b|\bconcentrate|\bskim|کلوخه|بوکسیت|bauxite|\blump/],
+  ["powder", /اکسید|هیدروکسید|\boxide|\bhydroxide|\bpowder|\balumina|آلومینا|پودر|\bdust|فلوراید|fluoride|کنسانتره|\bconcentrates?\b|سمانته|\bcement/],
+  ["ore", /سرباره|\bslag|\bdross|خاک|\bore\b|\bskim|سنگ|کلوخه|بوکسیت|bauxite|\blump/],
   ["turnings", /سوفاله|تراشه|\bturnings?|\bshavings?|\bchips?\b|\bswarf|براده/],
   ["radiator", /رادیات|\bradiator/],
   ["fitting", /شیرآلات|اتصالات|\bvalves?|\bfittings?|\btaps?\b/],
   ["wheel", /چرخ|رینگ|\bwheels?\b|\brims?\b|\bpiston|پیستون/],
   ["ingot", /شمش|\bingots?|\bpig\b|\bblocks?\b|نیمکره|\bhemisphere/],
   ["can", /قوطی رانی|رانی|\bcans?\b|\bubc\b|\bbeverage/],
-  ["scrap", /ضایعات|\bscrap|\bwaste|درهم|\bmixed|\bheavy|\blight|سنگین|سبک|خرده|\bclipping|\bcutting|دم قیچی|\bmill|\bengine|موتور|\bsolid|\bsoft|\bhard|نرم|خشک/],
+  ["scrap", /ضایعات|\bscrap|\bwaste|درهم|\bmixed|\bheavy|\blight|سنگین|سبک|خرده|\bclipping|\bcutting|دم قیچی|\bmill|\bengine|موتور|\bsolid|\bsoft|\bhard|نرم|خشک|ویژه|آلیاژی|گالوانیزه|\bgalvanized|\bspecial|\balloy scrap|شفت|(مس|برنج) \S|\w+ (copper|brass)\b|\b(copper|brass) \w+|\bcast iron|\bductile|\btinplate|\butensil/],
 ];
 
 /** The kind of a product from its (localized) name and slug, or undefined when no rule fits. */

@@ -20,6 +20,7 @@ const SHAPES: Record<ProductKind, ReactNode> = {
   angle: <path d="M7 6h6v14h13v6H7z" />,
   channel: <path d="M7 6h19v5.5H13v9h13V26H7z" />,
   rebar: <><rect x="2" y="12.5" width="28" height="7" rx="3.5" transform="rotate(-35 16 16)" /><g transform="rotate(-35 16 16)"><path d="M8 12.5v7M12 12.5v7M16 12.5v7M20 12.5v7M24 12.5v7" /></g></>,
+  flat: <><path d="M3 18l6-5h20l-6 5z" /><path d="M3 18v3h20v-3M23 18l6-5v3l-6 5" /></>,
   coil: <><circle cx="15" cy="15" r="10" /><circle cx="15" cy="15" r="6" /><circle cx="15" cy="15" r="2" /><path d="M23 22l4.5 4.5" /></>,
   pipe: <g transform="rotate(-30 16 16)"><path d="M5 11h19a2.5 5 0 0 1 0 10H5z" /><ellipse cx="5" cy="16" rx="2.5" ry="5" /><ellipse cx="24" cy="16" rx="1.2" ry="2.6" /></g>,
   profile: <><rect x="6" y="6" width="20" height="20" rx="2.5" /><rect x="10.5" y="10.5" width="11" height="11" rx="1" /></>,
