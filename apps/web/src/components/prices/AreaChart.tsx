@@ -122,10 +122,10 @@ export function AreaChart({ points, locale, intraday, format, metal, dash }: { p
         <path d={geo.area} fill={`url(#g${id})`} />
         <path
           d={geo.line}
-          pathLength={2000}
-          strokeDasharray="2000"
+          pathLength={dash ? undefined : 2000}
+          strokeDasharray={dash ?? "2000"}
           stroke={own}
-          className={`fill-none animate-draw ${own ? "" : tone === "up" ? "stroke-up" : "stroke-down"}`}
+          className={`fill-none ${dash ? "" : "animate-draw"} ${own ? "" : tone === "up" ? "stroke-up" : "stroke-down"}`}
           strokeWidth="2.2"
           strokeLinejoin="round"
           strokeLinecap="round"
