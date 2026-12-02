@@ -126,7 +126,8 @@ export async function PricesView({ locale, metal, query, title, subtitle }: { lo
         </div>
 
         <aside className="min-w-0 space-y-4">
-          <Movers rows={all.items} />
+          {/* One metal chosen: the movers are that metal's, whatever the category or market (client, 2026-12-02). */}
+          <Movers rows={metal ? all.items.filter((r) => r.series.metal.slug === metal) : all.items} />
           <section className="rounded-card border border-border bg-surface p-4 shadow-soft">
             <h2 className="mb-2 text-sm font-bold">{t("sources")}</h2>
             <ul className="space-y-1.5 text-sm text-text-2">

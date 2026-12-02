@@ -89,10 +89,11 @@ export default async function CheckoutPage({ params, searchParams }: Params) {
         {/* One key per page view: a double submit reuses the same order and payment. */}
         <input type="hidden" name="key" value={randomUUID()} />
         {gold && (
-          <fieldset className="rounded-card border border-border bg-surface p-5 shadow-soft">
+          <fieldset className="rounded-card border-2 border-gold bg-gold/5 p-5 shadow-soft ring-4 ring-gold/15">
             <legend className="sr-only">{t("sms.metal")}</legend>
-            <h2 className="font-bold">{t("sms.metal")}</h2>
-            <p className="mt-1 text-xs leading-6 text-text-2">{t("sms.metalHint")}</p>
+            <h2 className="text-lg font-extrabold">{t("sms.metal")}</h2>
+            {/* The client's friends skipped this step: it must stand out (client, 2026-12-02). */}
+            <p className="mt-2 rounded-lg bg-graphite p-3 text-sm font-bold leading-7 text-gold-light">{t("sms.metalHint")}</p>
             <p className="mt-1 text-xs leading-6 text-text-2">{t("checkout.smsPrice", { price: toman(quote.smsMetalPrice.amount), period: t(`plans.${period}`) })}</p>
             {signup.length > 0 && <p className="mt-1 text-xs leading-6 text-text-3">{t("checkout.smsSignup", { metals: signup.join(locale === "fa" ? "، " : ", ") })}</p>}
             <div className="mt-3">
