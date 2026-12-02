@@ -1,9 +1,8 @@
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { MetalIcon } from "@/components/prices/MetalIcon";
 import { displayAmount, formatBp, formatDate, formatPriceValue, priceUnitLabel } from "@alanfelez/ui/format";
 import { Link } from "@/i18n/navigation";
 import { getBasePrices, getHistory } from "@/lib/prices";
-import { PriceCard } from "@/components/prices/PriceCard";
+import { PriceCard, PriceCardSoon } from "@/components/prices/PriceCard";
 import { HeroCarousel, type HeroItem } from "@/components/prices/HeroCarousel";
 import { GlobalChartCarousel, type GlobalChartItem } from "@/components/prices/GlobalChartCarousel";
 import { LiveDot } from "@/components/prices/LiveDot";
@@ -171,11 +170,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: "
                     {r ? (
                       <PriceCard row={r} />
                     ) : (
-                      <div className="flex h-full flex-col rounded-card border border-dashed border-border bg-surface-2 p-4">
-                        <div className="flex items-center gap-2 text-sm text-text-2"><MetalIcon slug={m.slug} className="h-10 w-10 opacity-60" />{m.name}</div>
-                        <div className="mt-2 text-xl font-extrabold text-text-3">—</div>
-                        <div className="mt-auto pt-3 text-xs text-text-3">{t("home.globalSoon")}</div>
-                      </div>
+                      <PriceCardSoon slug={m.slug} name={m.name} label={t("home.globalSoon")} />
                     )}
                   </li>
                 );
