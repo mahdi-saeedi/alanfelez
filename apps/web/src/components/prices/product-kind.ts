@@ -5,10 +5,18 @@
 export type ProductKind =
   | "world" | "battery" | "rail" | "pellet" | "sponge" | "slab" | "billet" | "beam" | "angle" | "channel" | "rebar"
   | "flat" | "coil" | "pipe" | "profile" | "cathode" | "wire" | "powder" | "ore" | "turnings" | "radiator" | "fitting"
-  | "wheel" | "ingot" | "can" | "scrap";
+  | "wheel" | "ingot" | "can" | "scrap"
+  | "concentrate" | "meltcopper" | "telecom" | "armature" | "cement" | "shaft" | "whitebrass";
 
 const RULES: [ProductKind, RegExp][] = [
   ["world", /قیمت جهانی|world price/],
+  ["meltcopper", /مس ذوبی|melted copper/],
+  ["telecom", /مس مخابراتی|telecom copper/],
+  ["armature", /مس آرمیچری|armature/],
+  ["cement", /سمانته|\bcement/],
+  ["shaft", /شفت|\bshaft/],
+  ["whitebrass", /برنج سفید|white brass/],
+  ["concentrate", /کنسانتره|\bconcentrates?\b/],
   ["battery", /باتری|batter(y|ies)/],
   ["rail", /ریل|\brail/],
   ["pellet", /گندله|pellet/],
