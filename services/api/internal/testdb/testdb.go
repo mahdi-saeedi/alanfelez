@@ -153,7 +153,7 @@ func inputsHash() (string, error) {
 			}
 			b, err := fs.ReadFile(fsys, path)
 			if err != nil {
-				return err
+				return fmt.Errorf("read %s: %w", path, err)
 			}
 			_, _ = h.Write([]byte(path))
 			_, _ = h.Write(b)
