@@ -4,7 +4,7 @@ The one list of open work. **Keep it current:** whoever finishes, starts or disc
 same change (Claude: the `update-todo` skill). Newest decisions on top of each group; done items move to *Done* with
 the date, and *Done* keeps only the last 30 days (git history has the rest).
 
-Last updated: 2026-12-03 (aluminium raw-material price history: bauxite, alumina, fluoride)
+Last updated: 2026-12-03 (aluminium and copper raw-material price history)
 
 ## Now (in progress)
 - [ ] Postgres AppArmor fix (`fix/postgres-apparmor`): Ubuntu 26.04 AppArmor blocked signals inside the Postgres pod, so the
@@ -19,10 +19,9 @@ Last updated: 2026-12-03 (aluminium raw-material price history: bauxite, alumina
       demo history was only for staging and is deleted by it); the Q12 price 456.4 is another grade and was rejected.
       Refresh the aluminium, copper, zinc, brass and cast iron daily files from time to time until a source is automatic.
 - [ ] Scrap price history (client, 2026-12-01): migrations 00069–00101 load it from the client's channel files (real data only). The client checks all of it on staging, then says «بفرست روی سایت اصلی» (production gets every scrap-history migration together). Left: «لوله مس» (file 10's is 1.7 times higher), the 7-week hole 2026-02-28 to 04-16 in every series, products with no price (brass fittings, the cast iron scrap) and file names with no site product.
-- [ ] Aluminium raw-material history (client's Excel «بوکسیت و آلومینا و فلوراید», 2026-12-03): migration 00103 on staging for the
-      owner to check (bauxite, alumina, aluminium fluoride, daily 1402/01/05 to 1405/09/11, Toman/ton ×10 = Rial/ton). Then
-      «بفرست روی سایت اصلی». The file's values are fractions (looks computed, all three move together; two jumps of 11 %
-      kept by the owner's decision); ask the client what the source is. Other metals' raw materials: same kind of file.
+- [ ] Copper raw-material history (client's Excel «تاریخچه مواد معدنی مس», 2026-12-03): migration 00104 on staging for the owner to
+      check (oxide ore 16 grades, cement 5, sulphide concentrate 6; daily 1402/01/05 to 1405/09/11, Toman/ton ×10 = Rial/ton).
+      Then «بفرست روی سایت اصلی». Same fractional values as the aluminium file: ask the client the source.
 - [ ] Client to test the idle sign-out (3 hours untouched → «ورود دوباره» asks for the password or code).
 
 ## Next (no one else needed)
@@ -91,7 +90,8 @@ Last updated: 2026-12-03 (aluminium raw-material price history: bauxite, alumina
 - [ ] Google Search Console + Bing: verify the domain (DNS TXT), submit the sitemap.
 
 ## Done (last 30 days)
-- 2026-12-03 Aluminium raw-material history (owner, client's Excel): 00103 rejects the fake prices the owner had typed on bauxite, alumina and aluminium fluoride and writes 4,047 real daily prices (1,349 days each, 2023-03-25 to 2026-12-02), latest prices rebuilt, no price SMS. Generator: history-import-scripts/aluminum_minerals_gen.py. Tested twice on Postgres 16 (idempotent).
+- 2026-12-03 Copper raw-material history (owner, client's Excel): 00104 rejects the earlier prices of the 27 oxide ore, cement and sulphide concentrate series and writes 36,423 real daily prices (1,349 days each), latest prices rebuilt, no price SMS. Generator: history-import-scripts/copper_minerals_gen.py. Tested twice on Postgres 16.
+- 2026-12-03 Released v0.56.0 (owner checked on staging): aluminium raw-material history (client's Excel; still ask the client the source of the fractional values): 00103 rejects the fake prices the owner had typed on bauxite, alumina and aluminium fluoride and writes 4,047 real daily prices (1,349 days each, 2023-03-25 to 2026-12-02), latest prices rebuilt, no price SMS. Generator: history-import-scripts/aluminum_minerals_gen.py. Tested twice on Postgres 16 (idempotent).
 - 2026-12-02 IME rows hidden (client): the two copper cathode rows whose producer is «تماس» (nobody knows who it is) and the 26 old IME rows that are in none of the client's files and have no price (00102; inactive, so staff can show them again in the admin). Still to ask the exchange who «تماس» (TMS) is.
 - 2026-12-02 Icons metal by metal, second round (client): copper (melting mould, slag ladle, milled copper as powder, sheets as a stack), zinc (soil heap, rocks for lumps, sheets), lead (crumpled soft scrap, strips and curls for hard scrap, dry battery and motorcycle battery), brass (perforated clippings, yellow brass bars and tube, white brass tap, pipe and rod, mixed), cast iron (small and large scrap, small and large ductile, turnings, Ni-Hard liner), iron (bloom, plain rod, heavy, special, super special, galvanized, alloy, wool and chip turnings, oily sheet, light, tinplate, windows). Every sheet (aluminium too) is now a stack of flat sheets. Milled copper: a mound of fine powder grains (client chose option A).
 - 2026-12-02 Home price cards (client, approved mock-up): the dark metal card with the periodic-table style tile (metal colour, dark outline, atomic number, symbol), the price, unit, change, source and time, a halo and a bar in the metal's line colour; the «به‌زودی» card matches (PriceCard, MetalCardTile, cardLook). No sparkline yet (the mock-up had one; the home rows carry no history).
