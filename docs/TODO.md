@@ -4,7 +4,7 @@ The one list of open work. **Keep it current:** whoever finishes, starts or disc
 same change (Claude: the `update-todo` skill). Newest decisions on top of each group; done items move to *Done* with
 the date, and *Done* keeps only the last 30 days (git history has the rest).
 
-Last updated: 2026-12-04 (other iron intermediate products history)
+Last updated: 2026-12-04 (aluminium intermediate products history)
 
 ## Now (in progress)
 - [ ] Postgres AppArmor fix (`fix/postgres-apparmor`): Ubuntu 26.04 AppArmor blocked signals inside the Postgres pod, so the
@@ -25,6 +25,12 @@ Last updated: 2026-12-04 (other iron intermediate products history)
 - [ ] Lead raw-material history (client's Excel «تاریخچه مواد معدنی سرب», 2026-12-04): migrations 00111 (26 new sulphide concentrate products, 45–70 %, in a new group) and 00112–00116 on staging for the owner to
       check (oxide lumps 8 grades, sulphide lumps 8, oxide concentrate 26, sulphide concentrate 26; daily 1402/01/05 to 1405/09/13, Toman/ton ×10 = Rial/ton, 91,868 prices equal to the file).
       The old (fake) prices of the 68 series are rejected (as for zinc). Then «بفرست روی سایت اصلی». Same 11 % jump days as the other raw-material files: ask the client the source.
+- [ ] Aluminium intermediate products history (client's CSV «aluminum_products_history_long_en», 100 products, owner 2026-12-04; every price is Toman per kg although billets say «piece»; ×10 = Rial/kg):
+      migrations 00164–00166 (26 series, one price per day 2021-11-29..2026-12-02, 41,730 prices equal to the file; tested twice on Postgres, not on staging yet): 12 profiles, 6 billets (7 inch = the AVERAGE of the file's 4 variants, owner's choice),
+      8 sheets. History-import-scripts/alu_gen.py has the hand-made matching (PAIRS). Nothing is hidden (owner: keep the 9 new conversion/standard profiles with their fake prices; the other 193 site products with no file price — pipes 88, boxes 56, angles 41, ingots 8 — stay visible until the owner decides).
+      Sheets (owner: «in the sheets the file is the reference»): 00167 adds the 69 file sheets the site did not have (Nord Arak / Pars / Pars Aluman Kar by thickness and size, wood, anodized, embossed, ribbed; names as in the file, group «ورق آلومینیوم») and 00168–00175 their history (110,745 prices equal to the file; tested twice).
+      Left: 3 site sheets with no file history (plain 1200, plain 3105, thin 1050); the 6 file-only billets/profiles (billet 1050 custom, 3 more 7 inch variants are in the average, profile 4000 20x40 2mm) are not added; the 9 profile placeholder prices to delete when real ones come.
+      Production waits: the owner checks ALL staging changes (rebar, other iron, aluminium, speed work) and says «بفرست روی سایت اصلی» once.
 - [ ] Other iron intermediate products history (client's CSV «extra_products_history_long_en», 568 products, Toman/kg ×10 = Rial/kg; owner decided 2026-12-04): products matched by NAME to the site (history-import-scripts/extra_match3.py, extra_pairs.json: 256 pairs,
       sheets/pipes/angles matched by a heuristic, check them): migrations 00146 (hides 354 site products that have no match or no usable price, among them the 16 alloy rebars «شفت» the owner wants off the site)
       and 00147–00163 (225 series, one price per day 2021-11-29..2026-12-02, 361,125 prices equal to the file; tested twice on Postgres, not yet on staging). 31 matched series are priced PER BRANCH in the file with no weight (27 pipes, 4 beams): hidden, not loaded.
