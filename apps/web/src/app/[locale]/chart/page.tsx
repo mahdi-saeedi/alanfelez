@@ -78,6 +78,8 @@ export default async function ChartPage({ params, searchParams }: Params) {
   const cat = cats.find((c) => c === q.cat) ?? (asked.series.metal.slug === metal ? catOf(asked) : cats[0]!);
   const products = inMetal.filter((r) => catOf(r) === cat);
   const row = products.find((r) => r.series.slug === q.series) ?? products.find((r) => !lockedSlugs.has(r.series.slug)) ?? products[0]!;
+  // The related articles only need the metal: they load while the history does.
+  const relatedPromise = getArticles(locale, { type: ["analysis", "forecast"], metal: row.series.metal.slug, limit: 3 });
   const askedRange: Range = RANGES.includes(q.range as Range) ? (q.range as Range) : "1M";
   let range: Range = askedRange;
   const usd = row.series.currency === "USD";
@@ -159,7 +161,7 @@ export default async function ChartPage({ params, searchParams }: Params) {
   // chart.full: the price is visible but its history is paid; prices.full: the price itself is.
   const lockedText = (plan: string, historyOnly: boolean) => t(historyOnly ? "lockedHistory" : "lockedSeries", { plan: tl(`plan.${plan}`) });
   const historyOnly = "locked" in history && history.locked ? history.locked.feature === "chart.full" : false;
-  const related = (await getArticles(locale, { type: ["analysis", "forecast"], metal: row.series.metal.slug, limit: 3 }))?.items ?? [];
+  const related = (await relatedPromise)?.items ?? [];
 
   // High, low and average over the range: beside the price from sm up, under the chart on phones (the chart comes first).
   const rangeStats = stats && (
