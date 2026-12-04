@@ -99,13 +99,13 @@ export async function PricesView({ locale, metal, query, title, subtitle }: { lo
             ) : (
               /* Brass is an alloy: nothing of it is offered on the IME (client, 2026-12-01), so choosing that market says so.
                  Brass and cast iron are alloys with no mineral raw materials (client, 2026-12-04): their «مواد اولیه» says so. */
-              <p className="p-8 text-center text-text-2">
+              <EmptyNote>
                 {metal === "brass" && market === "ime"
                   ? t("brassNoIme")
                   : alloyNoMinerals
                     ? t("alloyNoMinerals", { metal: metals.find((m) => m.slug === metal)?.name ?? "" })
                     : t("empty")}
-              </p>
+              </EmptyNote>
             )}
             {filtered.lockedCount > 0 && filtered.lockedFeature && (
               <Link href="/plans" className="flex items-center gap-3 border-t border-border bg-gold/5 px-4 py-3 text-sm hover:bg-gold/10">
@@ -157,6 +157,24 @@ export async function PricesView({ locale, metal, query, title, subtitle }: { lo
 }
 
 type Tab = { slug?: string; name: string };
+
+/** The note that takes the table's place when there is nothing to list: a soft gold box with an info mark. */
+function EmptyNote({ children }: { children: React.ReactNode }) {
+  return (
+    <div className="p-4 sm:p-8">
+      <div className="mx-auto flex max-w-xl items-center gap-4 rounded-card border border-gold/40 bg-gold/5 p-4 sm:p-5">
+        <span aria-hidden className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-gold/15 text-gold-dark">
+          <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M12 11v5" />
+            <path d="M12 8h.01" />
+          </svg>
+        </span>
+        <p className="text-sm font-medium leading-7 text-text sm:text-base">{children}</p>
+      </div>
+    </div>
+  );
+}
 
 function Tabs({ items, active, link, label, small = false }: { items: Tab[]; active?: string; link: (slug?: string) => { pathname: string; query: Record<string, string> }; label?: string; small?: boolean }) {
   return (
