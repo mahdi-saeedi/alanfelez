@@ -171,7 +171,8 @@ browser ◄─ server-rendered snapshot from Next.js (calls GET /v1/prices), so 
 | Arvan CDN | Static assets (hashed) | 1 year, immutable |
 | Arvan CDN | HTML | **Not cached** (M6): every page carries a per-request CSP nonce, and the header/prices depend on the session. Capacity comes from web pods with CPU autoscaling instead (LAUNCH §4). Revisit only with a nonce-free CSP design |
 | Next.js | Server `fetch` to the Go API | Tag-based revalidation: the Go API calls a Next.js revalidate webhook on content publish. Prices use short `revalidate` (30 s), because live values come over SSE |
-| Go API | Public read endpoints | Redis response cache 30–300 s. Keys include locale + tier. Price keys are purged on ingest |
+| Go API | Price list (`GET /v1/prices`) and chart history (`GET /v1/prices/{slug}/history`) | Redis response cache (`internal/platform/respcache`): 10 s for the list, 30 s for history. Keys carry locale, filters and whether the caller sees all rows; the cache is used only after the access check. Every price write bumps one generation key (`rc:gen`), so old entries are never read again. A Redis error is just a miss |
+| Go API | Other public read endpoints | Redis response cache 30–300 s. Keys include locale + tier |
 | Redis | Latest prices | Overwritten on ingest (no TTL). Postgres `price_latest` is the fallback |
 | Browser | API responses | `Cache-Control` per endpoint (API_GUIDELINES §7). Personalized = `private, no-store` |
 

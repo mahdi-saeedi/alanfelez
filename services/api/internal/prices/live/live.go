@@ -15,6 +15,7 @@ import (
 
 	"github.com/redis/go-redis/v9"
 
+	"github.com/alanfelez/alanfelez/services/api/internal/platform/respcache"
 	"github.com/alanfelez/alanfelez/services/api/internal/prices"
 )
 
@@ -33,6 +34,8 @@ func (p *Publisher) Publish(ctx context.Context, events []prices.Event) error {
 	if err != nil {
 		return fmt.Errorf("live: marshal: %w", err)
 	}
+	// The cached price lists and charts are out of date now (internal/platform/respcache).
+	respcache.Bump(ctx, p.rdb)
 	if err := p.rdb.Publish(ctx, Channel, b).Err(); err != nil {
 		return fmt.Errorf("live: publish: %w", err)
 	}
