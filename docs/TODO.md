@@ -4,7 +4,7 @@ The one list of open work. **Keep it current:** whoever finishes, starts or disc
 same change (Claude: the `update-todo` skill). Newest decisions on top of each group; done items move to *Done* with
 the date, and *Done* keeps only the last 30 days (git history has the rest).
 
-Last updated: 2026-12-03 (aluminium and copper raw-material price history)
+Last updated: 2026-12-04 (zinc raw-material price history)
 
 ## Now (in progress)
 - [ ] Postgres AppArmor fix (`fix/postgres-apparmor`): Ubuntu 26.04 AppArmor blocked signals inside the Postgres pod, so the
@@ -19,6 +19,9 @@ Last updated: 2026-12-03 (aluminium and copper raw-material price history)
       demo history was only for staging and is deleted by it); the Q12 price 456.4 is another grade and was rejected.
       Refresh the aluminium, copper, zinc, brass and cast iron daily files from time to time until a source is automatic.
 - [ ] Scrap price history (client, 2026-12-01): migrations 00069–00101 load it from the client's channel files (real data only). The client checks all of it on staging, then says «بفرست روی سایت اصلی» (production gets every scrap-history migration together). Left: «لوله مس» (file 10's is 1.7 times higher), the 7-week hole 2026-02-28 to 04-16 in every series, products with no price (brass fittings, the cast iron scrap) and file names with no site product.
+- [ ] Zinc raw-material history (client's Excel «تاریخچه روی», 2026-12-04): migrations 00106 (26 new concentrate products, 45–70 %, in a new group) and 00107–00110 on staging for the owner to
+      check (oxide lumps 16 grades, sulphide lumps 16, sulphide concentrate 26; daily 1402/01/05 to 1405/09/12, Toman/ton ×10 = Rial/ton, 78,300 prices equal to the file).
+      The old (fake) prices of the 32 lump series are rejected (owner said yes). Then «بفرست روی سایت اصلی». Same 11 % jump days as the aluminium and copper files: ask the client the source.
 - [ ] Client to test the idle sign-out (3 hours untouched → «ورود دوباره» asks for the password or code).
 
 ## Next (no one else needed)
