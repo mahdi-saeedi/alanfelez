@@ -11,6 +11,7 @@ import { VisitBeacon } from "@/components/VisitBeacon";
 import { LivePricesProvider } from "@/components/prices/LivePrices";
 import { PriceTicker } from "@/components/prices/PriceTicker";
 import { getBasePrices } from "@/lib/prices";
+import { tickerEntries } from "@/lib/ticker";
 import { INDEXABLE, SITE_URL, alternatesFor, englishEnabled } from "@/lib/site";
 import { shareImage } from "@/lib/seo";
 import "../globals.css";
@@ -48,17 +49,19 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   const t = await getTranslations();
   // Base prices feed the ticker and the live provider on every page; pages with paid rows fetch those themselves.
   const prices = await getBasePrices(locale as "fa" | "en");
-  const rows = prices?.items ?? [];
+  // Only what the bar needs goes into the page (lib/ticker.ts), not the whole list.
+  const entries = tickerEntries(prices?.items ?? []);
+  const seeds = entries.map((e) => ({ members: e.members, currency: e.currency, unit: e.unit }));
 
   return (
     <html lang={locale} dir={locale === "fa" ? "rtl" : "ltr"}>
       <body className="flex min-h-screen flex-col pb-16 lg:pb-0">
         <NextIntlClientProvider>
-          <LivePricesProvider initial={rows}>
+          <LivePricesProvider initial={seeds}>
             <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:start-2 focus:top-2 focus:z-50 focus:rounded-lg focus:bg-gold focus:px-4 focus:py-2 focus:font-bold focus:text-graphite">
               {t("nav.skip")}
             </a>
-            <PriceTicker rows={rows} />
+            <PriceTicker entries={entries} />
             <Header />
             <main id="main" className="flex-1">{children}</main>
             <Footer />

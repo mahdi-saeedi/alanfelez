@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 import type { Schemas } from "@alanfelez/api-client";
+import type { Member } from "@/lib/ticker";
 
 type Row = Schemas["PriceRow"];
 type Event = Schemas["PriceEvent"];
@@ -19,10 +20,15 @@ export type Live = {
 type State = { live: Record<string, Live>; connected: boolean };
 const Ctx = createContext<State>({ live: {}, connected: false });
 
-function fromRows(rows: Row[]): Record<string, Live> {
+/** The series the layout starts with: the ticker's (see lib/ticker.ts), as compact members with the unit of their entry. */
+export type LiveSeed = { members: Member[]; currency: string; unit: string };
+
+function fromSeeds(seeds: LiveSeed[]): Record<string, Live> {
   const out: Record<string, Live> = {};
-  for (const r of rows) {
-    if (r.price && r.observedAt) out[r.series.slug] = { price: r.price, change: r.change, observedAt: r.observedAt, tick: 0 };
+  for (const { members, currency, unit } of seeds) {
+    for (const [slug, amount, bp, observedAt] of members) {
+      if (observedAt) out[slug] = { price: { amount, currency, unit } as Schemas["Price"], change: bp === null ? undefined : ({ bp } as Schemas["PriceChange"]), observedAt, tick: 0 };
+    }
   }
   return out;
 }
@@ -32,8 +38,8 @@ function fromRows(rows: Row[]): Record<string, Live> {
  * /api/prices/stream (which only carries series the user may see). EventSource reconnects by itself; every
  * (re)connect starts with a snapshot, so nothing is missed. Bursts are applied once per animation frame.
  */
-export function LivePricesProvider({ initial, children }: { initial: Row[]; children: ReactNode }) {
-  const [state, setState] = useState<State>(() => ({ live: fromRows(initial), connected: true })); // «Reconnecting…» only after a real connection error, not while the first connection opens
+export function LivePricesProvider({ initial, children }: { initial: LiveSeed[]; children: ReactNode }) {
+  const [state, setState] = useState<State>(() => ({ live: fromSeeds(initial), connected: true })); // «Reconnecting…» only after a real connection error, not while the first connection opens
   const pending = useRef<Event[]>([]);
   const frame = useRef<number | null>(null);
 
