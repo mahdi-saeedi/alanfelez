@@ -56,7 +56,11 @@ export function CompareChart({ lines, locale, intraday }: { lines: CompareLine[]
   }, [pct, w, H, narrow, PAD.left, PAD.right, PAD.top, PAD.bottom]);
 
   if (!geo) return null;
-  const label = (t: number) => (intraday ? formatTime(new Date(t).toISOString(), locale) : formatDate(new Date(t).toISOString(), locale));
+  // A Persian date is isolated as right-to-left inside the left → right chart, so the day stays before the month.
+  const label = (t: number) => {
+    const text = intraday ? formatTime(new Date(t).toISOString(), locale) : formatDate(new Date(t).toISOString(), locale);
+    return locale === "fa" ? `⁧${text}⁩` : text;
+  };
   const nf = new Intl.NumberFormat(locale === "fa" ? "fa-IR" : "en-US", { maximumFractionDigits: 0 });
   const axis = (bp: number) => `${bp > 0 ? "+" : ""}${nf.format(bp / 100)}%`;
 

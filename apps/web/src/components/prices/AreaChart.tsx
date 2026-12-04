@@ -72,7 +72,9 @@ export function AreaChart({ points, locale, intraday, format, metal, dash }: { p
 
   if (!geo) return null;
   const tone = geo.up ? "up" : "down";
-  const label = (t: string) => (intraday ? formatTime(t, locale) : formatDate(t, locale));
+  // The chart runs left → right (dir=ltr); a Persian date ("۱۷ آذر ۱۴۰۲") is isolated as right-to-left so its day stays before the month.
+  const rtl = (text: string) => (locale === "fa" ? `⁧${text}⁩` : text);
+  const label = (t: string) => rtl(intraday ? formatTime(t, locale) : formatDate(t, locale));
   const xLabels = narrow ? [0, points.length - 1] : [0, Math.floor(points.length / 2), points.length - 1];
 
   function pick(clientX: number) {
@@ -165,7 +167,7 @@ export function AreaChart({ points, locale, intraday, format, metal, dash }: { p
           style={{ left: tipX, transform: "translateX(-50%)" }}
         >
           <div className="font-bold tabular-nums">{fmt.full(h.v)}</div>
-          <div className="text-silver-light">{formatDate(h.t, locale, intraday)}</div>
+          <div className="text-silver-light">{rtl(formatDate(h.t, locale, intraday))}</div>
         </div>
       )}
     </div>
