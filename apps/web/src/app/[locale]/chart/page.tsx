@@ -11,6 +11,8 @@ import { CompareChart, type CompareLine } from "@/components/prices/CompareChart
 import { COMPARE_COLORS } from "@/components/prices/compare-colors";
 import { LivePrice, LiveUpdated } from "@/components/prices/LivePrice";
 import { AutoSubmitSelect } from "@/components/AutoSubmitSelect";
+import { SlotSelect } from "@/components/prices/SlotSelect";
+import { CATS, catOf, type Cat } from "@/lib/chart-picker";
 import { ProductPicker } from "@/components/prices/ProductPicker";
 import { Locked, LockIcon } from "@/components/Locked";
 import { InsightCard } from "@/components/content/InsightCard";
@@ -143,7 +145,6 @@ export default async function ChartPage({ params, searchParams }: Params) {
   const fmt = (v: number) => (usd ? "$" : "") + new Intl.NumberFormat(locale === "fa" ? "fa-IR" : "en-US", { maximumFractionDigits: 0 }).format(v);
 
   const catLabel = (c: Cat) => t(`categories.${c}`);
-  const groups = groupByMetalAndCategory(all, catLabel);
   // «ویژه‌ی نقره‌ای» on products whose price is locked, and (free plans) on market products: the history of world and IME prices is open to all (client, 2026-12-01).
   const chartLocked = (r: PriceRow) => lockedSlugs.has(r.series.slug) || (!chartsAll && r.series.market.scope !== "global" && r.series.market.slug !== "ime");
   const optionName = (r: PriceRow) =>
@@ -241,14 +242,7 @@ export default async function ChartPage({ params, searchParams }: Params) {
                 {firstEmpty && (
                   <form action={locale === "en" ? "/en/chart" : "/chart"} className="inline-flex">
                     {Object.entries(chartHref({}).query).filter(([key]) => key !== firstEmpty).map(([key, v]) => <input key={key} type="hidden" name={key} value={String(v)} />)}
-                    <AutoSubmitSelect name={firstEmpty} value="" label={t("compareAdd")} hideLabel>
-                      <option value="">{t("compareAdd")}</option>
-                      {groups.map(([group, list]) => (
-                        <optgroup key={group} label={group}>
-                          {list.filter((r) => !picked.includes(r.series.slug)).map((r) => <option key={r.series.slug} value={r.series.slug}>{optionName(r)}</option>)}
-                        </optgroup>
-                      ))}
-                    </AutoSubmitSelect>
+                    <SlotSelect name={firstEmpty} value="" selectedLabel="" noneLabel={t("compareAdd")} label={t("compareAdd")} hideLabel locale={locale} exclude={picked.filter(Boolean)} />
                     <noscript><button className="ms-2 rounded-control bg-graphite px-3 py-1 text-sm text-white">OK</button></noscript>
                   </form>
                 )}
@@ -377,14 +371,7 @@ export default async function ChartPage({ params, searchParams }: Params) {
               const c = compare[i];
               return (
                 <div key={k} className={`min-w-0 rounded-card border bg-surface p-3 shadow-soft ${c && c.row.series.slug === row.series.slug ? "border-gold" : "border-border"}`}>
-                  <AutoSubmitSelect name={k} value={picked[i]!} label={t("compareSlot", { n: i + 1 })}>
-                    <option value="">{t("compareNone")}</option>
-                    {groups.map(([group, list]) => (
-                      <optgroup key={group} label={group}>
-                        {list.map((r) => <option key={r.series.slug} value={r.series.slug}>{optionName(r)}</option>)}
-                      </optgroup>
-                    ))}
-                  </AutoSubmitSelect>
+                  <SlotSelect name={k} value={picked[i]!} selectedLabel={c ? optionName(c.row) : ""} noneLabel={t("compareNone")} label={t("compareSlot", { n: i + 1 })} locale={locale} exclude={picked.filter((x) => x && x !== picked[i])} />
                   {c && (
                     <Link href={openHref(c.row)} className="mt-2 block rounded-md hover:bg-surface-2" aria-label={t("compareOpen", { name: c.row.series.product.name })}>
                       <div className="flex items-baseline justify-between gap-2 text-xs">
@@ -430,28 +417,7 @@ function statsOf(vs: number[]) {
   };
 }
 
-/** Picker categories, in this order: a global price is its own category whatever its product, and so are the Iran
- *  Mercantile Exchange rows (client, 2026-12-02: «the exchange is missing from the categories of the chart»). */
-const CATS = ["global", "ime", "intermediate", "scrap", "raw"] as const;
-type Cat = (typeof CATS)[number];
-function catOf(r: PriceRow): Cat {
-  if (r.series.market.scope === "global") return "global";
-  if (r.series.market.slug === "ime") return "ime";
-  const c = r.series.category.slug;
-  return c === "intermediate" || c === "scrap" ? c : "raw";
-}
-
 function uniqueBy<T>(xs: T[], key: (x: T) => string): T[] {
   const seen = new Set<string>();
   return xs.filter((x) => (seen.has(key(x)) ? false : (seen.add(key(x)), true)));
-}
-
-/** Option groups "metal · category" (e.g. «مس · ضایعات», «مس · قیمت جهانی»), in the API's order. */
-function groupByMetalAndCategory(rows: PriceRow[], label: (c: Cat) => string): [string, PriceRow[]][] {
-  const m = new Map<string, PriceRow[]>();
-  for (const r of rows) {
-    const key = `${r.series.metal.name} · ${label(catOf(r))}`;
-    m.set(key, [...(m.get(key) ?? []), r]);
-  }
-  return [...m];
 }
