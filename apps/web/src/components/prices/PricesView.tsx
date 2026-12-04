@@ -50,6 +50,7 @@ export async function PricesView({ locale, metal, query, title, subtitle }: { lo
   const categories: Tab[] =
     metal && metalCategories.size ? allCategories.filter((c) => (c.slug !== undefined && metalCategories.has(c.slug)) || c.slug === category) : allCategories;
   const rows = filtered.items;
+  const alloyNoMinerals = (metal === "brass" || metal === "cast-iron") && category === "raw";
   const latest = rows.map((r) => r.observedAt).filter(Boolean).sort().at(-1);
   const marketTabs: Tab[] = (markets.data?.items ?? []).map((m) => ({ slug: m.slug, name: m.name }));
   // ?? []: during a rollout the website can be newer than the API.
@@ -96,8 +97,15 @@ export async function PricesView({ locale, metal, query, title, subtitle }: { lo
             {rows.length || lockedSeries.length ? (
               <PriceTable rows={rows} locked={lockedSeries.slice(0, LOCKED_ROWS)} plan={plan} grouped={!!metal} />
             ) : (
-              /* Brass is an alloy: nothing of it is offered on the IME (client, 2026-12-01), so choosing that market says so. */
-              <p className="p-8 text-center text-text-2">{metal === "brass" && market === "ime" ? t("brassNoIme") : t("empty")}</p>
+              /* Brass is an alloy: nothing of it is offered on the IME (client, 2026-12-01), so choosing that market says so.
+                 Brass and cast iron are alloys with no mineral raw materials (client, 2026-12-04): their «مواد اولیه» says so. */
+              <p className="p-8 text-center text-text-2">
+                {metal === "brass" && market === "ime"
+                  ? t("brassNoIme")
+                  : alloyNoMinerals
+                    ? t("alloyNoMinerals", { metal: metals.find((m) => m.slug === metal)?.name ?? "" })
+                    : t("empty")}
+              </p>
             )}
             {filtered.lockedCount > 0 && filtered.lockedFeature && (
               <Link href="/plans" className="flex items-center gap-3 border-t border-border bg-gold/5 px-4 py-3 text-sm hover:bg-gold/10">
