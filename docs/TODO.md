@@ -30,6 +30,7 @@ Last updated: 2026-12-04 (iron raw-material price history)
       The file itself says its prices are REBUILT from a base price, the world iron-ore index and the dollar (not posted trades) and asks for an «تخمینی» label on the site: loaded without a label as the owner decided;
       tell the owner again and ask whether to add the label. The file's second «صبانور» concentrate row (different prices) has no site product and is not loaded: ask whether to add one.
       The old (fake) prices of the 49 series are rejected (as for the other metals). Then «بفرست روی سایت اصلی».
+- [ ] **Delete the placeholder prices of the nine new aluminium profiles when the client's real prices come** (owner, 2026-12-04: «keep them until I give you the real prices, then delete these»): 00123 put one fake price each (3.1–3.9 million Rial/kg, source «demo») on **staging and on production** (production has a «demo» price source row too, so it was not staging only as first said; owner knows and chose to keep them). Then reject the points of these nine series whose source is «demo» (like 00065 did for the world series) and load the real ones.
 - [ ] Client to test the idle sign-out (3 hours untouched → «ورود دوباره» asks for the password or code).
 
 ## Next (no one else needed)
@@ -98,7 +99,6 @@ Last updated: 2026-12-04 (iron raw-material price history)
 - [ ] Google Search Console + Bing: verify the domain (DNS TXT), submit the sitemap.
 
 ## Done (last 30 days)
-- 2026-12-04 Placeholder prices for the nine new aluminium profiles (owner): staging and local only (00123 runs only where the «demo» price source exists; production has none and gets nothing; the demo generator itself is off on staging), one fake price each (3.1–3.9 million Rial/kg), so they show in the table. **When the real prices arrive: reject the points of these nine series whose source is «demo»** (like 00065 did for the world series). Tested on Postgres with and without the demo source.
 - 2026-12-04 Nine more aluminium profile products (owner, names from the client): «پروفیل سفید تبدیلی», «تبدیلی توری خور», «سفید تبدیلی داخل رنگ», «سفید تبدیلی لیبلدار», «اختصاصی تبدیلی», «آبکاری تبدیلی», «سفید استاندارد», «آبکاری استاندارد», «سفید استاندارد لیبلدار» in the group «پروفیل آلومینیوم» (00122, market «بازار», per kg). They show on the site once they have a price: waiting for the prices.
 - 2026-12-04 Alloy note looks like a note (owner): the «brass and cast iron have no minerals» line is now a soft gold box with an info mark (EmptyNote in PricesView), and the world price (LME, scope global) is no longer listed under the category «مواد اولیه معدنی» for any metal (it was filed there in the data; brass showed it). Seen locally against staging data; check on staging.
 - 2026-12-04 Brass and cast iron «مواد اولیه» (owner): both are alloys with no mineral raw materials, so choosing them with the category «مواد اولیه معدنی» on /prices shows «{metal} آلیاژ است و ماده معدنی ندارد؛ …» instead of the plain «no price» line (PricesView, message alloyNoMinerals fa/en). All the raw-material histories are loaded (aluminium, copper, zinc, lead, iron).
