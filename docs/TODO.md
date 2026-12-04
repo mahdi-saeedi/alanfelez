@@ -4,7 +4,7 @@ The one list of open work. **Keep it current:** whoever finishes, starts or disc
 same change (Claude: the `update-todo` skill). Newest decisions on top of each group; done items move to *Done* with
 the date, and *Done* keeps only the last 30 days (git history has the rest).
 
-Last updated: 2026-12-04 (lead raw-material price history)
+Last updated: 2026-12-04 (iron raw-material price history)
 
 ## Now (in progress)
 - [ ] Postgres AppArmor fix (`fix/postgres-apparmor`): Ubuntu 26.04 AppArmor blocked signals inside the Postgres pod, so the
@@ -25,6 +25,11 @@ Last updated: 2026-12-04 (lead raw-material price history)
 - [ ] Lead raw-material history (client's Excel «تاریخچه مواد معدنی سرب», 2026-12-04): migrations 00111 (26 new sulphide concentrate products, 45–70 %, in a new group) and 00112–00116 on staging for the owner to
       check (oxide lumps 8 grades, sulphide lumps 8, oxide concentrate 26, sulphide concentrate 26; daily 1402/01/05 to 1405/09/13, Toman/ton ×10 = Rial/ton, 91,868 prices equal to the file).
       The old (fake) prices of the 68 series are rejected (as for zinc). Then «بفرست روی سایت اصلی». Same 11 % jump days as the other raw-material files: ask the client the source.
+- [ ] Iron raw-material history (Excel «تاریخچه مواد معدنی آهن», 2026-12-04, from the owner's friend, confirmed by the owner): migrations 00117 (hides 3 pellets with no price: بافت, شادگان, ارفع)
+      and 00118–00121 on staging for the owner to check (49 products: 11 pellets, 20 ore and concentrate, 18 more ore/concentrate and sponge iron per the file; daily 1402/01/05 to 1405/09/13, Toman/ton ×10 = Rial/ton, 66,199 prices equal to the file).
+      The file itself says its prices are REBUILT from a base price, the world iron-ore index and the dollar (not posted trades) and asks for an «تخمینی» label on the site: loaded without a label as the owner decided;
+      tell the owner again and ask whether to add the label. The file's second «صبانور» concentrate row (different prices) has no site product and is not loaded: ask whether to add one.
+      The old (fake) prices of the 49 series are rejected (as for the other metals). Then «بفرست روی سایت اصلی».
 - [ ] Client to test the idle sign-out (3 hours untouched → «ورود دوباره» asks for the password or code).
 
 ## Next (no one else needed)
