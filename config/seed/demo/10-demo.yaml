@@ -37,14 +37,3 @@ datasets:
             copper-lme: 980000
             zinc-lme: 280000
             lead-lme: 200000
-            # Placeholder prices for the nine «تبدیلی / استاندارد» aluminium profiles (owner, 2026-12-04: show them until the client's
-            # real prices come; then delete these lines and the demo points, as 00065 did for the world series). Rial per kg.
-            aluminum-profile-white-conv-free: 3100000
-            aluminum-profile-conv-screen-free: 3150000
-            aluminum-profile-white-conv-in-paint-free: 3300000
-            aluminum-profile-white-conv-label-free: 3250000
-            aluminum-profile-custom-conv-free: 3400000
-            aluminum-profile-plated-conv-free: 3500000
-            aluminum-profile-white-std-free: 3600000
-            aluminum-profile-plated-std-free: 3900000
-            aluminum-profile-white-std-label-free: 3700000
