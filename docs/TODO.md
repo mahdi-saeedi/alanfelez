@@ -4,7 +4,7 @@ The one list of open work. **Keep it current:** whoever finishes, starts or disc
 same change (Claude: the `update-todo` skill). Newest decisions on top of each group; done items move to *Done* with
 the date, and *Done* keeps only the last 30 days (git history has the rest).
 
-Last updated: 2026-12-04 (ribbed rebar price history)
+Last updated: 2026-12-04 (other iron intermediate products history)
 
 ## Now (in progress)
 - [ ] Postgres AppArmor fix (`fix/postgres-apparmor`): Ubuntu 26.04 AppArmor blocked signals inside the Postgres pod, so the
@@ -25,6 +25,11 @@ Last updated: 2026-12-04 (ribbed rebar price history)
 - [ ] Lead raw-material history (client's Excel «تاریخچه مواد معدنی سرب», 2026-12-04): migrations 00111 (26 new sulphide concentrate products, 45–70 %, in a new group) and 00112–00116 on staging for the owner to
       check (oxide lumps 8 grades, sulphide lumps 8, oxide concentrate 26, sulphide concentrate 26; daily 1402/01/05 to 1405/09/13, Toman/ton ×10 = Rial/ton, 91,868 prices equal to the file).
       The old (fake) prices of the 68 series are rejected (as for zinc). Then «بفرست روی سایت اصلی». Same 11 % jump days as the other raw-material files: ask the client the source.
+- [ ] Other iron intermediate products history (client's CSV «extra_products_history_long_en», 568 products, Toman/kg ×10 = Rial/kg; owner decided 2026-12-04): products matched by NAME to the site (history-import-scripts/extra_match3.py, extra_pairs.json: 256 pairs,
+      sheets/pipes/angles matched by a heuristic, check them): migrations 00146 (hides 354 site products that have no match or no usable price, among them the 16 alloy rebars «شفت» the owner wants off the site)
+      and 00147–00163 (225 series, one price per day 2021-11-29..2026-12-02, 361,125 prices equal to the file; tested twice on Postgres, not yet on staging). 31 matched series are priced PER BRANCH in the file with no weight (27 pipes, 4 beams): hidden, not loaded.
+      35 beams per branch with the weight in the name («155kg») are divided to Rial/kg. Not added: 312 file-only products (sheet thicknesses/grade variants, pipes, angles). Production waits until ALL iron intermediate products are done and the owner says «بفرست روی سایت اصلی» (ribbed rebar is on staging, not production).
+      Speed: the chart page is 2.1 MB of HTML (all series embedded, ~4 s TTFB on staging); hiding 354 products shrinks it; a lighter list for the picker is the next step.
 - [ ] Ribbed rebar history (client's CSV «rebar_price_history_long_en», 2026-12-04, found by the owner): migrations 00124 (9 new Rohina A3 factory products, sizes 10–28, HIDDEN: owner may add them to the site later)
       and 00125–00145 (287 series: 278 existing «میلگرد آجدار» + 9 Rohina; one price per calendar day 2021-11-29 to 2026-12-02, Rial/kg, 460,635 prices equal to the file; tested twice on Postgres). Not yet on staging.
       Left: the plain («ساده») and alloy rebars (client will send the files). Then continue the Redis/speed work (lighter list endpoint for the price list/chart picker, gzip, /chart ~2.5 s).
