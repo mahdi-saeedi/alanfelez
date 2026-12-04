@@ -4,7 +4,7 @@ The one list of open work. **Keep it current:** whoever finishes, starts or disc
 same change (Claude: the `update-todo` skill). Newest decisions on top of each group; done items move to *Done* with
 the date, and *Done* keeps only the last 30 days (git history has the rest).
 
-Last updated: 2026-12-04 (zinc raw-material price history)
+Last updated: 2026-12-04 (lead raw-material price history)
 
 ## Now (in progress)
 - [ ] Postgres AppArmor fix (`fix/postgres-apparmor`): Ubuntu 26.04 AppArmor blocked signals inside the Postgres pod, so the
@@ -22,6 +22,9 @@ Last updated: 2026-12-04 (zinc raw-material price history)
 - [ ] Zinc raw-material history (client's Excel «تاریخچه روی», 2026-12-04): migrations 00106 (26 new concentrate products, 45–70 %, in a new group) and 00107–00110 on staging for the owner to
       check (oxide lumps 16 grades, sulphide lumps 16, sulphide concentrate 26; daily 1402/01/05 to 1405/09/12, Toman/ton ×10 = Rial/ton, 78,300 prices equal to the file).
       The old (fake) prices of the 32 lump series are rejected (owner said yes). Then «بفرست روی سایت اصلی». Same 11 % jump days as the aluminium and copper files: ask the client the source.
+- [ ] Lead raw-material history (client's Excel «تاریخچه مواد معدنی سرب», 2026-12-04): migrations 00111 (26 new sulphide concentrate products, 45–70 %, in a new group) and 00112–00116 on staging for the owner to
+      check (oxide lumps 8 grades, sulphide lumps 8, oxide concentrate 26, sulphide concentrate 26; daily 1402/01/05 to 1405/09/13, Toman/ton ×10 = Rial/ton, 91,868 prices equal to the file).
+      The old (fake) prices of the 68 series are rejected (as for zinc). Then «بفرست روی سایت اصلی». Same 11 % jump days as the other raw-material files: ask the client the source.
 - [ ] Client to test the idle sign-out (3 hours untouched → «ورود دوباره» asks for the password or code).
 
 ## Next (no one else needed)
