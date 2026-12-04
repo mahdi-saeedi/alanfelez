@@ -16,6 +16,24 @@ export const getPrices = cache(async (locale: Locale, metal?: string, category?:
   return fetchPrices(locale, { metal, category, market });
 });
 
+/**
+ * The same list the API gives for `?metal=&category=&market=`, cut from the full list the page already has: one request
+ * (and one 1 MB parse) instead of two. Locked series are counted per filter, as the API does.
+ */
+export function filterPrices(all: PriceList, f: { metal?: string; category?: string; market?: string }): PriceList {
+  const keep = (r: PriceRow["series"]) =>
+    (!f.metal || r.metal.slug === f.metal) && (!f.category || r.category.slug === f.category) && (!f.market || r.market.slug === f.market);
+  const items = all.items.filter((r) => keep(r.series));
+  const lockedSeries = (all.lockedSeries ?? []).filter(keep);
+  return {
+    ...all,
+    items,
+    lockedSeries,
+    lockedCount: lockedSeries.length,
+    lockedFeature: lockedSeries.length ? all.lockedFeature : undefined,
+  };
+}
+
 /** Base series only (ticker, home cards): the same for every tier, never counts as paid use. */
 export const getBasePrices = cache(async (locale: Locale): Promise<PriceList | null> => fetchPrices(locale, { base: true }));
 

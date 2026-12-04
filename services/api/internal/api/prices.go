@@ -2,8 +2,10 @@ package api
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
+	"time"
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgtype"
@@ -14,6 +16,37 @@ import (
 	"github.com/alanfelez/alanfelez/services/api/internal/prices"
 )
 
+// priceListTTL and historyTTL are how long a built response stays in the Redis cache (a price write bumps the cache
+// generation, so these only bound changes the cache is not told about: product names, hidden rows, bulk SQL loads).
+const (
+	priceListTTL = 10 * time.Second
+	historyTTL   = 30 * time.Second
+)
+
+// cached returns the body stored under key (decoded into T), or builds it with build and stores it. The cache is off when
+// s.cache is nil. Callers have already checked access: the key must carry everything the body depends on.
+func cached[T any](ctx context.Context, s *Server, key string, ttl time.Duration, build func() (T, error)) (T, error) {
+	var zero T
+	if s.cache == nil {
+		return build()
+	}
+	body, token, ok := s.cache.Lookup(ctx, key)
+	if ok {
+		var v T
+		if json.Unmarshal(body, &v) == nil {
+			return v, nil
+		}
+	}
+	v, err := build()
+	if err != nil {
+		return zero, err
+	}
+	if b, err := json.Marshal(v); err == nil {
+		s.cache.Store(ctx, token, key, b, ttl)
+	}
+	return v, nil
+}
+
 // ListPrices returns the latest price per visible series. Locked series are counted and named, their prices never returned.
 func (s *Server) ListPrices(ctx context.Context, req ListPricesRequestObject) (ListPricesResponseObject, error) {
 	cur, err := s.tiers.Tier(ctx, auth.FromContext(ctx))
@@ -21,13 +54,39 @@ func (s *Server) ListPrices(ctx context.Context, req ListPricesRequestObject) (L
 		return nil, err
 	}
 	seeAll := access.Allowed(cur.Tier, access.PricesFull)
-	rows, err := s.q.ListLatestPrices(ctx, false)
-	if err != nil {
-		return nil, fmt.Errorf("list latest prices: %w", err)
-	}
 	lang := langOf((*string)(req.Params.AcceptLanguage))
 	p := req.Params
+	str := func(v *string) string {
+		if v == nil {
+			return ""
+		}
+		return *v
+	}
 	baseOnly := p.Base != nil && *p.Base
+	// The body depends on the language, the filters and whether the caller sees the paid rows: nothing else (no user data).
+	key := fmt.Sprintf("prices|%s|%t|%s|%s|%s|%t", lang, seeAll, str(p.Metal), str(p.Category), str(p.Market), baseOnly)
+	out, err := cached(ctx, s, key, priceListTTL, func() (PriceList, error) { return s.buildPriceList(ctx, lang, p, seeAll, baseOnly) })
+	if err != nil {
+		return nil, err
+	}
+	// Paid content delivered counts for the refund rule (SCOPE §6): also when the body came from the cache.
+	if seeAll && !access.Allowed(access.Free, access.PricesFull) {
+		for _, r := range out.Items {
+			if !r.Series.IsBase {
+				s.billing.RecordUsage(ctx, cur.SubscriptionID, access.PricesFull)
+				break
+			}
+		}
+	}
+	return ListPrices200JSONResponse{Body: out, Headers: ListPrices200ResponseHeaders{CacheControl: cacheControl(ctx, 5)}}, nil
+}
+
+// buildPriceList reads the latest prices and shapes the response for a caller who sees all rows (seeAll) or only the base ones.
+func (s *Server) buildPriceList(ctx context.Context, lang string, p ListPricesParams, seeAll, baseOnly bool) (PriceList, error) {
+	rows, err := s.q.ListLatestPrices(ctx, false)
+	if err != nil {
+		return PriceList{}, fmt.Errorf("list latest prices: %w", err)
+	}
 	out := PriceList{Items: make([]PriceRow, 0, len(rows)), LockedSeries: []SeriesRef{}}
 	for _, r := range rows {
 		// A row without any price yet stays off the site (and out of the calculator and charts) until staff enter its
@@ -47,19 +106,11 @@ func (s *Server) ListPrices(ctx context.Context, req ListPricesRequestObject) (L
 		}
 		out.Items = append(out.Items, priceRow(lang, r))
 	}
-	if seeAll && !access.Allowed(access.Free, access.PricesFull) {
-		for _, r := range out.Items {
-			if !r.Series.IsBase { // paid content was delivered: counts for the refund rule (SCOPE §6)
-				s.billing.RecordUsage(ctx, cur.SubscriptionID, access.PricesFull)
-				break
-			}
-		}
-	}
 	if out.LockedCount > 0 {
 		plan, _ := access.RequiredTier(access.PricesFull)
 		out.LockedFeature = &FeatureLock{Feature: string(access.PricesFull), RequiredPlan: Tier(plan)}
 	}
-	return ListPrices200JSONResponse{Body: out, Headers: ListPrices200ResponseHeaders{CacheControl: cacheControl(ctx, 5)}}, nil
+	return out, nil
 }
 
 // ListSeriesPoints returns downsampled history, limited by the caller's tier.
@@ -103,18 +154,29 @@ func (s *Server) ListSeriesPoints(ctx context.Context, req ListSeriesPointsReque
 	}
 
 	lang := langOf((*string)(req.Params.AcceptLanguage))
+	// The access checks above have passed, so the body is the same for every caller who got here.
+	key := fmt.Sprintf("points|%s|%s|%s", sr.Slug, rng, lang)
+	hist, err := cached(ctx, s, key, historyTTL, func() (SeriesHistory, error) { return s.buildHistory(ctx, sr, rng, r, lang) })
+	if err != nil {
+		return nil, err
+	}
+	return ListSeriesPoints200JSONResponse(hist), nil
+}
+
+// buildHistory reads the downsampled points of a series for a range.
+func (s *Server) buildHistory(ctx context.Context, sr dbq.GetSeriesBySlugRow, rng ChartRange, r prices.Range, lang string) (SeriesHistory, error) {
 	now := s.now().UTC()
 	hist := SeriesHistory{Series: seriesRef(lang, seriesInfoOf(sr)), Range: rng, From: now, To: now, Points: []SeriesPoint{}}
 	first, err := s.q.FirstPointAt(ctx, sr.ID)
 	if err != nil && !errors.Is(err, pgx.ErrNoRows) {
-		return nil, fmt.Errorf("first point: %w", err)
+		return hist, fmt.Errorf("first point: %w", err)
 	}
 	if !first.Valid {
-		return ListSeriesPoints200JSONResponse(hist), nil
+		return hist, nil
 	}
 	since, bucket, err := prices.Window(r, now, first.Time)
 	if err != nil {
-		return nil, err
+		return hist, err
 	}
 	if since.Before(first.Time) {
 		since = first.Time
@@ -124,13 +186,13 @@ func (s *Server) ListSeriesPoints(ctx context.Context, req ListSeriesPointsReque
 		BucketSeconds: int32(bucket), //nolint:gosec // bucket sizes are small constants (prices.bucketSteps)
 	})
 	if err != nil {
-		return nil, fmt.Errorf("series points: %w", err)
+		return hist, fmt.Errorf("series points: %w", err)
 	}
 	hist.From, hist.IntervalSeconds = since.UTC(), bucket
 	for _, p := range pts {
 		hist.Points = append(hist.Points, SeriesPoint{T: p.T.Time.UTC(), Amount: i64s(p.PriceMinor)})
 	}
-	return ListSeriesPoints200JSONResponse(hist), nil
+	return hist, nil
 }
 
 // GetEntitlements returns the evaluated feature map; the UIs render 🔒 from it and never keep their own matrix.

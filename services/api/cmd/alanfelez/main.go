@@ -48,6 +48,7 @@ import (
 	"github.com/alanfelez/alanfelez/services/api/internal/platform/httpx"
 	"github.com/alanfelez/alanfelez/services/api/internal/platform/logx"
 	"github.com/alanfelez/alanfelez/services/api/internal/platform/ratelimit"
+	"github.com/alanfelez/alanfelez/services/api/internal/platform/respcache"
 	"github.com/alanfelez/alanfelez/services/api/internal/prices"
 	"github.com/alanfelez/alanfelez/services/api/internal/prices/live"
 	"github.com/alanfelez/alanfelez/services/api/internal/prices/source"
@@ -161,6 +162,7 @@ func serve(ctx context.Context, cfg config.Config, log *slog.Logger) error {
 	} else {
 		log.Info("video upload is off: no object storage (STORAGE_*)")
 	}
+	opts = append(opts, api.WithCache(respcache.New(rdb))) // price lists and charts from Redis (ARCHITECTURE §4.6)
 	server := api.NewServer(pool, prices.NewService(pool, live.NewPublisher(rdb), log), bill, opts...)
 	if mockGW != nil {
 		mockGW.Routes(router) // the fake gateway page (never in production: config refuses it)

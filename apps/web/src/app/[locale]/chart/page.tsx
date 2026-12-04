@@ -87,6 +87,34 @@ export default async function ChartPage({ params, searchParams }: Params) {
   const limit = ent?.limits["chart.history_days"] ?? 30;
   const rangeAllowed = (r: Range) => limit === 0 || (RANGE_DAYS[r] > 0 && RANGE_DAYS[r] <= limit);
 
+  // Compare panel: up to 4 charts of any series the caller may see, one under another. Defaults: the global prices,
+  // else the first base series. "" in a slot = empty.
+  // Compare slots accept every product, the locked ones too: they show as 🔒 (client, 2026-10-28: comparing global and
+  // IME prices is free, the rest needs a plan).
+  const bySlug = new Map(all.map((r) => [r.series.slug, r]));
+  const global = rows.filter((r) => r.series.isBase && r.series.market.scope === "global");
+  const defaults = (global.length ? global : rows.filter((r) => r.series.isBase)).slice(0, 4).map((r) => r.series.slug);
+  const anySlot = SLOTS.some((k) => q[k] !== undefined);
+  const picked = SLOTS.map((k, i) => (anySlot ? (q[k] && bySlug.has(q[k]!) ? q[k]! : "") : (defaults[i] ?? "")));
+  // The compare charts and the main chart load at the same time (they used to wait for each other). Compare uses the asked
+  // range; in the rare case the main chart widens (an exchange series with no trade in it) they are read again for that range.
+  const loadCompare = (rg: Range) => {
+    const compareRange: Range = rangeAllowed(rg) ? rg : "1M";
+    return Promise.all(
+      picked.map(async (slug) => {
+        const r = slug ? bySlug.get(slug) : undefined;
+        if (!r) return null;
+        const h = await getHistory(locale, slug, compareRange);
+        const pts = "data" in h && h.data ? h.data.points.map((p) => ({ t: p.t, v: Number(p.amount) })) : [];
+        return {
+          row: r, values: pts.map((p) => p.v), points: pts,
+          locked: "locked" in h && h.locked ? h.locked.plan : null,
+          lockedHistory: "locked" in h && h.locked ? h.locked.feature === "chart.full" : false,
+        };
+      }),
+    );
+  };
+  const comparePromise = loadCompare(askedRange);
   let history = await getHistory(locale, row.series.slug, range);
   // An exchange price trades now and then: when the asked range holds no trade, the next wider range that does is shown (and
   // said so) instead of «no history» (client, 2026-12-02: the aluminium oxide chart was empty on 1M though it has years of trades).
@@ -103,6 +131,8 @@ export default async function ChartPage({ params, searchParams }: Params) {
     }
   }
   const widened = range !== askedRange;
+  const compare = range === askedRange ? await comparePromise : await loadCompare(range);
+  const compareRange: Range = rangeAllowed(range) ? range : "1M";
   const points =
     "data" in history && history.data
       ? history.data.points.map((p) => ({ t: p.t, v: Number(displayAmount({ amount: p.amount, currency: row.series.currency, unit: row.series.unit }, display)) }))
@@ -110,29 +140,6 @@ export default async function ChartPage({ params, searchParams }: Params) {
   const stats = points.length ? statsOf(points.map((p) => p.v)) : null;
   const fmt = (v: number) => (usd ? "$" : "") + new Intl.NumberFormat(locale === "fa" ? "fa-IR" : "en-US", { maximumFractionDigits: 0 }).format(v);
 
-  // Compare panel: up to 4 charts of any series the caller may see, one under another. Defaults: the global prices,
-  // else the first base series. "" in a slot = empty.
-  // Compare slots accept every product, the locked ones too: they show as 🔒 (client, 2026-10-28: comparing global and
-  // IME prices is free, the rest needs a plan).
-  const bySlug = new Map(all.map((r) => [r.series.slug, r]));
-  const global = rows.filter((r) => r.series.isBase && r.series.market.scope === "global");
-  const defaults = (global.length ? global : rows.filter((r) => r.series.isBase)).slice(0, 4).map((r) => r.series.slug);
-  const anySlot = SLOTS.some((k) => q[k] !== undefined);
-  const picked = SLOTS.map((k, i) => (anySlot ? (q[k] && bySlug.has(q[k]!) ? q[k]! : "") : (defaults[i] ?? "")));
-  const compareRange: Range = rangeAllowed(range) ? range : "1M";
-  const compare = await Promise.all(
-    picked.map(async (slug) => {
-      const r = slug ? bySlug.get(slug) : undefined;
-      if (!r) return null;
-      const h = await getHistory(locale, slug, compareRange);
-      const pts = "data" in h && h.data ? h.data.points.map((p) => ({ t: p.t, v: Number(p.amount) })) : [];
-      return {
-        row: r, values: pts.map((p) => p.v), points: pts,
-        locked: "locked" in h && h.locked ? h.locked.plan : null,
-        lockedHistory: "locked" in h && h.locked ? h.locked.feature === "chart.full" : false,
-      };
-    }),
-  );
   const catLabel = (c: Cat) => t(`categories.${c}`);
   const groups = groupByMetalAndCategory(all, catLabel);
   // «ویژه‌ی نقره‌ای» on products whose price is locked, and (free plans) on market products: the history of world and IME prices is open to all (client, 2026-12-01).
