@@ -1,5 +1,5 @@
 -- +goose Up
--- Price history of the 129 galvanized sheets added by 00192, of the market («بازار») from the client's file galvanized_zinc_history.xlsx (owner, 2026-12-05; Toman per kg): part 4 of 8, 9 products, one price for every calendar day from 2021-11-29 to 2026-12-02 (14445 prices), Rial per kg
+-- Price history of the 69 galvanized sheets added by 00192, of the market («بازار») from the client's file galvanized_zinc_history.xlsx (owner, 2026-12-05; Toman per kg): part 4 of 8, 9 products, one price for every calendar day from 2021-11-29 to 2026-12-02 (14445 prices), Rial per kg
 -- (the file is in Toman: × 10). The prices that were on these series before are the test prices typed in to check the site's look
 -- (owner's decision of 2026-11-20 to clear test prices before the real history): they are rejected (status «rejected», the rows stay
 -- like any voided price), then the real prices are written (a rejected price on the same day becomes the real one). Source «بازار»,

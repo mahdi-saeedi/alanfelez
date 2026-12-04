@@ -77,7 +77,7 @@ for i in range(0, len(series), per):
     inl = ', '.join("'%s'" % s for s in part)
     first, last = min(min(rows[s]) for s in part), max(max(rows[s]) for s in part)
     sql = f"""-- +goose Up
--- Price history of the 129 galvanized sheets added by 00192, of the market («بازار») from the client's file galvanized_zinc_history.xlsx (owner, 2026-12-05; Toman per kg): part {i // per + 1} of {-(-len(series) // per)}, {len(part)} products, one price for every calendar day from {first} to {last} ({len(part) * 1605} prices), Rial per kg
+-- Price history of the 69 galvanized sheets added by 00192, of the market («بازار») from the client's file galvanized_zinc_history.xlsx (owner, 2026-12-05; Toman per kg): part {i // per + 1} of {-(-len(series) // per)}, {len(part)} products, one price for every calendar day from {first} to {last} ({len(part) * 1605} prices), Rial per kg
 -- (the file is in Toman: × 10). The prices that were on these series before are the test prices typed in to check the site's look
 -- (owner's decision of 2026-11-20 to clear test prices before the real history): they are rejected (status «rejected», the rows stay
 -- like any voided price), then the real prices are written (a rejected price on the same day becomes the real one). Source «بازار»,
