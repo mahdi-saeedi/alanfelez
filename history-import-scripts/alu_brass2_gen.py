@@ -1,6 +1,6 @@
 # 00220-: aluminium tubes + angles and brass strips + sheets, history from four client files (owner, 2026-12-05); cleanup of products without price.
 # Files (Toman per kg, x 10 = Rial/kg; the «Price (Toman)» column is the history, angles' price_low/high/midpoint are only today's range and are ignored):
-#   tubes  : 288 products = 87 sizes x 3 alloys (6000 / 6061 / 6063), 195 of 3 m and 93 of 6 m -> NEW products in three groups by alloy (the 88 old brandless tubes are hidden)
+#   tubes  : 288 file products = 87 sizes x 3 alloys, of 3 m or 6 m with identical prices -> 261 NEW products (size x alloy) in three groups by alloy (the 88 old brandless tubes are hidden)
 #   angles : 41 products, all on the site (slug of 00040, '-ribbed' for the ribbed ones)
 #   strips : 24 brass strips, all on the site; only the 10 squares without history get it (the 14 others already have the first brass file's history)
 #   sheets : 9 brass sheets 65b/70b 1-5 mm, all on the site and without history
@@ -21,14 +21,18 @@ def load(path, name_i=2):
     return raw, meta
 
 # ---- tubes (new products)
-traw, tmeta = load(tubes_p)
-assert len(traw) == 288
+traw0, tmeta0 = load(tubes_p)
+assert len(traw0) == 288
 ALLOYS = {'Alloy 6000': '6000', 'Alloy 6061': '6061', 'Alloy 6063': '6063'}
-tslug = {}
-for n, x in tmeta.items():
-    tslug[n] = 'aluminum-pipe-%s-%s-%s-%sm' % (x['Outer Diameter (mm)'], num(x['Thickness (mm)']), ALLOYS[x['Alloy']], x['Length (m)'])
-assert len(set(tslug.values())) == 288
-tnames = sorted(traw, key=lambda n: (ALLOYS[tmeta[n]['Alloy']], int(tmeta[n]['Length (m)']), float(tmeta[n]['Outer Diameter (mm)']), float(tmeta[n]['Thickness (mm)'])))
+# Length does not matter (owner, 2026-12-05): a size in 3 m and in 6 m has the same price every day, so it is ONE product (od x thickness x alloy).
+traw = collections.OrderedDict(); tmeta = {}; tslug = {}
+for n, x in tmeta0.items():
+    key = 'لوله آلومینیوم قطر خارجی %s ضخامت %s میلیمتر آلیاژ %s' % (x['Outer Diameter (mm)'], x['Thickness (mm)'], ALLOYS[x['Alloy']])
+    if key in traw: assert traw[key] == traw0[n], key
+    else: traw[key] = traw0[n]; tmeta[key] = x
+    tslug[key] = 'aluminum-pipe-%s-%s-%s' % (x['Outer Diameter (mm)'], num(x['Thickness (mm)']), ALLOYS[x['Alloy']])
+assert len(traw) == 261 and len(set(tslug.values())) == 261
+tnames = sorted(traw, key=lambda n: (ALLOYS[tmeta[n]['Alloy']], float(tmeta[n]['Outer Diameter (mm)']), float(tmeta[n]['Thickness (mm)'])))
 grp = lambda n: 'لوله آلومینیوم آلیاژ ' + ALLOYS[tmeta[n]['Alloy']]
 gvals = ',\n'.join("       ('لوله آلومینیوم آلیاژ %s', 'Aluminium tube alloy %s', %d)" % (a, a, 30 + i) for i, a in enumerate(sorted(ALLOYS.values())))
 pvals = ',\n'.join("  ('%s', '%s', 'intermediate', '%s', 'free', false, %d)" % (tslug[n], n.replace("'", "''"), grp(n), 1000 + i) for i, n in enumerate(tnames))
@@ -89,7 +93,7 @@ open(os.path.join(outdir, '00220_aluminum_cleanup_hide_unpriced.sql'), 'w', enco
 
 # ---- 00221 tube products
 prod = f"""-- +goose Up
--- 288 aluminium tubes from the client's file (owner, 2026-12-05): 87 sizes x 3 alloys (6000 / 6061 / 6063), 3 m or 6 m, names as in the file, in three groups by alloy,
+-- 261 aluminium tubes from the client's file (owner, 2026-12-05): 87 sizes x 3 alloys (6000 / 6061 / 6063); length does not matter (3 m and 6 m have the same prices), names like the site's tubes + the alloy, in three groups by alloy,
 -- sold in «بازار» (Rial per kg). History follows in 00222 onward. Additive only (ON CONFLICT DO NOTHING).
 INSERT INTO market.product_groups (metal_id, category_id, name_fa, name_en, sort)
 SELECT m.id, c.id, g.name_fa, g.name_en, g.sort
@@ -122,10 +126,10 @@ ON CONFLICT DO NOTHING;
 -- +goose Down
 -- Only rows that never got a price.
 DELETE FROM market.price_series s USING market.products p
-WHERE s.product_id = p.id AND p.slug ~ '^aluminum-pipe-[0-9]+-[0-9p]+-(6000|6061|6063)-[36]m$'
+WHERE s.product_id = p.id AND p.slug ~ '^aluminum-pipe-[0-9]+-[0-9p]+-(6000|6061|6063)$'
   AND NOT EXISTS (SELECT 1 FROM market.price_points pp WHERE pp.series_id = s.id);
 DELETE FROM market.products p
-WHERE p.slug ~ '^aluminum-pipe-[0-9]+-[0-9p]+-(6000|6061|6063)-[36]m$'
+WHERE p.slug ~ '^aluminum-pipe-[0-9]+-[0-9p]+-(6000|6061|6063)$'
   AND NOT EXISTS (SELECT 1 FROM market.price_series s WHERE s.product_id = p.id);
 """
 open(os.path.join(outdir, '00221_aluminum_tubes_by_alloy.sql'), 'w', encoding='utf-8', newline='\n').write(prod)
