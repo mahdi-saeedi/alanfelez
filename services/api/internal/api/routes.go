@@ -6,6 +6,7 @@ import (
 	"net/netip"
 
 	"github.com/go-chi/chi/v5"
+	"github.com/go-chi/chi/v5/middleware"
 
 	"github.com/alanfelez/alanfelez/services/api/internal/auth"
 	"github.com/alanfelez/alanfelez/services/api/internal/platform/httpx"
@@ -35,6 +36,9 @@ func Mount(r chi.Router, s *Server, v auth.Verifier, hub *live.Hub, log *slog.Lo
 		// The long-lived stream above is not rate limited (one per tab); everything else is.
 		r.Group(func(r chi.Router) {
 			r.Use(RateLimit(s.limiter, trusted, log))
+			// JSON answers are gzipped for callers that ask for it (the price list is about 1 MB, a tenth of that compressed;
+			// the SSE stream above is outside this group, so it is never buffered).
+			r.Use(middleware.NewCompressor(5, "application/json", "application/problem+json").Handler)
 			HandlerWithOptions(strict, ChiServerOptions{BaseRouter: r, ErrorHandlerFunc: httpx.RequestErrorHandler})
 		})
 	})
