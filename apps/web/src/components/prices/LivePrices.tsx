@@ -87,6 +87,8 @@ export function LivePricesProvider({ initial, children }: { initial: LiveSeed[];
  */
 export function useLive(slug: string, fallback?: Row): Live | undefined {
   const live = useContext(Ctx).live[slug];
+  // A seed of the layout's compact feed carries only the change in basis points (see fromSeeds): a row of the page that is the same moment brings the full change (amount) too.
+  if (live && live.change && live.change.amount === undefined && fallback?.change && fallback.observedAt === live.observedAt) return { ...live, change: fallback.change };
   if (live || !fallback?.price || !fallback.observedAt) return live;
   return { price: fallback.price, change: fallback.change, observedAt: fallback.observedAt, tick: 0 };
 }
