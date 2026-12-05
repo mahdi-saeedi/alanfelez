@@ -93,7 +93,7 @@ function PriceRowView({ row, display, child }: { row: Row; display: PriceDisplay
       </td>
       <td className="px-4 py-3 text-text-2">{unit(s, display)}</td>
       <td className={`px-4 py-3 tabular-nums ${Number(live?.change?.bp ?? 0) >= 0 ? "text-up" : "text-down"}`} dir="ltr">
-        {live?.change ? formatChangeValue(live.change.amount, s, locale, display) : "—"}
+        {live?.change?.amount !== undefined ? formatChangeValue(live.change.amount, s, locale, display) : "—"}
       </td>
       <td className="px-4 py-3"><ChangePill bp={live?.change?.bp} locale={locale} size="sm" /></td>
       <td className="px-4 py-3 whitespace-nowrap text-text-3 tabular-nums">{updated(live?.observedAt)}</td>
@@ -310,7 +310,7 @@ function GroupLine({ row, display }: { row: Row; display: PriceDisplay }) {
           <span className="block text-[11px] text-text-3">{unit(s, display)}</span>
         </span>
         <span className={`hidden tabular-nums md:block ${Number(live?.change?.bp ?? 0) >= 0 ? "text-up" : "text-down"}`} dir="ltr">
-          {live?.change ? formatChangeValue(live.change.amount, s, locale, display) : "—"}
+          {live?.change?.amount !== undefined ? formatChangeValue(live.change.amount, s, locale, display) : "—"}
         </span>
         <span className="order-last justify-self-end md:order-none md:justify-self-start"><ChangePill bp={live?.change?.bp} locale={locale} size="sm" /></span>
         <span className="truncate text-xs text-text-3 tabular-nums md:whitespace-normal md:text-sm">
