@@ -89,6 +89,8 @@ Last updated: 2026-12-04 (aluminium intermediate products history)
 - [ ] Deploys **during an internet shutdown**: build images inside Iran and push to the servers' git copies (DEPLOYMENT §8).
 
 ## Waiting on the owner
+
+- [ ] Staging web rollout stuck (2026-12-05): since about 09:25 UTC the new web image does not go live on staging (37.32.39.49): `/prices` still answers 500 although the fix (#249) is in main and three deploy commits were made (`cb79b0c`, `aa9480d`, this one). The owner gives the message to the developer; Claude has no `alanfelez-staging` kube context on this laptop (server password not at hand). Needed: look at the web/api rollouts (Degraded/Paused?), pods and Argo CD app on staging, `rollout restart` if stuck; then recheck `/prices`, `/prices?category=scrap`, `/en/prices`.
 - [ ] **Video upload: test it** (ADR-0030): buckets `alanfelez-media-staging` / `alanfelez-media`, a machine user with
       a Bucket Policy on just those two, its key sealed as `alanfelez-media-s3` and `storage` in both values (2026-11-08).
       Left: upload and play a video on staging, then publish.
