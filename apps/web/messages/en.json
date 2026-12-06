@@ -1095,6 +1095,10 @@
           {
             "q": "How does the alloy affect the price?",
             "a": "Alloys are made with elements such as silicon, magnesium or copper and are used differently; the more specific the composition and the higher the purity, the more the price usually differs. See the alloy series guide in the related articles."
+          },
+          {
+            "q": "What are the density and melting point of aluminum?",
+            "a": "Pure aluminum has a density of about 2.7 g/cm³ (about a third of steel) and melts at about 660 °C. Alloys differ slightly."
           }
         ]
       },
@@ -1115,6 +1119,10 @@
           {
             "q": "What is the difference between copper, brass and bronze?",
             "a": "Copper is a pure metal. Brass is an alloy of copper and zinc, and bronze an alloy of copper and tin. Their prices depend on the metals they are made of and the processing cost."
+          },
+          {
+            "q": "What are the density and melting point of copper?",
+            "a": "Pure copper has a density of about 8.96 g/cm³ and melts at about 1085 °C."
           }
         ]
       },
@@ -1135,6 +1143,10 @@
           {
             "q": "How are zinc ingots graded?",
             "a": "Zinc ingots are graded by purity (for example 99.99 or 99.95 percent), and a higher grade is used for more demanding applications."
+          },
+          {
+            "q": "What are the density and melting point of zinc?",
+            "a": "Pure zinc has a density of about 7.14 g/cm³ and melts at about 420 °C."
           }
         ]
       },
@@ -1155,6 +1167,10 @@
           {
             "q": "What safety care does lead need?",
             "a": "Lead is toxic; melting and handling it need ventilation, personal protection and following health rules."
+          },
+          {
+            "q": "What are the density and melting point of lead?",
+            "a": "Pure lead has a density of about 11.34 g/cm³ and melts at about 327 °C."
           }
         ]
       },
@@ -1175,6 +1191,10 @@
           {
             "q": "What does the price of brass scrap depend on?",
             "a": "On the type of scrap (turnings, taps, radiators and so on), its copper content, how contaminated it is, and the day's copper and zinc prices."
+          },
+          {
+            "q": "What are the density and melting point of brass?",
+            "a": "The density of brass is usually about 8.4 to 8.7 g/cm³ depending on the zinc content, and it melts between about 900 and 940 °C."
           }
         ]
       },
@@ -1195,6 +1215,10 @@
           {
             "q": "What is ductile cast iron?",
             "a": "A cast iron whose graphite is spheroidal, which gives it more flexibility and tensile strength than gray iron; its price differs from gray iron."
+          },
+          {
+            "q": "What are the density and melting point of cast iron?",
+            "a": "Cast iron has a density of about 6.8 to 7.4 g/cm³ depending on type and usually melts between about 1150 and 1200 °C, lower than pure iron."
           }
         ]
       },
@@ -1215,6 +1239,10 @@
           {
             "q": "How does rebar relate to iron scrap prices?",
             "a": "Iron scrap is a raw material for many steel mills; a change in its price can affect finished products such as rebar, but energy and demand matter too."
+          },
+          {
+            "q": "What are the density and melting point of iron?",
+            "a": "Pure iron has a density of about 7.87 g/cm³ and melts at about 1538 °C. Steel and cast iron are alloys, so their numbers differ a little."
           }
         ]
       }
