@@ -115,6 +115,15 @@ spec:
                 echo "sessions end after {{ .Values.keycloak.ssoSessionIdleSeconds }} s without activity"
                 {{- end }}
               }
+              # How long an access token lives ({{ .Values.keycloak.accessTokenLifespanSeconds }} s here; owner 2026-12-06). The website renews it from the
+              # Keycloak session, so a session the device limit ended is noticed within about this time (was 300 s, so up to 5 minutes).
+              set_access_token_lifespan() {
+                : # (empty when the value is 0)
+                {{- if .Values.keycloak.accessTokenLifespanSeconds }}
+                $kcadm update realms/alanfelez -s accessTokenLifespan={{ .Values.keycloak.accessTokenLifespanSeconds }} --config $cfg
+                echo "access tokens live {{ .Values.keycloak.accessTokenLifespanSeconds }} s"
+                {{- end }}
+              }
               # The password rule (keycloak.passwordPolicy): a running realm keeps its own until set here.
               set_password_policy() {
                 : # (empty when no policy is configured)
@@ -133,6 +142,7 @@ spec:
                   add_web_mappers || echo "WARNING: the web client's token mappers were not checked"
                   add_session_limit || echo "WARNING: the session limit was not checked"
                   set_session_idle || echo "WARNING: the idle sign-out time was not set"
+                  set_access_token_lifespan || echo "WARNING: the access token lifespan was not set"
                   set_password_policy || echo "WARNING: the password policy was not set"
                   add_api_admin_client || echo "WARNING: the API's service-account client was not checked"
                   add_grafana_client || echo "WARNING: Grafana's sign-in client was not checked"

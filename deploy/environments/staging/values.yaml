@@ -23,6 +23,7 @@ api:
   smsir: {templates: "subscription_expiring=491453,subscription_ended=892531,price_alert=146260,price_update=919549,ime_update=937878,welcome=207508,purchase_thanks=493390"}
 keycloak:
   ssoSessionIdleSeconds: 10800 # signed out after 3 hours without activity (client, 2026-10-31; was 1 hour)
+  accessTokenLifespanSeconds: 30 # a device the 2-device limit signed out notices within ~30 s (owner, 2026-12-06); production follows after the owner's OK on staging
   # Sign-in codes go out by real SMS through sms.ir (line 500037506946788; key in secrets/alanfelez-sms, restricted to the
   # servers' IPs). Template 972517 is the client's approved verify template with parameter CODE.
   otp: {smsProvider: smsir, consoleAllowed: false, smsir: {templateId: "972517"}}

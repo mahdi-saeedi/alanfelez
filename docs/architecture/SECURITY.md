@@ -79,6 +79,12 @@ Every limit is configurable. Defaults:
 - **Concurrent session limit** (owner, 2026-10-27): at most 2 devices signed in per account, for **every** account; signing in on a
   third signs out the oldest (Keycloak «User Session Count Limiter» in the browser flow, `keycloak.sessionLimit`). Paid-only would
   need a Java extension. Seeing and revoking devices on the account page is not built yet.
+  **How fast a device learns it was signed out** (owner, 2026-12-06: within 30 s): the website renews the Keycloak access token from the
+  session, and an ended session shows up at the renewal. Staging: access tokens live 30 s (`keycloak.accessTokenLifespanSeconds`, set on
+  the running realm by the profile job), renewed 15 s before the end (`REFRESH_BEFORE_S`), and an open page asks `/api/session/ping` every
+  10 s (`SessionWatch`, only while the tab is visible), so the signed-out device turns into the guest view with «ورود شما به پایان
+  رسیده» in about 25 s. Production keeps 300 s tokens (up to ~5 minutes, and only when the page does a request) until the owner says
+  to copy the setting there.
 - **Idle sign-out** (client + owner, 2026-10-30): a Keycloak session ends after 3 hours without activity (1 hour until 2026-10-31)
   (`ssoSessionIdleTimeout`, `keycloak.ssoSessionIdleSeconds` per environment, set on the running realm by the profile
   job; staging and production since 2026-10-30), so coming

@@ -46,6 +46,6 @@ export default async function proxy(req: NextRequest) {
 
 export const config = {
   // Pages (everything without a file extension, except Next internals) plus the API routes that call the Go API
-  // with the user's token. /api/auth is left to Auth.js.
-  matcher: ["/((?!api|_next|_vercel|.*\\..*).*)", "/api/prices/:path*", "/api/auctions/:path*"],
+  // with the user's token, and /api/session (the page's «is my sign-in still alive?» check). /api/auth is left to Auth.js.
+  matcher: ["/((?!api|_next|_vercel|.*\\..*).*)", "/api/prices/:path*", "/api/auctions/:path*", "/api/session/:path*"],
 };

@@ -14,7 +14,8 @@ import { keycloak, tokenEndpoint } from "./keycloak";
  */
 
 export const SESSION_MAX_AGE = 30 * 24 * 60 * 60; // Auth.js default
-const REFRESH_BEFORE_S = 60;
+/** Renew this long before the token ends. With 30 s tokens (staging) that is every 15-25 s of use; an ended Keycloak session shows up at the renewal. */
+export const REFRESH_BEFORE_S = 15;
 const CHUNK_SIZE = 3936; // Auth.js: 4096 bytes minus the cookie's own overhead
 
 const secure = (process.env.AUTH_URL ?? "").startsWith("https://");
