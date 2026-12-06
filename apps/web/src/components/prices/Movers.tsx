@@ -26,12 +26,17 @@ function MoverItem({ row }: { row: Row }) {
  */
 export function Movers({ rows, count = 3 }: { rows: Row[]; count?: number }) {
   const t = useTranslations("prices");
-  // «Of the day» (owner, 2026-12-06): only the rows priced on the latest day that has prices, in Tehran time. Until staff
-  // enter today's prices that is yesterday; as soon as they do, it is today. A product traded once a week (IME) therefore
-  // joins the list on its trading day only, and its change since the week before does not pose as a daily move.
+  // «Of the day» (owner, 2026-12-06): per market, only the rows priced on that market's latest day that has prices (Tehran
+  // time). Until staff enter new prices that stays yesterday's (or older) list, however many days pass; as soon as they
+  // enter new ones it is those. Per market, so that the world prices, which come every day, do not push out the
+  // domestic ones the owner enters by hand. A product traded once a week (IME) therefore joins the list on its trading
+  // day only, and its change since the week before does not pose as a daily move.
   const day = (r: Row) => (r.observedAt ? new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tehran" }).format(new Date(r.observedAt)) : "");
-  const latestDay = rows.reduce((max, r) => (r.change && day(r) > max ? day(r) : max), "");
-  const withChange = rows.filter((r) => r.change && day(r) === latestDay);
+  const latestDay = new Map<string, string>();
+  for (const r of rows) {
+    if (r.change && day(r) > (latestDay.get(r.series.market.slug) ?? "")) latestDay.set(r.series.market.slug, day(r));
+  }
+  const withChange = rows.filter((r) => r.change && day(r) === latestDay.get(r.series.market.slug));
   const byBp = [...withChange].sort((a, b) => (b.change?.bp ?? 0) - (a.change?.bp ?? 0));
   const gainers = byBp.filter((r) => (r.change?.bp ?? 0) > 0).slice(0, count);
   const losers = byBp.filter((r) => (r.change?.bp ?? 0) < 0).reverse().slice(0, count);
