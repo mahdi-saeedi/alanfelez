@@ -14,7 +14,10 @@ export type PageSlug = "about" | "terms" | "privacy" | "licenses";
 export async function pageMetadata(locale: Locale, slug: PageSlug): Promise<Metadata> {
   const p = await getPage(locale, slug);
   if (!p) return {};
-  return seo(locale, `/${slug}`, { title: p.title });
+  // A search-result description of its own (seo.pages.<slug>); «licenses» has none and goes without.
+  const t = await getTranslations({ locale, namespace: "seo" });
+  const key = `pages.${slug}`;
+  return seo(locale, `/${slug}`, { title: p.title, ...(t.has(key) ? { description: t(key) } : {}) });
 }
 
 /**

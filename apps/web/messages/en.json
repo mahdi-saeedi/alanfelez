@@ -1058,6 +1058,166 @@
     "plans": {
       "title": "Plans: metal prices, charts and price SMS",
       "description": "Free, Silver and Gold plans: today's prices for every metal and scrap, price history and charts, expert analysis, auctions and price SMS; monthly, quarterly or yearly."
+    },
+    "pages": {
+      "about": "Alan Felez is a price information and market analysis platform for Iran's and the world's metals: today's aluminum, copper, iron, lead, zinc, cast iron and brass prices, charts and price history, with the source and the time of the last update.",
+      "terms": "Terms of use of the Alan Felez website: subscription terms, limits of liability, use of price information and analysis, and users' rights.",
+      "privacy": "Alan Felez privacy policy: what data we keep about users, why, and how we protect it.",
+      "faq": "Answers to frequently asked questions about Alan Felez: the source and update time of prices, the Free, Silver and Gold plans, price charts, analysis, auctions and price SMS.",
+      "contact": "Contact Alan Felez support: send a message or ticket, phone and address, for questions about prices, subscriptions and your account."
+    }
+  },
+  "metalInfo": {
+    "title": "About {metal} prices",
+    "factorsTitle": "What affects the price of {metal}",
+    "faqTitle": "Frequently asked questions about {metal} prices",
+    "relatedTitle": "Related articles and analysis",
+    "note": "Prices are market information and estimates, not trading advice; the source and the time of the last update are shown next to each price.",
+    "todayQ": "What is the price of {metal} today?",
+    "todayA": "Today's price of each {metal} product is in the table at the top of this page, with the source and the time of the last update. Prices differ by product type, purity and delivery place, and are market information and estimates.",
+    "worldQ": "What is the difference between the world price and the domestic price of {metal}?",
+    "worldA": "The world price is usually quoted in US dollars per tonne on reference markets such as the LME. The domestic price is in toman, usually per kilogram, and besides the world price it depends on the exchange rate, domestic supply and demand, the product and transport costs. To compare them, use the same currency and unit of weight.",
+    "metals": {
+      "aluminum": {
+        "intro": "Aluminum is a light, corrosion-resistant metal used in construction, vehicles, packaging and electrical work. This page shows domestic prices of aluminum ingot, profiles, sheet and scrap, and the world price. Domestic prices differ a lot by alloy, purity and shape.",
+        "factors": [
+          "The world price on the LME and its warehouse stocks",
+          "The dollar and exchange rates",
+          "Energy (electricity) cost of smelting",
+          "Supply and demand on the Iran Mercantile Exchange and the open market",
+          "Alloy type and purity"
+        ],
+        "faq": [
+          {
+            "q": "What is the difference between aluminum ingot and aluminum scrap?",
+            "a": "Ingot is made by melting and casting to a defined composition and purity. Aluminum scrap is leftover from used goods or offcuts that is sorted and melted again; its price depends on type, cleanliness and alloy."
+          },
+          {
+            "q": "How does the alloy affect the price?",
+            "a": "Alloys are made with elements such as silicon, magnesium or copper and are used differently; the more specific the composition and the higher the purity, the more the price usually differs. See the alloy series guide in the related articles."
+          }
+        ]
+      },
+      "copper": {
+        "intro": "Copper conducts electricity and heat very well and is used in wire and cable, pipe, electronics and alloys such as brass and bronze. This page shows prices of copper cathode, copper scrap and intermediate products in the domestic market, and the world copper price.",
+        "factors": [
+          "The world price on the LME and warehouse stocks",
+          "Industrial demand, especially from China",
+          "The dollar and exchange rates",
+          "Mine supply and refinery capacity",
+          "Grade and cleanliness of copper scrap"
+        ],
+        "faq": [
+          {
+            "q": "What is copper cathode?",
+            "a": "Copper cathode is refined copper of very high purity (about 99.99 percent), produced by electrolytic refining, and it is the base of world copper pricing."
+          },
+          {
+            "q": "What is the difference between copper, brass and bronze?",
+            "a": "Copper is a pure metal. Brass is an alloy of copper and zinc, and bronze an alloy of copper and tin. Their prices depend on the metals they are made of and the processing cost."
+          }
+        ]
+      },
+      "zinc": {
+        "intro": "Zinc is mostly used to galvanize steel (a rust-proof coating), and also in alloys such as brass and in batteries. This page shows zinc ingot and zinc scrap prices and the world zinc price.",
+        "factors": [
+          "The world price on the LME and warehouse stocks",
+          "Demand from galvanizing and construction",
+          "Energy cost of smelting",
+          "The dollar and exchange rates",
+          "Supply of zinc ore and concentrate"
+        ],
+        "faq": [
+          {
+            "q": "Where is zinc used most?",
+            "a": "A large share of zinc goes into galvanizing steel to stop rust; the rest goes into alloys, die casting and batteries."
+          },
+          {
+            "q": "How are zinc ingots graded?",
+            "a": "Zinc ingots are graded by purity (for example 99.99 or 99.95 percent), and a higher grade is used for more demanding applications."
+          }
+        ]
+      },
+      "lead": {
+        "intro": "Lead is a heavy, soft metal used mostly in lead-acid batteries, and also in coatings and radiation shielding. This page shows prices of lead ingot and sheet, lead and used battery scrap, and the world lead price.",
+        "factors": [
+          "The world price on the LME and warehouse stocks",
+          "Demand from vehicle and industrial batteries",
+          "Recycling of used batteries",
+          "The dollar and exchange rates",
+          "Environmental and safety rules"
+        ],
+        "faq": [
+          {
+            "q": "Why is battery scrap important in the lead market?",
+            "a": "Lead recycles well and a large part of the lead on the market comes from used batteries, so the price and volume of battery scrap affect the ingot price."
+          },
+          {
+            "q": "What safety care does lead need?",
+            "a": "Lead is toxic; melting and handling it need ventilation, personal protection and following health rules."
+          }
+        ]
+      },
+      "brass": {
+        "intro": "Brass is an alloy of copper and zinc used in taps, fittings, pipe and industrial parts. This page shows prices of brass products and scrap in the domestic market. Because brass is an alloy, its price follows copper and zinc and the share of each.",
+        "factors": [
+          "Prices of copper and zinc (its metals)",
+          "The percentage of copper and zinc in the alloy",
+          "The dollar and exchange rates",
+          "Type and cleanliness of scrap",
+          "Demand from taps and fittings makers"
+        ],
+        "faq": [
+          {
+            "q": "What is the difference between brass and bronze?",
+            "a": "Brass is an alloy of copper and zinc; bronze is an alloy of copper and tin. They have different properties and uses, and their prices depend on the metals they contain."
+          },
+          {
+            "q": "What does the price of brass scrap depend on?",
+            "a": "On the type of scrap (turnings, taps, radiators and so on), its copper content, how contaminated it is, and the day's copper and zinc prices."
+          }
+        ]
+      },
+      "cast-iron": {
+        "intro": "Cast iron is an alloy of iron and carbon (more carbon than steel) used for castings such as engine blocks, pipe and valves. This page shows prices of cast iron ingot and scrap, including gray and ductile iron.",
+        "factors": [
+          "The price of iron and iron scrap",
+          "The cost of energy and coke",
+          "Demand from foundries and parts makers",
+          "The dollar and exchange rates",
+          "Type of iron (gray, ductile) and size of scrap"
+        ],
+        "faq": [
+          {
+            "q": "What is the difference between cast iron and steel?",
+            "a": "Cast iron has more carbon, so it is harder and more brittle and suits casting. Steel has less carbon and is more ductile. More in the related articles."
+          },
+          {
+            "q": "What is ductile cast iron?",
+            "a": "A cast iron whose graphite is spheroidal, which gives it more flexibility and tensile strength than gray iron; its price differs from gray iron."
+          }
+        ]
+      },
+      "iron": {
+        "intro": "Iron is the most widely used industrial metal, found in construction, vehicles and machinery. This page shows prices of iron scrap, raw materials such as pellets and sponge iron, and products such as rebar and sheet in the domestic market, and the world price.",
+        "factors": [
+          "The world price of iron ore and steel",
+          "The dollar and exchange rates",
+          "Energy and gas costs",
+          "Export and import policy",
+          "Demand from construction and industry"
+        ],
+        "faq": [
+          {
+            "q": "What kinds of iron scrap are there?",
+            "a": "Iron scrap is graded by thickness, cleanliness and shape, such as special, grade 1 and 2, pressed and light. The cleaner and thicker the scrap, the higher its price usually is."
+          },
+          {
+            "q": "How does rebar relate to iron scrap prices?",
+            "a": "Iron scrap is a raw material for many steel mills; a change in its price can affect finished products such as rebar, but energy and demand matter too."
+          }
+        ]
+      }
     }
   }
 }
