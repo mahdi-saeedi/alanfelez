@@ -16,6 +16,7 @@ import { getEntitlements } from "@/lib/prices";
 import { getMe } from "@/lib/account";
 import { formatNumber } from "@alanfelez/ui/format";
 import { AccountMenu } from "./AccountMenu";
+import { SessionWatch } from "./SessionWatch";
 import { RenewBanner } from "./RenewBanner";
 import { RENEW_HIDE_COOKIE, SMS_HIDE_COOKIE } from "./renew-cookie";
 import { getSmsSettings } from "@/lib/gold";
@@ -97,6 +98,7 @@ export async function Header() {
           {showLocale && <span className="hidden sm:inline-flex"><LocaleSwitch label={t("locale.switch")} ariaLabel={t("locale.switchLabel")} /></span>}
           {signedIn && session?.user ? (
             <div className="flex items-center gap-2">
+              <SessionWatch />
               {/* Name and plan badge open the account menu (client, 2026-10-29); on phones the badge alone. */}
               <AccountMenu
                 name={session.user.name || t("auth.account")}
