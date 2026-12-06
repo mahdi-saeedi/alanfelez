@@ -90,7 +90,6 @@ Last updated: 2026-12-04 (aluminium intermediate products history)
 
 ## Waiting on the owner
 
-- [ ] Staging web rollout stuck (2026-12-05): since about 09:25 UTC the new web image does not go live on staging (37.32.39.49): `/prices` still answers 500 although the fix (#249) is in main and three deploy commits were made (`cb79b0c`, `aa9480d`, this one). The owner gives the message to the developer; Claude has no `alanfelez-staging` kube context on this laptop (server password not at hand). Needed: look at the web/api rollouts (Degraded/Paused?), pods and Argo CD app on staging, `rollout restart` if stuck; then recheck `/prices`, `/prices?category=scrap`, `/en/prices`.
 - [ ] **Video upload: test it** (ADR-0030): buckets `alanfelez-media-staging` / `alanfelez-media`, a machine user with
       a Bucket Policy on just those two, its key sealed as `alanfelez-media-s3` and `storage` in both values (2026-11-08).
       Left: upload and play a video on staging, then publish.
@@ -143,6 +142,8 @@ Last updated: 2026-12-04 (aluminium intermediate products history)
 - [ ] Google Search Console + Bing: verify the domain (DNS TXT), submit the sitemap.
 
 ## Done (last 30 days)
+- 2026-12-06 Released v0.63.0 to production: all intermediate-product histories (00164-00263), the /prices crash fix, API gzip. The staging rollout had been stuck ~15 h because migration 00202 reached main after 00203-00219 (goose skips a lower number); the programmer ran it by hand. Rule: a new migration number must be above main's highest. Production checked: 36 pages 200 (fa/en, phone/tablet/desktop), 2,331 series as on staging.
+- 2026-12-06 «Biggest gainers/losers» on /prices (Movers.tsx) now rank only the products priced on the latest day that has prices (Tehran time): yesterday until staff enter today's prices, today after (owner). A weekly IME product joins on its trading day only.
 
 - 2026-12-05 /prices (all metals) crashed with a 500 on staging since the compact price-bar feed (#239): a row that is also a bar entry (world and IME rows) had a live value without the change amount and `formatChangeValue` threw. Fixed in #249 (the live value takes the change from the page's own row; the table shows a dash when no amount is known). Found by running the web app locally against the staging API. Lesson: after a change to what feeds `useLive`, open /prices (no metal, no filter) and /prices?category=scrap, not only one metal's page.
 - 2026-12-04 Nine more aluminium profile products (owner, names from the client): «پروفیل سفید تبدیلی», «تبدیلی توری خور», «سفید تبدیلی داخل رنگ», «سفید تبدیلی لیبلدار», «اختصاصی تبدیلی», «آبکاری تبدیلی», «سفید استاندارد», «آبکاری استاندارد», «سفید استاندارد لیبلدار» in the group «پروفیل آلومینیوم» (00122, market «بازار», per kg). They show on the site once they have a price: waiting for the prices.
