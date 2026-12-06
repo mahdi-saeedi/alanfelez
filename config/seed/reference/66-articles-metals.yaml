@@ -1,0 +1,1261 @@
+# 20 educational «مقالات» for search (SEO), one per topic of the metals the site prices: alloys, purity grades, price factors, scrap types,
+# safety, the exchanges (IME, LME), reading charts. Written by Claude on 2026-12-06 at the owner's request, for the owner to read before the
+# main site. insert_missing: added once; afterwards they are ordinary articles the client edits or archives in the admin (this file never
+# overwrites them). No cover pictures yet (cover_url is optional). All published_days_ago values are 0.01 steps so the list order is stable.
+# No price numbers inside: only facts that do not change (alloy series, purity grades, melting points) and links to the live price pages.
+version: 1
+datasets:
+  - name: articles
+    rows:
+      - slug: aluminum-alloy-series-guide
+        type: article
+        status: published
+        metal: aluminum
+        category: economy
+        published_days_ago: 0.01
+        read_minutes: 4
+        author_fa: "تحریریه الان‌فلز"
+        author_en: "Alan Felez Editorial"
+        cover_url: /articles/aluminum-alloy-series-guide/cover.jpg
+        keywords_fa: "آلیاژ آلومینیوم، سری آلیاژهای آلومینیوم، آلومینیوم 6063، آلومینیوم 6061، آلومینیوم 1050، آلومینیوم 3105، آلومینیوم 7075"
+        title_fa: "آلیاژهای آلومینیوم: سری ۱۰۰۰ تا ۷۰۰۰ چه فرقی دارند؟"
+        summary_fa: "آلومینیوم خالص نرم است و برای ساخت بیشتر محصولات با فلزهای دیگر آلیاژ می‌شود. در این مقاله می‌خوانید هر سری آلیاژی چه عنصری دارد و برای چه کاری به کار می‌رود."
+        body_fa: |
+          <p>وقتی از «آلومینیوم» حرف می‌زنیم، معمولاً منظورمان یک آلیاژ است. آلومینیوم خالص نرم است و استحکام کمی دارد. به همین دلیل کارخانه‌ها مقدار کمی از عنصرهای دیگر مثل منیزیم، سیلیسیم، مس یا روی را به آن اضافه می‌کنند. هر ترکیب، ویژگی‌های متفاوتی می‌دهد. آلیاژهای آلومینیوم با یک عدد چهار رقمی نام‌گذاری می‌شوند و رقم اول، سری یا خانواده‌ی آلیاژ را نشان می‌دهد.</p>
+          <h2>هر سری چه عنصری دارد؟</h2>
+          <ul>
+          <li><strong>سری ۱۰۰۰ (مثل ۱۰۵۰):</strong> آلومینیوم تقریباً خالص، با حداقل ۹۹ درصد آلومینیوم. نرم است، هدایت الکتریکی و گرمایی خوبی دارد و در برابر خوردگی مقاوم است. برای فویل، سیم‌های برق و ظروف به کار می‌رود.</li>
+          <li><strong>سری ۲۰۰۰ (مثل ۲۰۲۴):</strong> عنصر اصلی مس است. استحکام بالایی دارد و بیشتر در قطعات هوافضا دیده می‌شود. مقاومتش در برابر خوردگی کمتر است.</li>
+          <li><strong>سری ۳۰۰۰ (مثل ۳۰۰۳ و ۳۱۰۵):</strong> عنصر اصلی منگنز است. قابل شکل‌دادن و ارزان است. برای ورق سقف، ورق رنگی، لوله‌ی تهویه و بدنه‌ی قوطی نوشابه استفاده می‌شود.</li>
+          <li><strong>سری ۴۰۰۰:</strong> عنصر اصلی سیلیسیم است. نقطه‌ی ذوبش پایین‌تر است و بیشتر برای سیم جوش و لحیم‌کاری به کار می‌رود.</li>
+          <li><strong>سری ۵۰۰۰ (مثل ۵۰۵۲ و ۵۰۸۳):</strong> عنصر اصلی منیزیم است. در برابر آب دریا مقاوم است و برای قایق، مخزن و بدنه‌ی کشتی استفاده می‌شود.</li>
+          <li><strong>سری ۶۰۰۰ (مثل ۶۰۶۳ و ۶۰۶۱):</strong> منیزیم و سیلیسیم دارد. اکستروژن (قالب‌کشی) را راحت می‌پذیرد. پروفیل در و پنجره و نما معمولاً از ۶۰۶۳ ساخته می‌شود و ۶۰۶۱ برای قطعات سازه‌ای محکم‌تر به کار می‌رود.</li>
+          <li><strong>سری ۷۰۰۰ (مثل ۷۰۷۵):</strong> عنصر اصلی روی است. از قوی‌ترین آلیاژهای آلومینیوم است و در هوافضا و تجهیزات ورزشی حرفه‌ای دیده می‌شود.</li>
+          </ul>
+          <h2>حرف T در آخر نام آلیاژ یعنی چه؟</h2>
+          <p>گاهی بعد از عدد آلیاژ، حرف و عددی مثل <strong>T5</strong> یا <strong>T6</strong> می‌آید. این نشان‌دهنده‌ی عملیات حرارتی و روش سخت‌کاری قطعه است. یک آلیاژ ۶۰۶۳ با دو وضعیت متفاوت، استحکام یکسان ندارد.</p>
+          <h2>این اطلاعات در خرید و فروش چه کاربردی دارد؟</h2>
+          <p>در بازار، قیمت پروفیل، ورق و لوله‌ی آلومینیومی به آلیاژ آن بستگی دارد. هنگام معامله، آلیاژ و وضعیت قطعه را از فروشنده بپرسید و آن را در فاکتور بنویسید. اگر آلیاژ ثبت نشده باشد، اختلاف نظر بعداً سخت حل می‌شود.</p>
+          <p>قیمت محصولات آلومینیومی را در صفحه‌ی <a href="/prices/aluminum">قیمت آلومینیوم امروز</a> ببینید.</p>
+          <h2>سؤال‌های رایج</h2>
+          <h3>پروفیل در و پنجره از چه آلیاژی است؟</h3>
+          <p>پروفیل‌های ساختمانی معمولاً از آلیاژ ۶۰۶۳ ساخته می‌شوند.</p>
+          <h3>آلومینیوم ۱۰۵۰ برای چه کاری خوب است؟</h3>
+          <p>برای کارهایی که هدایت برق یا مقاومت در برابر خوردگی مهم‌تر از استحکام است، مثل ظروف، فویل و بعضی قطعات الکتریکی.</p>
+          <h3>آلیاژ ۳۱۰۵ چه فرقی با ۱۰۵۰ دارد؟</h3>
+          <p>۳۱۰۵ منگنز دارد و از ۱۰۵۰ محکم‌تر است. به همین دلیل در ورق رنگی و پوشش سقف استفاده می‌شود.</p>
+        title_en: "Aluminium alloys: what is the difference between the 1000 and 7000 series?"
+        summary_en: "Pure aluminium is soft, so most products are made from alloys. This article explains which element each alloy series contains and what it is used for."
+        keywords_en: "aluminium alloy, aluminium alloy series, 6063 aluminium, 6061 aluminium, 1050 aluminium, 3105 aluminium, 7075 aluminium"
+        body_en: |
+          <p>When we say "aluminium" we usually mean an alloy. Pure aluminium is soft and not very strong, so manufacturers add small amounts of other elements such as magnesium, silicon, copper or zinc. Each mix gives different properties. Aluminium alloys are named with a four-digit number, and the first digit tells you the series, or family.</p>
+          <h2>What does each series contain?</h2>
+          <ul>
+          <li><strong>1000 series (for example 1050):</strong> almost pure aluminium, at least 99% aluminium. Soft, with good electrical and thermal conductivity and good corrosion resistance. Used for foil, electrical conductors and containers.</li>
+          <li><strong>2000 series (for example 2024):</strong> the main element is copper. High strength, mostly seen in aerospace parts. Less resistant to corrosion.</li>
+          <li><strong>3000 series (for example 3003 and 3105):</strong> the main element is manganese. Easy to form and low cost. Used for roofing sheet, coloured sheet, ventilation pipe and beverage can bodies.</li>
+          <li><strong>4000 series:</strong> the main element is silicon. It melts at a lower temperature and is mostly used for welding wire and brazing.</li>
+          <li><strong>5000 series (for example 5052 and 5083):</strong> the main element is magnesium. Resistant to sea water, so it is used for boats, tanks and ship hulls.</li>
+          <li><strong>6000 series (for example 6063 and 6061):</strong> contains magnesium and silicon. It extrudes easily. Window, door and facade profiles are usually made of 6063, while 6061 is used for stronger structural parts.</li>
+          <li><strong>7000 series (for example 7075):</strong> the main element is zinc. One of the strongest aluminium alloys, used in aerospace and professional sports equipment.</li>
+          </ul>
+          <h2>What does the T at the end of an alloy name mean?</h2>
+          <p>After the alloy number you sometimes see a letter and number such as <strong>T5</strong> or <strong>T6</strong>. This is the heat treatment, or temper, of the part. A 6063 alloy in two different tempers does not have the same strength.</p>
+          <h2>Why does this matter when buying and selling?</h2>
+          <p>In the market, the price of aluminium profile, sheet and pipe depends on the alloy. When you trade, ask the seller for the alloy and temper and write them on the invoice. If the alloy is not recorded, a disagreement is hard to settle later.</p>
+          <p>See current prices of aluminium products on the <a href="/en/prices/aluminum">aluminium price page</a>.</p>
+          <h2>Frequently asked questions</h2>
+          <h3>What alloy are window and door profiles made of?</h3>
+          <p>Building profiles are usually made of 6063.</p>
+          <h3>What is 1050 aluminium good for?</h3>
+          <p>For jobs where electrical conductivity or corrosion resistance matters more than strength, such as containers, foil and some electrical parts.</p>
+          <h3>How is 3105 different from 1050?</h3>
+          <p>3105 contains manganese and is stronger than 1050. That is why it is used for coloured sheet and roof covering.</p>
+      - slug: aluminum-ingot-purity-grades
+        type: article
+        status: published
+        metal: aluminum
+        category: economy
+        published_days_ago: 0.02
+        read_minutes: 4
+        author_fa: "تحریریه الان‌فلز"
+        author_en: "Alan Felez Editorial"
+        cover_url: /articles/aluminum-ingot-purity-grades/cover.jpg
+        keywords_fa: "شمش آلومینیوم، خلوص شمش آلومینیوم، شمش آلومینیوم ۹۹، قیمت شمش آلومینیوم، شمش آلومینیوم ثانویه، آهن در شمش آلومینیوم"
+        title_fa: "شمش آلومینیوم و درصد خلوص: چرا خلوص و میزان آهن در قیمت اثر دارد؟"
+        summary_fa: "شمش‌های آلومینیوم با درصد خلوص و میزان آهن از هم جدا می‌شوند. در این مقاله می‌خوانید شمش اولیه و ثانویه چه فرقی دارند و چرا شمش با خلوص بالاتر معمولاً گران‌تر است."
+        body_fa: |
+          <p>شمش آلومینیوم، ماده‌ی اولیه‌ی بسیاری از کارخانه‌های ریخته‌گری و اکستروژن است. اما همه‌ی شمش‌ها یکسان نیستند. در بازار هر شمش را با <strong>درصد خلوص</strong> و گاهی <strong>مقدار آهن</strong> معرفی می‌کنند و قیمت‌ها بر همین اساس فرق می‌کند.</p>
+          <h2>شمش اولیه و شمش ثانویه</h2>
+          <p><strong>شمش اولیه</strong> مستقیماً از کارخانه‌ی ذوب آلومینیوم می‌آید. آلومینیوم آن از ماده‌ی معدنی آلومینا به دست آمده و خلوص آن معمولاً حدود ۹۹٫۷ درصد یا بیشتر است.</p>
+          <p><strong>شمش ثانویه</strong> از ذوب دوباره‌ی ضایعات ساخته می‌شود. چون ضایعات آلیاژهای مختلفی دارند، خلوص شمش ثانویه معمولاً پایین‌تر است و در بازار شمش‌هایی با خلوص ۹۶ تا ۹۸٫۵ درصد دیده می‌شود.</p>
+          <h2>آهن چه نقشی دارد؟</h2>
+          <p>آهن یکی از ناخالصی‌های رایج آلومینیوم است. آهن بیشتر، شمش را ترد می‌کند و کیفیت قطعه‌ی نهایی را پایین می‌آورد. برای همین در بازار شمش‌هایی با عبارت‌هایی مثل «آهن کمتر از ۱» یا «آهن بیشتر از ۱٫۱» معامله می‌شوند. هرچه آهن کمتر باشد، شمش برای کارهای دقیق‌تر مناسب‌تر است.</p>
+          <h2>چرا قیمت‌ها فرق می‌کند؟</h2>
+          <ul>
+          <li><strong>خلوص:</strong> خلوص بالاتر یعنی ذوب و پالایش بیشتر، پس معمولاً قیمت بالاتر.</li>
+          <li><strong>مقدار آهن و سیلیسیم:</strong> ناخالصی کمتر، مصرف‌کننده‌ی بیشتر.</li>
+          <li><strong>منشأ:</strong> شمش تولید داخل یا وارداتی، قیمت و شرایط پرداخت متفاوت دارد.</li>
+          <li><strong>عرضه و تقاضا:</strong> قیمت شمش به قیمت جهانی آلومینیوم، نرخ دلار و عرضه در بازار داخلی هم بستگی دارد.</li>
+          </ul>
+          <h2>هنگام خرید به چه چیزی توجه کنیم؟</h2>
+          <p>برگه‌ی آنالیز شمش را بخواهید. آنالیز، درصد آلومینیوم و عناصر دیگر را نشان می‌دهد. قیمت را با شمشی مقایسه کنید که خلوص و مقدار آهن مشابه دارد، نه فقط با «شمش آلومینیوم» به‌طور کلی.</p>
+          <p>قیمت شمش‌های آلومینیوم با خلوص‌های مختلف را در صفحه‌ی <a href="/prices/aluminum">قیمت آلومینیوم امروز</a> ببینید. همچنین می‌توانید روند آن‌ها را در <a href="/chart">نمودار قیمت</a> دنبال کنید.</p>
+          <h2>سؤال‌های رایج</h2>
+          <h3>شمش ثانویه بد است؟</h3>
+          <p>نه. شمش ثانویه برای بسیاری از ریخته‌گری‌ها کاملاً مناسب است و ارزان‌تر تمام می‌شود. فقط باید آنالیز آن با نیاز شما بخواند.</p>
+          <h3>آنالیز شمش را از کجا بگیرم؟</h3>
+          <p>از فروشنده یا تولیدکننده. برای بارهای بزرگ می‌توانید نمونه را به آزمایشگاه بدهید.</p>
+        title_en: "Aluminium ingots and purity: why purity and iron content affect the price"
+        summary_en: "Aluminium ingots are separated by purity and iron content. This article explains primary and secondary ingots and why a higher-purity ingot is usually more expensive."
+        keywords_en: "aluminium ingot, aluminium ingot purity, 99 aluminium ingot, aluminium ingot price, secondary aluminium ingot, iron in aluminium ingot"
+        body_en: |
+          <p>The aluminium ingot is the raw material of many foundries and extrusion plants. But ingots are not all the same. In the market each ingot is described by its <strong>purity</strong> and sometimes its <strong>iron content</strong>, and prices differ accordingly.</p>
+          <h2>Primary and secondary ingots</h2>
+          <p><strong>Primary ingots</strong> come straight from an aluminium smelter. Their aluminium is made from alumina and the purity is usually around 99.7% or higher.</p>
+          <p><strong>Secondary ingots</strong> are made by remelting scrap. Because scrap contains different alloys, secondary ingots usually have lower purity, and ingots of 96 to 98.5% purity are seen in the market.</p>
+          <h2>What is the role of iron?</h2>
+          <p>Iron is a common impurity in aluminium. More iron makes the ingot brittle and lowers the quality of the finished part. That is why ingots in the market are traded with phrases such as "iron below 1" or "iron above 1.1". The lower the iron, the better the ingot suits demanding work.</p>
+          <h2>Why do prices differ?</h2>
+          <ul>
+          <li><strong>Purity:</strong> higher purity means more smelting and refining, so usually a higher price.</li>
+          <li><strong>Iron and silicon content:</strong> fewer impurities, more buyers.</li>
+          <li><strong>Origin:</strong> domestic or imported ingots have different prices and payment terms.</li>
+          <li><strong>Supply and demand:</strong> the ingot price also depends on the world aluminium price, the dollar rate and domestic supply.</li>
+          </ul>
+          <h2>What to check when buying</h2>
+          <p>Ask for the analysis sheet of the ingot. It shows the percentage of aluminium and other elements. Compare the price with an ingot of similar purity and iron content, not just with "aluminium ingot" in general.</p>
+          <p>See prices of ingots with different purities on the <a href="/en/prices/aluminum">aluminium price page</a>, and follow their trend in the <a href="/en/chart">price chart</a>.</p>
+          <h2>Frequently asked questions</h2>
+          <h3>Is a secondary ingot bad?</h3>
+          <p>No. Secondary ingots suit many foundries perfectly and cost less. The analysis just has to match your need.</p>
+          <h3>Where do I get the ingot analysis?</h3>
+          <p>From the seller or the producer. For large shipments you can send a sample to a laboratory.</p>
+      - slug: aluminum-price-factors
+        type: article
+        status: published
+        metal: aluminum
+        category: global
+        published_days_ago: 0.03
+        read_minutes: 4
+        author_fa: "تحریریه الان‌فلز"
+        author_en: "Alan Felez Editorial"
+        cover_url: /articles/aluminum-price-factors/cover.jpg
+        keywords_fa: "قیمت آلومینیوم، عوامل مؤثر بر قیمت آلومینیوم، قیمت جهانی آلومینیوم، آلومینیوم LME، برق و آلومینیوم، دلار و آلومینیوم"
+        title_fa: "چه عواملی قیمت آلومینیوم را بالا و پایین می‌برند؟"
+        summary_fa: "قیمت آلومینیوم از انرژی و ماده‌ی اولیه تا بازار جهانی، دلار و عرضه‌ی داخلی تأثیر می‌گیرد. در این مقاله عامل‌های اصلی را ساده توضیح می‌دهیم."
+        body_fa: |
+          <p>قیمت آلومینیوم هر روز تغییر می‌کند. این تغییر بی‌دلیل نیست و چند عامل مشخص پشت آن است. شناختن این عامل‌ها به خریدار و فروشنده کمک می‌کند تصمیم بهتری بگیرد. توجه کنید که این مقاله اطلاعاتی و آموزشی است و قیمت آینده را پیش‌بینی نمی‌کند.</p>
+          <h2>۱. انرژی و برق</h2>
+          <p>تولید آلومینیوم از آلومینا با برق انجام می‌شود و یکی از پرمصرف‌ترین صنایع در مصرف برق است. برای هر تن آلومینیوم اولیه حدود ۱۳ تا ۱۵ مگاوات‌ساعت برق لازم است. هر تغییر در قیمت برق یا محدودیت تأمین آن مستقیماً روی هزینه‌ی تولید اثر می‌گذارد.</p>
+          <h2>۲. ماده‌ی اولیه</h2>
+          <p>آلومینا و بوکسیت مواد اصلی تولیدند. تغییر قیمت یا محدودیت معدن‌ها و صادرات می‌تواند بازار را عوض کند.</p>
+          <h2>۳. تولید و مصرف جهانی</h2>
+          <p>چین بزرگ‌ترین تولیدکننده و مصرف‌کننده‌ی آلومینیوم دنیاست. سیاست‌های تولید این کشور و فعالیت صنعت ساختمان و خودرو در بازار جهانی اثر زیادی دارد.</p>
+          <h2>۴. موجودی انبارها</h2>
+          <p>موجودی انبارهای بورس فلزات لندن (LME) یکی از شاخص‌هایی است که فعالان بازار دنبال می‌کنند. کم‌شدن موجودی معمولاً نشانه‌ی تنگی عرضه است و زیاد شدنش نشانه‌ی فراوانی.</p>
+          <h2>۵. دلار و بازار داخلی</h2>
+          <p>قیمت جهانی آلومینیوم به دلار است. در ایران نرخ دلار، عرضه در بورس کالا، تقاضای کارخانه‌ها و شرایط واردات روی قیمت داخلی اثر می‌گذارد. به همین دلیل ممکن است قیمت داخلی دقیقاً هم‌جهت با قیمت جهانی حرکت نکند.</p>
+          <h2>چطور قیمت را دنبال کنیم؟</h2>
+          <p>برای تصمیم بهتر، فقط به یک عدد بسنده نکنید. قیمت جهانی، قیمت بورس کالا و قیمت بازار آزاد را کنار هم ببینید و به روند چند هفته‌ی اخیر نگاه کنید.</p>
+          <p>قیمت‌های روز را در <a href="/prices/aluminum">صفحه‌ی قیمت آلومینیوم</a> و روند آن‌ها را در <a href="/chart">نمودار قیمت</a> دنبال کنید. همیشه منبع و زمان آخرین به‌روزرسانی کنار قیمت نوشته شده است.</p>
+          <h2>سؤال‌های رایج</h2>
+          <h3>چرا قیمت داخلی با قیمت جهانی یکی نیست؟</h3>
+          <p>چون عواملی مثل نرخ دلار، هزینه‌ی حمل، عرضه‌ی داخلی و شرایط بازار ایران روی قیمت داخلی اثر می‌گذارند.</p>
+          <h3>LME چیست؟</h3>
+          <p>بورس فلزات لندن، مهم‌ترین مرجع قیمت جهانی فلزات غیرآهنی. مقاله‌ی «بورس فلزات لندن (LME) چیست؟» را ببینید.</p>
+        title_en: "What makes the aluminium price go up and down?"
+        summary_en: "The aluminium price is affected by energy, raw materials, the world market, the dollar and domestic supply. This article explains the main factors in simple terms."
+        keywords_en: "aluminium price, factors affecting aluminium price, world aluminium price, LME aluminium, electricity and aluminium, dollar and aluminium"
+        body_en: |
+          <p>The aluminium price changes every day. It is not random: a few clear factors sit behind it. Knowing them helps buyers and sellers decide better. This article is informational and does not predict future prices.</p>
+          <h2>1. Energy and electricity</h2>
+          <p>Aluminium is made from alumina with electricity and is one of the most power-hungry industries. A tonne of primary aluminium needs roughly 13 to 15 megawatt-hours. Any change in the electricity price or limit on supply affects production cost directly.</p>
+          <h2>2. Raw materials</h2>
+          <p>Alumina and bauxite are the main inputs. Changes in their prices, or limits on mines and exports, can move the market.</p>
+          <h2>3. World production and consumption</h2>
+          <p>China is the largest producer and consumer of aluminium. Its production policy and the activity of the construction and automotive industries have a strong effect on the world market.</p>
+          <h2>4. Warehouse stocks</h2>
+          <p>Stocks in London Metal Exchange (LME) warehouses are one of the indicators market players follow. Falling stocks usually point to tight supply and rising stocks to plenty.</p>
+          <h2>5. The dollar and the domestic market</h2>
+          <p>The world aluminium price is in dollars. In Iran the exchange rate, supply on the commodity exchange, demand from factories and import conditions affect the domestic price. So the domestic price may not move exactly with the world price.</p>
+          <h2>How to follow the price</h2>
+          <p>Do not rely on one number. Look at the world price, the commodity exchange price and the open-market price together, and check the trend of the last few weeks.</p>
+          <p>Follow current prices on the <a href="/en/prices/aluminum">aluminium price page</a> and trends in the <a href="/en/chart">price chart</a>. The source and the time of the last update are always shown next to the price.</p>
+          <h2>Frequently asked questions</h2>
+          <h3>Why is the domestic price not the same as the world price?</h3>
+          <p>Because factors such as the exchange rate, transport cost, domestic supply and market conditions in Iran affect the domestic price.</p>
+          <h3>What is LME?</h3>
+          <p>The London Metal Exchange, the main reference for world prices of non-ferrous metals. See the article "What is the London Metal Exchange (LME)?".</p>
+      - slug: copper-price-factors
+        type: article
+        status: published
+        metal: copper
+        category: global
+        published_days_ago: 0.04
+        read_minutes: 4
+        author_fa: "تحریریه الان‌فلز"
+        author_en: "Alan Felez Editorial"
+        cover_url: /articles/copper-price-factors/cover.jpg
+        keywords_fa: "قیمت مس، عوامل مؤثر بر قیمت مس، قیمت جهانی مس، مس LME، دکتر مس، قیمت مس چرا تغییر می‌کند"
+        title_fa: "قیمت مس چرا تغییر می‌کند؟ پنج عامل اصلی"
+        summary_fa: "مس را به خاطر ارتباط با اقتصاد جهانی «دکتر مس» می‌نامند. در این مقاله می‌خوانید معدن، مصرف صنعتی، انبارها، دلار و بازار داخلی چطور روی قیمت مس اثر می‌گذارند."
+        body_fa: |
+          <p>مس یکی از مهم‌ترین فلزهای صنعتی است و در سیم و کابل، لوله، موتور، ترانسفورماتور و بسیاری از تجهیزات الکترونیکی به کار می‌رود. چون مصرفش به رونق صنعت و ساختمان وابسته است، آن را گاهی «دکتر مس» می‌نامند. یعنی تغییر قیمت مس را نشانه‌ای از وضع اقتصاد می‌دانند. این مقاله اطلاعاتی است و قیمت آینده را پیش‌بینی نمی‌کند.</p>
+          <h2>۱. تولید معدن</h2>
+          <p>بخش بزرگی از مس دنیا از معدن‌های چند کشور مثل شیلی و پرو می‌آید. اعتصاب، حادثه، کمبود آب یا مشکل مجوز در یک معدن بزرگ می‌تواند عرضه را کم کند و قیمت را بالا ببرد.</p>
+          <h2>۲. مصرف صنعتی و انرژی‌های نو</h2>
+          <p>خودروهای برقی، شبکه‌ی برق و نیروگاه‌های خورشیدی و بادی مس زیادی مصرف می‌کنند. رشد این بخش‌ها تقاضای بلندمدت مس را بالا می‌برد.</p>
+          <h2>۳. چین</h2>
+          <p>چین بزرگ‌ترین مصرف‌کننده‌ی مس است. خبرهای مربوط به ساختمان‌سازی و صنعت این کشور اغلب در قیمت جهانی مس دیده می‌شود.</p>
+          <h2>۴. موجودی انبارها</h2>
+          <p>موجودی مس در انبارهای بورس فلزات لندن (LME) و شانگهای یکی از نشانه‌هایی است که فعالان بازار زیر نظر دارند. موجودی کم معمولاً به معنی عرضه‌ی تنگ‌تر است.</p>
+          <h2>۵. دلار و بازار داخلی</h2>
+          <p>قیمت جهانی مس به دلار است. در ایران علاوه بر نرخ دلار، عرضه‌ی کاتد و شمش، شرایط واردات و تقاضای کارخانه‌های سیم و کابل هم روی قیمت اثر می‌گذارد. قیمت ضایعات مس هم معمولاً با فاصله‌ای از قیمت شمش و کاتد حرکت می‌کند و به خلوص و تمیزی بار بستگی دارد.</p>
+          <p>قیمت مس و ضایعات آن را در صفحه‌ی <a href="/prices/copper">قیمت مس امروز</a> ببینید. برای آشنایی با انواع ضایعات، مقاله‌ی <a href="/articles/copper-scrap-types">انواع ضایعات مس</a> را بخوانید.</p>
+          <h2>سؤال‌های رایج</h2>
+          <h3>چرا به مس «دکتر مس» می‌گویند؟</h3>
+          <p>چون مصرف مس به صنعت و ساختمان وابسته است و تغییر قیمتش را نشانه‌ی وضع اقتصاد می‌دانند. البته این یک تعبیر رایج است و تضمینی برای پیش‌بینی اقتصاد نیست.</p>
+          <h3>کاتد مس چیست؟</h3>
+          <p>ورق‌های مس با خلوص بسیار بالا که پس از پالایش به دست می‌آیند و مرجع قیمت‌گذاری مس هستند.</p>
+        title_en: "Why does the copper price change? Five main factors"
+        summary_en: "Copper is called \"Dr. Copper\" for its link to the world economy. This article explains how mining, industrial demand, stocks, the dollar and the domestic market affect the copper price."
+        keywords_en: "copper price, factors affecting copper price, world copper price, LME copper, Dr. Copper, why copper price changes"
+        body_en: |
+          <p>Copper is one of the most important industrial metals and is used in wire and cable, pipes, motors, transformers and many electronic devices. Because its use depends on industry and construction, it is sometimes called "Dr. Copper": a change in the copper price is seen as a sign of the state of the economy. This article is informational and does not predict future prices.</p>
+          <h2>1. Mine production</h2>
+          <p>A large part of the world's copper comes from mines in a few countries such as Chile and Peru. A strike, accident, water shortage or permit problem at a large mine can cut supply and raise the price.</p>
+          <h2>2. Industrial use and clean energy</h2>
+          <p>Electric cars, the power grid and solar and wind plants use a lot of copper. Growth in these sectors raises long-term demand.</p>
+          <h2>3. China</h2>
+          <p>China is the largest consumer of copper. News about construction and industry in China is often visible in the world copper price.</p>
+          <h2>4. Warehouse stocks</h2>
+          <p>Copper stocks in London Metal Exchange (LME) and Shanghai warehouses are an indicator market players watch. Low stocks usually mean tighter supply.</p>
+          <h2>5. The dollar and the domestic market</h2>
+          <p>The world copper price is in dollars. In Iran, besides the exchange rate, the supply of cathode and ingots, import conditions and demand from wire and cable factories also affect the price. The price of copper scrap usually moves at some distance from the ingot and cathode price and depends on purity and cleanliness.</p>
+          <p>See the price of copper and its scrap on the <a href="/en/prices/copper">copper price page</a>. To learn about scrap types, read <a href="/en/articles/copper-scrap-types">types of copper scrap</a>.</p>
+          <h2>Frequently asked questions</h2>
+          <h3>Why is copper called "Dr. Copper"?</h3>
+          <p>Because copper use depends on industry and construction, and its price change is seen as a sign of the state of the economy. It is a common expression, not a guarantee for forecasting the economy.</p>
+          <h3>What is copper cathode?</h3>
+          <p>Very high-purity copper sheets obtained after refining, which serve as the reference for copper pricing.</p>
+      - slug: copper-brass-bronze-difference
+        type: article
+        status: published
+        metal: copper
+        category: economy
+        published_days_ago: 0.05
+        read_minutes: 3
+        author_fa: "تحریریه الان‌فلز"
+        author_en: "Alan Felez Editorial"
+        cover_url: /articles/copper-brass-bronze-difference/cover.jpg
+        keywords_fa: "فرق مس و برنج، فرق برنج و برنز، برنز چیست، برنج چیست، تشخیص مس از برنج، ضایعات برنج و مس"
+        title_fa: "فرق مس، برنج و برنز چیست؟ چطور آن‌ها را از هم تشخیص دهیم؟"
+        summary_fa: "مس، برنج و برنز سه فلز زرد و قرمز مشابه‌اند که در ترکیب و قیمت فرق دارند. در این مقاله ساده توضیح می‌دهیم هر کدام از چه ساخته می‌شود و چطور تشخیصشان بدهیم."
+        body_fa: |
+          <p>مس، برنج و برنز در نگاه اول شبیه هم‌اند و همه‌شان رنگ طلایی یا قرمز دارند. اما سه فلز متفاوت‌اند و در بازار با قیمت‌های جداگانه معامله می‌شوند.</p>
+          <h2>مس</h2>
+          <p><strong>مس</strong> یک فلز خالص است. رنگش قرمز مایل به نارنجی است، رسانایی برق و گرمای بسیار خوبی دارد و نرم و چکش‌خوار است. سیم‌های برق، لوله‌ی مسی و کابل از مس ساخته می‌شوند.</p>
+          <h2>برنج</h2>
+          <p><strong>برنج</strong> آلیاژ مس و روی است. هرچه روی بیشتر باشد، رنگ آن زردتر می‌شود. برنج از مس سخت‌تر است و ماشین‌کاری و ریخته‌گری آن راحت‌تر است. شیرآلات، اتصالات، پوکه‌ی فشنگ و قطعات تزئینی معمولاً برنجی‌اند.</p>
+          <h2>برنز</h2>
+          <p><strong>برنز</strong> آلیاژ مس و قلع است. رنگ آن قهوه‌ای مایل به قرمز است و از برنج مقاوم‌تر در برابر سایش و خوردگی است. بوش، یاتاقان، مجسمه و زنگ از برنز ساخته می‌شود.</p>
+          <h2>چطور تشخیص دهیم؟</h2>
+          <ul>
+          <li><strong>رنگ:</strong> مس قرمز، برنج زرد، برنز قهوه‌ای مایل به قرمز. البته سطح کثیف یا اکسیدشده می‌تواند گول بزند. سطح را با سوهان یا سنباده تمیز کنید.</li>
+          <li><strong>مغناطیس:</strong> هر سه غیرمغناطیسی‌اند. اگر آهنربا می‌چسبد، قطعه آهن یا قطعه‌ی روکش‌شده است.</li>
+          <li><strong>صدا:</strong> برنج و برنز هنگام ضربه صدای زنگ‌مانند دارند و مس صدای مات‌تری.</li>
+          <li><strong>آزمایشگاه:</strong> برای باری که ارزش بالایی دارد، آنالیز مطمئن‌ترین راه است.</li>
+          </ul>
+          <h2>چرا برای خرید و فروش مهم است؟</h2>
+          <p>قیمت ضایعات مس معمولاً از ضایعات برنج بالاتر است، چون مس خلوص بالاتری دارد. اگر برنج را به‌جای مس بفروشید یا بخرید، ارزش بار کاملاً فرق می‌کند.</p>
+          <p>قیمت روز مس و برنج را در صفحه‌های <a href="/prices/copper">قیمت مس</a> و <a href="/prices/brass">قیمت برنج</a> ببینید.</p>
+          <h2>سؤال‌های رایج</h2>
+          <h3>برنج زرد با مس قرمز چه فرقی دارد؟</h3>
+          <p>برنج روی دارد و رنگ و استحکامش با مس فرق می‌کند. مس نرم‌تر و رساناتر است.</p>
+          <h3>برنز را در بازار ایران زیاد می‌بینیم؟</h3>
+          <p>معمولاً بیشتر در قطعات صنعتی مثل بوش و یاتاقان دیده می‌شود. شیرآلات و اتصالات بیشتر برنجی‌اند.</p>
+        title_en: "What is the difference between copper, brass and bronze? How to tell them apart"
+        summary_en: "Copper, brass and bronze are similar yellow and red metals that differ in composition and price. This article explains what each is made of and how to tell them apart."
+        keywords_en: "copper vs brass, brass vs bronze, what is bronze, what is brass, tell copper from brass, brass and copper scrap"
+        body_en: |
+          <p>At first sight copper, brass and bronze look alike, all gold or red in colour. But they are three different metals and are traded at separate prices.</p>
+          <h2>Copper</h2>
+          <p><strong>Copper</strong> is a pure metal. It is reddish orange, conducts electricity and heat very well, and is soft and ductile. Electric wire, copper pipe and cable are made of copper.</p>
+          <h2>Brass</h2>
+          <p><strong>Brass</strong> is an alloy of copper and zinc. The more zinc, the yellower it looks. Brass is harder than copper and easier to machine and cast. Taps, fittings, cartridge cases and decorative parts are usually brass.</p>
+          <h2>Bronze</h2>
+          <p><strong>Bronze</strong> is an alloy of copper and tin. It is reddish brown and more resistant to wear and corrosion than brass. Bushings, bearings, statues and bells are made of bronze.</p>
+          <h2>How to tell them apart</h2>
+          <ul>
+          <li><strong>Colour:</strong> copper red, brass yellow, bronze reddish brown. A dirty or oxidised surface can mislead, so clean the surface with a file or sandpaper.</li>
+          <li><strong>Magnet:</strong> all three are non-magnetic. If a magnet sticks, the piece is iron or plated.</li>
+          <li><strong>Sound:</strong> brass and bronze ring when struck, while copper sounds duller.</li>
+          <li><strong>Laboratory:</strong> for a high-value load, analysis is the most reliable way.</li>
+          </ul>
+          <h2>Why does it matter when trading?</h2>
+          <p>Copper scrap is usually priced higher than brass scrap because copper is purer. If you sell or buy brass as copper, the value of the load changes completely.</p>
+          <p>See the current price of copper and brass on the <a href="/en/prices/copper">copper</a> and <a href="/en/prices/brass">brass</a> price pages.</p>
+          <h2>Frequently asked questions</h2>
+          <h3>How is yellow brass different from red copper?</h3>
+          <p>Brass contains zinc, and its colour and strength differ from copper. Copper is softer and conducts better.</p>
+          <h3>Do we see much bronze in the Iranian market?</h3>
+          <p>It is mostly seen in industrial parts such as bushings and bearings. Taps and fittings are mostly brass.</p>
+      - slug: brass-scrap-types
+        type: article
+        status: published
+        metal: brass
+        category: scrap
+        published_days_ago: 0.06
+        read_minutes: 4
+        author_fa: "تحریریه الان‌فلز"
+        author_en: "Alan Felez Editorial"
+        cover_url: /articles/brass-scrap-types/cover.jpg
+        keywords_fa: "ضایعات برنج، انواع ضایعات برنج، قیمت ضایعات برنج، براده برنج، پوکه برنج، شیرآلات برنجی، برنج رادیاتور"
+        title_fa: "انواع ضایعات برنج و عوامل مؤثر بر قیمت آن‌ها"
+        summary_fa: "ضایعات برنج از شیرآلات و پوکه‌ی فشنگ تا براده‌ی تراشکاری دیده می‌شود و قیمت هر نوع به تمیزی و ترکیب آن بستگی دارد. در این مقاله انواع رایج را معرفی می‌کنیم."
+        body_fa: |
+          <p>برنج یکی از پرمعامله‌ترین ضایعات فلزی بعد از مس و آلومینیوم است. چون برنج آلیاژ مس و روی است و مس ارزش بالایی دارد، ضایعات برنج هم معمولاً بازار خوبی دارد. اما همه‌ی ضایعات برنج یکسان نیستند و قیمت آن‌ها به نوع و تمیزی بار بستگی دارد.</p>
+          <h2>انواع رایج ضایعات برنج</h2>
+          <ul>
+          <li><strong>شیرآلات و اتصالات:</strong> قطعات ریخته‌گری یا فورج‌شده‌ی برنجی مثل شیر، مغزی و اتصال. اگر پلاستیک، لاستیک و آهن از آن‌ها جدا شده باشد ارزش بیشتری دارند.</li>
+          <li><strong>پوکه‌ی فشنگ:</strong> برنج یکدست و تمیز است و در بازار شناخته‌شده است. معمولاً بدون آلودگی خاص عرضه می‌شود.</li>
+          <li><strong>براده‌ی برنج:</strong> خرده‌های ریز حاصل از تراشکاری. مقدار روغن و رطوبت و آهن (از ابزار) روی قیمت آن اثر زیادی دارد.</li>
+          <li><strong>ورق، نوار و لوله‌ی برنجی:</strong> ضایعات کارخانه‌های تولید قطعه که معمولاً تمیز و هم‌جنس‌اند.</li>
+          <li><strong>رادیاتور و قطعات ترکیبی:</strong> قطعاتی که برنج با فلز یا ماده‌ی دیگر ترکیب شده و باید جدا شوند.</li>
+          </ul>
+          <h2>چه چیزهایی قیمت را پایین می‌آورد؟</h2>
+          <ul>
+          <li><strong>آهن و فلزهای دیگر:</strong> پیچ، فنر و قطعه‌های فولادی داخل بار از ارزش آن می‌کاهد. با آهنربا می‌شود آهن را جدا کرد.</li>
+          <li><strong>روغن، آب و گل:</strong> در براده، وزن بار را بالا می‌برد ولی ارزشی ندارد. خریدار برای آن کسر می‌کند.</li>
+          <li><strong>سرب:</strong> برنج ماشین‌کاری گاهی چند درصد سرب دارد. این موضوع در ذوب و فروش به بعضی کارخانه‌ها اهمیت دارد.</li>
+          <li><strong>مخلوط بودن:</strong> برنج با مس، آلومینیوم یا روی مخلوط شود، قیمت دسته‌ی ارزان‌تر حساب می‌شود.</li>
+          </ul>
+          <h2>نکته‌های خرید و فروش</h2>
+          <p>بار را قبل از فروش بر اساس نوع جدا کنید، آهن را بگیرید و براده را خشک نگه دارید. قبل از معامله توافق کنید که وزن چگونه و با چه ترازویی ثبت شود و کسر رطوبت و ناخالصی چقدر باشد.</p>
+          <p>قیمت روز برنج را در صفحه‌ی <a href="/prices/brass">قیمت برنج امروز</a> ببینید.</p>
+          <h2>سؤال‌های رایج</h2>
+          <h3>چطور برنج را از مس جدا کنم؟</h3>
+          <p>برنج زرد است و مس قرمز. سطح را تمیز کنید تا رنگ واقعی دیده شود. مقاله‌ی «فرق مس، برنج و برنز» را ببینید.</p>
+          <h3>براده‌ی برنج چرا ارزان‌تر است؟</h3>
+          <p>چون ریز است، روغن و رطوبت و آهن دارد و ذوب آن ضایعات بیشتری می‌دهد.</p>
+        title_en: "Types of brass scrap and what affects their price"
+        summary_en: "Brass scrap ranges from taps and cartridge cases to machining chips, and the price of each type depends on cleanliness and composition. This article introduces the common types."
+        keywords_en: "brass scrap, types of brass scrap, brass scrap price, brass chips, brass cartridge cases, brass taps, brass radiator"
+        body_en: |
+          <p>Brass is one of the most traded scrap metals after copper and aluminium. Because brass is an alloy of copper and zinc and copper has high value, brass scrap usually has a good market. But not all brass scrap is the same, and the price depends on the type and cleanliness of the load.</p>
+          <h2>Common types of brass scrap</h2>
+          <ul>
+          <li><strong>Taps and fittings:</strong> cast or forged brass parts such as valves, cores and connectors. They are worth more if plastic, rubber and iron have been removed.</li>
+          <li><strong>Cartridge cases:</strong> uniform, clean brass that is well known in the market. Usually offered without special contamination.</li>
+          <li><strong>Brass chips:</strong> fine pieces from machining. The amount of oil, moisture and iron (from tools) has a large effect on the price.</li>
+          <li><strong>Brass sheet, strip and pipe:</strong> scrap from parts factories, usually clean and of one kind.</li>
+          <li><strong>Radiators and mixed parts:</strong> parts where brass is combined with another metal or material and must be separated.</li>
+          </ul>
+          <h2>What lowers the price?</h2>
+          <ul>
+          <li><strong>Iron and other metals:</strong> screws, springs and steel parts inside the load reduce its value. A magnet can remove iron.</li>
+          <li><strong>Oil, water and mud:</strong> in chips they add weight but no value. The buyer deducts for them.</li>
+          <li><strong>Lead:</strong> free-machining brass sometimes contains a few percent lead. This matters in melting and when selling to some plants.</li>
+          <li><strong>Mixing:</strong> brass mixed with copper, aluminium or zinc is priced as the cheaper category.</li>
+          </ul>
+          <h2>Tips for buying and selling</h2>
+          <p>Sort the load by type before selling, remove iron and keep chips dry. Before the deal agree how weight is recorded and on what scale, and how much is deducted for moisture and impurities.</p>
+          <p>See the current price of brass on the <a href="/en/prices/brass">brass price page</a>.</p>
+          <h2>Frequently asked questions</h2>
+          <h3>How do I separate brass from copper?</h3>
+          <p>Brass is yellow and copper is red. Clean the surface so the real colour shows. See the article "What is the difference between copper, brass and bronze".</p>
+          <h3>Why are brass chips cheaper?</h3>
+          <p>Because they are fine, contain oil, moisture and iron, and melting them gives more losses.</p>
+      - slug: zinc-uses-and-galvanizing
+        type: article
+        status: published
+        metal: zinc
+        category: economy
+        published_days_ago: 0.07
+        read_minutes: 4
+        author_fa: "تحریریه الان‌فلز"
+        author_en: "Alan Felez Editorial"
+        cover_url: /articles/zinc-uses-and-galvanizing/cover.jpg
+        keywords_fa: "روی چیست، کاربرد روی، گالوانیزه چیست، گالوانیزه گرم، شمش روی، فلز روی، ضدزنگ کردن آهن"
+        title_fa: "فلز روی چیست و چرا برای گالوانیزه کردن استفاده می‌شود؟"
+        summary_fa: "روی فلزی نسبتاً ارزان است که مهم‌ترین کاربردش محافظت آهن و فولاد در برابر زنگ‌زدگی است. در این مقاله کاربردهای روی و روش کار گالوانیزه را ساده توضیح می‌دهیم."
+        body_fa: |
+          <p>روی (Zinc) فلزی نقره‌ای مایل به آبی است. نقطه‌ی ذوب آن حدود ۴۲۰ درجه‌ی سانتی‌گراد است که برای یک فلز صنعتی پایین است و ذوب و ریخته‌گری آن را آسان می‌کند. بیشترین مصرف روی در دنیا برای محافظت فولاد در برابر زنگ‌زدگی است.</p>
+          <h2>گالوانیزه چیست؟</h2>
+          <p>گالوانیزه یعنی پوشاندن آهن یا فولاد با لایه‌ای از روی. فولاد بدون پوشش در برابر رطوبت و هوا زنگ می‌زند. لایه‌ی روی به دو روش جلوی این اتفاق را می‌گیرد:</p>
+          <ul>
+          <li><strong>سد محافظ:</strong> روی مثل یک پوست، فولاد را از هوا و آب جدا می‌کند.</li>
+          <li><strong>حفاظت فداشونده:</strong> حتی اگر پوشش خراشیده شود، روی زودتر از آهن خورده می‌شود و فولاد کنار خراش را حفظ می‌کند.</li>
+          </ul>
+          <p>رایج‌ترین روش‌ها، گالوانیزه‌ی گرم (غوطه‌ور کردن قطعه در روی مذاب) و گالوانیزه‌ی الکتریکی (آبکاری با جریان برق) است. ورق، لوله، پایه‌ی چراغ، سازه‌ی فلزی و حفاظ جاده را معمولاً به این روش‌ها می‌پوشانند.</p>
+          <h2>سایر کاربردهای روی</h2>
+          <ul>
+          <li><strong>آلیاژ برنج:</strong> روی همراه با مس برنج را می‌سازد.</li>
+          <li><strong>ریخته‌گری تحت فشار:</strong> آلیاژهای روی برای ساخت قطعه‌های کوچک و دقیق مثل دستگیره، قفل و قطعات خودرو استفاده می‌شود.</li>
+          <li><strong>باتری:</strong> روی در بعضی باتری‌ها به کار می‌رود.</li>
+          <li><strong>آند فداشونده:</strong> قطعات روی را به بدنه‌ی کشتی یا لوله‌های مدفون وصل می‌کنند تا به جای فولاد خورده شوند.</li>
+          <li><strong>ترکیبات روی:</strong> اکسید روی در لاستیک، رنگ و آرایشی و بهداشتی استفاده می‌شود.</li>
+          </ul>
+          <h2>چه چیزی قیمت روی را تغییر می‌دهد؟</h2>
+          <p>چون بخش بزرگی از روی در گالوانیزه مصرف می‌شود، رونق ساخت‌وساز و صنعت فولاد روی تقاضای آن اثر دارد. معدن‌ها، موجودی انبارها، دلار و عرضه‌ی داخلی هم مثل بقیه‌ی فلزها اثر می‌گذارند.</p>
+          <p>قیمت روز شمش روی و ضایعات آن را در صفحه‌ی <a href="/prices/zinc">قیمت روی امروز</a> ببینید.</p>
+          <h2>سؤال‌های رایج</h2>
+          <h3>گالوانیزه‌ی گرم بهتر است یا الکتریکی؟</h3>
+          <p>پوشش گرم معمولاً ضخیم‌تر و ماندگارتر است و برای فضای باز مناسب‌تر. پوشش الکتریکی نازک‌تر و یکنواخت‌تر است و برای قطعه‌های ظریف به کار می‌رود.</p>
+          <h3>آیا گالوانیزه هرگز زنگ نمی‌زند؟</h3>
+          <p>نه. گالوانیزه زنگ‌زدگی را به تأخیر می‌اندازد، ولی ماندگاری آن به ضخامت پوشش و محیط بستگی دارد.</p>
+        title_en: "What is zinc and why is it used for galvanizing?"
+        summary_en: "Zinc is a fairly low-cost metal whose main use is protecting iron and steel from rust. This article explains the uses of zinc and how galvanizing works in simple terms."
+        keywords_en: "what is zinc, uses of zinc, what is galvanizing, hot-dip galvanizing, zinc ingot, zinc metal, rust protection"
+        body_en: |
+          <p>Zinc is a silvery metal with a slight blue tint. Its melting point is about 420 degrees Celsius, which is low for an industrial metal and makes it easy to melt and cast. Most of the world's zinc is used to protect steel from rust.</p>
+          <h2>What is galvanizing?</h2>
+          <p>Galvanizing means coating iron or steel with a layer of zinc. Bare steel rusts in moisture and air. A zinc layer prevents this in two ways:</p>
+          <ul>
+          <li><strong>Barrier:</strong> zinc acts like a skin and separates the steel from air and water.</li>
+          <li><strong>Sacrificial protection:</strong> even if the coating is scratched, zinc corrodes before iron does and protects the steel next to the scratch.</li>
+          </ul>
+          <p>The most common methods are hot-dip galvanizing (dipping the part in molten zinc) and electro-galvanizing (plating with electric current). Sheet, pipe, lamp posts, steel structures and road barriers are usually coated this way.</p>
+          <h2>Other uses of zinc</h2>
+          <ul>
+          <li><strong>Brass alloy:</strong> zinc with copper makes brass.</li>
+          <li><strong>Die casting:</strong> zinc alloys are used to make small precise parts such as handles, locks and car parts.</li>
+          <li><strong>Batteries:</strong> zinc is used in some batteries.</li>
+          <li><strong>Sacrificial anodes:</strong> zinc blocks are attached to ship hulls or buried pipes so they corrode instead of the steel.</li>
+          <li><strong>Zinc compounds:</strong> zinc oxide is used in rubber, paint and cosmetics.</li>
+          </ul>
+          <h2>What changes the zinc price?</h2>
+          <p>Since a large part of zinc goes into galvanizing, construction and the steel industry affect its demand. Mines, warehouse stocks, the dollar and domestic supply also matter, as with other metals.</p>
+          <p>See the price of zinc ingots and scrap on the <a href="/en/prices/zinc">zinc price page</a>.</p>
+          <h2>Frequently asked questions</h2>
+          <h3>Is hot-dip or electro-galvanizing better?</h3>
+          <p>The hot-dip coating is usually thicker and lasts longer, and suits outdoor use. The electro coating is thinner and more even, and is used for delicate parts.</p>
+          <h3>Does galvanized steel never rust?</h3>
+          <p>No. Galvanizing delays rust, but how long it lasts depends on the coating thickness and the environment.</p>
+      - slug: zinc-ingot-grades
+        type: article
+        status: published
+        metal: zinc
+        category: economy
+        published_days_ago: 0.08
+        read_minutes: 3
+        author_fa: "تحریریه الان‌فلز"
+        author_en: "Alan Felez Editorial"
+        cover_url: /articles/zinc-ingot-grades/cover.jpg
+        keywords_fa: "شمش روی، خلوص شمش روی، انواع شمش روی، شمش روی ۹۹٫۹۹، شمش روی ۹۸٫۵، قیمت شمش روی، گرید شمش روی"
+        title_fa: "شمش روی و درجه‌های خلوص آن: از ۹۸٫۵ تا ۹۹٫۹۹۵ درصد"
+        summary_fa: "شمش روی در درجه‌های مختلف خلوص عرضه می‌شود و هر درجه کاربرد خودش را دارد. در این مقاله درجه‌های متداول و اینکه هر کدام برای چه کاری مناسب است را می‌خوانید."
+        body_fa: |
+          <p>شمش روی ماده‌ی اولیه‌ی گالوانیزه، آلیاژسازی و ریخته‌گری است. شمش‌ها بر اساس درصد خلوص در چند درجه تقسیم می‌شوند. در استاندارد اروپایی EN 1179 درجه‌های رایج به این صورت است:</p>
+          <ul>
+          <li><strong>Z1:</strong> حداقل ۹۹٫۹۹۵ درصد روی (درجه‌ی «ویژه‌ی بسیار خالص»)</li>
+          <li><strong>Z2:</strong> حداقل ۹۹٫۹۹ درصد</li>
+          <li><strong>Z3:</strong> حداقل ۹۹٫۹۵ درصد</li>
+          <li><strong>Z4:</strong> حداقل ۹۹٫۵ درصد</li>
+          <li><strong>Z5:</strong> حداقل ۹۸٫۵ درصد</li>
+          </ul>
+          <h2>هر درجه برای چه کاری است؟</h2>
+          <p>شمش با خلوص بسیار بالا برای ساخت آلیاژهای ریخته‌گری تحت فشار، مثل قطعه‌های کوچک دقیق، لازم است. چون ناخالصی‌هایی مثل سرب و کادمیم روی کیفیت آن‌ها اثر می‌گذارند. شمش با خلوص کمتر معمولاً برای گالوانیزه‌ی گرم و مصارفی که حساسیت کمتری دارند کافی است.</p>
+          <h2>چرا قیمت‌ها فرق می‌کند؟</h2>
+          <p>روی با خلوص بیشتر پالایش بیشتری لازم دارد، پس معمولاً گران‌تر است. اختلاف قیمت میان درجه‌ها در بازار هم ثابت نیست و با عرضه و تقاضا تغییر می‌کند. بورس فلزات لندن (LME) شمش با خلوص ۹۹٫۹۹۵ درصد را معامله می‌کند و قیمت جهانی روی بر همین اساس است.</p>
+          <h2>هنگام خرید چه کنیم؟</h2>
+          <p>نوع درجه و برگه‌ی آنالیز را از فروشنده بخواهید. قیمت‌ها را فقط بین شمش‌های هم‌درجه مقایسه کنید.</p>
+          <p>قیمت‌های روز را در صفحه‌ی <a href="/prices/zinc">قیمت روی امروز</a> و روند آن را در <a href="/chart">نمودار قیمت</a> ببینید.</p>
+          <h2>سؤال‌های رایج</h2>
+          <h3>برای گالوانیزه چه شمشی لازم است؟</h3>
+          <p>بسته به کارخانه و نوع پوشش فرق می‌کند. بیشتر خطوط گالوانیزه به شمش با خلوص بالا یا آلیاژهای مشخص نیاز دارند. مشخصات را از تولیدکننده‌ی پوشش بپرسید.</p>
+          <h3>شمش روی با ضایعات روی چه فرقی دارد؟</h3>
+          <p>شمش از ذوب و پالایش تولید می‌شود و آنالیز مشخص دارد. ضایعات ممکن است ناخالصی و آلیاژهای ناشناخته داشته باشد و ارزان‌تر معامله می‌شود.</p>
+        title_en: "Zinc ingots and their purity grades: from 98.5 to 99.995 percent"
+        summary_en: "Zinc ingots are sold in different purity grades, each with its own use. This article explains the common grades and what each is suited for."
+        keywords_en: "zinc ingot, zinc ingot purity, types of zinc ingot, 99.99 zinc ingot, 98.5 zinc ingot, zinc ingot price, zinc grade"
+        body_en: |
+          <p>Zinc ingots are the raw material of galvanizing, alloying and casting. Ingots are divided into several grades by purity. In the European standard EN 1179 the common grades are:</p>
+          <ul>
+          <li><strong>Z1:</strong> at least 99.995% zinc (the "special high grade")</li>
+          <li><strong>Z2:</strong> at least 99.99%</li>
+          <li><strong>Z3:</strong> at least 99.95%</li>
+          <li><strong>Z4:</strong> at least 99.5%</li>
+          <li><strong>Z5:</strong> at least 98.5%</li>
+          </ul>
+          <h2>What is each grade for?</h2>
+          <p>Very high-purity ingots are needed for die-casting alloys, for example small precise parts, because impurities such as lead and cadmium affect their quality. Ingots of lower purity are usually enough for hot-dip galvanizing and uses that are less sensitive.</p>
+          <h2>Why do prices differ?</h2>
+          <p>Higher-purity zinc needs more refining, so it is usually more expensive. The price gap between grades is not fixed and changes with supply and demand. The London Metal Exchange (LME) trades ingots of 99.995% purity, and the world zinc price is based on that.</p>
+          <h2>What to do when buying</h2>
+          <p>Ask the seller for the grade and the analysis sheet. Compare prices only between ingots of the same grade.</p>
+          <p>See current prices on the <a href="/en/prices/zinc">zinc price page</a> and their trend in the <a href="/en/chart">price chart</a>.</p>
+          <h2>Frequently asked questions</h2>
+          <h3>What ingot does galvanizing need?</h3>
+          <p>It depends on the plant and the type of coating. Most galvanizing lines need high-purity ingot or specific alloys. Ask the coating producer for the specification.</p>
+          <h3>How is a zinc ingot different from zinc scrap?</h3>
+          <p>An ingot is made by melting and refining and has a defined analysis. Scrap may contain impurities and unknown alloys and is traded cheaper.</p>
+      - slug: lead-uses-and-safety
+        type: article
+        status: published
+        metal: lead
+        category: economy
+        published_days_ago: 0.09
+        read_minutes: 4
+        author_fa: "تحریریه الان‌فلز"
+        author_en: "Alan Felez Editorial"
+        cover_url: /articles/lead-uses-and-safety/cover.jpg
+        keywords_fa: "سرب چیست، کاربرد سرب، خطرات سرب، ایمنی کار با سرب، شمش سرب، سرب باتری، مسمومیت با سرب"
+        title_fa: "سرب چیست؟ کاربردها و نکته‌های ایمنی کار با آن"
+        summary_fa: "سرب فلزی سنگین و نرم است که بیشتر در باتری مصرف می‌شود. این مقاله کاربردهای سرب و مهم‌تر از آن، نکته‌های ایمنی هنگام ذوب و جابه‌جایی آن را توضیح می‌دهد."
+        body_fa: |
+          <p>سرب (Lead) فلزی سنگین، نرم و آبی‌خاکستری است. چگالی آن حدود ۱۱٫۳ برابر آب و نقطه‌ی ذوبش حدود ۳۲۷ درجه‌ی سانتی‌گراد است. این ویژگی‌ها آن را برای ساخت باتری، حفاظ پرتو و بعضی مصارف صنعتی مناسب می‌کند.</p>
+          <h2>کاربردهای سرب</h2>
+          <ul>
+          <li><strong>باتری سرب‌اسیدی:</strong> بیشترین مصرف سرب در دنیا مربوط به باتری خودرو و باتری‌های صنعتی و یو‌پی‌اس است.</li>
+          <li><strong>حفاظ پرتو:</strong> ورق سرب در اتاق‌های رادیولوژی و تجهیزات حفاظت در برابر اشعه استفاده می‌شود.</li>
+          <li><strong>آلیاژها:</strong> بعضی لحیم‌ها، یاتاقان‌ها و آلیاژهای ریخته‌گری سرب دارند.</li>
+          <li><strong>وزنه:</strong> وزنه‌ی ماهیگیری، تعادل چرخ و وزنه‌ی غواصی.</li>
+          </ul>
+          <h2>چرا ایمنی مهم است؟</h2>
+          <p>سرب برای بدن سمی است. وارد شدن گرد و دود آن از راه تنفس یا دهان می‌تواند به سیستم عصبی، کلیه و خون آسیب بزند. کودکان و زنان باردار بیشتر در معرض خطرند. سرب در بدن جمع می‌شود و اثر آن آهسته ظاهر می‌شود.</p>
+          <h2>نکته‌های ایمنی</h2>
+          <ul>
+          <li>هنگام ذوب سرب از تهویه‌ی مناسب و ماسک مخصوص ذرات و دود فلزات استفاده کنید. ماسک پارچه‌ای کافی نیست.</li>
+          <li>در محل کار غذا نخورید و سیگار نکشید. پیش از غذا دست و صورت را بشویید.</li>
+          <li>لباس کار را جدا از لباس خانه نگه دارید و در خانه نشویید.</li>
+          <li>گرد سرب را با جارو نروبید. از جاروبرقی مجهز به فیلتر مناسب یا پارچه‌ی مرطوب استفاده کنید.</li>
+          <li>ضایعات و خاکه‌ی سرب را در ظرف در بسته نگه دارید و دور از دسترس کودکان.</li>
+          <li>اگر با سرب کار می‌کنید، معاینه‌ی دوره‌ای و آزمایش خون سرب از پزشک طب کار بپرسید.</li>
+          </ul>
+          <p>این مقاله آموزشی است و جایگزین توصیه‌ی پزشک یا مقررات ایمنی محل کار نیست.</p>
+          <p>قیمت روز سرب و ضایعات آن را در صفحه‌ی <a href="/prices/lead">قیمت سرب امروز</a> ببینید.</p>
+          <h2>سؤال‌های رایج</h2>
+          <h3>آیا لمس سرب خطرناک است؟</h3>
+          <p>لمس کوتاه معمولاً خطر بزرگ ندارد، ولی دست آلوده اگر به دهان برسد خطرناک است. بعد از کار دست‌ها را کامل بشویید.</p>
+          <h3>سرب را کجا بازیافت کنیم؟</h3>
+          <p>بازیافت سرب باید در کارگاه‌های مجهز به کنترل دود و پساب انجام شود. مقاله‌ی «بازیافت باتری فرسوده و ضایعات سرب» را ببینید.</p>
+        title_en: "What is lead? Uses and safety tips for working with it"
+        summary_en: "Lead is a heavy, soft metal used mostly in batteries. This article covers the uses of lead and, more importantly, safety tips for melting and handling it."
+        keywords_en: "what is lead, uses of lead, dangers of lead, lead safety, lead ingot, battery lead, lead poisoning"
+        body_en: |
+          <p>Lead is a heavy, soft, blue-grey metal. Its density is about 11.3 times that of water and its melting point is about 327 degrees Celsius. These properties make it suitable for batteries, radiation shielding and some industrial uses.</p>
+          <h2>Uses of lead</h2>
+          <ul>
+          <li><strong>Lead-acid batteries:</strong> most of the world's lead goes into car batteries and industrial and UPS batteries.</li>
+          <li><strong>Radiation shielding:</strong> lead sheet is used in radiology rooms and protective equipment.</li>
+          <li><strong>Alloys:</strong> some solders, bearings and casting alloys contain lead.</li>
+          <li><strong>Weights:</strong> fishing weights, wheel balance weights and diving weights.</li>
+          </ul>
+          <h2>Why does safety matter?</h2>
+          <p>Lead is toxic to the body. Breathing or swallowing its dust and fumes can damage the nervous system, kidneys and blood. Children and pregnant women are most at risk. Lead builds up in the body and its effects show slowly.</p>
+          <h2>Safety tips</h2>
+          <ul>
+          <li>When melting lead use good ventilation and a proper mask for particles and metal fumes. A cloth mask is not enough.</li>
+          <li>Do not eat or smoke at the workplace. Wash hands and face before eating.</li>
+          <li>Keep work clothes separate from home clothes and do not wash them at home.</li>
+          <li>Do not sweep lead dust. Use a vacuum with a suitable filter or a damp cloth.</li>
+          <li>Keep lead scrap and dross in a closed container, out of reach of children.</li>
+          <li>If you work with lead, ask an occupational physician about regular check-ups and blood lead tests.</li>
+          </ul>
+          <p>This article is educational and does not replace a doctor's advice or workplace safety rules.</p>
+          <p>See the current price of lead and its scrap on the <a href="/en/prices/lead">lead price page</a>.</p>
+          <h2>Frequently asked questions</h2>
+          <h3>Is touching lead dangerous?</h3>
+          <p>A short touch usually is not a big risk, but a contaminated hand that reaches the mouth is dangerous. Wash your hands thoroughly after work.</p>
+          <h3>Where should I recycle lead?</h3>
+          <p>Lead recycling must be done in workshops equipped with fume and wastewater control. See the article on recycling used batteries and lead scrap.</p>
+      - slug: lead-battery-scrap-recycling
+        type: article
+        status: published
+        metal: lead
+        category: scrap
+        published_days_ago: 0.10
+        read_minutes: 4
+        author_fa: "تحریریه الان‌فلز"
+        author_en: "Alan Felez Editorial"
+        cover_url: /articles/lead-battery-scrap-recycling/cover.jpg
+        keywords_fa: "ضایعات سرب، باتری فرسوده، بازیافت باتری، قیمت ضایعات سرب، سرب باتری، انواع ضایعات سرب"
+        title_fa: "بازیافت باتری فرسوده و ضایعات سرب: بازار، انواع و نکته‌های خرید"
+        summary_fa: "بخش بزرگی از سرب جهان از بازیافت باتری فرسوده به دست می‌آید. در این مقاله انواع ضایعات سرب و نکته‌هایی که روی قیمت آن‌ها اثر می‌گذارد را می‌خوانید."
+        body_fa: |
+          <p>سرب از فلزهایی است که بازیافت آن بسیار رایج است. باتری سرب‌اسیدی (باتری ماشین و یو‌پی‌اس) بیشترین سهم را دارد. وقتی باتری فرسوده می‌شود، سرب و پلاستیک و اسید آن جدا می‌شود و سرب دوباره ذوب می‌شود و به بازار برمی‌گردد.</p>
+          <h2>انواع ضایعات سرب</h2>
+          <ul>
+          <li><strong>باتری فرسوده:</strong> با وزن و نوع باتری معامله می‌شود. باتری سالم و دست‌نخورده ارزش بیشتری دارد تا باتری شکسته و خالی از اسید.</li>
+          <li><strong>گرید و صفحه‌ی باتری:</strong> صفحه‌های سربی که پس از باز کردن باتری به دست می‌آیند.</li>
+          <li><strong>سرب نرم:</strong> ورق، لوله و ضایعات سرب تمیز، مثل ورق ساختمانی و حفاظ.</li>
+          <li><strong>سرب سخت یا آلیاژی:</strong> سربی که با آنتیموان یا قلع آلیاژ شده، مثل بعضی قطعات باتری و یاتاقان.</li>
+          <li><strong>خاکه و سرباره:</strong> باقی‌مانده‌ی ذوب که مقدار سرب آن کمتر است.</li>
+          </ul>
+          <h2>چه چیزهایی قیمت را تغییر می‌دهد؟</h2>
+          <ul>
+          <li><strong>درصد سرب و نوع آلیاژ:</strong> سرب نرم تمیز معمولاً ارزش بالاتری از ضایعات مخلوط دارد.</li>
+          <li><strong>آلودگی:</strong> پلاستیک، اسید و فلزهای دیگر وزن بار را بالا می‌برد ولی ارزش ندارد.</li>
+          <li><strong>قیمت جهانی سرب:</strong> قیمت ضایعات با قیمت جهانی و نرخ دلار حرکت می‌کند.</li>
+          <li><strong>مقررات:</strong> جمع‌آوری و حمل باتری فرسوده مقررات زیست‌محیطی دارد و رعایت آن‌ها برای خریدار و فروشنده مهم است.</li>
+          </ul>
+          <h2>ایمنی و محیط زیست</h2>
+          <p>اسید باتری و سرب برای انسان و محیط زیان‌آورند. باتری را شکسته نگه ندارید و روی خاک خالی نکنید. بازیافت را فقط به کارگاه‌های دارای مجوز و تجهیزات کنترل دود بسپارید. برای نکته‌های ایمنی، مقاله‌ی «سرب چیست؟ کاربردها و نکته‌های ایمنی» را ببینید.</p>
+          <p>قیمت‌ها را در صفحه‌ی <a href="/prices/lead">قیمت سرب امروز</a> دنبال کنید.</p>
+          <h2>سؤال‌های رایج</h2>
+          <h3>باتری فرسوده را به چه کسی بفروشم؟</h3>
+          <p>به مرکز جمع‌آوری یا بازیافت‌کننده‌ی دارای مجوز. قیمت‌ها را با چند مرکز مقایسه کنید.</p>
+          <h3>چرا باتری کامل گران‌تر از باتری شکسته است؟</h3>
+          <p>چون باتری کامل سرب بیشتری دارد و جمع‌آوری آن ایمن‌تر و ساده‌تر است.</p>
+        title_en: "Recycling used batteries and lead scrap: market, types and buying tips"
+        summary_en: "A large part of the world's lead comes from recycling used batteries. This article covers the types of lead scrap and what affects their price."
+        keywords_en: "lead scrap, used battery, battery recycling, lead scrap price, battery lead, types of lead scrap"
+        body_en: |
+          <p>Lead is one of the metals that is most commonly recycled. Lead-acid batteries (car and UPS batteries) have the biggest share. When a battery is worn out, its lead, plastic and acid are separated and the lead is melted again and returns to the market.</p>
+          <h2>Types of lead scrap</h2>
+          <ul>
+          <li><strong>Used batteries:</strong> traded by weight and battery type. An intact battery is worth more than a broken one drained of acid.</li>
+          <li><strong>Battery grids and plates:</strong> lead plates obtained after a battery is opened.</li>
+          <li><strong>Soft lead:</strong> clean sheet, pipe and lead scrap, such as building sheet and shielding.</li>
+          <li><strong>Hard or alloyed lead:</strong> lead alloyed with antimony or tin, such as some battery parts and bearings.</li>
+          <li><strong>Dross and slag:</strong> melting residue with a lower lead content.</li>
+          </ul>
+          <h2>What changes the price?</h2>
+          <ul>
+          <li><strong>Lead content and alloy type:</strong> clean soft lead usually has a higher value than mixed scrap.</li>
+          <li><strong>Contamination:</strong> plastic, acid and other metals add weight but no value.</li>
+          <li><strong>World lead price:</strong> scrap prices move with the world price and the dollar rate.</li>
+          <li><strong>Regulations:</strong> collecting and transporting used batteries has environmental rules, and following them matters for buyer and seller.</li>
+          </ul>
+          <h2>Safety and the environment</h2>
+          <p>Battery acid and lead harm people and the environment. Do not keep batteries broken and do not drain them onto soil. Hand recycling only to licensed workshops with fume control. For safety tips, read the article "What is lead? Uses and safety tips".</p>
+          <p>Follow prices on the <a href="/en/prices/lead">lead price page</a>.</p>
+          <h2>Frequently asked questions</h2>
+          <h3>Who should I sell a used battery to?</h3>
+          <p>A licensed collection or recycling centre. Compare prices from several centres.</p>
+          <h3>Why is a whole battery worth more than a broken one?</h3>
+          <p>Because a whole battery holds more lead and is safer and easier to collect.</p>
+      - slug: cast-iron-vs-steel
+        type: article
+        status: published
+        metal: cast-iron
+        category: economy
+        published_days_ago: 0.11
+        read_minutes: 4
+        author_fa: "تحریریه الان‌فلز"
+        author_en: "Alan Felez Editorial"
+        cover_url: /articles/cast-iron-vs-steel/cover.jpg
+        keywords_fa: "فرق چدن و فولاد، چدن چیست، فولاد چیست، چدن خاکستری، چدن نشکن، فرق آهن و فولاد و چدن، کربن در چدن"
+        title_fa: "فرق چدن و فولاد چیست؟ کربن، استحکام و کاربرد"
+        summary_fa: "چدن و فولاد هر دو آلیاژ آهن و کربن‌اند، ولی مقدار کربن و خواص‌شان با هم فرق دارد. در این مقاله تفاوت چدن، فولاد و آهن را ساده توضیح می‌دهیم."
+        body_fa: |
+          <p>آهن خالص در صنعت کم استفاده می‌شود. معمولاً آهن را با کربن ترکیب می‌کنند و آلیاژ می‌سازند. دو آلیاژ مهم، <strong>فولاد</strong> و <strong>چدن</strong> هستند. تفاوت اصلی آن‌ها مقدار کربن است.</p>
+          <h2>مقدار کربن</h2>
+          <ul>
+          <li><strong>فولاد:</strong> کربن کمتر، معمولاً زیر حدود ۲ درصد. فولادهای ساختمانی کربن بسیار کمی دارند.</li>
+          <li><strong>چدن:</strong> کربن بیشتر، معمولاً بیش از حدود ۲ درصد و اغلب ۲٫۵ تا ۴ درصد. همراه با مقداری سیلیسیم.</li>
+          </ul>
+          <h2>این تفاوت چه تأثیری دارد؟</h2>
+          <p><strong>فولاد</strong> مقاوم در برابر ضربه است، می‌شود آن را نورد، فورج و جوش داد و فنر یا تیر آهن ساخت. وقتی نیرو زیاد شود، قبل از شکستن خم می‌شود.</p>
+          <p><strong>چدن</strong> نقطه‌ی ذوب پایین‌تری دارد (حدود ۱۱۵۰ تا ۱۲۰۰ درجه‌ی سانتی‌گراد) و ریخته‌گری آن راحت است. چدن در برابر فشار قوی است و ارتعاش را خوب جذب می‌کند، ولی در برابر ضربه ترد است و ممکن است بشکند. جوشکاری آن هم سخت‌تر است.</p>
+          <h2>انواع چدن</h2>
+          <ul>
+          <li><strong>چدن خاکستری:</strong> رایج‌ترین نوع است. کربن آن به‌صورت ورقه‌ی گرافیت است. برای بلوک موتور، دیسک ترمز و قطعات ماشین‌آلات به کار می‌رود.</li>
+          <li><strong>چدن نشکن (گرافیت کروی):</strong> گرافیت آن کروی است و از چدن خاکستری چقرمه‌تر است. لوله‌ی آب و قطعات سنگین از آن ساخته می‌شود.</li>
+          <li><strong>چدن سفید:</strong> بسیار سخت و ترد. برای قطعات مقاوم در برابر سایش.</li>
+          </ul>
+          <h2>در بازار چه تفاوتی دارند؟</h2>
+          <p>قیمت چدن و فولاد جدا از هم تعیین می‌شود و ضایعات آن‌ها هم جداگانه خرید و فروش می‌شود. اگر بار چدن با ضایعات فولاد مخلوط شود، خریدار ممکن است بار را با قیمت دسته‌ی پایین‌تر حساب کند.</p>
+          <p>قیمت روز چدن و آهن را در صفحه‌های <a href="/prices/cast-iron">قیمت چدن</a> و <a href="/prices/iron">قیمت آهن</a> ببینید.</p>
+          <h2>سؤال‌های رایج</h2>
+          <h3>چطور چدن را از فولاد تشخیص بدهیم؟</h3>
+          <p>چدن معمولاً با ضربه‌ی چکش می‌شکند و سطح شکست آن خاکستری و دانه‌دانه است. فولاد خم می‌شود. جرقه‌ی سنگ فرز هم فرق دارد، ولی برای باری با ارزش بالا بهتر است آنالیز کنید.</p>
+          <h3>آهن و فولاد یکی‌اند؟</h3>
+          <p>در زبان بازار اغلب یکی گرفته می‌شوند، ولی فولاد آلیاژ آهن و کربن است و آهن خالص نیست.</p>
+        title_en: "What is the difference between cast iron and steel? Carbon, strength and use"
+        summary_en: "Cast iron and steel are both alloys of iron and carbon, but their carbon content and properties differ. This article explains the difference between cast iron, steel and iron in simple terms."
+        keywords_en: "cast iron vs steel, what is cast iron, what is steel, grey cast iron, ductile cast iron, iron steel cast iron difference, carbon in cast iron"
+        body_en: |
+          <p>Pure iron is rarely used in industry. Iron is usually combined with carbon to make an alloy. Two important alloys are <strong>steel</strong> and <strong>cast iron</strong>, and the main difference between them is the amount of carbon.</p>
+          <h2>Carbon content</h2>
+          <ul>
+          <li><strong>Steel:</strong> less carbon, usually below about 2%. Structural steels contain very little carbon.</li>
+          <li><strong>Cast iron:</strong> more carbon, usually above about 2% and often 2.5 to 4%, together with some silicon.</li>
+          </ul>
+          <h2>What difference does this make?</h2>
+          <p><strong>Steel</strong> resists impact, can be rolled, forged and welded, and is used for springs and beams. Under heavy load it bends before it breaks.</p>
+          <p><strong>Cast iron</strong> has a lower melting point (about 1150 to 1200 degrees Celsius) and is easy to cast. It is strong under compression and absorbs vibration well, but it is brittle under impact and may crack. Welding it is also harder.</p>
+          <h2>Types of cast iron</h2>
+          <ul>
+          <li><strong>Grey cast iron:</strong> the most common type. Its carbon is in the form of graphite flakes. Used for engine blocks, brake discs and machine parts.</li>
+          <li><strong>Ductile cast iron (spheroidal graphite):</strong> its graphite is spherical and it is tougher than grey cast iron. Water pipe and heavy parts are made of it.</li>
+          <li><strong>White cast iron:</strong> very hard and brittle. For parts that resist wear.</li>
+          </ul>
+          <h2>What is the difference in the market?</h2>
+          <p>Cast iron and steel are priced separately, and their scrap is traded separately. If a load of cast iron is mixed with steel scrap, the buyer may price the load as the lower category.</p>
+          <p>See current prices of cast iron and iron on the <a href="/en/prices/cast-iron">cast iron</a> and <a href="/en/prices/iron">iron</a> price pages.</p>
+          <h2>Frequently asked questions</h2>
+          <h3>How do I tell cast iron from steel?</h3>
+          <p>Cast iron usually breaks under a hammer and its fracture is grey and granular. Steel bends. The sparks from a grinder differ too, but for a high-value load it is better to analyse it.</p>
+          <h3>Are iron and steel the same?</h3>
+          <p>In market talk they are often treated as one, but steel is an alloy of iron and carbon and is not pure iron.</p>
+      - slug: cast-iron-scrap-types
+        type: article
+        status: published
+        metal: cast-iron
+        category: scrap
+        published_days_ago: 0.12
+        read_minutes: 3
+        author_fa: "تحریریه الان‌فلز"
+        author_en: "Alan Felez Editorial"
+        cover_url: /articles/cast-iron-scrap-types/cover.jpg
+        keywords_fa: "ضایعات چدن، قیمت ضایعات چدن، انواع ضایعات چدن، چدن بلوک موتور، شمش چدن، ضایعات چدن سنگین"
+        title_fa: "انواع ضایعات چدن و نکته‌های خرید و فروش آن‌ها"
+        summary_fa: "ضایعات چدن از بلوک موتور و دیسک ترمز تا لوله و قطعات ماشین‌آلات دیده می‌شود. در این مقاله انواع رایج و عوامل مؤثر بر قیمت آن‌ها را می‌خوانید."
+        body_fa: |
+          <p>چدن مصرف زیادی در صنعت دارد و ضایعات آن هم همیشه در بازار هست. ضایعات چدن مواد اولیه‌ی ریخته‌گری‌هاست و بعد از ذوب دوباره به قطعه تبدیل می‌شود.</p>
+          <h2>انواع رایج ضایعات چدن</h2>
+          <ul>
+          <li><strong>بلوک موتور و سرسیلندر:</strong> قطعه‌های سنگین از خودروهای اسقاطی. اگر پلاستیک و اجزای دیگر جدا شده باشد، ارزش بیشتری دارند.</li>
+          <li><strong>دیسک و کاسه‌ی ترمز:</strong> قطعه‌های تمیز و هم‌جنس که بازار خوبی دارند.</li>
+          <li><strong>لوله و اتصالات چدنی:</strong> لوله‌ی فاضلاب و آب، شیر و دریچه‌ی چدنی.</li>
+          <li><strong>قطعات ماشین‌آلات:</strong> بدنه‌ی دستگاه‌ها و قطعات سنگین کارخانه.</li>
+          <li><strong>خرده‌چدن و براده:</strong> قطعه‌های ریز و براده‌ی تراشکاری که روغن و رطوبت دارند.</li>
+          </ul>
+          <h2>چه چیزی قیمت را تغییر می‌دهد؟</h2>
+          <ul>
+          <li><strong>اندازه‌ی قطعه:</strong> قطعه‌ی بزرگ‌تر و سنگین‌تر معمولاً ذوب راحت‌تری دارد. قطعه‌ی خیلی بزرگ را برای ورود به کوره باید بشکنند و این هزینه دارد.</li>
+          <li><strong>تمیزی:</strong> قطعه‌ی همراه با پلاستیک، لاستیک، فلز غیرآهنی یا آهن‌آلات دیگر ارزش کمتری دارد.</li>
+          <li><strong>مخلوط شدن با فولاد:</strong> چدن و فولاد خاصیت متفاوت دارند و جدا حساب می‌شوند.</li>
+          <li><strong>رطوبت و روغن:</strong> وزن بار را بالا می‌برد و خریدار بابت آن کسر می‌کند.</li>
+          <li><strong>بازار آهن:</strong> قیمت ضایعات چدن با قیمت آهن و شمش و عرضه‌ی داخلی تغییر می‌کند.</li>
+          </ul>
+          <h2>نکته‌های خرید و فروش</h2>
+          <p>قطعه‌های چدنی را از ضایعات فولادی جدا کنید. آهنربا هر دو را جذب می‌کند، پس برای جداسازی از آزمون ضربه و ظاهر شکست کمک بگیرید. قبل از معامله، شیوه‌ی توزین و کسر ناخالصی را بنویسید.</p>
+          <p>قیمت‌ها را در صفحه‌ی <a href="/prices/cast-iron">قیمت چدن امروز</a> دنبال کنید. برای تفاوت چدن و فولاد، مقاله‌ی <a href="/articles/cast-iron-vs-steel">فرق چدن و فولاد</a> را بخوانید.</p>
+          <h2>سؤال‌های رایج</h2>
+          <h3>بلوک موتور چدنی است یا آلومینیومی؟</h3>
+          <p>هر دو نوع وجود دارد. بلوک چدنی با آهنربا جذب می‌شود و سنگین‌تر است. بلوک آلومینیومی آهنربا را جذب نمی‌کند.</p>
+          <h3>چرا قطعه‌ی خیلی بزرگ ارزان‌تر حساب می‌شود؟</h3>
+          <p>چون برای ورود به کوره باید خرد شود و این کار هزینه و زمان می‌برد.</p>
+        title_en: "Types of cast iron scrap and tips for buying and selling"
+        summary_en: "Cast iron scrap includes engine blocks, brake discs, pipes and machine parts. This article covers the common types and what affects their price."
+        keywords_en: "cast iron scrap, cast iron scrap price, types of cast iron scrap, engine block cast iron, cast iron ingot, heavy cast iron scrap"
+        body_en: |
+          <p>Cast iron is widely used in industry, and its scrap is always in the market. Cast iron scrap is raw material for foundries and is turned into parts again after melting.</p>
+          <h2>Common types of cast iron scrap</h2>
+          <ul>
+          <li><strong>Engine blocks and cylinder heads:</strong> heavy parts from end-of-life vehicles. They are worth more if plastic and other parts have been removed.</li>
+          <li><strong>Brake discs and drums:</strong> clean, uniform parts with a good market.</li>
+          <li><strong>Cast iron pipe and fittings:</strong> sewage and water pipe, valves and covers.</li>
+          <li><strong>Machine parts:</strong> machine bodies and heavy factory parts.</li>
+          <li><strong>Small pieces and chips:</strong> small parts and machining chips that contain oil and moisture.</li>
+          </ul>
+          <h2>What changes the price?</h2>
+          <ul>
+          <li><strong>Piece size:</strong> a larger, heavier piece usually melts more easily. A very large piece has to be broken to enter the furnace, which costs money.</li>
+          <li><strong>Cleanliness:</strong> pieces with plastic, rubber, non-ferrous metals or other iron parts are worth less.</li>
+          <li><strong>Mixing with steel:</strong> cast iron and steel behave differently and are priced separately.</li>
+          <li><strong>Moisture and oil:</strong> they add weight and the buyer deducts for them.</li>
+          <li><strong>The iron market:</strong> cast iron scrap prices move with iron prices, ingots and domestic supply.</li>
+          </ul>
+          <h2>Tips for buying and selling</h2>
+          <p>Separate cast iron pieces from steel scrap. A magnet attracts both, so use an impact test and the look of the fracture to separate them. Before the deal write down how weight is measured and how impurities are deducted.</p>
+          <p>Follow prices on the <a href="/en/prices/cast-iron">cast iron price page</a>. For the difference between cast iron and steel, read <a href="/en/articles/cast-iron-vs-steel">the difference between cast iron and steel</a>.</p>
+          <h2>Frequently asked questions</h2>
+          <h3>Is an engine block cast iron or aluminium?</h3>
+          <p>Both kinds exist. A cast iron block sticks to a magnet and is heavier. An aluminium block does not attract a magnet.</p>
+          <h3>Why is a very large piece priced lower?</h3>
+          <p>Because it must be broken up before it enters the furnace, which costs money and time.</p>
+      - slug: iron-scrap-types
+        type: article
+        status: published
+        metal: iron
+        category: scrap
+        published_days_ago: 0.13
+        read_minutes: 4
+        author_fa: "تحریریه الان‌فلز"
+        author_en: "Alan Felez Editorial"
+        cover_url: /articles/iron-scrap-types/cover.jpg
+        keywords_fa: "ضایعات آهن، انواع ضایعات آهن، قیمت ضایعات آهن، ضایعات آهن سنگین، ضایعات آهن سبک، آهن قراضه، خرده آهن"
+        title_fa: "انواع ضایعات آهن: سنگین، سبک، براده و فرق قیمت آن‌ها"
+        summary_fa: "ضایعات آهن بازار بزرگی دارد و قیمت هر دسته به ضخامت، تمیزی و کیفیت آن بستگی دارد. در این مقاله انواع رایج ضایعات آهن و نکته‌های مهم خرید و فروش را می‌خوانید."
+        body_fa: |
+          <p>ضایعات آهن و فولاد پرمصرف‌ترین ضایعات فلزی است و ماده‌ی اولیه‌ی کوره‌های ذوب، به‌خصوص کوره‌ی قوس الکتریکی، است. هر دسته از ضایعات آهن با قیمت جداگانه معامله می‌شود.</p>
+          <h2>دسته‌بندی رایج ضایعات آهن</h2>
+          <ul>
+          <li><strong>ضایعات سنگین:</strong> قطعه‌های ضخیم و بزرگ مثل ورق ضخیم، تیرآهن، ریل و بقایای سازه. برای ذوب مناسب‌ترند و معمولاً قیمت بهتری دارند.</li>
+          <li><strong>ضایعات سبک:</strong> ورق نازک، لوله‌ی نازک، قوطی و قطعات سبک. حجم زیاد دارند و وزنشان کم است.</li>
+          <li><strong>خرده‌آهن و براده:</strong> قطعه‌های ریز و براده‌ی تراشکاری. معمولاً روغن، رطوبت و زنگ دارند.</li>
+          <li><strong>ضایعات خودرو و لوازم خانگی:</strong> بدنه‌ی خودرو و لوازم که پس از خردکردن به‌دست می‌آید. تمیزی آن به جداسازی مس، لاستیک و پلاستیک بستگی دارد.</li>
+          <li><strong>ضایعات کارخانه‌ای:</strong> تراشه‌ی ورق و پرس‌کاری. تمیز و هم‌جنس است و بازار خوبی دارد.</li>
+          </ul>
+          <h2>چه چیزی قیمت را پایین می‌آورد؟</h2>
+          <ul>
+          <li><strong>مواد غیرآهنی:</strong> مس، آلومینیوم، لاستیک و پلاستیک داخل بار.</li>
+          <li><strong>زنگ‌زدگی شدید:</strong> بخشی از وزن آهن زنگ‌زده در ذوب هدر می‌رود.</li>
+          <li><strong>خاک و رطوبت:</strong> وزن را بالا می‌برد و خریدار کسر می‌کند.</li>
+          <li><strong>آلیاژ نامعلوم یا آلوده:</strong> فولادهای آلیاژی مثل ضدزنگ جدا حساب می‌شوند. بار آلوده به مواد خطرناک یا پرتوزا اصلاً پذیرفته نمی‌شود.</li>
+          </ul>
+          <h2>نکته‌های مهم هنگام معامله</h2>
+          <p>بار را بر اساس ضخامت و نوع جدا کنید، مواد غیرآهنی را بردارید و محل را خشک نگه دارید. وزن‌کشی با ترازوی معتبر و ثبت کسرها در فاکتور از اختلاف جلوگیری می‌کند.</p>
+          <p>قیمت روز آهن، شمش و محصولات فولادی را در صفحه‌ی <a href="/prices/iron">قیمت آهن امروز</a> ببینید.</p>
+          <h2>سؤال‌های رایج</h2>
+          <h3>تفاوت ضایعات آهن سنگین و سبک چیست؟</h3>
+          <p>سنگین ضخیم و فشرده است و برای ذوب بهتر است. سبک نازک و حجیم است و بازده ذوب کمتری دارد.</p>
+          <h3>فولاد ضدزنگ را با آهن حساب کنم؟</h3>
+          <p>نه. ضدزنگ آلیاژ دارد و با آهنربا معمولاً جذب نمی‌شود یا ضعیف جذب می‌شود. قیمت آن جداست.</p>
+        title_en: "Types of iron scrap: heavy, light, chips and how their prices differ"
+        summary_en: "Iron scrap has a large market and the price of each category depends on thickness, cleanliness and quality. This article covers the common types and key buying and selling tips."
+        keywords_en: "iron scrap, types of iron scrap, iron scrap price, heavy iron scrap, light iron scrap, scrap iron, iron pieces"
+        body_en: |
+          <p>Iron and steel scrap is the most widely used scrap metal and the raw material of melting furnaces, especially the electric arc furnace. Each category of iron scrap is traded at its own price.</p>
+          <h2>Common categories of iron scrap</h2>
+          <ul>
+          <li><strong>Heavy scrap:</strong> thick, large pieces such as thick plate, beams, rail and structural remains. Best for melting and usually priced better.</li>
+          <li><strong>Light scrap:</strong> thin sheet, thin pipe, cans and light parts. Bulky with little weight.</li>
+          <li><strong>Small pieces and chips:</strong> small parts and machining chips. Usually carry oil, moisture and rust.</li>
+          <li><strong>Car and appliance scrap:</strong> car bodies and appliances after shredding. Cleanliness depends on removing copper, rubber and plastic.</li>
+          <li><strong>Factory scrap:</strong> sheet offcuts and pressing scrap. Clean and of one kind, with a good market.</li>
+          </ul>
+          <h2>What lowers the price?</h2>
+          <ul>
+          <li><strong>Non-ferrous material:</strong> copper, aluminium, rubber and plastic in the load.</li>
+          <li><strong>Heavy rust:</strong> part of the weight of rusted iron is lost in melting.</li>
+          <li><strong>Dirt and moisture:</strong> they add weight and the buyer deducts for them.</li>
+          <li><strong>Unknown or contaminated alloy:</strong> alloy steels such as stainless are priced separately. A load contaminated with hazardous or radioactive material is not accepted at all.</li>
+          </ul>
+          <h2>Key points when trading</h2>
+          <p>Sort the load by thickness and type, remove non-ferrous material and keep the place dry. Weighing on a reliable scale and writing deductions on the invoice prevents disputes.</p>
+          <p>See the current price of iron, ingots and steel products on the <a href="/en/prices/iron">iron price page</a>.</p>
+          <h2>Frequently asked questions</h2>
+          <h3>What is the difference between heavy and light iron scrap?</h3>
+          <p>Heavy scrap is thick and dense and better for melting. Light scrap is thin and bulky and gives a lower melting yield.</p>
+          <h3>Should I price stainless steel as iron?</h3>
+          <p>No. Stainless contains alloying elements and usually does not stick to a magnet or sticks weakly. Its price is separate.</p>
+      - slug: rebar-types-iran
+        type: article
+        status: published
+        metal: iron
+        category: economy
+        published_days_ago: 0.14
+        read_minutes: 4
+        author_fa: "تحریریه الان‌فلز"
+        author_en: "Alan Felez Editorial"
+        cover_url: /articles/rebar-types-iran/cover.jpg
+        keywords_fa: "میلگرد، انواع میلگرد، میلگرد آجدار، میلگرد ساده، میلگرد A2، میلگرد A3، فرق میلگرد A2 و A3، قیمت میلگرد"
+        title_fa: "انواع میلگرد: ساده، آجدار، A2 و A3 چه فرقی دارند؟"
+        summary_fa: "میلگرد مهم‌ترین محصول فولادی در ساخت‌وساز است. در این مقاله می‌خوانید میلگرد ساده و آجدار چیست، A2 و A3 یعنی چه و هنگام خرید به چه نکته‌هایی دقت کنیم."
+        body_fa: |
+          <p>میلگرد، میله‌ی فولادی است که برای مسلح کردن بتن در ساختمان، پل و سازه به کار می‌رود. بتن در برابر فشار قوی است ولی در برابر کشش ضعیف است و میلگرد این ضعف را جبران می‌کند.</p>
+          <h2>میلگرد ساده و آجدار</h2>
+          <ul>
+          <li><strong>میلگرد ساده:</strong> سطح صاف دارد. چون چسبندگی کمتری با بتن دارد، بیشتر برای خاموت، تسمه و کارهای جانبی استفاده می‌شود.</li>
+          <li><strong>میلگرد آجدار:</strong> روی سطح آن برجستگی‌هایی (آج) دارد که چسبندگی با بتن را بالا می‌برد. میلگرد اصلی ساختمان‌ها آجدار است.</li>
+          </ul>
+          <h2>A1، A2، A3 و A4 یعنی چه؟</h2>
+          <p>در ایران میلگرد را با ردیف مقاومت به‌صورت A1 تا A4 می‌شناسند. هرچه عدد بالاتر باشد، تنش تسلیم (مقاومت میلگرد پیش از تغییر شکل دائمی) بیشتر است. میلگرد A2 و A3 در ساخت‌وساز بیشتر استفاده می‌شود. میلگرد A3 مقاوم‌تر از A2 است.</p>
+          <p>رده‌ی مقاومت، قطر و تولیدکننده روی قیمت اثر می‌گذارد. مشخصات دقیق را باید از برگه‌ی کارخانه یا استانداردهای ملی ایران بخوانید و مهندس ناظر یا طراح سازه تعیین می‌کند چه رده‌ای لازم است.</p>
+          <h2>هنگام خرید به چه چیزی دقت کنیم؟</h2>
+          <ul>
+          <li><strong>نام کارخانه و رده:</strong> قیمت میلگرد از تولیدکننده‌ای به تولیدکننده‌ی دیگر فرق می‌کند. رده و قطر را در فاکتور بنویسید.</li>
+          <li><strong>وزن واقعی:</strong> وزن هر شاخه با قطر و طول مشخص می‌شود. اگر وزن شاخه‌ها کمتر از حد استاندارد باشد، برای خریدار ضرر دارد.</li>
+          <li><strong>ظاهر:</strong> آج یکنواخت، بدون ترک و زنگ‌زدگی شدید.</li>
+          <li><strong>گواهی:</strong> برگه‌ی آزمایش مقاومت و برچسب کارخانه را مطالبه کنید.</li>
+          </ul>
+          <p>قیمت میلگرد و محصولات فولادی را در صفحه‌ی <a href="/prices/iron">قیمت آهن امروز</a> دنبال کنید.</p>
+          <h2>سؤال‌های رایج</h2>
+          <h3>میلگرد A3 همیشه بهتر از A2 است؟</h3>
+          <p>A3 مقاوم‌تر است ولی انتخاب رده را طراح سازه بر اساس محاسبات تعیین می‌کند. بهتر است خودتان به‌جای او تصمیم نگیرید.</p>
+          <h3>میلگرد زنگ‌زده را می‌شود استفاده کرد؟</h3>
+          <p>زنگ سطحی سبک معمولاً مشکلی ایجاد نمی‌کند، ولی زنگ‌زدگی شدید و پوسته‌پوسته شدن مقطع را کم می‌کند. نظر مهندس ناظر را بگیرید.</p>
+        title_en: "Types of rebar: plain, ribbed, A2 and A3 and how they differ"
+        summary_en: "Rebar is the most important steel product in construction. This article explains what plain and ribbed rebar are, what A2 and A3 mean and what to watch when buying."
+        keywords_en: "rebar, types of rebar, ribbed rebar, plain rebar, A2 rebar, A3 rebar, A2 vs A3 rebar, rebar price"
+        body_en: |
+          <p>Rebar is a steel bar used to reinforce concrete in buildings, bridges and structures. Concrete is strong under compression but weak under tension, and rebar makes up for that weakness.</p>
+          <h2>Plain and ribbed rebar</h2>
+          <ul>
+          <li><strong>Plain rebar:</strong> has a smooth surface. Because it bonds less with concrete, it is mostly used for stirrups, straps and secondary work.</li>
+          <li><strong>Ribbed rebar:</strong> has ribs on its surface that raise the bond with concrete. The main rebar of buildings is ribbed.</li>
+          </ul>
+          <h2>What do A1, A2, A3 and A4 mean?</h2>
+          <p>In Iran rebar is known by strength grades A1 to A4. The higher the number, the higher the yield strength (the strength before permanent deformation). A2 and A3 are used most in construction. A3 rebar is stronger than A2.</p>
+          <p>The grade, diameter and producer affect the price. The exact specification should be read from the mill certificate or Iranian national standards, and the supervising engineer or structural designer decides which grade is needed.</p>
+          <h2>What to watch when buying</h2>
+          <ul>
+          <li><strong>Mill name and grade:</strong> rebar prices differ from one producer to another. Write the grade and diameter on the invoice.</li>
+          <li><strong>Real weight:</strong> the weight of each bar is set by diameter and length. If bars weigh less than the standard, the buyer loses.</li>
+          <li><strong>Appearance:</strong> even ribs, no cracks and no heavy rust.</li>
+          <li><strong>Certificate:</strong> ask for the test certificate and the mill label.</li>
+          </ul>
+          <p>Follow the price of rebar and steel products on the <a href="/en/prices/iron">iron price page</a>.</p>
+          <h2>Frequently asked questions</h2>
+          <h3>Is A3 rebar always better than A2?</h3>
+          <p>A3 is stronger, but the designer chooses the grade based on calculations. Do not decide in their place.</p>
+          <h3>Can rusty rebar be used?</h3>
+          <p>Light surface rust is usually not a problem, but heavy rust and flaking reduce the section. Ask the supervising engineer.</p>
+      - slug: ime-how-it-works
+        type: article
+        status: published
+        metal: iron
+        category: economy
+        published_days_ago: 0.15
+        read_minutes: 4
+        author_fa: "تحریریه الان‌فلز"
+        author_en: "Alan Felez Editorial"
+        cover_url: /articles/ime-how-it-works/cover.jpg
+        keywords_fa: "بورس کالا، بورس کالای ایران، عرضه در بورس کالا، قیمت پایه بورس کالا، خرید فلز از بورس کالا، حراج بورس کالا"
+        title_fa: "بورس کالای ایران چطور کار می‌کند؟ آشنایی ساده با عرضه‌ی فلزات"
+        summary_fa: "بورس کالا یکی از مهم‌ترین مراجع قیمت فلزات در ایران است. در این مقاله ساده توضیح می‌دهیم عرضه‌ی فلز در بورس کالا چگونه است و چرا قیمت‌های آن مرجع بازار می‌شود."
+        body_fa: |
+          <p>بورس کالای ایران بازاری رسمی است که در آن کالاهایی مثل فلزات، محصولات پتروشیمی و کشاورزی معامله می‌شوند. در بخش فلزات، تولیدکنندگانی مثل کارخانه‌های فولاد، مس و آلومینیوم محصولشان را عرضه می‌کنند و خریداران آن را می‌خرند.</p>
+          <h2>عرضه و معامله</h2>
+          <p>مراحل کلی کار به این صورت است: عرضه‌کننده مقدار و مشخصات کالا و قیمت پایه را اعلام می‌کند. خریداران از طریق کارگزار پیشنهاد می‌دهند. اگر معامله انجام شود، قیمت آن اعلام می‌شود. این روند شفاف است و قیمت‌ها پس از هر معامله در دسترس عموم قرار می‌گیرد.</p>
+          <h2>چرا قیمت بورس کالا مهم است؟</h2>
+          <ul>
+          <li><strong>شفافیت:</strong> قیمت‌ها و حجم معاملات ثبت و منتشر می‌شود.</li>
+          <li><strong>مرجع بودن:</strong> بسیاری از فعالان بازار آزاد، قیمت بورس را معیار می‌گیرند.</li>
+          <li><strong>مشخصات استاندارد:</strong> هر کالا با نماد و مشخصات مشخص و تولیدکننده‌ی معین عرضه می‌شود.</li>
+          </ul>
+          <h2>قیمت بورس با بازار آزاد یکی است؟</h2>
+          <p>نه لزوماً. قیمت بورس کالا برای عرضه‌ی رسمی تولیدکننده است و قیمت بازار آزاد با شرایط خرید، حمل و پرداخت و عرضه‌ی همان روز تغییر می‌کند. اختلاف این دو قیمت هم در طول زمان تغییر می‌کند.</p>
+          <h2>چرا بعضی محصولات هر روز قیمت ندارند؟</h2>
+          <p>بعضی محصولات هر روز عرضه نمی‌شوند. وقتی عرضه یا معامله‌ای نباشد، قیمت تازه‌ای هم ثبت نمی‌شود. به همین دلیل بعضی قیمت‌ها قدیمی‌تر از بقیه‌اند. در الان‌فلز، کنار هر قیمت منبع و زمان آخرین به‌روزرسانی نوشته شده است.</p>
+          <p>قیمت‌های بورس کالای ایران را در صفحه‌ی <a href="/prices?market=ime">قیمت‌های بورس کالا</a> ببینید و آخرین مزایده‌ها را در <a href="/auctions">صفحه‌ی مزایدات</a> دنبال کنید.</p>
+          <h2>سؤال‌های رایج</h2>
+          <h3>برای خرید از بورس کالا باید چه کار کنیم؟</h3>
+          <p>معامله از طریق کارگزار دارای مجوز انجام می‌شود. جزئیات ثبت‌نام و شرایط را از کارگزار یا سایت رسمی بورس کالا بپرسید.</p>
+          <h3>قیمت بورس کالا همان قیمت بازار امروز من است؟</h3>
+          <p>نه لزوماً. قیمت بورس کالا اطلاعات معامله‌های ثبت‌شده است و می‌تواند با قیمت بازار روز و شرایط شما فرق کند.</p>
+        title_en: "How does the Iran Mercantile Exchange work? A simple introduction to metal offers"
+        summary_en: "The commodity exchange is one of the main price references for metals in Iran. This article explains in simple terms how metal is offered on it and why its prices become a market reference."
+        keywords_en: "commodity exchange, Iran Mercantile Exchange, offers on the commodity exchange, base price commodity exchange, buying metal from the commodity exchange, commodity exchange auction"
+        body_en: |
+          <p>The Iran Mercantile Exchange is an official market where goods such as metals, petrochemicals and farm products are traded. In the metals section, producers such as steel, copper and aluminium plants offer their products and buyers purchase them.</p>
+          <h2>Offers and trading</h2>
+          <p>In outline: the seller announces the quantity, the specification and the base price. Buyers bid through a broker. If a deal is made, its price is announced. The process is transparent, and prices are public after each trade.</p>
+          <h2>Why does the exchange price matter?</h2>
+          <ul>
+          <li><strong>Transparency:</strong> prices and trading volumes are recorded and published.</li>
+          <li><strong>Reference:</strong> many players in the open market take the exchange price as a benchmark.</li>
+          <li><strong>Standard specification:</strong> each product is offered with a symbol, a specification and a named producer.</li>
+          </ul>
+          <h2>Is the exchange price the same as the open-market price?</h2>
+          <p>Not necessarily. The commodity exchange price is for the producer's official offer, and the open-market price changes with purchase, transport and payment terms and with that day's supply. The gap between the two also changes over time.</p>
+          <h2>Why do some products not have a price every day?</h2>
+          <p>Some products are not offered every day. When there is no offer or trade, no new price is recorded. That is why some prices are older than others. At Alan Felez, the source and the time of the last update are written next to every price.</p>
+          <p>See prices of the Iran Mercantile Exchange on the <a href="/en/prices?market=ime">commodity exchange prices</a> page and follow the latest auctions on the <a href="/en/auctions">auctions page</a>.</p>
+          <h2>Frequently asked questions</h2>
+          <h3>What do I need to do to buy on the commodity exchange?</h3>
+          <p>Trading is done through a licensed broker. Ask the broker or the official exchange website about registration and conditions.</p>
+          <h3>Is the commodity exchange price the price of my market today?</h3>
+          <p>Not necessarily. The exchange price is information about recorded trades and may differ from today's market price and from your own conditions.</p>
+      - slug: dollar-effect-on-metal-prices
+        type: article
+        status: published
+        metal: copper
+        category: economy
+        published_days_ago: 0.16
+        read_minutes: 4
+        author_fa: "تحریریه الان‌فلز"
+        author_en: "Alan Felez Editorial"
+        cover_url: /articles/dollar-effect-on-metal-prices/cover.jpg
+        keywords_fa: "تأثیر دلار بر قیمت فلزات، قیمت فلزات و دلار، قیمت مس و دلار، قیمت آلومینیوم و دلار، نرخ ارز و فلزات، قیمت جهانی و داخلی فلزات"
+        title_fa: "دلار چطور روی قیمت فلزات در ایران اثر می‌گذارد؟"
+        summary_fa: "قیمت جهانی فلزات به دلار است و نرخ ارز روی قیمت داخلی اثر می‌گذارد. در این مقاله ساده توضیح می‌دهیم رابطه‌ی قیمت جهانی، دلار و قیمت داخلی چیست و چرا همیشه هم‌جهت نیستند."
+        body_fa: |
+          <p>خیلی از فعالان بازار فلزات در ایران هر روز دو عدد را کنار هم نگاه می‌کنند: قیمت جهانی فلز و نرخ دلار. دلیلش این است که فلزهایی مثل مس، آلومینیوم، روی و سرب در بازار جهانی به دلار معامله می‌شوند. این مقاله اطلاعاتی است و پیش‌بینی قیمت نیست.</p>
+          <h2>رابطه‌ی ساده</h2>
+          <p>اگر قیمت جهانی یک فلز را در نرخ دلار ضرب کنید، یک عدد تقریبی برای ارزش ریالی آن به دست می‌آید. در عمل قیمت داخلی با این عدد دقیقاً برابر نیست، ولی بر اساس آن حرکت می‌کند. وقتی دلار بالا می‌رود، قیمت ریالی فلز هم معمولاً بالا می‌رود، حتی اگر قیمت جهانی عوض نشده باشد.</p>
+          <h2>چرا قیمت داخلی با این فرمول یکی نیست؟</h2>
+          <ul>
+          <li><strong>نرخ ارز مرجع:</strong> نرخ ارزی که برای واردات یا تولید استفاده می‌شود با نرخ بازار آزاد فرق دارد.</li>
+          <li><strong>هزینه‌ی حمل و گمرک:</strong> هزینه‌ی رساندن فلز به ایران روی قیمت داخلی اضافه می‌شود.</li>
+          <li><strong>عرضه و تقاضای داخلی:</strong> تولید کارخانه‌های داخلی، موجودی انبار و تقاضای صنعت.</li>
+          <li><strong>سیاست‌ها و قوانین:</strong> عوارض و محدودیت واردات و صادرات.</li>
+          <li><strong>انتظارات:</strong> وقتی خریداران انتظار افزایش نرخ ارز دارند، زودتر می‌خرند و قیمت را بالا می‌برند.</li>
+          </ul>
+          <h2>تأخیر در اثرگذاری</h2>
+          <p>قیمت‌ها همیشه فوری با دلار تغییر نمی‌کنند. گاهی فروشنده‌ها منتظر می‌مانند تا ببینند تغییر نرخ ارز ماندگار است یا موقتی. به همین دلیل ممکن است چند روز طول بکشد تا قیمت فلز با نرخ جدید هماهنگ شود.</p>
+          <h2>چطور از این اطلاعات استفاده کنیم؟</h2>
+          <p>فقط به یک عدد تکیه نکنید. قیمت جهانی، نرخ دلار و قیمت بورس کالا و بازار آزاد را کنار هم ببینید و روند چند هفته‌ی اخیر را نگاه کنید. قیمت‌ها را در <a href="/prices">صفحه‌ی قیمت فلزات</a> و روند آن‌ها را در <a href="/chart">نمودار قیمت</a> دنبال کنید. کنار هر قیمت، منبع و زمان آخرین به‌روزرسانی نوشته شده است.</p>
+          <h2>سؤال‌های رایج</h2>
+          <h3>اگر دلار بالا برود، قیمت همه‌ی فلزات بالا می‌رود؟</h3>
+          <p>معمولاً فشار به سمت بالاست، ولی میزان و سرعت آن برای هر فلز فرق می‌کند و به عرضه و تقاضای همان فلز بستگی دارد.</p>
+          <h3>قیمت جهانی را از کجا ببینم؟</h3>
+          <p>در بخش «قیمت جهانی» الان‌فلز، که قیمت‌های بازار جهانی را با منبع و زمان آخرین به‌روزرسانی نشان می‌دهد.</p>
+        title_en: "How does the dollar affect metal prices in Iran?"
+        summary_en: "World metal prices are in dollars and the exchange rate affects domestic prices. This article explains in simple terms the link between the world price, the dollar and the domestic price, and why they do not always move together."
+        keywords_en: "dollar effect on metal prices, metal prices and dollar, copper price and dollar, aluminium price and dollar, exchange rate and metals, world and domestic metal prices"
+        body_en: |
+          <p>Many players in Iran's metal market look at two numbers every day: the world price of the metal and the dollar rate. The reason is that metals such as copper, aluminium, zinc and lead are traded in dollars on the world market. This article is informational and does not predict prices.</p>
+          <h2>The simple relation</h2>
+          <p>If you multiply the world price of a metal by the dollar rate, you get a rough figure for its value in rials. In practice the domestic price is not exactly equal to it, but it moves on that basis. When the dollar goes up, the rial price of the metal usually goes up too, even if the world price has not changed.</p>
+          <h2>Why is the domestic price not the same as this formula?</h2>
+          <ul>
+          <li><strong>Reference exchange rate:</strong> the rate used for imports or production differs from the open-market rate.</li>
+          <li><strong>Transport and customs:</strong> the cost of bringing metal to Iran is added to the domestic price.</li>
+          <li><strong>Domestic supply and demand:</strong> output of domestic plants, stocks and industry demand.</li>
+          <li><strong>Policies and rules:</strong> duties and limits on imports and exports.</li>
+          <li><strong>Expectations:</strong> when buyers expect the exchange rate to rise, they buy earlier and push the price up.</li>
+          </ul>
+          <h2>Delay in the effect</h2>
+          <p>Prices do not always change at once with the dollar. Sometimes sellers wait to see whether the change in the rate lasts or is temporary. So it may take a few days for the metal price to catch up with a new rate.</p>
+          <h2>How to use this information</h2>
+          <p>Do not rely on one number. Look at the world price, the dollar rate and the commodity exchange and open-market prices together, and check the trend of the last few weeks. Follow prices on the <a href="/en/prices">metal prices page</a> and trends in the <a href="/en/chart">price chart</a>. The source and the time of the last update are written next to every price.</p>
+          <h2>Frequently asked questions</h2>
+          <h3>If the dollar goes up, do all metal prices go up?</h3>
+          <p>The pressure is usually upward, but how much and how fast differs for each metal and depends on that metal's supply and demand.</p>
+          <h3>Where can I see the world price?</h3>
+          <p>In the "World price" section of Alan Felez, which shows world market prices with the source and the time of the last update.</p>
+      - slug: how-to-read-metal-price-chart
+        type: article
+        status: published
+        metal: copper
+        category: economy
+        published_days_ago: 0.17
+        read_minutes: 4
+        author_fa: "تحریریه الان‌فلز"
+        author_en: "Alan Felez Editorial"
+        cover_url: /articles/how-to-read-metal-price-chart/cover.jpg
+        keywords_fa: "نمودار قیمت فلز، خواندن نمودار قیمت، نمودار قیمت مس، روند قیمت، مقایسه قیمت فلزات، تحلیل نمودار قیمت"
+        title_fa: "راهنمای ساده‌ی خواندن نمودار قیمت فلزات"
+        summary_fa: "نمودار قیمت به شما نشان می‌دهد قیمت یک فلز در گذشته چطور حرکت کرده است. در این مقاله یاد می‌گیرید بازه‌ی زمانی، روند و نوسان را چطور بخوانید و به چه نکته‌هایی دقت کنید."
+        body_fa: |
+          <p>نمودار قیمت، ساده‌ترین راه دیدن روند قیمت در طول زمان است. به‌جای یک عدد امروز، می‌بینید قیمت در هفته‌ها یا سال‌های گذشته چطور حرکت کرده است. این مقاله آموزشی است و توصیه‌ی خرید یا فروش نیست.</p>
+          <h2>۱. بازه‌ی زمانی را انتخاب کنید</h2>
+          <p>در نمودار می‌توانید بازه‌های مختلف از یک روز تا چند سال را ببینید. بازه‌ی کوتاه نوسان‌های روزانه را نشان می‌دهد و بازه‌ی بلند روند اصلی را. برای تصمیم‌های مهم، هر دو را نگاه کنید.</p>
+          <h2>۲. روند را پیدا کنید</h2>
+          <p>اگر خط نمودار در کل به سمت بالا برود، روند صعودی است. اگر به سمت پایین برود، نزولی. اگر بین یک بالا و پایین ثابت حرکت کند، روند خنثی یا نوسانی است. یک یا دو روز بالا و پایین‌شدن، روند را تعیین نمی‌کند.</p>
+          <h2>۳. به واحد و واحد پول دقت کنید</h2>
+          <p>قیمت جهانی معمولاً دلار بر تن است و قیمت داخلی تومان بر کیلوگرم یا تومان بر تن. اگر دو نمودار را با هم مقایسه می‌کنید، مطمئن شوید واحدشان یکی است یا از ابزار مقایسه استفاده کنید که درصد تغییر را نشان می‌دهد.</p>
+          <h2>۴. دنبال جهش‌ها و افت‌های ناگهانی بگردید</h2>
+          <p>جهش یا افت ناگهانی ممکن است خبر واقعی بازار باشد، مثل تغییر نرخ ارز یا مشکل تأمین. ممکن است هم نشانه‌ی کم‌بودن معامله باشد. در محصولاتی که کم معامله می‌شوند، یک معاملهٔ کوچک می‌تواند قیمت را عوض کند.</p>
+          <h2>۵. منبع و تاریخ را بخوانید</h2>
+          <p>نمودار قیمت بورس کالا، بازار آزاد و جهانی از منابع مختلفی می‌آید و زمان به‌روزرسانی‌شان یکی نیست. زیر هر نمودار الان‌فلز منبع و زمان آخرین قیمت نوشته شده است.</p>
+          <h2>۶. مقایسه کنید</h2>
+          <p>برای دیدن اینکه دو فلز یا دو بازار هم‌جهت حرکت کرده‌اند یا نه، از بخش مقایسه استفاده کنید. مثلاً می‌توانید قیمت جهانی مس و قیمت داخلی آن را کنار هم ببینید.</p>
+          <p>نمودار قیمت‌ها را در <a href="/chart">صفحه‌ی نمودار قیمت</a> ببینید.</p>
+          <h2>سؤال‌های رایج</h2>
+          <h3>آیا نمودار می‌تواند قیمت فردا را نشان دهد؟</h3>
+          <p>نه. نمودار گذشته را نشان می‌دهد و آینده را تضمین نمی‌کند. فقط برای فهمیدن روند و نوسان کمک می‌کند.</p>
+          <h3>چرا بعضی نمودارها خالی یا کم‌نقطه‌اند؟</h3>
+          <p>چون آن محصول در آن بازه معامله یا قیمت‌گذاری نشده است. بازه‌ی طولانی‌تری انتخاب کنید.</p>
+        title_en: "A simple guide to reading metal price charts"
+        summary_en: "A price chart shows how the price of a metal has moved in the past. This article teaches how to read the time range, trend and volatility and what to watch for."
+        keywords_en: "metal price chart, how to read a price chart, copper price chart, price trend, compare metal prices, price chart analysis"
+        body_en: |
+          <p>A price chart is the simplest way to see a price trend over time. Instead of one number for today, you see how the price moved over past weeks or years. This article is educational and is not buy or sell advice.</p>
+          <h2>1. Choose the time range</h2>
+          <p>On the chart you can see ranges from one day to several years. A short range shows daily swings and a long one shows the main trend. For important decisions look at both.</p>
+          <h2>2. Find the trend</h2>
+          <p>If the line goes up overall, the trend is up. If it goes down, the trend is down. If it moves between a high and a low, the trend is flat or choppy. One or two days of rise or fall does not set the trend.</p>
+          <h2>3. Mind the unit and the currency</h2>
+          <p>The world price is usually in dollars per tonne and the domestic price in Toman per kilogram or per tonne. If you compare two charts, make sure the units match, or use the compare tool, which shows percentage change.</p>
+          <h2>4. Look for sudden jumps and drops</h2>
+          <p>A sudden jump or drop may be real market news, such as a change in the exchange rate or a supply problem. It may also be a sign of thin trading. For products that trade rarely, one small trade can move the price.</p>
+          <h2>5. Read the source and the date</h2>
+          <p>Charts of commodity exchange, open market and world prices come from different sources, and their update times are not the same. Under each Alan Felez chart the source and the time of the last price are written.</p>
+          <h2>6. Compare</h2>
+          <p>To see whether two metals or two markets moved in the same direction, use the compare section. For example, you can put the world price of copper and its domestic price side by side.</p>
+          <p>See price charts on the <a href="/en/chart">price chart page</a>.</p>
+          <h2>Frequently asked questions</h2>
+          <h3>Can a chart show tomorrow's price?</h3>
+          <p>No. A chart shows the past and does not guarantee the future. It only helps you understand trend and volatility.</p>
+          <h3>Why are some charts empty or have few points?</h3>
+          <p>Because that product was not traded or priced in that range. Choose a longer range.</p>
+      - slug: what-is-lme
+        type: article
+        status: published
+        metal: aluminum
+        category: global
+        published_days_ago: 0.18
+        read_minutes: 4
+        author_fa: "تحریریه الان‌فلز"
+        author_en: "Alan Felez Editorial"
+        cover_url: /articles/what-is-lme/cover.jpg
+        keywords_fa: "بورس فلزات لندن، LME چیست، قیمت جهانی فلزات، قیمت LME، قرارداد آتی فلزات، انبارهای LME"
+        title_fa: "بورس فلزات لندن (LME) چیست و چرا قیمت آن مرجع جهانی است؟"
+        summary_fa: "بورس فلزات لندن مهم‌ترین مرجع قیمت‌گذاری فلزات غیرآهنی در جهان است. در این مقاله ساده می‌خوانید LME چیست، چه فلزهایی در آن معامله می‌شود و قیمت آن چه کاربردی دارد."
+        body_fa: |
+          <p>بورس فلزات لندن، که به اختصار <strong>LME</strong> (London Metal Exchange) نامیده می‌شود، بازاری برای معامله‌ی فلزات صنعتی است. این بورس در سال ۱۸۷۷ در لندن شروع به کار کرد و امروز قیمت‌های آن در بسیاری از قراردادهای جهانی مرجع است.</p>
+          <h2>چه فلزهایی در LME معامله می‌شود؟</h2>
+          <p>مهم‌ترین فلزهای LME آلومینیوم، مس، روی، سرب، نیکل و قلع هستند. این فلزها از ورودی‌های اصلی صنعت ساختمان، خودرو، برق و الکترونیک‌اند.</p>
+          <h2>قرارداد آتی و انبارها</h2>
+          <p>بیشتر معاملات LME به‌صورت قرارداد آتی است. یعنی خریدار و فروشنده امروز قیمتی را برای تحویل در آینده می‌پذیرند. این بورس شبکه‌ای از انبارهای مورد تأیید در کشورهای مختلف دارد. موجودی این انبارها یکی از شاخص‌هایی است که فعالان بازار برای سنجش عرضه و تقاضا نگاه می‌کنند. قیمت‌ها به دلار آمریکا و بر حسب هر تن اعلام می‌شود.</p>
+          <h2>چرا قیمت LME مهم است؟</h2>
+          <ul>
+          <li><strong>مرجع قیمت:</strong> تولیدکنندگان و خریداران بزرگ، قیمت قراردادشان را بر اساس قیمت LME تعیین می‌کنند.</li>
+          <li><strong>پوشش ریسک:</strong> شرکت‌ها با قرارداد آتی خود را در برابر نوسان قیمت بیمه می‌کنند.</li>
+          <li><strong>شاخص بازار:</strong> تغییر قیمت‌ها تصویری از وضع اقتصاد و صنعت می‌دهد.</li>
+          </ul>
+          <h2>LME و بازار ایران</h2>
+          <p>قیمت‌های داخلی ایران مستقیماً قیمت LME نیست. نرخ دلار، هزینه‌ی حمل، عرضه‌ی داخلی و سیاست‌ها بر قیمت داخلی اثر دارند. با این حال قیمت LME معیار خوبی برای فهمیدن جهت بازار جهانی است.</p>
+          <p>قیمت‌های جهانی را در بخش <a href="/prices?market=global">قیمت جهانی الان‌فلز</a> ببینید. هر قیمت همراه با منبع و زمان آخرین به‌روزرسانی است. برای آشنایی با اثر دلار، مقاله‌ی <a href="/articles/dollar-effect-on-metal-prices">دلار چطور روی قیمت فلزات اثر می‌گذارد</a> را بخوانید.</p>
+          <h2>سؤال‌های رایج</h2>
+          <h3>آیا آهن در LME معامله می‌شود؟</h3>
+          <p>فلزهای اصلی LME غیرآهنی‌اند. محصولات فولادی و آهنی بیشتر در بورس‌ها و بازارهای دیگر معامله می‌شوند.</p>
+          <h3>قیمت LME همان قیمت بازار ایران است؟</h3>
+          <p>نه. قیمت LME مرجع جهانی است و برای رسیدن به قیمت داخلی عوامل دیگری مثل نرخ ارز و هزینه‌ها اثر می‌گذارند.</p>
+        title_en: "What is the London Metal Exchange (LME) and why is its price a world reference?"
+        summary_en: "The London Metal Exchange is the main pricing reference for non-ferrous metals in the world. This article explains simply what LME is, which metals trade on it and what its price is used for."
+        keywords_en: "London Metal Exchange, what is LME, world metal prices, LME price, metal futures, LME warehouses"
+        body_en: |
+          <p>The London Metal Exchange, shortened to <strong>LME</strong>, is a market for trading industrial metals. It started in London in 1877, and today its prices are the reference in many world contracts.</p>
+          <h2>Which metals trade on LME?</h2>
+          <p>The main LME metals are aluminium, copper, zinc, lead, nickel and tin. These metals are key inputs of construction, cars, power and electronics.</p>
+          <h2>Futures contracts and warehouses</h2>
+          <p>Most LME trades are futures contracts: buyer and seller agree today on a price for delivery in the future. The exchange has a network of approved warehouses in several countries. Stocks in these warehouses are one of the indicators market players use to judge supply and demand. Prices are quoted in US dollars per tonne.</p>
+          <h2>Why does the LME price matter?</h2>
+          <ul>
+          <li><strong>Price reference:</strong> producers and large buyers set contract prices based on the LME price.</li>
+          <li><strong>Risk cover:</strong> companies use futures to insure themselves against price swings.</li>
+          <li><strong>Market indicator:</strong> price changes give a picture of the economy and industry.</li>
+          </ul>
+          <h2>LME and the Iranian market</h2>
+          <p>Domestic prices in Iran are not directly the LME price. The dollar rate, transport cost, domestic supply and policies affect the domestic price. Still, the LME price is a good measure of the direction of the world market.</p>
+          <p>See world prices in the <a href="/en/prices?market=global">world price section of Alan Felez</a>. Every price comes with its source and the time of the last update. To learn about the effect of the dollar, read <a href="/en/articles/dollar-effect-on-metal-prices">how the dollar affects metal prices</a>.</p>
+          <h2>Frequently asked questions</h2>
+          <h3>Is iron traded on LME?</h3>
+          <p>The main LME metals are non-ferrous. Iron and steel products trade mostly on other exchanges and markets.</p>
+          <h3>Is the LME price the price of the Iranian market?</h3>
+          <p>No. The LME price is a world reference, and other factors such as the exchange rate and costs affect how it reaches the domestic price.</p>
+      - slug: scrap-trading-checklist
+        type: article
+        status: published
+        metal: copper
+        category: scrap
+        published_days_ago: 0.19
+        read_minutes: 4
+        author_fa: "تحریریه الان‌فلز"
+        author_en: "Alan Felez Editorial"
+        cover_url: /articles/scrap-trading-checklist/cover.jpg
+        keywords_fa: "خرید ضایعات فلزی، فروش ضایعات، نکات خرید ضایعات، وزن‌کشی ضایعات، کسر رطوبت ضایعات، معامله ضایعات فلز"
+        title_fa: "چک‌لیست خرید و فروش ضایعات فلزی: از وزن‌کشی تا پرداخت"
+        summary_fa: "اختلاف در معامله‌ی ضایعات معمولاً از وزن، کسر ناخالصی و شرایط پرداخت پیش می‌آید. این چک‌لیست ساده کمک می‌کند معامله‌ی روشن‌تری داشته باشید."
+        body_fa: |
+          <p>معامله‌ی ضایعات فلزی با بار، وزن و کیفیت متفاوت سروکار دارد و اگر شرایط از قبل روشن نباشد، اختلاف پیش می‌آید. این چک‌لیست برای خریدار و فروشنده است و ربطی به نوع فلز ندارد.</p>
+          <h2>قبل از معامله</h2>
+          <ul>
+          <li><strong>نوع و کیفیت بار را مشخص کنید:</strong> فلز، دسته (مثلاً مس کابلی، آلومینیوم نرم، آهن سنگین) و میزان تمیزی.</li>
+          <li><strong>قیمت را با منبع معتبر مقایسه کنید:</strong> قیمت روز، منبع و زمان آخرین به‌روزرسانی را ببینید. قیمت روز را در <a href="/prices">صفحه‌ی قیمت فلزات</a> دنبال کنید.</li>
+          <li><strong>نمونه بگیرید:</strong> از چند نقطه‌ی بار نمونه ببینید، نه فقط از روی بار.</li>
+          <li><strong>مالکیت را بررسی کنید:</strong> خریدار مسئول است بداند بار از کجا آمده. از قبول بار مشکوک یا تجهیزات عمومی بپرهیزید.</li>
+          </ul>
+          <h2>هنگام تحویل</h2>
+          <ul>
+          <li><strong>وزن‌کشی با ترازوی معتبر:</strong> ترجیحاً در حضور هر دو طرف و با ثبت وزن ناخالص و خالص.</li>
+          <li><strong>کسر رطوبت و ناخالصی:</strong> درصد و روش محاسبه را قبل از توزین توافق کنید.</li>
+          <li><strong>عکس و ثبت:</strong> از بار قبل از بارگیری و هنگام تخلیه عکس بگیرید.</li>
+          <li><strong>جداسازی:</strong> قطعه‌ی غیرمرتبط (آهن در آلومینیوم، پلاستیک در مس) را قبل از وزن‌کشی جدا کنید.</li>
+          </ul>
+          <h2>پرداخت و سند</h2>
+          <ul>
+          <li><strong>فاکتور:</strong> نوع فلز، وزن، قیمت واحد، کسرها و تاریخ را بنویسید.</li>
+          <li><strong>روش پرداخت:</strong> مبلغ و زمان پرداخت را مشخص کنید و از روش‌های قابل پیگیری استفاده کنید.</li>
+          <li><strong>مالیات و قانون:</strong> الزام‌های قانونی معامله و فاکتور را با مشاور یا حسابدار خود بررسی کنید.</li>
+          </ul>
+          <h2>ایمنی</h2>
+          <p>در جابه‌جایی بار از دستکش، کفش ایمنی و در صورت لزوم ماسک استفاده کنید. باتری، مخزن و ظرف‌های ناشناخته را بدون بررسی باز نکنید.</p>
+          <h2>سؤال‌های رایج</h2>
+          <h3>اگر بعد از معامله بر سر وزن اختلاف شد چه کنم؟</h3>
+          <p>اگر وزن و کسرها از قبل در فاکتور یا پیام ثبت شده باشند، رفع اختلاف ساده‌تر است. بدون سند مکتوب، اثبات سخت می‌شود.</p>
+          <h3>چرا خریدار برای رطوبت کسر می‌کند؟</h3>
+          <p>چون آب جزو وزن بار حساب می‌شود ولی هنگام ذوب از بین می‌رود.</p>
+        title_en: "Checklist for buying and selling scrap metal: from weighing to payment"
+        summary_en: "Disputes in scrap deals usually come from weight, impurity deductions and payment terms. This simple checklist helps you make a clearer deal."
+        keywords_en: "buying scrap metal, selling scrap, tips for buying scrap, weighing scrap, moisture deduction scrap, scrap metal deal"
+        body_en: |
+          <p>A scrap metal deal deals with loads of different weight and quality, and if the terms are not clear in advance, disputes arise. This checklist is for buyer and seller and does not depend on the type of metal.</p>
+          <h2>Before the deal</h2>
+          <ul>
+          <li><strong>Define the type and quality of the load:</strong> the metal, the category (for example bright copper wire, soft aluminium, heavy iron) and how clean it is.</li>
+          <li><strong>Compare the price with a reliable source:</strong> check the day's price, the source and the time of the last update. Follow current prices on the <a href="/en/prices">metal prices page</a>.</li>
+          <li><strong>Take a sample:</strong> look at samples from several places in the load, not only the top.</li>
+          <li><strong>Check ownership:</strong> the buyer is responsible for knowing where the load came from. Avoid suspicious loads or public equipment.</li>
+          </ul>
+          <h2>At delivery</h2>
+          <ul>
+          <li><strong>Weigh on a reliable scale:</strong> ideally with both parties present, recording gross and net weight.</li>
+          <li><strong>Moisture and impurity deduction:</strong> agree on the percentage and the method before weighing.</li>
+          <li><strong>Photos and records:</strong> photograph the load before loading and at unloading.</li>
+          <li><strong>Separation:</strong> separate unrelated pieces (iron in aluminium, plastic in copper) before weighing.</li>
+          </ul>
+          <h2>Payment and paperwork</h2>
+          <ul>
+          <li><strong>Invoice:</strong> write the metal, weight, unit price, deductions and date.</li>
+          <li><strong>Payment method:</strong> state the amount and time of payment and use traceable methods.</li>
+          <li><strong>Tax and law:</strong> check the legal requirements for the deal and invoice with an adviser or accountant.</li>
+          </ul>
+          <h2>Safety</h2>
+          <p>When handling loads use gloves, safety shoes and, if needed, a mask. Do not open batteries, tanks or unknown containers without checking.</p>
+          <h2>Frequently asked questions</h2>
+          <h3>What if we disagree on weight after the deal?</h3>
+          <p>If weight and deductions were recorded in advance on an invoice or message, settling is easier. Without written proof it is hard to prove.</p>
+          <h3>Why does the buyer deduct for moisture?</h3>
+          <p>Because water counts as weight in the load but is lost on melting.</p>
+      - slug: metal-density-melting-point-table
+        type: article
+        status: published
+        metal: aluminum
+        category: economy
+        published_days_ago: 0.20
+        read_minutes: 3
+        author_fa: "تحریریه الان‌فلز"
+        author_en: "Alan Felez Editorial"
+        cover_url: /articles/metal-density-melting-point-table/cover.jpg
+        keywords_fa: "چگالی فلزات، نقطه ذوب فلزات، چگالی آلومینیوم، چگالی مس، نقطه ذوب آلومینیوم، وزن مخصوص فلزات، جدول خواص فلزات"
+        title_fa: "جدول چگالی و نقطه‌ی ذوب فلزات رایج: آلومینیوم، مس، روی، سرب، برنج و آهن"
+        summary_fa: "چگالی و نقطه‌ی ذوب دو مشخصه‌ی ساده ولی پرکاربرد فلزات‌اند. در این مقاله مقدار تقریبی آن‌ها را برای فلزهای رایج در یک جدول می‌بینید و می‌خوانید چه کاربردی دارند."
+        body_fa: |
+          <p>هنگام محاسبه‌ی وزن یک قطعه یا انتخاب روش ذوب، دانستن <strong>چگالی</strong> و <strong>نقطه‌ی ذوب</strong> فلز لازم است. چگالی یعنی هر سانتی‌متر مکعب از فلز چند گرم وزن دارد. مقدارهای زیر تقریبی‌اند و بسته به آلیاژ و خلوص کمی فرق می‌کنند.</p>
+          <table>
+          <thead><tr><th>فلز</th><th>چگالی (گرم بر سانتی‌متر مکعب)</th><th>نقطه‌ی ذوب (درجه‌ی سانتی‌گراد)</th></tr></thead>
+          <tbody>
+          <tr><td>آلومینیوم</td><td>حدود ۲٫۷</td><td>حدود ۶۶۰</td></tr>
+          <tr><td>مس</td><td>حدود ۸٫۹۶</td><td>حدود ۱۰۸۵</td></tr>
+          <tr><td>روی</td><td>حدود ۷٫۱۴</td><td>حدود ۴۲۰</td></tr>
+          <tr><td>سرب</td><td>حدود ۱۱٫۳۴</td><td>حدود ۳۲۷</td></tr>
+          <tr><td>برنج</td><td>حدود ۸٫۴ تا ۸٫۷</td><td>حدود ۹۰۰ تا ۹۴۰</td></tr>
+          <tr><td>چدن</td><td>حدود ۶٫۸ تا ۷٫۳</td><td>حدود ۱۱۵۰ تا ۱۲۰۰</td></tr>
+          <tr><td>فولاد</td><td>حدود ۷٫۸۵</td><td>حدود ۱۴۰۰ تا ۱۵۰۰</td></tr>
+          </tbody>
+          </table>
+          <h2>این اعداد به چه دردی می‌خورند؟</h2>
+          <ul>
+          <li><strong>برآورد وزن:</strong> وزن = حجم × چگالی. اگر حجم قطعه را بدانید، وزن تقریبی آن را حساب می‌کنید. مثلاً یک مکعب ده سانتی‌متری (۱۰۰۰ سانتی‌متر مکعب) از آلومینیوم حدود ۲٫۷ کیلوگرم و از مس حدود ۹ کیلوگرم وزن دارد.</li>
+          <li><strong>تشخیص فلز:</strong> دو قطعه‌ی هم‌اندازه از آلومینیوم و مس را که در دست بگیرید، مس بسیار سنگین‌تر است. این تفاوت یکی از روش‌های ساده‌ی جدا کردن فلزهاست.</li>
+          <li><strong>ذوب:</strong> سرب و روی راحت ذوب می‌شوند. مس و برنج دمای بالاتری می‌خواهند. فولاد از همه سخت‌تر ذوب می‌شود. به همین دلیل کوره‌ها و فرایندشان فرق دارد.</li>
+          </ul>
+          <h2>نکته‌ی ایمنی</h2>
+          <p>ذوب فلز خطر سوختگی و دود دارد. هنگام ذوب سرب و روی تهویه و ماسک مناسب لازم است. این جدول فقط برای آشنایی است و جای مشخصات فنی کارخانه نیست.</p>
+          <p>قیمت‌های روز فلزها را در <a href="/prices">صفحه‌ی قیمت فلزات</a> ببینید.</p>
+          <h2>سؤال‌های رایج</h2>
+          <h3>سنگین‌ترین فلز این جدول کدام است؟</h3>
+          <p>سرب با چگالی حدود ۱۱٫۳۴ سنگین‌ترین فلز این جدول است.</p>
+          <h3>چرا آلومینیوم این‌قدر سبک است؟</h3>
+          <p>چگالی آلومینیوم حدود یک‌سوم فولاد است. به همین دلیل در هواپیما، خودرو و ساختمان که وزن مهم است زیاد استفاده می‌شود.</p>
+        title_en: "Table of density and melting point of common metals: aluminium, copper, zinc, lead, brass and iron"
+        summary_en: "Density and melting point are two simple but useful properties of metals. This article gives approximate values for common metals in a table and explains what they are used for."
+        keywords_en: "density of metals, melting point of metals, density of aluminium, density of copper, melting point of aluminium, specific gravity of metals, metal properties table"
+        body_en: |
+          <p>When you estimate the weight of a part or choose a melting method, you need the <strong>density</strong> and <strong>melting point</strong> of the metal. Density means how many grams one cubic centimetre of the metal weighs. The values below are approximate and vary a little with alloy and purity.</p>
+          <table>
+          <thead><tr><th>Metal</th><th>Density (g per cubic cm)</th><th>Melting point (degrees C)</th></tr></thead>
+          <tbody>
+          <tr><td>Aluminium</td><td>about 2.7</td><td>about 660</td></tr>
+          <tr><td>Copper</td><td>about 8.96</td><td>about 1085</td></tr>
+          <tr><td>Zinc</td><td>about 7.14</td><td>about 420</td></tr>
+          <tr><td>Lead</td><td>about 11.34</td><td>about 327</td></tr>
+          <tr><td>Brass</td><td>about 8.4 to 8.7</td><td>about 900 to 940</td></tr>
+          <tr><td>Cast iron</td><td>about 6.8 to 7.3</td><td>about 1150 to 1200</td></tr>
+          <tr><td>Steel</td><td>about 7.85</td><td>about 1400 to 1500</td></tr>
+          </tbody>
+          </table>
+          <h2>What are these numbers used for?</h2>
+          <ul>
+          <li><strong>Estimating weight:</strong> weight = volume x density. If you know the volume of a part you can work out its approximate weight. For example, a ten-centimetre cube (1000 cubic cm) weighs about 2.7 kg in aluminium and about 9 kg in copper.</li>
+          <li><strong>Telling metals apart:</strong> if you hold two pieces of the same size, aluminium and copper, the copper is much heavier. This is one simple way to separate metals.</li>
+          <li><strong>Melting:</strong> lead and zinc melt easily. Copper and brass need a higher temperature. Steel is the hardest to melt. That is why furnaces and processes differ.</li>
+          </ul>
+          <h2>Safety note</h2>
+          <p>Melting metal brings a risk of burns and fumes. When melting lead and zinc you need ventilation and a suitable mask. This table is for general information and does not replace a manufacturer's technical specification.</p>
+          <p>See the current price of metals on the <a href="/en/prices">metal prices page</a>.</p>
+          <h2>Frequently asked questions</h2>
+          <h3>Which is the heaviest metal in this table?</h3>
+          <p>Lead, with a density of about 11.34, is the heaviest metal in this table.</p>
+          <h3>Why is aluminium so light?</h3>
+          <p>The density of aluminium is about a third of steel. That is why it is used widely in aircraft, cars and buildings where weight matters.</p>
