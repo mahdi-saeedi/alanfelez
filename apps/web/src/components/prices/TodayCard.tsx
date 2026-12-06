@@ -5,14 +5,17 @@ import { formatDate, formatTime, type Locale } from "@alanfelez/ui/format";
 
 const TEHRAN = "Asia/Tehran";
 
-/** The date in the calendar the page's language doesn't use: Gregorian on the Persian page, Jalali on the English one. */
+/** The date in the calendar the page's language doesn't use: Gregorian on the Persian page ("6 Dec 2026"), Jalali on the English one ("15 Azar 1405"). */
 function otherDate(ms: number, locale: Locale): string {
-  return new Intl.DateTimeFormat(locale === "fa" ? "en-GB" : "en-u-ca-persian", {
+  const parts = new Intl.DateTimeFormat(locale === "fa" ? "en-GB" : "en-u-ca-persian", {
     day: "numeric",
     month: locale === "fa" ? "short" : "long",
     year: "numeric",
     timeZone: TEHRAN,
-  }).format(new Date(ms));
+  }).formatToParts(new Date(ms));
+  const get = (type: string) => parts.find((p) => p.type === type)?.value ?? "";
+  // Built by hand so the English Jalali date has no era suffix ("AP") and always reads day month year.
+  return `${get("day")} ${get("month")} ${get("year")}`;
 }
 
 /**
