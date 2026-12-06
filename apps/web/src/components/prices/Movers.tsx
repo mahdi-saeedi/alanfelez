@@ -26,7 +26,12 @@ function MoverItem({ row }: { row: Row }) {
  */
 export function Movers({ rows, count = 3 }: { rows: Row[]; count?: number }) {
   const t = useTranslations("prices");
-  const withChange = rows.filter((r) => r.change);
+  // «Of the day» (owner, 2026-12-06): only the rows priced on the latest day that has prices, in Tehran time. Until staff
+  // enter today's prices that is yesterday; as soon as they do, it is today. A product traded once a week (IME) therefore
+  // joins the list on its trading day only, and its change since the week before does not pose as a daily move.
+  const day = (r: Row) => (r.observedAt ? new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tehran" }).format(new Date(r.observedAt)) : "");
+  const latestDay = rows.reduce((max, r) => (r.change && day(r) > max ? day(r) : max), "");
+  const withChange = rows.filter((r) => r.change && day(r) === latestDay);
   const byBp = [...withChange].sort((a, b) => (b.change?.bp ?? 0) - (a.change?.bp ?? 0));
   const gainers = byBp.filter((r) => (r.change?.bp ?? 0) > 0).slice(0, count);
   const losers = byBp.filter((r) => (r.change?.bp ?? 0) < 0).reverse().slice(0, count);
