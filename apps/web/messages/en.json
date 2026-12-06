@@ -245,7 +245,10 @@
     "sources": "Data sources",
     "today": {
       "title": "Today",
-      "zone": "Tehran time"
+      "zone": "Tehran time",
+      "dollar": "US dollar",
+      "updated": "Last updated:",
+      "source": "Entered by Alan Felez"
     },
     "historyTitle": "Want to see the price history?",
     "historySub": "Price history charts over different ranges",

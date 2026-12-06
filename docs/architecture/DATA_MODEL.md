@@ -110,7 +110,7 @@ Key decisions:
 | `article_categories` | Topic tabs on the analysis page besides the metals (economy, global, scrap) |
 | `faq_categories`, `faq_items` | `slug` (stable deep link, never changes), `question_*`, `answer_*` (sanitized HTML), `popular`, `sort`, `published` |
 | `pages`, `page_revisions` | about / terms / privacy / licenses: `slug`, `title_*`, `body_*`, `published`, `version` (optimistic lock). Every save first copies the old text into `page_revisions (slug, version)`, so the Terms in force on any date can be shown |
-| `site_settings` | Key → `jsonb` (contact info, social links, license badges, stats config, SMS templates) |
+| `site_settings` | Key → `jsonb` (contact info, social links, license badges, stats config, SMS templates, `usd_rate` = today's dollar price in Rial, replaced daily, no history) |
 | `feature_flags` | `key`, `enabled`, `rules jsonb` (ADR-0016) |
 | `media` | ⏳ Not built yet (covers are URLs until uploads to Arvan Object Storage exist): object-storage key, mime type, size, dimensions, `alt_fa`/`alt_en` |
 | `contact_messages` | Contact form submissions (plain text): name, phone, optional e-mail, subject, body, `user_id` when signed in, client `ip` + `user_agent` (abuse review), `status` new / handled / spam, staff `note` |

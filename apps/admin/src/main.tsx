@@ -24,6 +24,7 @@ import { ArticleCategoriesPage } from "./pages/Categories";
 import { FaqPage } from "./pages/Faq";
 import { PagesPage, PageEditPage } from "./pages/Pages";
 import { SettingsPage } from "./pages/Settings";
+import { DollarRatePage } from "./pages/DollarRate";
 import { StaffPage } from "./pages/Staff";
 import { AnalyticsPage } from "./pages/Analytics";
 import { RevenuePage } from "./pages/Revenue";
@@ -86,6 +87,7 @@ createRoot(document.getElementById("root")!).render(
             <Route path="/support/tickets/:id" element={<TicketPage />} />
             <Route path="/support/messages" element={<ContactMessagesPage />} />
             <Route path="/settings" element={<SettingsPage />} />
+            <Route path="/dollar-rate" element={<DollarRatePage />} />
             <Route path="/staff" element={<StaffPage />} />
             <Route path="/analytics" element={<AnalyticsPage />} />
             <Route path="/revenue" element={<RevenuePage />} />
