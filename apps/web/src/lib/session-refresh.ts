@@ -21,7 +21,15 @@ const CHUNK_SIZE = 3936; // Auth.js: 4096 bytes minus the cookie's own overhead
 const secure = (process.env.AUTH_URL ?? "").startsWith("https://");
 export const sessionCookie = `${secure ? "__Secure-" : ""}authjs.session-token`;
 
-export type SessionTokens = { accessToken?: string; refreshToken?: string; idToken?: string; expiresAt?: number; error?: string };
+export type SessionTokens = {
+  accessToken?: string;
+  refreshToken?: string;
+  idToken?: string;
+  expiresAt?: number;
+  error?: string;
+  /** Why the last renewal failed (Keycloak's error code and text, no secrets), for /api/session/ping. */
+  errorDetail?: string;
+};
 
 /** Reads the decrypted session JWT from a request (handles chunked cookies). */
 export function readSession(headers: Headers): Promise<(JWT & SessionTokens) | null> {
@@ -38,7 +46,7 @@ export function needsRefresh(t: SessionTokens | null, nowS = Date.now() / 1000):
  * What a refresh attempt gave: new tokens; "ended" when Keycloak says the session is over (idle or max time, sign-out,
  * revoked); "retry" when the refresh token was already used by a parallel request, or Keycloak couldn't be reached.
  */
-export type RefreshResult = SessionTokens | "ended" | "retry";
+export type RefreshResult = SessionTokens | { fail: "ended" | "retry"; detail: string };
 
 /**
  * Keycloak's answers to a refresh token that a parallel request of the same browser already exchanged (refresh tokens
@@ -60,9 +68,10 @@ export async function refreshTokens(refreshToken: string): Promise<RefreshResult
     cache: "no-store",
   });
   if (!res.ok) {
-    if (res.status >= 500) return "retry";
     const err = (await res.json().catch(() => ({}))) as { error?: string; error_description?: string };
-    return err.error === "invalid_grant" && !REUSED.test(err.error_description ?? "") ? "ended" : "retry";
+    const detail = `${res.status} ${err.error ?? ""} | ${err.error_description ?? ""}`.slice(0, 200);
+    if (res.status >= 500) return { fail: "retry", detail };
+    return { fail: err.error === "invalid_grant" && !REUSED.test(err.error_description ?? "") ? "ended" : "retry", detail };
   }
   const body = (await res.json()) as { access_token: string; refresh_token?: string; id_token?: string; expires_in: number };
   return {
@@ -84,17 +93,18 @@ export async function refreshSession(req: NextRequest): Promise<{ request: NextR
   const token = await readSession(req.headers).catch(() => null);
   if (!token || !needsRefresh(token)) return noop;
 
-  const fresh = await refreshTokens(token.refreshToken as string).catch((): RefreshResult => "retry");
+  const fresh = await refreshTokens(token.refreshToken as string).catch((e: unknown): RefreshResult => ({ fail: "retry", detail: `unreachable | ${e instanceof Error ? e.message : ""}`.slice(0, 200) }));
   // Several requests of one page often refresh at the same moment (client, 2026-11-18: signed out after ~30 minutes
   // instead of 3 hours). Only one of them wins; the others must not save a "signed out" cookie over the winner's, so
   // they render this one request without the expired token and leave the cookie alone (the next request retries).
-  if (fresh === "retry") {
-    const value = await encode({ token: { ...token, accessToken: undefined }, secret: process.env.AUTH_SECRET as string, salt: sessionCookie, maxAge: SESSION_MAX_AGE });
+  if ("fail" in fresh) console.warn(`session refresh ${fresh.fail}: ${fresh.detail}`); // server log: why a sign-in ended or a renewal was retried
+  if ("fail" in fresh && fresh.fail === "retry") {
+    const value = await encode({ token: { ...token, accessToken: undefined, errorDetail: fresh.detail }, secret: process.env.AUTH_SECRET as string, salt: sessionCookie, maxAge: SESSION_MAX_AGE });
     return { request: withSessionCookie(req, chunk(value)).request, apply: (res: NextResponse) => res };
   }
   // A real end (Keycloak session over, token revoked) keeps the user signed in to the site but anonymous for the API:
   // the error flag stops further attempts and the header says so and offers «ورود دوباره» (Header.tsx).
-  const next: JWT = fresh === "ended" ? { ...token, accessToken: undefined, error: "RefreshFailed" } : { ...token, ...fresh, error: undefined };
+  const next: JWT = "fail" in fresh ? { ...token, accessToken: undefined, error: "RefreshFailed", errorDetail: fresh.detail } : { ...token, ...fresh, error: undefined, errorDetail: undefined };
   const value = await encode({ token: next, secret: process.env.AUTH_SECRET as string, salt: sessionCookie, maxAge: SESSION_MAX_AGE });
   const { request, writes, deletes } = withSessionCookie(req, chunk(value));
   return {
