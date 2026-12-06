@@ -97,6 +97,8 @@ export default async function AnalysisPage({ params, searchParams }: Params) {
   );
   const moreInsights =
     (insights?.total ?? 0) + (members && !members.locked ? members.total : 0) > feed.length || (fundamentals?.total ?? 0) > fundamentalItems.length;
+  // The box lists world prices only (owner, 2026-12-06): the domestic ones are on the prices page.
+  const worldPrices = (base?.items ?? []).filter((r) => r.series.market.slug === "global");
   const nothing = newsItems.length === 0 && feed.length === 0 && fundamentalItems.length === 0 && !lockedMembers && !members?.canPost;
 
   return (
@@ -238,7 +240,7 @@ export default async function AnalysisPage({ params, searchParams }: Params) {
               </ol>
             </section>
           )}
-          {base && base.items.length > 0 && <Indicators rows={base.items} locale={locale} free={(ent?.tier ?? "free") === "free"} />}
+          {worldPrices.length > 0 && <Indicators rows={worldPrices} locale={locale} free={(ent?.tier ?? "free") === "free"} />}
         </aside>
       </div>
     </div>
@@ -246,8 +248,7 @@ export default async function AnalysisPage({ params, searchParams }: Params) {
 }
 
 /**
- * The market's main prices, each with its own market and unit: a world price is $/ton, a domestic one Toman/kg, so one
- * unit line for the box would misread one of them. Free users see the names only (client, 2026-10-30): the numbers
+ * The world's main prices (owner, 2026-12-06: world prices only), each with its market and unit ($/ton). Free users see the names only (client, 2026-10-30): the numbers
  * aren't rendered for them, and the box points to the plans.
  */
 async function Indicators({ rows, locale, free }: { rows: PriceRow[]; locale: Locale; free: boolean }) {
