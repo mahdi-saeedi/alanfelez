@@ -190,6 +190,9 @@ func (s *Server) articleParams(ctx context.Context, in AdminArticleInput, p *aut
 	if in.Outlook != nil && !slices.Contains([]Outlook{Up, Down, Neutral}, *in.Outlook) {
 		return out, "unknown outlook", nil
 	}
+	if in.AnalysisKind != nil && !slices.Contains([]AnalysisKind{Technical, Fundamental}, *in.AnalysisKind) {
+		return out, "unknown analysisKind", nil
+	}
 	cover := optText(in.CoverUrl)
 	if cover.Valid && !safeURL(cover.String) {
 		return out, "coverUrl must be https:// or a site path", nil
@@ -236,6 +239,9 @@ func (s *Server) articleParams(ctx context.Context, in AdminArticleInput, p *aut
 	if in.Outlook != nil {
 		out.Outlook = textOf(string(*in.Outlook))
 	}
+	if in.AnalysisKind != nil {
+		out.AnalysisKind = textOf(string(*in.AnalysisKind))
+	}
 	if in.PublishedAt != nil {
 		out.PublishedAt = pgtype.Timestamptz{Time: in.PublishedAt.UTC(), Valid: true}
 	}
@@ -251,7 +257,7 @@ func keywordsOpt(s *string) pgtype.Text {
 func adminArticleOf(a dbq.GetArticleRow) AdminArticle {
 	out := AdminArticle{
 		Id: a.ID.Bytes, Type: ArticleType(a.Type), Slug: a.Slug, Status: ArticleStatus(a.Status), Featured: a.Featured,
-		Category: textp(a.CategorySlug), Metal: textp(a.MetalSlug), Outlook: outlookOf(a.Outlook),
+		Category: textp(a.CategorySlug), Metal: textp(a.MetalSlug), Outlook: outlookOf(a.Outlook), AnalysisKind: kindOf(a.AnalysisKind),
 		TitleFa: a.TitleFa, TitleEn: textp(a.TitleEn), SummaryFa: a.SummaryFa, SummaryEn: textp(a.SummaryEn),
 		KeywordsFa: &a.KeywordsFa, KeywordsEn: textp(a.KeywordsEn),
 		BodyFa: a.BodyFa, BodyEn: textp(a.BodyEn), AuthorFa: textp(a.AuthorFa), AuthorEn: textp(a.AuthorEn),

@@ -12,8 +12,8 @@ UPDATE app.article_categories SET name_fa = $2, name_en = $3, sort = $4 WHERE sl
 RETURNING id, slug, name_fa, name_en, sort;
 
 -- name: ListPublishedArticles :many
--- Newest first. Filters are optional (NULL = any).
-SELECT a.id, a.type, a.slug, a.outlook, a.featured, a.title_fa, a.title_en, a.summary_fa, a.summary_en,
+-- Newest first. Filters are optional (NULL = any). analysis_kind 'technical' also lists the ones with no kind set.
+SELECT a.id, a.type, a.slug, a.outlook, a.analysis_kind, a.featured, a.title_fa, a.title_en, a.summary_fa, a.summary_en,
        a.keywords_fa, a.keywords_en, a.cover_url, a.read_minutes, a.published_at,
        c.slug AS category_slug, c.name_fa AS category_fa, c.name_en AS category_en,
        m.slug AS metal_slug, m.name_fa AS metal_fa, m.name_en AS metal_en
@@ -24,6 +24,8 @@ WHERE a.status = 'published' AND a.published_at <= now()
   AND (sqlc.narg(types)::text[] IS NULL OR a.type = ANY (sqlc.narg(types)::text[]))
   AND (sqlc.narg(category)::text IS NULL OR c.slug = sqlc.narg(category)::text)
   AND (sqlc.narg(metal)::text IS NULL OR m.slug = sqlc.narg(metal)::text)
+  AND (sqlc.narg(analysis_kind)::text IS NULL OR a.analysis_kind = sqlc.narg(analysis_kind)::text
+       OR (sqlc.narg(analysis_kind)::text = 'technical' AND a.analysis_kind IS NULL))
 ORDER BY a.published_at DESC, a.id
 LIMIT sqlc.arg(lim) OFFSET sqlc.arg(off);
 
@@ -34,10 +36,12 @@ LEFT JOIN market.metals m ON m.id = a.metal_id
 WHERE a.status = 'published' AND a.published_at <= now()
   AND (sqlc.narg(types)::text[] IS NULL OR a.type = ANY (sqlc.narg(types)::text[]))
   AND (sqlc.narg(category)::text IS NULL OR c.slug = sqlc.narg(category)::text)
-  AND (sqlc.narg(metal)::text IS NULL OR m.slug = sqlc.narg(metal)::text);
+  AND (sqlc.narg(metal)::text IS NULL OR m.slug = sqlc.narg(metal)::text)
+  AND (sqlc.narg(analysis_kind)::text IS NULL OR a.analysis_kind = sqlc.narg(analysis_kind)::text
+       OR (sqlc.narg(analysis_kind)::text = 'technical' AND a.analysis_kind IS NULL));
 
 -- name: GetPublishedArticle :one
-SELECT a.id, a.type, a.slug, a.outlook, a.featured, a.title_fa, a.title_en, a.summary_fa, a.summary_en,
+SELECT a.id, a.type, a.slug, a.outlook, a.analysis_kind, a.featured, a.title_fa, a.title_en, a.summary_fa, a.summary_en,
        a.keywords_fa, a.keywords_en, a.body_fa, a.body_en, a.author_fa, a.author_en, a.cover_url, a.read_minutes, a.published_at, a.updated_at,
        a.video_url, a.video_key,
        c.slug AS category_slug, c.name_fa AS category_fa, c.name_en AS category_en,
@@ -61,7 +65,7 @@ ORDER BY a.updated_at DESC
 LIMIT 200;
 
 -- name: GetArticle :one
-SELECT a.id, a.type, a.slug, a.status, a.outlook, a.featured, a.title_fa, a.title_en, a.summary_fa, a.summary_en,
+SELECT a.id, a.type, a.slug, a.status, a.outlook, a.analysis_kind, a.featured, a.title_fa, a.title_en, a.summary_fa, a.summary_en,
        a.keywords_fa, a.keywords_en, a.body_fa, a.body_en, a.author_fa, a.author_en, a.cover_url, a.read_minutes, a.published_at,
        a.created_at, a.updated_at, c.slug AS category_slug, m.slug AS metal_slug, a.video_url, a.video_key
 FROM app.articles a
@@ -70,13 +74,13 @@ LEFT JOIN market.metals m ON m.id = a.metal_id
 WHERE a.id = $1;
 
 -- name: CreateArticle :one
-INSERT INTO app.articles (type, slug, status, category_id, metal_id, outlook, featured, title_fa, title_en,
+INSERT INTO app.articles (type, slug, status, category_id, metal_id, outlook, analysis_kind, featured, title_fa, title_en,
                           summary_fa, summary_en, keywords_fa, keywords_en, body_fa, body_en, author_fa, author_en, cover_url, read_minutes,
                           published_at, created_by, updated_by, video_url)
 VALUES (sqlc.arg(type), sqlc.arg(slug), sqlc.arg(status),
         (SELECT ac.id FROM app.article_categories ac WHERE ac.slug = sqlc.narg(category_slug)::text),
         (SELECT mm.id FROM market.metals mm WHERE mm.slug = sqlc.narg(metal_slug)::text),
-        sqlc.narg(outlook), sqlc.arg(featured), sqlc.arg(title_fa), sqlc.narg(title_en),
+        sqlc.narg(outlook), sqlc.narg(analysis_kind), sqlc.arg(featured), sqlc.arg(title_fa), sqlc.narg(title_en),
         sqlc.arg(summary_fa), sqlc.narg(summary_en), sqlc.arg(keywords_fa), sqlc.narg(keywords_en), sqlc.arg(body_fa), sqlc.narg(body_en),
         sqlc.narg(author_fa), sqlc.narg(author_en), sqlc.narg(cover_url), sqlc.arg(read_minutes),
         CASE WHEN sqlc.arg(status)::text = 'published' THEN coalesce(sqlc.narg(published_at)::timestamptz, now()) ELSE sqlc.narg(published_at)::timestamptz END,
@@ -89,7 +93,7 @@ UPDATE app.articles AS a SET
   type = sqlc.arg(type), slug = sqlc.arg(slug), status = sqlc.arg(status),
   category_id = (SELECT ac.id FROM app.article_categories ac WHERE ac.slug = sqlc.narg(category_slug)::text),
   metal_id = (SELECT mm.id FROM market.metals mm WHERE mm.slug = sqlc.narg(metal_slug)::text),
-  outlook = sqlc.narg(outlook), featured = sqlc.arg(featured),
+  outlook = sqlc.narg(outlook), analysis_kind = sqlc.narg(analysis_kind), featured = sqlc.arg(featured),
   title_fa = sqlc.arg(title_fa), title_en = sqlc.narg(title_en),
   summary_fa = sqlc.arg(summary_fa), summary_en = sqlc.narg(summary_en),
   keywords_fa = sqlc.arg(keywords_fa), keywords_en = sqlc.narg(keywords_en),

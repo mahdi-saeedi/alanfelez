@@ -8,6 +8,7 @@ datasets:
   - name: articles
     rows:
       - slug: zinc-technical-lme-dec-2026
+        analysis_kind: technical
         type: analysis
         status: published
         metal: zinc
@@ -75,6 +76,7 @@ datasets:
           <p>How the price behaves around $3,500 and reacts to the resistances ahead will make the short-term direction clearer.</p>
           <p><em>Chart source: LME / Westmetall. The technical levels are an approximate analysis based on the data of this period and are not trading advice.</em></p>
       - slug: iron-ore-technical-resistance-93
+        analysis_kind: technical
         type: analysis
         status: published
         metal: iron
@@ -136,6 +138,7 @@ datasets:
           <p>To confirm a change of trend, a break above resistance should come with higher trading volume and a settled price.</p>
           <p><em>Source: iron ore price history and daily data. The technical levels are approximate analysis and are not trading advice.</em></p>
       - slug: china-steel-technical-rebar-hot-coil
+        analysis_kind: technical
         type: analysis
         status: published
         metal: iron
@@ -207,6 +210,7 @@ datasets:
           <p>China's steel market still needs more evidence for a strong upward trend to form. The small rise in hot rolled coil next to steady rebar shows the improvement is not yet broad.</p>
           <p><em>Data source: daily China steel market data and the Shanghai Futures Exchange. This text is market information and estimates, not trading advice.</em></p>
       - slug: zinc-fundamental-china-inventory-drop
+        analysis_kind: fundamental
         type: analysis
         status: published
         metal: zinc
@@ -272,6 +276,7 @@ datasets:
           <p>To judge the future path of the zinc price, it is especially important to watch LME warehouse stocks, China's exports, TC rates and ingot output together.</p>
           <p><em>Source: Shanghai Metals Market (SMM), report of 1 December 2026. This text is market information and estimates, not trading advice.</em></p>
       - slug: iron-ore-fundamental-china-steel-demand
+        analysis_kind: fundamental
         type: analysis
         status: published
         metal: iron
@@ -359,6 +364,7 @@ datasets:
           <p>Meanwhile China's property sector, crude steel output and the flow of iron ore cargoes into ports will be the most important indicators of the market's direction. For market participants, watching these variables together with the price chart can give a clearer picture of supply and demand.</p>
           <p><em>Sources: Commonwealth Bank, Commodity View, December 2026; FOREX.com, China's steel slump and iron ore outlook; Mining Weekly, Iron ore market developments. This text is market information and estimates, not trading advice.</em></p>
       - slug: china-pmi-november-2026-metals-demand
+        analysis_kind: fundamental
         type: analysis
         status: published
         category: global
@@ -457,6 +463,7 @@ datasets:
           <p>For the world metals market, a lasting move of new orders above 50 could be a stronger signal of better demand. So in analysing metals it is better to read the PMI together with steel output, warehouse stocks, raw material imports and China's property sector.</p>
           <p><em>Main source: National Bureau of Statistics of China, November 2026 PMI report. This text is market information and estimates, not trading advice.</em></p>
       - slug: rebar-shfe-technical-fundamental-dec-2026
+        analysis_kind: technical
         type: analysis
         status: draft
         metal: iron

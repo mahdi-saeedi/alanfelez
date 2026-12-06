@@ -16,7 +16,7 @@ export type TicketThread = Schemas["TicketThread"];
 /** CMS content changes rarely; anonymous reads are cached this long (seconds) by Next's data cache. */
 const CONTENT_TTL = 60;
 
-type ArticleQuery = { type?: ArticleType[]; category?: string; metal?: string; page?: number; limit?: number };
+type ArticleQuery = { type?: ArticleType[]; category?: string; metal?: string; analysisKind?: Schemas["AnalysisKind"]; page?: number; limit?: number };
 
 /**
  * Articles as the caller sees them: `locked` depends on the caller's plan, so signed-in reads are never cached.

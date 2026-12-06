@@ -101,7 +101,7 @@ var Datasets = map[string]Dataset{
 		Table: "app.articles",
 		Key:   []string{"slug"},
 		Columns: map[string]Column{
-			"slug": {}, "type": {}, "status": {}, "outlook": {}, "featured": {}, "title_fa": {}, "title_en": {},
+			"slug": {}, "type": {}, "status": {}, "outlook": {}, "analysis_kind": {}, "featured": {}, "title_fa": {}, "title_en": {},
 			"summary_fa": {}, "summary_en": {}, "keywords_fa": {}, "keywords_en": {}, "body_fa": {}, "body_en": {}, "author_fa": {}, "author_en": {},
 			"cover_url": {}, "read_minutes": {},
 			"published_days_ago": {Ago: "published_at"},

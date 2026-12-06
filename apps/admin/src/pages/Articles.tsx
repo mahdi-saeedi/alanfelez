@@ -188,6 +188,12 @@ function ArticleForm({ initial, id }: { initial: Input & { readMinutes?: number 
               {(["up", "down", "neutral"] as const).map((o) => <option key={o} value={o}>{t(`articles.outlook.${o}`)}</option>)}
             </Select>
           </Field>
+          <Field label={t("articles.f.kind")} hint={t("articles.f.kindHint")}>
+            <Select value={v.analysisKind ?? ""} onChange={(e) => set("analysisKind", (e.target.value || undefined) as Input["analysisKind"])} className="w-full">
+              <option value="">—</option>
+              {(["technical", "fundamental"] as const).map((k) => <option key={k} value={k}>{t(`articles.kind.${k}`)}</option>)}
+            </Select>
+          </Field>
           <Field plain label={t("articles.f.image")} hint={t("articles.f.imageHint")}>
             {id ? <ArticleImage id={id} hasImage={!!initial.coverUrl?.startsWith("/api/articles/")} writable={writable} /> : <p className="text-xs text-text-3">{t("articles.f.imageAfterSave")}</p>}
           </Field>

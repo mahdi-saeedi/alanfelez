@@ -54,9 +54,11 @@ export default async function AnalysisPage({ params, searchParams }: Params) {
 
   // Members' analyses (client, 2026-10-30) sit with the team's, newest first. They have a metal but no category.
   const withCommunity = view !== "news" && !sp.category;
-  const [news, insights, recent, top, metals, categories, base, ent, members] = await Promise.all([
+  const [news, insights, fundamentals, recent, top, metals, categories, base, ent, members] = await Promise.all([
     view !== "insights" ? getArticles(locale, { type: ["news"], ...filter, page: view === "news" ? page : 1, limit: PAGE_SIZE }) : null,
-    view !== "news" ? getArticles(locale, { type: ["analysis", "forecast"], ...filter, page: view === "insights" ? page : 1, limit: view === "insights" ? INSIGHTS_PAGE : INSIGHTS_ALL }) : null,
+    // Technical first, fundamental after (owner, 2026-12-06). «technical» also covers analyses with no kind set.
+    view !== "news" ? getArticles(locale, { type: ["analysis", "forecast"], analysisKind: "technical", ...filter, page: view === "insights" ? page : 1, limit: view === "insights" ? INSIGHTS_PAGE : INSIGHTS_ALL }) : null,
+    view !== "news" ? getArticles(locale, { type: ["analysis", "forecast"], analysisKind: "fundamental", ...filter, page: view === "insights" ? page : 1, limit: view === "insights" ? INSIGHTS_PAGE : INSIGHTS_ALL }) : null,
     getArticles(locale, { limit: FILTER_SCAN }),
     getArticles(locale, { type: ["news"], limit: 5 }),
     getMetals(locale),
@@ -80,6 +82,7 @@ export default async function AnalysisPage({ params, searchParams }: Params) {
   const newsItems = news?.items ?? [];
   const [featured, ...rest] = view === "news" && page > 1 ? [undefined, ...newsItems] : newsItems;
   const insightItems = insights?.items ?? [];
+  const fundamentalItems = fundamentals?.items ?? [];
   const memberItems = members?.items ?? [];
   // One list, newest first, whoever wrote it (client, 2026-10-30).
   const feed = [
@@ -87,9 +90,14 @@ export default async function AnalysisPage({ params, searchParams }: Params) {
     ...memberItems.map((p) => ({ at: p.createdAt, team: undefined, member: p })),
   ].sort((x, y) => Date.parse(y.at) - Date.parse(x.at)).slice(0, view === "insights" ? INSIGHTS_PAGE * 2 : INSIGHTS_ALL + 2);
   const lockedMembers = members?.locked && members.total > 0 ? members.total : 0;
-  const insightPages = Math.max(Math.ceil((insights?.total ?? 0) / INSIGHTS_PAGE), Math.ceil(((members && !members.locked && members.total) || 0) / INSIGHTS_PAGE));
-  const moreInsights = (insights?.total ?? 0) + (members && !members.locked ? members.total : 0) > feed.length;
-  const nothing = newsItems.length === 0 && feed.length === 0 && !lockedMembers && !members?.canPost;
+  const insightPages = Math.max(
+    Math.ceil((insights?.total ?? 0) / INSIGHTS_PAGE),
+    Math.ceil((fundamentals?.total ?? 0) / INSIGHTS_PAGE),
+    Math.ceil(((members && !members.locked && members.total) || 0) / INSIGHTS_PAGE),
+  );
+  const moreInsights =
+    (insights?.total ?? 0) + (members && !members.locked ? members.total : 0) > feed.length || (fundamentals?.total ?? 0) > fundamentalItems.length;
+  const nothing = newsItems.length === 0 && feed.length === 0 && fundamentalItems.length === 0 && !lockedMembers && !members?.canPost;
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 sm:py-10">
@@ -173,17 +181,28 @@ export default async function AnalysisPage({ params, searchParams }: Params) {
                   f.team ? <InsightCard key={f.team.slug} a={f.team} locale={locale} /> : f.member && <CommunityCard key={f.member.id} p={f.member} locale={locale} />,
                 )}
               </div>
-              {view === "all" && moreInsights && (
-                <Link href={{ pathname: "/analysis", query: { ...withView(filter as Record<string, string>), type: "insights" } }} className="mt-2 inline-flex min-h-10 items-center text-sm font-bold text-gold-dark hover:underline">
-                  {t("allInsights")}
-                </Link>
-              )}
-              {view === "insights" && insightPages > 1 && (
-                <Pager page={page} pages={insightPages} query={{ ...filter, type: "insights" }} locale={locale} />
-              )}
             </section>
           )}
-          {view === "insights" && feed.length === 0 && !lockedMembers && !nothing && <p className="text-sm text-text-2">{t("emptyInsights")}</p>}
+
+          {/* Fundamental analyses come after all the technical ones (owner, 2026-12-06). */}
+          {view !== "news" && fundamentalItems.length > 0 && (
+            <section>
+              <h2 className="mb-1 text-xl font-extrabold">{t("fundamentals")}</h2>
+              <p className="mb-4 text-sm text-text-2">{t("fundamentalsSub")}</p>
+              <div className="grid items-start gap-4 sm:grid-cols-2">
+                {fundamentalItems.map((a) => <InsightCard key={a.slug} a={a} locale={locale} />)}
+              </div>
+            </section>
+          )}
+          {view === "all" && moreInsights && (
+            <Link href={{ pathname: "/analysis", query: { ...withView(filter as Record<string, string>), type: "insights" } }} className="-mt-4 inline-flex min-h-10 items-center text-sm font-bold text-gold-dark hover:underline">
+              {t("allInsights")}
+            </Link>
+          )}
+          {view === "insights" && insightPages > 1 && (
+            <Pager page={page} pages={insightPages} query={{ ...filter, type: "insights" }} locale={locale} />
+          )}
+          {view === "insights" && feed.length === 0 && fundamentalItems.length === 0 && !lockedMembers && !nothing && <p className="text-sm text-text-2">{t("emptyInsights")}</p>}
 
           {newsItems.length > 0 && (
             <section className="space-y-4">

@@ -1551,6 +1551,7 @@ paths:
           schema: { type: array, maxItems: 3, items: { $ref: '#/components/schemas/ArticleType' } }
         - { name: category, in: query, required: false, schema: { type: string, maxLength: 60 } }
         - { name: metal, in: query, required: false, schema: { type: string, maxLength: 60 } }
+        - { name: analysisKind, in: query, required: false, description: '`technical` also lists the ones with no kind set', schema: { $ref: '#/components/schemas/AnalysisKind' } }
         - { name: page, in: query, required: false, schema: { type: integer, minimum: 1, maximum: 1000, default: 1 } }
         - { name: limit, in: query, required: false, schema: { type: integer, minimum: 1, maximum: 50, default: 12 } }
       responses:
@@ -4006,6 +4007,10 @@ components:
       type: string
       enum: [up, down, neutral]
       description: The author's view of the price direction (an estimate, never a promise)
+    AnalysisKind:
+      type: string
+      enum: [technical, fundamental]
+      description: Kind of an analysis (technical = charts and levels, fundamental = supply, demand and economy). The analysis page lists technical first (client, 2026-12-06)
 
     ArticleSummary:
       type: object
@@ -4023,6 +4028,7 @@ components:
         category: { $ref: '#/components/schemas/Localized' }
         metal: { $ref: '#/components/schemas/Localized' }
         outlook: { $ref: '#/components/schemas/Outlook' }
+        analysisKind: { $ref: '#/components/schemas/AnalysisKind' }
         featured: { type: boolean }
         coverUrl: { type: string }
         readMinutes: { type: integer }
@@ -4519,6 +4525,7 @@ components:
         category: { type: string, description: Article category slug }
         metal: { type: string, description: Metal slug }
         outlook: { $ref: '#/components/schemas/Outlook' }
+        analysisKind: { $ref: '#/components/schemas/AnalysisKind' }
         featured: { type: boolean }
         titleFa: { type: string, minLength: 3, maxLength: 200 }
         titleEn: { type: string, maxLength: 200 }

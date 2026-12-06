@@ -486,6 +486,8 @@
     "indicators": "Key market prices",
     "insights": "Alan Felez technical analysis",
     "insightsSub": "Technical analysis by Alan Felez analysts and by Silver and Gold members, newest first.",
+    "fundamentals": "Alan Felez fundamental analyses",
+    "fundamentalsSub": "Supply, demand and the economy behind the metals market, newest first. Analyses are estimates, not buy or sell advice.",
     "readToUnlock": "Upgrade to read",
     "read": "Read",
     "minutes": "{n} min read",
@@ -518,7 +520,7 @@
     "topicLabel": "Metal or topic",
     "views": {
       "all": "All",
-      "insights": "Technical analysis",
+      "insights": "Technical and fundamental analysis",
       "news": "News and fundamental analysis"
     },
     "allInsights": "All analyses →",

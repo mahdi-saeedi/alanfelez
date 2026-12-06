@@ -49,7 +49,7 @@ func (s *Server) ListArticles(ctx context.Context, req ListArticlesRequestObject
 		limit = min(max(*p.Limit, 1), 50)
 	}
 	arg := dbq.ListPublishedArticlesParams{
-		Category: textOfPtr(p.Category), Metal: textOfPtr(p.Metal),
+		Category: textOfPtr(p.Category), Metal: textOfPtr(p.Metal), AnalysisKind: kindFilter(p.AnalysisKind),
 		Lim: int32(limit), Off: int32((page - 1) * limit), //nolint:gosec // clamped above
 	}
 	if p.Type != nil && len(*p.Type) > 0 {
@@ -61,7 +61,7 @@ func (s *Server) ListArticles(ctx context.Context, req ListArticlesRequestObject
 	if err != nil {
 		return nil, fmt.Errorf("list articles: %w", err)
 	}
-	total, err := s.q.CountPublishedArticles(ctx, dbq.CountPublishedArticlesParams{Types: arg.Types, Category: arg.Category, Metal: arg.Metal})
+	total, err := s.q.CountPublishedArticles(ctx, dbq.CountPublishedArticlesParams{Types: arg.Types, Category: arg.Category, Metal: arg.Metal, AnalysisKind: arg.AnalysisKind})
 	if err != nil {
 		return nil, fmt.Errorf("count articles: %w", err)
 	}
@@ -79,7 +79,7 @@ func (s *Server) ListArticles(ctx context.Context, req ListArticlesRequestObject
 			ReadMinutes: int(r.ReadMinutes), PublishedAt: r.PublishedAt.Time.UTC(),
 			Category: localizedRef(lang, r.CategorySlug, r.CategoryFa, r.CategoryEn),
 			Metal:    localizedRef(lang, r.MetalSlug, r.MetalFa, r.MetalEn),
-			Outlook:  outlookOf(r.Outlook),
+			Outlook:  outlookOf(r.Outlook), AnalysisKind: kindOf(r.AnalysisKind),
 		}
 		a.Locked, a.RequiredPlan = lockOf(cur.Tier, content.Type(r.Type))
 		out.Items = append(out.Items, a)
@@ -108,7 +108,7 @@ func (s *Server) GetArticle(ctx context.Context, req GetArticleRequestObject) (G
 		ReadMinutes: int(r.ReadMinutes), PublishedAt: r.PublishedAt.Time.UTC(), UpdatedAt: r.UpdatedAt.Time.UTC(),
 		Category: localizedRef(lang, r.CategorySlug, r.CategoryFa, r.CategoryEn),
 		Metal:    localizedRef(lang, r.MetalSlug, r.MetalFa, r.MetalEn),
-		Outlook:  outlookOf(r.Outlook),
+		Outlook:  outlookOf(r.Outlook), AnalysisKind: kindOf(r.AnalysisKind),
 	}
 	if lang == "en" && r.AuthorEn.Valid {
 		a.Author = textp(r.AuthorEn)
@@ -321,6 +321,22 @@ func outlookOf(t pgtype.Text) *Outlook {
 	}
 	o := Outlook(t.String)
 	return &o
+}
+
+func kindOf(t pgtype.Text) *AnalysisKind {
+	if !t.Valid {
+		return nil
+	}
+	k := AnalysisKind(t.String)
+	return &k
+}
+
+// kindFilter is the ?analysisKind= filter; anything but the two known kinds means no filter.
+func kindFilter(k *AnalysisKind) pgtype.Text {
+	if k == nil || (*k != Technical && *k != Fundamental) {
+		return pgtype.Text{}
+	}
+	return pgtype.Text{String: string(*k), Valid: true}
 }
 
 func nonEmpty(s string) *string {
