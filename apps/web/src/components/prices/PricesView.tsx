@@ -6,6 +6,7 @@ import { filterPrices, getPrices } from "@/lib/prices";
 import { getMetals } from "@/lib/content";
 import { PriceTable } from "@/components/prices/PriceTable";
 import { Movers } from "@/components/prices/Movers";
+import { TodayCard } from "@/components/prices/TodayCard";
 import { LiveDot } from "@/components/prices/LiveDot";
 import { LockIcon } from "@/components/Locked";
 
@@ -135,6 +136,8 @@ export async function PricesView({ locale, metal, query, title, subtitle }: { lo
         </div>
 
         <aside className="min-w-0 space-y-4">
+          {/* Today's date (both calendars) and time from the server's clock, Tehran time (owner, 2026-12-06). */}
+          <TodayCard serverNow={new Date().toISOString()} locale={locale} title={t("today.title")} zoneNote={t("today.zone")} />
           {/* One metal chosen: the movers are that metal's, whatever the category or market (client, 2026-12-02). */}
           <Movers rows={metal ? all.items.filter((r) => r.series.metal.slug === metal) : all.items} />
           <section className="rounded-card border border-border bg-surface p-4 shadow-soft">

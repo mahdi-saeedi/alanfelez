@@ -243,6 +243,10 @@
     "gainers": "Top gainers ↑",
     "losers": "Top losers ↓",
     "sources": "Data sources",
+    "today": {
+      "title": "Today",
+      "zone": "Tehran time"
+    },
     "historyTitle": "Want to see the price history?",
     "historySub": "Price history charts over different ranges",
     "historyCta": "Open the price chart →",
