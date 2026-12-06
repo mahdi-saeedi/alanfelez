@@ -110,23 +110,6 @@ export default async function AnalysisPage({ params, searchParams }: Params) {
         <p className="mt-3 rounded-lg border border-border bg-surface-2 px-3 py-2 text-xs leading-6 text-text-2">{t("community.disclaimer")}</p>
       </header>
 
-      {/* Tabs: everything / technical analyses / fundamental news (client, 2026-10-30). */}
-      <nav className="mb-3 flex gap-1 overflow-x-auto whitespace-nowrap [scrollbar-width:none]" aria-label={t("viewLabel")}>
-        {(["all", "insights", "news"] as const).map((v) => {
-          const on = v === view;
-          return (
-            <Link
-              key={v}
-              href={{ pathname: "/analysis", query: { ...filter, ...(v === "all" ? {} : { type: v }) } as Record<string, string> }}
-              aria-current={on ? "page" : undefined}
-              className={`shrink-0 rounded-lg border px-4 py-2 text-sm ${on ? "border-graphite bg-graphite font-bold text-white" : "border-border bg-surface text-text-2 hover:border-gold"}`}
-            >
-              {t(`views.${v}`)}
-            </Link>
-          );
-        })}
-      </nav>
-
       {/* Metals and categories: one sideways-scrolling line on phones, wrapped from sm up. */}
       {topics.length > 0 && (
         <nav className="-mx-4 mb-6 flex gap-2 overflow-x-auto whitespace-nowrap px-4 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:px-0" aria-label={t("topicLabel")}>
