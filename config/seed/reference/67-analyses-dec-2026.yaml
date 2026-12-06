@@ -1,0 +1,499 @@
+# Seven analyses of December 2026 (the owner's Word file and pasted rebar text, 2026-12-06): zinc, iron ore and China steel, technical and fundamental, and China's PMI.
+# Real analysis, not demo. insert_missing: added once, afterwards ordinary articles the owner edits in the admin (this file never overwrites them).
+# Cleaned by Claude: internal notes removed, wordings softened to the copy rule (no «قطعی»), 42.4 % -> about 42 % (115/270). The rebar one is a DRAFT
+# until the owner confirms its chart (it shows the contract RBV2024 and a 4-hour frame while the text said one-hour and December 2026).
+# Charts and photos: apps/web/public/analysis/<slug>/ (charts put on a dark background; photos are third-party news photos with the credit in the caption).
+version: 1
+datasets:
+  - name: articles
+    rows:
+      - slug: zinc-technical-lme-dec-2026
+        type: analysis
+        status: published
+        metal: zinc
+        category: global
+        outlook: neutral
+        published_days_ago: 0.07
+        read_minutes: 4
+        author_fa: تحریریه الان‌فلز
+        author_en: Alan Felez Editorial
+        cover_url: /analysis/zinc-technical-lme-dec-2026/photo.jpg
+        keywords_fa: تحلیل تکنیکال روی، قیمت جهانی روی، قیمت روی LME، حمایت و مقاومت روی
+        keywords_en: zinc technical analysis, world zinc price, LME zinc price, zinc support and resistance
+        title_fa: تحلیل تکنیکال روی؛ آیا بازار پس از افت اخیر آماده بازگشت است؟
+        title_en: "Zinc technical analysis: is the market ready to recover after the recent fall?"
+        summary_fa: بررسی تکنیکال قیمت جهانی روی در بورس فلزات لندن، تحلیل روند کوتاه‌مدت، محدوده‌های حمایت و مقاومت و سناریوهای احتمالی قیمت.
+        summary_en: "A technical look at the world zinc price on the London Metal Exchange: the short-term trend, support and resistance zones and possible price scenarios."
+        body_fa: |
+          <figure><img src="/analysis/zinc-technical-lme-dec-2026/photo.jpg" alt="فرآیند ذوب روی در یک واحد تولیدی" width="802" height="482" loading="lazy"><figcaption>تصویر واقعی فرآیند ذوب روی – منبع: Metso</figcaption></figure>
+          <h2>بررسی وضعیت بازار</h2>
+          <p>بازار جهانی روی در روزهای ابتدایی دسامبر ۲۰۲۶ با نوسانات قابل‌توجهی همراه بوده است. بررسی قیمت نقدی این فلز در بورس فلزات لندن (LME) نشان می‌دهد که قیمت از محدوده ۳۷۱۵ دلار در ۳۰ نوامبر به ۳۵۲۵٫۵ دلار در سوم دسامبر کاهش یافته و در چهارم دسامبر به ۳۵۳۸٫۵ دلار رسیده است.</p>
+          <p>این حرکت نشان‌دهنده افزایش فشار فروش پس از ثبت قیمت‌های بالاتر و تلاش بازار برای تثبیت در محدوده‌های پایین‌تر است.</p>
+          <h2>نمودار تغییرات قیمت روی</h2>
+          <figure><img src="/analysis/zinc-technical-lme-dec-2026/chart.png" alt="نمودار قیمت نقدی روی در بورس فلزات لندن از ۳۰ نوامبر تا ۴ دسامبر ۲۰۲۶" width="797" height="467" loading="lazy"><figcaption>قیمت نقدی روی در بورس فلزات لندن، دلار به ازای هر تن. منبع داده: Westmetall – تاریخچه قیمت نقدی روی.</figcaption></figure>
+          <h2>تحلیل تکنیکال نمودار</h2>
+          <p>در بررسی ساختار قیمتی، سه محدوده اهمیت بیشتری دارند:</p>
+          <h3>۱. محدوده حمایتی ۳۵۰۰ تا ۳۵۲۵ دلار</h3>
+          <p>این محدوده نزدیک به کف حرکت اخیر قیمت است. حفظ آن می‌تواند زمینه‌ساز تثبیت بازار و شکل‌گیری یک بازگشت کوتاه‌مدت باشد.</p>
+          <h3>۲. مقاومت اول؛ محدوده ۳۶۰۰ دلار</h3>
+          <p>بازگشت قیمت به بالای این سطح می‌تواند نخستین نشانه کاهش فشار فروش باشد. البته عبور لحظه‌ای از مقاومت برای تأیید تغییر روند کافی نیست.</p>
+          <h3>۳. مقاومت دوم؛ محدوده ۳۷۰۰ تا ۳۷۱۵ دلار</h3>
+          <p>این محدوده به سقف قیمت در ابتدای بازه مورد بررسی نزدیک است و می‌تواند در صورت تقویت تقاضا، مقصد بعدی حرکت صعودی باشد.</p>
+          <h2>سناریوهای احتمالی</h2>
+          <ul>
+          <li><strong>سناریوی صعودی:</strong> تثبیت بالای ۳۶۰۰ دلار و تشکیل کف‌های بالاتر می‌تواند زمینه آزمون مجدد محدوده ۳۷۰۰ دلار را فراهم کند.</li>
+          <li><strong>سناریوی نزولی:</strong> شکست معتبر محدوده ۳۵۰۰ دلار می‌تواند فشار فروش را افزایش دهد و ساختار اصلاحی را تقویت کند.</li>
+          <li><strong>سناریوی خنثی:</strong> نوسان بین ۳۵۰۰ تا ۳۶۰۰ دلار می‌تواند نشان‌دهنده ورود بازار به مرحله تجمیع و تصمیم‌گیری باشد.</li>
+          </ul>
+          <h2>جمع‌بندی</h2>
+          <p>در شرایط فعلی، بازار روی پس از افت قابل‌توجه ابتدای دسامبر در حال آزمون محدوده حمایتی خود است. تا زمانی که قیمت نتواند مقاومت ۳۶۰۰ دلاری را پس بگیرد، تغییر روند تأییدشده‌ای دیده نمی‌شود.</p>
+          <p>رفتار قیمت در محدوده ۳۵۰۰ دلار و واکنش آن به مقاومت‌های پیش‌رو، جهت حرکت کوتاه‌مدت بازار را مشخص‌تر خواهد کرد.</p>
+          <p><em>منبع نمودار: LME / Westmetall. سطوح تکنیکال، تحلیل تقریبی بر مبنای داده‌های این بازه هستند و پیشنهاد معامله محسوب نمی‌شوند.</em></p>
+        body_en: |
+          <figure><img src="/analysis/zinc-technical-lme-dec-2026/photo.jpg" alt="Zinc smelting at a production plant" width="802" height="482" loading="lazy"><figcaption>A real photo of the zinc smelting process. Source: Metso</figcaption></figure>
+          <h2>Market overview</h2>
+          <p>The world zinc market was volatile in the first days of December 2026. The spot price on the London Metal Exchange (LME) fell from about $3,715 on 30 November to $3,525.5 on 3 December and reached $3,538.5 on 4 December.</p>
+          <p>The move shows selling pressure after higher prices and the market's attempt to settle in lower zones.</p>
+          <h2>Zinc price chart</h2>
+          <figure><img src="/analysis/zinc-technical-lme-dec-2026/chart.png" alt="Chart of the LME zinc spot price from 30 November to 4 December 2026" width="797" height="467" loading="lazy"><figcaption>LME zinc spot price, US dollars per tonne. Data source: Westmetall, zinc spot price history.</figcaption></figure>
+          <h2>Technical analysis of the chart</h2>
+          <p>Three zones matter most in the price structure:</p>
+          <h3>1. Support zone: $3,500 to $3,525</h3>
+          <p>This zone is close to the low of the recent move. Holding it could help the market settle and form a short-term rebound.</p>
+          <h3>2. First resistance: around $3,600</h3>
+          <p>A return of the price above this level could be the first sign of easing selling pressure. A brief break above resistance is not enough to confirm a change of trend.</p>
+          <h3>3. Second resistance: $3,700 to $3,715</h3>
+          <p>This zone is near the high at the start of the period studied and could be the next target of an upward move if demand strengthens.</p>
+          <h2>Possible scenarios</h2>
+          <ul>
+          <li><strong>Upside scenario:</strong> settling above $3,600 and forming higher lows could set up a new test of $3,700.</li>
+          <li><strong>Downside scenario:</strong> a valid break of $3,500 could increase selling pressure and strengthen the corrective structure.</li>
+          <li><strong>Neutral scenario:</strong> movement between $3,500 and $3,600 could show the market entering a phase of consolidation and decision.</li>
+          </ul>
+          <h2>Summary</h2>
+          <p>At present the zinc market is testing its support zone after the sharp fall at the start of December. Until the price takes back the $3,600 resistance, no confirmed change of trend is visible.</p>
+          <p>How the price behaves around $3,500 and reacts to the resistances ahead will make the short-term direction clearer.</p>
+          <p><em>Chart source: LME / Westmetall. The technical levels are an approximate analysis based on the data of this period and are not trading advice.</em></p>
+      - slug: iron-ore-technical-resistance-93
+        type: analysis
+        status: published
+        metal: iron
+        category: global
+        outlook: neutral
+        published_days_ago: 0.06
+        read_minutes: 3
+        author_fa: تحریریه الان‌فلز
+        author_en: Alan Felez Editorial
+        cover_url: /analysis/iron-ore-technical-resistance-93/photo.jpg
+        keywords_fa: تحلیل تکنیکال سنگ‌آهن، قیمت جهانی سنگ‌آهن، سنگ‌آهن ۶۲ درصد، حمایت و مقاومت سنگ‌آهن
+        keywords_en: iron ore technical analysis, world iron ore price, 62% iron ore, iron ore support and resistance
+        title_fa: تحلیل تکنیکال سنگ‌آهن؛ آیا قیمت توانایی عبور از مقاومت ۹۳ دلاری را دارد؟
+        title_en: "Iron ore technical analysis: can the price break the $93 resistance?"
+        summary_fa: تحلیل نمودار قیمت جهانی سنگ‌آهن ۶۲ درصد، بررسی روند کوتاه‌مدت، حمایت ۹۰٫۶ دلاری و مقاومت ۹۳ دلاری.
+        summary_en: "A look at the world price chart of 62% iron ore: the short-term trend, the $90.6 support and the $93 resistance."
+        body_fa: |
+          <figure><img src="/analysis/iron-ore-technical-resistance-93/photo.jpg" alt="انبار سنگ‌آهن در پایانه بندری" width="821" height="470" loading="lazy"><figcaption>تصویر واقعی انبارهای سنگ‌آهن در پایانه بندری – منبع: ING Think</figcaption></figure>
+          <h2>وضعیت فعلی بازار</h2>
+          <p>سنگ‌آهن یکی از مهم‌ترین مواد اولیه صنعت فولاد است و تغییرات قیمت آن ارتباط مستقیمی با وضعیت تولید فولاد، تقاضای چین و شرایط عرضه جهانی دارد.</p>
+          <p>داده‌های قیمتی قرارداد مرجع سنگ‌آهن نشان می‌دهد که قیمت در نیمه دوم نوامبر در محدوده نسبتاً فشرده‌ای حرکت کرده و در ابتدای دسامبر نشانه‌هایی از بازگشت را نشان داده است.</p>
+          <p>قیمت در ۱۷ نوامبر به محدوده ۹۰٫۶۰ دلار رسید و در چهارم دسامبر به ۹۲٫۵۸ دلار افزایش یافت.</p>
+          <h2>نمودار تغییرات قیمت سنگ‌آهن</h2>
+          <figure><img src="/analysis/iron-ore-technical-resistance-93/chart.png" alt="نمودار قیمت روزانه سنگ‌آهن از ۱۷ نوامبر تا ۴ دسامبر ۲۰۲۶" width="810" height="480" loading="lazy"><figcaption>قیمت روزانه سنگ‌آهن، دلار به ازای هر تن خشک؛ داده‌های منتشرشده تا ۴ دسامبر ۲۰۲۶.</figcaption></figure>
+          <h2>تحلیل تکنیکال</h2>
+          <h3>حمایت اول: محدوده ۹۰٫۶۰ دلار</h3>
+          <p>این سطح در حرکت اخیر بازار نقش مهمی داشته است. حفظ آن می‌تواند ساختار بازیابی قیمت را حفظ کند.</p>
+          <h3>حمایت دوم: محدوده ۹۱ دلار</h3>
+          <p>این محدوده می‌تواند در اصلاح‌های کوتاه‌مدت به‌عنوان حمایت میانی عمل کند؛ به‌خصوص اگر قیمت پس از شکست مقاومت‌های نزدیک به آن بازگردد.</p>
+          <h3>مقاومت اول: محدوده ۹۳ تا ۹۳٫۱۲ دلار</h3>
+          <p>این محدوده به سقف ثبت‌شده در ابتدای نوامبر نزدیک است. عبور معتبر از آن می‌تواند نشانه تقویت مومنتوم صعودی باشد.</p>
+          <h2>بررسی سناریوهای بازار</h2>
+          <p>در صورت تثبیت قیمت بالای ۹۳ دلار، احتمال ادامه حرکت صعودی افزایش پیدا می‌کند. با این حال، شکست ناموفق مقاومت و بازگشت به زیر ۹۲ دلار می‌تواند نشانه کاهش قدرت خریداران باشد.</p>
+          <p>در سمت مقابل، ازدست‌رفتن محدوده ۹۰٫۶۰ دلار می‌تواند ساختار بازیابی اخیر را تضعیف کند.</p>
+          <h2>جمع‌بندی</h2>
+          <p>سنگ‌آهن پس از چند هفته نوسان محدود، در ابتدای دسامبر حرکت صعودی قابل‌توجهی را تجربه کرده است. با این حال، محدوده ۹۳ دلار همچنان یک سطح تعیین‌کننده محسوب می‌شود.</p>
+          <p>برای تأیید تغییر روند، عبور از مقاومت باید با افزایش حجم معاملات و تثبیت قیمت همراه باشد.</p>
+          <p><em>منبع: تاریخچه قیمت سنگ‌آهن و داده‌های روزانه. سطوح تکنیکال تحلیل تقریبی هستند و پیشنهاد معامله محسوب نمی‌شوند.</em></p>
+        body_en: |
+          <figure><img src="/analysis/iron-ore-technical-resistance-93/photo.jpg" alt="Iron ore stockpiles at a port terminal" width="821" height="470" loading="lazy"><figcaption>A real photo of iron ore stockpiles at a port terminal. Source: ING Think</figcaption></figure>
+          <h2>Where the market stands</h2>
+          <p>Iron ore is one of the most important raw materials of the steel industry, and its price is closely tied to steel output, Chinese demand and world supply.</p>
+          <p>Price data of the reference iron ore contract shows the price moved in a fairly tight range in the second half of November and showed signs of a rebound at the start of December.</p>
+          <p>The price reached about $90.60 on 17 November and rose to $92.58 on 4 December.</p>
+          <h2>Iron ore price chart</h2>
+          <figure><img src="/analysis/iron-ore-technical-resistance-93/chart.png" alt="Chart of the daily iron ore price from 17 November to 4 December 2026" width="810" height="480" loading="lazy"><figcaption>Daily iron ore price, US dollars per dry tonne; data published up to 4 December 2026.</figcaption></figure>
+          <h2>Technical analysis</h2>
+          <h3>First support: around $90.60</h3>
+          <p>This level played an important part in the recent move. Holding it can keep the recovery structure intact.</p>
+          <h3>Second support: around $91</h3>
+          <p>This zone can act as intermediate support in short corrections, especially if the price comes back after breaking nearby resistances.</p>
+          <h3>First resistance: $93 to $93.12</h3>
+          <p>This zone is close to the high recorded at the start of November. A valid break above it could signal stronger upward momentum.</p>
+          <h2>Market scenarios</h2>
+          <p>If the price settles above $93, the chance of further upward movement grows. A failed break of resistance and a return below $92, however, could show weaker buyers.</p>
+          <p>On the other side, losing the $90.60 zone could weaken the recent recovery structure.</p>
+          <h2>Summary</h2>
+          <p>After several weeks of limited movement, iron ore rose noticeably at the start of December. The $93 zone remains a decisive level.</p>
+          <p>To confirm a change of trend, a break above resistance should come with higher trading volume and a settled price.</p>
+          <p><em>Source: iron ore price history and daily data. The technical levels are approximate analysis and are not trading advice.</em></p>
+      - slug: china-steel-technical-rebar-hot-coil
+        type: analysis
+        status: published
+        metal: iron
+        category: global
+        outlook: neutral
+        published_days_ago: 0.05
+        read_minutes: 4
+        author_fa: تحریریه الان‌فلز
+        author_en: Alan Felez Editorial
+        cover_url: /analysis/china-steel-technical-rebar-hot-coil/photo.jpg
+        keywords_fa: تحلیل تکنیکال فولاد چین، قیمت میلگرد، قیمت ورق گرم، بازار آتی فولاد شانگهای
+        keywords_en: China steel technical analysis, rebar price, hot rolled coil price, Shanghai steel futures
+        title_fa: تحلیل تکنیکال فولاد چین؛ بررسی وضعیت میلگرد و ورق گرم
+        title_en: "China steel technical analysis: the state of rebar and hot rolled coil"
+        summary_fa: بررسی وضعیت بازار فولاد چین، قراردادهای میلگرد و ورق گرم و تأثیر تقاضای صنعتی بر روند قیمت‌ها.
+        summary_en: A look at China's steel market, rebar and hot rolled coil contracts, and how industrial demand affects price trends.
+        body_fa: |
+          <figure><img src="/analysis/china-steel-technical-rebar-hot-coil/photo.jpg" alt="تخلیه مذاب از کوره بلند" width="812" height="540" loading="lazy"><figcaption>تصویر واقعی عملیات تخلیه مذاب در کوره بلند – منبع: Moravskoslezský deník</figcaption></figure>
+          <h2>وضعیت بازار فولاد</h2>
+          <p>بازار فولاد چین در روزهای ابتدایی دسامبر با شرایط متفاوتی در بخش محصولات تخت و طویل روبه‌رو بوده است.</p>
+          <p>بر اساس گزارش منتشرشده در پنجم دسامبر، قیمت داخلی ورق گرم در چهارم دسامبر حدود ۳۱۱۰ یوان به ازای هر تن بوده که نسبت به هفته قبل ۲۰ یوان افزایش نشان می‌دهد.</p>
+          <p>در مقابل، قیمت میلگرد در بازار نقدی تغییر محسوسی نداشته و در محدوده ۳۰۳۰ یوان گزارش شده است. این اختلاف رفتاری نشان می‌دهد که تقاضا در بخش‌های مختلف صنعت فولاد یکسان نیست.</p>
+          <h2>داده‌های بازار</h2>
+          <figure><img src="/analysis/china-steel-technical-rebar-hot-coil/chart.png" alt="نمودار میله‌ای قیمت نقدی ورق گرم و میلگرد در چین، ۴ دسامبر ۲۰۲۶" width="757" height="452" loading="lazy"><figcaption>قیمت‌های گزارش‌شده بازار چین در ۴ دسامبر ۲۰۲۶، یوان به ازای هر تن؛ قیمت نقدی محصولات، نه قراردادهای آتی. منبع: آمار روزانه بازار فولاد چین.</figcaption></figure>
+          <h2>تحلیل نموداری</h2>
+          <p>برای بررسی تکنیکال بازار فولاد، باید قراردادهای آتی میلگرد و ورق گرم به‌صورت جداگانه بررسی شوند؛ زیرا قیمت نقدی و قیمت آتی، مشخصات و شرایط تحویل متفاوتی دارند.</p>
+          <p>در نمودار قرارداد میلگرد، محدوده کف‌های اخیر و واکنش قیمت به میانگین متحرک ۲۰ دوره‌ای می‌تواند برای تشخیص قدرت روند مورد استفاده قرار گیرد. در ورق گرم نیز باید بررسی شود که آیا افزایش اخیر قیمت با رشد حجم معاملات همراه بوده یا صرفاً بازگشت کوتاه‌مدت پس از افت قبلی است.</p>
+          <p>سه نشانه مهم برای تأیید روند:</p>
+          <ul>
+          <li>عبور قیمت از سقف قبلی همراه با افزایش حجم معاملات</li>
+          <li>تشکیل کف‌های بالاتر در نمودار روزانه</li>
+          <li>کاهش موجودی انبارها هم‌زمان با رشد قیمت</li>
+          </ul>
+          <p>در مقابل، افزایش تولید در شرایطی که تقاضای نهایی همچنان ضعیف است، می‌تواند احتمال بازگشت فشار فروش را افزایش دهد.</p>
+          <h2>سناریوهای احتمالی</h2>
+          <ul>
+          <li><strong>سناریوی صعودی:</strong> افزایش تقاضای صنعتی، کاهش موجودی و تثبیت قیمت بالاتر از مقاومت‌های اخیر می‌تواند از ادامه رشد حمایت کند.</li>
+          <li><strong>سناریوی نزولی:</strong> رشد تولید بدون افزایش تقاضای نهایی می‌تواند باعث افزایش موجودی و فشار بر قیمت محصولات فولادی شود.</li>
+          <li><strong>سناریوی خنثی:</strong> ادامه اختلاف رفتار میلگرد و ورق گرم می‌تواند نشانه‌ای از ناهمگونی تقاضا در بخش‌های مختلف صنعت باشد.</li>
+          </ul>
+          <h2>جمع‌بندی</h2>
+          <p>بازار فولاد چین هنوز برای شکل‌گیری یک روند صعودی قدرتمند به شواهد بیشتری نیاز دارد. افزایش محدود قیمت ورق گرم در کنار ثبات میلگرد نشان می‌دهد که بهبود بازار هنوز فراگیر نشده است.</p>
+          <p><em>منبع داده: آمار روزانه بازار فولاد چین و بورس آتی شانگهای. این متن اطلاعات و برآورد بازار است و پیشنهاد معامله نیست.</em></p>
+        body_en: |
+          <figure><img src="/analysis/china-steel-technical-rebar-hot-coil/photo.jpg" alt="Molten iron being tapped from a blast furnace" width="812" height="540" loading="lazy"><figcaption>A real photo of tapping a blast furnace. Source: Moravskoslezský deník</figcaption></figure>
+          <h2>The steel market</h2>
+          <p>China's steel market faced different conditions for flat and long products in the first days of December.</p>
+          <p>According to the report published on 5 December, the domestic hot rolled coil price on 4 December was about 3,110 yuan per tonne, up 20 yuan from the week before.</p>
+          <p>Rebar, in contrast, did not change noticeably in the spot market and was reported around 3,030 yuan. This difference shows demand is not the same across the parts of the steel industry.</p>
+          <h2>Market data</h2>
+          <figure><img src="/analysis/china-steel-technical-rebar-hot-coil/chart.png" alt="Bar chart of the spot prices of hot rolled coil and rebar in China, 4 December 2026" width="757" height="452" loading="lazy"><figcaption>Prices reported on China's market on 4 December 2026, yuan per tonne; spot prices of products, not futures contracts. Source: daily China steel market data.</figcaption></figure>
+          <h2>Reading the chart</h2>
+          <p>For a technical view of the steel market, rebar and hot rolled coil futures should be studied separately, because spot and futures prices have different specifications and delivery terms.</p>
+          <p>On the rebar contract chart, the zone of recent lows and the price's reaction to the 20-period moving average can be used to judge the strength of the trend. For hot rolled coil, one should check whether the recent rise came with higher trading volume or is only a short rebound after the earlier fall.</p>
+          <p>Three important signs to confirm a trend:</p>
+          <ul>
+          <li>A break above the previous high with rising trading volume</li>
+          <li>Higher lows on the daily chart</li>
+          <li>Falling warehouse stocks while the price rises</li>
+          </ul>
+          <p>On the other hand, higher output while final demand stays weak can raise the chance of selling pressure returning.</p>
+          <h2>Possible scenarios</h2>
+          <ul>
+          <li><strong>Upside scenario:</strong> higher industrial demand, lower stocks and a price settled above recent resistances could support further gains.</li>
+          <li><strong>Downside scenario:</strong> output growth without higher final demand could raise stocks and press on steel product prices.</li>
+          <li><strong>Neutral scenario:</strong> a continuing gap between rebar and hot rolled coil could point to uneven demand across the industry.</li>
+          </ul>
+          <h2>Summary</h2>
+          <p>China's steel market still needs more evidence for a strong upward trend to form. The small rise in hot rolled coil next to steady rebar shows the improvement is not yet broad.</p>
+          <p><em>Data source: daily China steel market data and the Shanghai Futures Exchange. This text is market information and estimates, not trading advice.</em></p>
+      - slug: zinc-fundamental-china-inventory-drop
+        type: analysis
+        status: published
+        metal: zinc
+        category: global
+        outlook: up
+        published_days_ago: 0.04
+        read_minutes: 5
+        author_fa: تحریریه الان‌فلز
+        author_en: Alan Felez Editorial
+        cover_url: /analysis/zinc-fundamental-china-inventory-drop/photo.jpg
+        keywords_fa: تحلیل فاندامنتال روی، موجودی شمش روی چین، قیمت جهانی روی، SMM، نرخ فرآوری کنسانتره روی
+        keywords_en: zinc fundamental analysis, China zinc ingot inventory, world zinc price, SMM, zinc concentrate treatment charge
+        title_fa: کاهش موجودی شمش روی چین؛ آیا بازار با محدودیت عرضه روبه‌رو شده است؟
+        title_en: "China's zinc ingot stocks fall: is the market facing a supply limit?"
+        summary_fa: بررسی کاهش موجودی شمش روی چین، وضعیت صادرات، هزینه فرآوری کنسانتره و اثر محدودیت عرضه بر قیمت جهانی روی.
+        summary_en: A look at the fall in China's zinc ingot stocks, exports, concentrate treatment charges and how a supply limit could affect the world zinc price.
+        body_fa: |
+          <figure><img src="/analysis/zinc-fundamental-china-inventory-drop/photo.jpg" alt="واحد تولید و ریخته‌گری روی" width="800" height="462" loading="lazy"><figcaption>تصویر واقعی واحد تولید و ریخته‌گری روی – منبع: NDR</figcaption></figure>
+          <h2>کاهش قابل‌توجه موجودی شمش روی</h2>
+          <p>یکی از مهم‌ترین تحولات اخیر بازار جهانی روی، کاهش قابل‌توجه موجودی شمش در انبارهای چین بوده است.</p>
+          <p>بر اساس گزارش منتشرشده توسط مؤسسه Shanghai Metals Market (SMM)، موجودی شمش روی در هفت بازار اصلی چین تا ۳۰ نوامبر ۲۰۲۶ به حدود ۱۵۵ هزار تن رسیده است. این رقم در مقایسه با اوج حدود ۲۷۰ هزار تنی در پایان ماه اوت، کاهشی نزدیک به ۱۱۵ هزار تن، یعنی حدود ۴۲ درصد، در یک دوره سه‌ماهه را نشان می‌دهد.</p>
+          <figure><img src="/analysis/zinc-fundamental-china-inventory-drop/chart.png" alt="نمودار میله‌ای موجودی شمش روی در هفت بازار اصلی چین از پایان اوت تا ۳۰ نوامبر ۲۰۲۶" width="942" height="472" loading="lazy"><figcaption>مقایسه موجودی شمش روی در هفت بازار اصلی چین؛ هزار تن. منبع: گزارش SMM مورخ ۱ دسامبر ۲۰۲۶. ارقام میانی تقریبی و مبتنی بر گزارش‌های همان دوره هستند.</figcaption></figure>
+          <h2>چه عواملی باعث کاهش موجودی شده‌اند؟</h2>
+          <p>بررسی گزارش SMM نشان می‌دهد سه عامل اصلی در کاهش موجودی شمش روی چین نقش داشته‌اند.</p>
+          <h3>۱. افزایش صادرات شمش روی چین</h3>
+          <p>یکی از مهم‌ترین عوامل، افزایش صادرات شمش روی در ماه‌های اخیر بوده است. طبق آمار گمرکی نقل‌شده در گزارش SMM، صادرات شمش روی چین از حدود ۴۰٬۷۰۰ تن در ماه اوت به ۷۰٬۴۰۰ تن در سپتامبر افزایش یافته است. مجموع صادرات از ابتدای ژانویه تا پایان اکتبر نیز به حدود ۱۶۴٬۴۰۰ تن رسیده که بیش از ۵٫۸ برابر دوره مشابه سال قبل بوده است.</p>
+          <p>این وضعیت نشان می‌دهد بخشی از عرضه داخلی چین به سمت بازارهای خارجی هدایت شده است.</p>
+          <h3>۲. افزایش هزینه تولید و زیان واحدهای ذوب</h3>
+          <p>کاهش هزینه فرآوری کنسانتره (TC) یکی دیگر از عوامل مهم این تحول است. گزارش SMM از منفی‌تر شدن نرخ‌های فرآوری کنسانتره داخلی و وارداتی خبر می‌دهد. این شرایط می‌تواند حاشیه سود واحدهای ذوب را کاهش دهد و انگیزه تولید را محدود کند. در صورتی که این وضعیت ادامه پیدا کند، احتمال کاهش عرضه شمش روی در ماه‌های آینده افزایش خواهد یافت.</p>
+          <h3>۳. افزایش خرید مصرف‌کنندگان در قیمت‌های پایین‌تر</h3>
+          <p>افت قیمت روی در نیمه دوم نوامبر باعث شد برخی مصرف‌کنندگان پایین‌دستی برای تأمین نیاز خود اقدام به خرید و ذخیره‌سازی کنند. این خریدها نیز به خروج کالا از انبارهای عمومی و کاهش موجودی ثبت‌شده کمک کرده است.</p>
+          <h2>تأثیر این تحولات بر قیمت جهانی روی</h2>
+          <p>کاهش موجودی انبارها معمولاً می‌تواند از قیمت فلز حمایت کند؛ اما برای ارزیابی اثر واقعی آن باید میان کاهش موجودی ناشی از افزایش مصرف و کاهش موجودی ناشی از انتقال کالا به بازارهای دیگر تفاوت قائل شد.</p>
+          <p>در شرایط فعلی، افزایش صادرات، کاهش تولید و خرید مجدد مصرف‌کنندگان هم‌زمان در کاهش موجودی نقش داشته‌اند. از سوی دیگر، باید توجه داشت که ضعف تقاضای صنایع پایین‌دستی چین همچنان می‌تواند مانعی برای رشد پایدار قیمت باشد.</p>
+          <h2>چشم‌انداز بازار</h2>
+          <p>در صورت ادامه کاهش موجودی و محدود ماندن تولید واحدهای ذوب، احتمال تقویت قیمت روی وجود خواهد داشت. با این حال، اگر صادرات کاهش پیدا کند یا خرید مصرف‌کنندگان در فصل کم‌تقاضا ضعیف شود، ممکن است روند تخلیه موجودی متوقف شود.</p>
+          <h2>جمع‌بندی</h2>
+          <p>کاهش حدود ۴۲ درصدی موجودی شمش روی چین یک تحول مهم در بازار این فلز محسوب می‌شود. افزایش صادرات، افت نرخ فرآوری کنسانتره و خرید مصرف‌کنندگان در قیمت‌های پایین‌تر، سه عامل اصلی این روند بوده‌اند.</p>
+          <p>برای ارزیابی مسیر آینده قیمت روی، رصد هم‌زمان موجودی انبارهای LME، صادرات چین، نرخ TC و میزان تولید شمش اهمیت ویژه‌ای دارد.</p>
+          <p><em>منبع: Shanghai Metals Market (SMM)، گزارش ۱ دسامبر ۲۰۲۶. این متن اطلاعات و برآورد بازار است و پیشنهاد معامله نیست.</em></p>
+        body_en: |
+          <figure><img src="/analysis/zinc-fundamental-china-inventory-drop/photo.jpg" alt="A zinc production and casting plant" width="800" height="462" loading="lazy"><figcaption>A real photo of a zinc production and casting plant. Source: NDR</figcaption></figure>
+          <h2>A sharp fall in zinc ingot stocks</h2>
+          <p>One of the most important recent developments in the world zinc market is the sharp fall of ingot stocks in Chinese warehouses.</p>
+          <p>According to Shanghai Metals Market (SMM), zinc ingot stocks in China's seven main markets reached about 155 thousand tonnes by 30 November 2026. Compared with the peak of about 270 thousand tonnes at the end of August, that is a fall of nearly 115 thousand tonnes, about 42 percent, in three months.</p>
+          <figure><img src="/analysis/zinc-fundamental-china-inventory-drop/chart.png" alt="Bar chart of zinc ingot stocks in China's seven main markets from end of August to 30 November 2026" width="942" height="472" loading="lazy"><figcaption>Zinc ingot stocks in China's seven main markets, thousand tonnes. Source: SMM report of 1 December 2026. The middle figures are approximate and based on reports of the same period.</figcaption></figure>
+          <h2>What caused the fall?</h2>
+          <p>The SMM report points to three main factors behind the fall in China's zinc ingot stocks.</p>
+          <h3>1. Higher exports of Chinese zinc ingots</h3>
+          <p>One of the most important factors is the rise in zinc ingot exports in recent months. According to customs data quoted in the SMM report, China's zinc ingot exports rose from about 40,700 tonnes in August to 70,400 tonnes in September. Total exports from January to the end of October reached about 164,400 tonnes, more than 5.8 times the same period of last year.</p>
+          <p>This shows part of China's domestic supply has been sent to foreign markets.</p>
+          <h3>2. Higher production costs and losses at smelters</h3>
+          <p>Lower concentrate treatment charges (TC) are another important factor. The SMM report says both domestic and imported treatment charges have turned more negative. This can cut smelters' margins and limit the incentive to produce. If it continues, the chance of lower zinc ingot supply in coming months rises.</p>
+          <h3>3. More buying by consumers at lower prices</h3>
+          <p>The fall in the zinc price in the second half of November led some downstream consumers to buy and stock up. This buying also helped take goods out of public warehouses and cut recorded stocks.</p>
+          <h2>What this means for the world zinc price</h2>
+          <p>Falling warehouse stocks can usually support the metal's price; but to judge the real effect one must tell apart a fall caused by higher consumption from a fall caused by moving goods to other markets.</p>
+          <p>At present higher exports, lower output and renewed consumer buying have all played a part in the fall in stocks. Also, weak demand from China's downstream industries can still hold back a lasting price rise.</p>
+          <h2>Market outlook</h2>
+          <p>If stocks keep falling and smelters' output stays limited, zinc prices could strengthen. However, if exports fall or consumer buying weakens in the low-demand season, the draw-down of stocks could stop.</p>
+          <h2>Summary</h2>
+          <p>The fall of about 42 percent in China's zinc ingot stocks is an important development in this metal's market. Higher exports, lower concentrate treatment charges and consumer buying at lower prices were the three main factors.</p>
+          <p>To judge the future path of the zinc price, it is especially important to watch LME warehouse stocks, China's exports, TC rates and ingot output together.</p>
+          <p><em>Source: Shanghai Metals Market (SMM), report of 1 December 2026. This text is market information and estimates, not trading advice.</em></p>
+      - slug: iron-ore-fundamental-china-steel-demand
+        type: analysis
+        status: published
+        metal: iron
+        category: global
+        outlook: down
+        published_days_ago: 0.03
+        read_minutes: 5
+        author_fa: تحریریه الان‌فلز
+        author_en: Alan Felez Editorial
+        cover_url: /analysis/iron-ore-fundamental-china-steel-demand/photo.jpg
+        keywords_fa: تحلیل فاندامنتال سنگ‌آهن، تقاضای فولاد چین، قیمت جهانی سنگ‌آهن، بازار مسکن چین، معدن سیماندو
+        keywords_en: iron ore fundamental analysis, China steel demand, world iron ore price, China property market, Simandou mine
+        title_fa: ضعف تقاضای فولاد در چین؛ زنگ خطر برای بازار جهانی سنگ‌آهن
+        title_en: "Weak steel demand in China: a warning for the world iron ore market"
+        summary_fa: بررسی وضعیت تقاضای فولاد چین، بازار مسکن، حاشیه سود کارخانه‌ها و اثر آن بر قیمت جهانی سنگ‌آهن.
+        summary_en: A look at China's steel demand, its property market, mill margins and how they affect the world iron ore price.
+        body_fa: |
+          <figure><img src="/analysis/iron-ore-fundamental-china-steel-demand/photo.jpg" alt="دپوی سنگ‌آهن در بندر و بارگیری" width="802" height="482" loading="lazy"><figcaption>تصویر واقعی دپوی سنگ‌آهن در بندر و عملیات بارگیری – تصویر خبری صنعتی</figcaption></figure>
+          <h2>چین؛ عامل تعیین‌کننده در بازار سنگ‌آهن</h2>
+          <p>چین به‌عنوان بزرگ‌ترین مصرف‌کننده سنگ‌آهن در جهان، نقش تعیین‌کننده‌ای در جهت حرکت قیمت این ماده معدنی دارد. بخش قابل‌توجهی از مصرف سنگ‌آهن این کشور به تولید فولاد اختصاص دارد و به همین دلیل، هرگونه تغییر در وضعیت صنعت فولاد چین می‌تواند به‌سرعت در بازار سنگ‌آهن منعکس شود.</p>
+          <p>در ماه‌های اخیر، ضعف بخش مسکن و کاهش فعالیت‌های ساخت‌وساز به یکی از نگرانی‌های اصلی بازار مواد اولیه تبدیل شده است.</p>
+          <h2>وضعیت بازار مسکن و تقاضای فولاد</h2>
+          <p>بازار مسکن چین یکی از مصرف‌کنندگان اصلی میلگرد و محصولات فولادی ساختمانی است. کاهش فروش واحدهای مسکونی و احتیاط شرکت‌های توسعه‌دهنده در آغاز پروژه‌های جدید می‌تواند تقاضای فولاد ساختمانی را محدود کند.</p>
+          <p>این مسئله از دو مسیر بر بازار سنگ‌آهن اثر می‌گذارد:</p>
+          <ul>
+          <li>کاهش سفارش محصولات فولادی و افت تقاضای کارخانه‌ها برای مواد اولیه</li>
+          <li>کاهش حاشیه سود تولیدکنندگان و احتمال تعدیل تولید فولاد خام</li>
+          </ul>
+          <p>در شرایطی که تقاضای نهایی ضعیف باشد، حتی کاهش تولید فولاد نیز لزوماً به افزایش قیمت محصولات منجر نمی‌شود؛ زیرا قدرت خرید مصرف‌کنندگان همچنان محدود خواهد بود.</p>
+          <h2>وضعیت عرضه سنگ‌آهن</h2>
+          <p>در سمت عرضه نیز افزایش ظرفیت تولید برخی پروژه‌های معدنی و ورود تدریجی محموله‌های جدید به بازار می‌تواند فشار مضاعفی بر قیمت وارد کند. یکی از پروژه‌های مهم در این زمینه، توسعه معدن سیماندو در گینه است که افزایش تدریجی عرضه آن می‌تواند در میان‌مدت ساختار بازار جهانی سنگ‌آهن را تحت تأثیر قرار دهد.</p>
+          <p>بر اساس ارزیابی منتشرشده توسط Commonwealth Bank در دسامبر ۲۰۲۶، افزایش عرضه در کنار ضعف تقاضای چین می‌تواند در سال ۲۰۲۷ فشار نزولی بر قیمت سنگ‌آهن ایجاد کند. این مؤسسه قیمت حدود ۸۵ دلار به ازای هر تن را برای سه‌ماهه دوم ۲۰۲۷ برآورد کرده است؛ این رقم یک برآورد تحلیلی یک مؤسسه است و تضمینی برای قیمت آینده نیست.</p>
+          <h2>سه متغیر کلیدی برای رصد بازار</h2>
+          <table>
+          <thead><tr><th>متغیر</th><th>اثر احتمالی بر سنگ‌آهن</th></tr></thead>
+          <tbody>
+          <tr><td>افزایش تولید فولاد چین</td><td>افزایش تقاضای مواد اولیه</td></tr>
+          <tr><td>افزایش موجودی بنادر چین</td><td>فشار بالقوه بر قیمت</td></tr>
+          <tr><td>افزایش عرضه معادن بزرگ</td><td>افزایش فشار عرضه</td></tr>
+          </tbody>
+          </table>
+          <h2>سناریوهای احتمالی بازار</h2>
+          <ul>
+          <li><strong>سناریوی نزولی:</strong> اگر ضعف ساخت‌وساز ادامه پیدا کند و عرضه جهانی افزایش یابد، احتمال فشار بر قیمت سنگ‌آهن بیشتر خواهد شد.</li>
+          <li><strong>سناریوی صعودی:</strong> در صورت اجرای سیاست‌های حمایتی اقتصادی چین، افزایش پروژه‌های زیرساختی و رشد خرید کارخانه‌های فولاد، ممکن است تقاضای سنگ‌آهن بهبود پیدا کند.</li>
+          <li><strong>سناریوی خنثی:</strong> ادامه تعادل نسبی میان کاهش تولید فولاد و محدودیت‌های عرضه می‌تواند بازار را وارد دوره‌ای از نوسانات محدود کند.</li>
+          </ul>
+          <h2>جمع‌بندی</h2>
+          <p>بازار سنگ‌آهن در ماه‌های آینده تحت تأثیر دو نیروی متضاد قرار خواهد داشت: افزایش عرضه جهانی و ضعف تقاضای فولاد چین از یک طرف، و احتمال اجرای سیاست‌های حمایتی و افزایش خرید مواد اولیه از طرف دیگر.</p>
+          <p>در این میان، وضعیت بخش مسکن چین، میزان تولید فولاد خام و روند ورود محموله‌های سنگ‌آهن به بنادر، مهم‌ترین شاخص‌های تعیین‌کننده جهت حرکت بازار خواهند بود. برای فعالان بازار مواد معدنی، بررسی این متغیرها در کنار نمودار قیمت می‌تواند تصویر دقیق‌تری از شرایط عرضه و تقاضا ارائه دهد.</p>
+          <p><em>منابع: Commonwealth Bank – Commodity View, December 2026؛ FOREX.com – China's steel slump and iron ore outlook؛ Mining Weekly – Iron ore market developments. این متن اطلاعات و برآورد بازار است و پیشنهاد معامله نیست.</em></p>
+        body_en: |
+          <figure><img src="/analysis/iron-ore-fundamental-china-steel-demand/photo.jpg" alt="Iron ore stockpile and loading at a port" width="802" height="482" loading="lazy"><figcaption>A real photo of an iron ore stockpile and loading at a port. Industrial news photo</figcaption></figure>
+          <h2>China: the deciding factor in the iron ore market</h2>
+          <p>As the world's largest consumer of iron ore, China plays the deciding role in the direction of its price. A large part of the country's iron ore use goes into steelmaking, so any change in China's steel industry can quickly show up in the iron ore market.</p>
+          <p>In recent months, a weak property sector and less construction activity have become one of the main worries of the raw materials market.</p>
+          <h2>The property market and steel demand</h2>
+          <p>China's property market is one of the main consumers of rebar and construction steel products. Lower home sales and caution among developers about starting new projects can limit demand for construction steel.</p>
+          <p>This affects the iron ore market in two ways:</p>
+          <ul>
+          <li>Fewer orders for steel products and lower demand from mills for raw materials</li>
+          <li>Lower producer margins and the chance that crude steel output is cut back</li>
+          </ul>
+          <p>When final demand is weak, even lower steel output does not necessarily lift product prices, because consumers' buying power stays limited.</p>
+          <h2>Iron ore supply</h2>
+          <p>On the supply side, higher capacity at some mining projects and the gradual arrival of new cargoes can add pressure on the price. One important project is the development of the Simandou mine in Guinea, whose gradually rising supply could affect the structure of the world iron ore market in the medium term.</p>
+          <p>According to an assessment published by Commonwealth Bank in December 2026, higher supply together with weak Chinese demand could create downward pressure on the iron ore price in 2027. The bank estimates a price of about $85 per tonne for the second quarter of 2027; this figure is one institution's analytical estimate and no guarantee of a future price.</p>
+          <h2>Three key variables to watch</h2>
+          <table>
+          <thead><tr><th>Variable</th><th>Possible effect on iron ore</th></tr></thead>
+          <tbody>
+          <tr><td>Higher Chinese steel output</td><td>Higher demand for raw materials</td></tr>
+          <tr><td>Higher stocks at Chinese ports</td><td>Potential pressure on the price</td></tr>
+          <tr><td>Higher supply from large mines</td><td>More supply pressure</td></tr>
+          </tbody>
+          </table>
+          <h2>Possible market scenarios</h2>
+          <ul>
+          <li><strong>Downside scenario:</strong> if weak construction continues and world supply grows, the chance of pressure on the iron ore price rises.</li>
+          <li><strong>Upside scenario:</strong> if China adopts supportive economic policies, infrastructure projects increase and steel mills buy more, iron ore demand could improve.</li>
+          <li><strong>Neutral scenario:</strong> a continued rough balance between lower steel output and supply limits could bring a period of limited swings.</li>
+          </ul>
+          <h2>Summary</h2>
+          <p>In the coming months the iron ore market will be pulled by two opposing forces: higher world supply and weak Chinese steel demand on one side, and the chance of supportive policies and more raw material buying on the other.</p>
+          <p>Meanwhile China's property sector, crude steel output and the flow of iron ore cargoes into ports will be the most important indicators of the market's direction. For market participants, watching these variables together with the price chart can give a clearer picture of supply and demand.</p>
+          <p><em>Sources: Commonwealth Bank, Commodity View, December 2026; FOREX.com, China's steel slump and iron ore outlook; Mining Weekly, Iron ore market developments. This text is market information and estimates, not trading advice.</em></p>
+      - slug: china-pmi-november-2026-metals-demand
+        type: analysis
+        status: published
+        category: global
+        outlook: neutral
+        published_days_ago: 0.02
+        read_minutes: 5
+        author_fa: تحریریه الان‌فلز
+        author_en: Alan Felez Editorial
+        cover_url: /analysis/china-pmi-november-2026-metals-demand/photo.jpg
+        keywords_fa: شاخص PMI چین، تقاضای فلزات صنعتی، PMI تولید چین نوامبر ۲۰۲۶، تأثیر PMI بر فلزات
+        keywords_en: China PMI, industrial metals demand, China manufacturing PMI November 2026, PMI and metal prices
+        title_fa: شاخص PMI چین؛ دماسنج تقاضای جهانی فلزات صنعتی
+        title_en: "China's PMI: a thermometer of world industrial metals demand"
+        summary_fa: بررسی شاخص مدیران خرید چین در نوامبر ۲۰۲۶ و تأثیر آن بر تقاضای فلزات، فولاد، سنگ‌آهن و بازار جهانی مواد اولیه.
+        summary_en: A look at China's purchasing managers' index for November 2026 and its effect on demand for metals, steel, iron ore and world raw materials.
+        body_fa: |
+          <figure><img src="/analysis/china-pmi-november-2026-metals-demand/photo.jpg" alt="خط تولید صنعتی در یک کارخانه در چین" width="797" height="527" loading="lazy"><figcaption>تصویر واقعی خط تولید صنعتی در کارخانه چین – منبع: Ziarul Financiar</figcaption></figure>
+          <h2>چرا PMI برای بازار فلزات اهمیت دارد؟</h2>
+          <p>شاخص مدیران خرید یا PMI یکی از مهم‌ترین شاخص‌های پیش‌نگر اقتصاد محسوب می‌شود که وضعیت فعالیت شرکت‌های تولیدی و خدماتی را ارزیابی می‌کند. این شاخص بر اساس نظرسنجی از مدیران خرید شرکت‌ها تهیه می‌شود و اطلاعاتی درباره وضعیت سفارش‌های جدید، تولید، اشتغال، موجودی مواد اولیه و شرایط تأمین ارائه می‌دهد.</p>
+          <p>اهمیت این شاخص برای بازار فلزات از آن جهت است که بخش قابل‌توجهی از تقاضای فلزات صنعتی به فعالیت کارخانه‌ها، پروژه‌های عمرانی و تولید محصولات صنعتی وابسته است.</p>
+          <h2>آخرین وضعیت PMI تولید چین</h2>
+          <p>بر اساس گزارش رسمی اداره ملی آمار چین که در اول دسامبر ۲۰۲۶ منتشر شد، شاخص PMI تولید این کشور در ماه نوامبر به ۴۹٫۴ رسید. این رقم نسبت به ماه اکتبر ۰٫۱ واحد افزایش داشته است؛ اما همچنان پایین‌تر از مرز ۵۰ قرار دارد.</p>
+          <figure><img src="/analysis/china-pmi-november-2026-metals-demand/chart.png" alt="نمودار خطی PMI تولید چین از نوامبر ۲۰۲۵ تا نوامبر ۲۰۲۶" width="785" height="470" loading="lazy"><figcaption>روند رسمی PMI تولید چین از نوامبر ۲۰۲۵ تا نوامبر ۲۰۲۶. منبع: اداره ملی آمار چین (NBS)، گزارش رسمی اول دسامبر ۲۰۲۶.</figcaption></figure>
+          <h2>بررسی اجزای اصلی شاخص</h2>
+          <p>برای تحلیل دقیق‌تر شرایط اقتصاد چین، بررسی اجزای تشکیل‌دهنده PMI اهمیت زیادی دارد.</p>
+          <table>
+          <thead><tr><th>شاخص</th><th>نوامبر ۲۰۲۶</th></tr></thead>
+          <tbody>
+          <tr><td>PMI تولید</td><td>۴۹٫۴</td></tr>
+          <tr><td>شاخص تولید</td><td>۵۰٫۵</td></tr>
+          <tr><td>سفارش‌های جدید</td><td>۴۹٫۴</td></tr>
+          <tr><td>موجودی مواد اولیه</td><td>۴۷٫۸</td></tr>
+          <tr><td>اشتغال</td><td>۴۸٫۳</td></tr>
+          <tr><td>سفارش‌های صادراتی جدید</td><td>۴۸٫۱</td></tr>
+          </tbody>
+          </table>
+          <p>نکته مهم این است که شاخص تولید از مرز ۵۰ عبور کرده، اما سفارش‌های جدید همچنان در محدوده انقباضی قرار دارند. این موضوع می‌تواند نشان‌دهنده آن باشد که بهبود تولید هنوز با رشد قابل‌توجه تقاضای جدید همراه نشده است.</p>
+          <h2>تأثیر PMI بر بازار فلزات</h2>
+          <h3>۱. فولاد و سنگ‌آهن</h3>
+          <p>رشد سفارش‌های جدید و تولید صنعتی می‌تواند به افزایش تقاضای فولاد منجر شود. از آنجا که سنگ‌آهن ماده اولیه اصلی تولید فولاد در مسیر کوره بلند است، بهبود فعالیت صنعتی می‌تواند از تقاضای این ماده معدنی حمایت کند.</p>
+          <h3>۲. روی</h3>
+          <p>افزایش فعالیت صنایع گالوانیزه، تولید تجهیزات و بخش ساخت‌وساز می‌تواند مصرف روی را تقویت کند.</p>
+          <h3>۳. چدن و محصولات ریخته‌گری</h3>
+          <p>رشد فعالیت صنایع ماشین‌سازی، خودرو و تجهیزات صنعتی می‌تواند تقاضا برای چدن و محصولات ریخته‌گری را افزایش دهد.</p>
+          <h2>چرا عبور از مرز ۵۰ اهمیت دارد؟</h2>
+          <p>عدد ۵۰ در شاخص PMI یک مرز تحلیلی مهم است.</p>
+          <ul>
+          <li><strong>بالاتر از ۵۰:</strong> گسترش فعالیت اقتصادی نسبت به ماه قبل</li>
+          <li><strong>پایین‌تر از ۵۰:</strong> انقباض فعالیت اقتصادی نسبت به ماه قبل</li>
+          <li><strong>نزدیک به ۵۰:</strong> وضعیت نسبتاً باثبات یا تغییرات محدود در فعالیت اقتصادی</li>
+          </ul>
+          <p>البته قرار گرفتن شاخص بالای ۵۰ به‌تنهایی به معنای رشد قیمت فلزات نیست؛ زیرا قیمت‌ها تحت تأثیر عرضه، موجودی انبارها، نرخ ارز، هزینه انرژی و سیاست‌های تجاری نیز قرار دارند.</p>
+          <h2>جمع‌بندی و چشم‌انداز</h2>
+          <p>PMI تولید چین در نوامبر ۲۰۲۶ با ثبت عدد ۴۹٫۴ همچنان در محدوده انقباضی قرار دارد؛ با این حال، افزایش شاخص تولید به ۵۰٫۵ می‌تواند نشانه‌ای از بهبود نسبی فعالیت کارخانه‌ها باشد. در مقابل، باقی ماندن سفارش‌های جدید در سطح ۴۹٫۴ نشان می‌دهد که تقاضای صنعتی هنوز به مرحله گسترش پایدار نرسیده است.</p>
+          <p>برای بازار جهانی فلزات، عبور پایدار سفارش‌های جدید از مرز ۵۰ می‌تواند سیگنال مهم‌تری از بهبود تقاضا باشد. بنابراین، در تحلیل بازار فلزات بهتر است PMI در کنار شاخص تولید فولاد، موجودی انبارها، میزان واردات مواد اولیه و وضعیت بخش مسکن چین بررسی شود.</p>
+          <p><em>منبع اصلی: اداره ملی آمار چین (National Bureau of Statistics of China)، گزارش PMI نوامبر ۲۰۲۶. این متن اطلاعات و برآورد بازار است و پیشنهاد معامله نیست.</em></p>
+        body_en: |
+          <figure><img src="/analysis/china-pmi-november-2026-metals-demand/photo.jpg" alt="An industrial production line at a factory in China" width="797" height="527" loading="lazy"><figcaption>A real photo of an industrial production line at a Chinese factory. Source: Ziarul Financiar</figcaption></figure>
+          <h2>Why does the PMI matter for the metals market?</h2>
+          <p>The Purchasing Managers' Index (PMI) is one of the most important leading indicators of the economy; it measures the activity of manufacturing and service firms. It is built from a survey of firms' purchasing managers and gives information on new orders, output, employment, input stocks and supply conditions.</p>
+          <p>It matters for metals because a large part of industrial metals demand depends on factory activity, construction projects and the making of industrial goods.</p>
+          <h2>The latest China manufacturing PMI</h2>
+          <p>According to the official report of China's National Bureau of Statistics published on 1 December 2026, the country's manufacturing PMI reached 49.4 in November. That is 0.1 point up from October, but still below the 50 line.</p>
+          <figure><img src="/analysis/china-pmi-november-2026-metals-demand/chart.png" alt="Line chart of China's manufacturing PMI from November 2025 to November 2026" width="785" height="470" loading="lazy"><figcaption>The official China manufacturing PMI trend from November 2025 to November 2026. Source: National Bureau of Statistics of China (NBS), official report of 1 December 2026.</figcaption></figure>
+          <h2>The main components of the index</h2>
+          <p>To analyse China's economy more closely, the components of the PMI matter a lot.</p>
+          <table>
+          <thead><tr><th>Index</th><th>November 2026</th></tr></thead>
+          <tbody>
+          <tr><td>Manufacturing PMI</td><td>49.4</td></tr>
+          <tr><td>Production index</td><td>50.5</td></tr>
+          <tr><td>New orders</td><td>49.4</td></tr>
+          <tr><td>Raw material stocks</td><td>47.8</td></tr>
+          <tr><td>Employment</td><td>48.3</td></tr>
+          <tr><td>New export orders</td><td>48.1</td></tr>
+          </tbody>
+          </table>
+          <p>The key point is that the production index has crossed the 50 line, but new orders are still in the contraction zone. This may show that the improvement in output has not yet come with notable growth in new demand.</p>
+          <h2>How the PMI affects the metals market</h2>
+          <h3>1. Steel and iron ore</h3>
+          <p>Growth in new orders and industrial output can lead to higher steel demand. Since iron ore is the main raw material of blast furnace steelmaking, better industrial activity can support demand for it.</p>
+          <h3>2. Zinc</h3>
+          <p>More activity in galvanizing, equipment making and construction can strengthen zinc consumption.</p>
+          <h3>3. Cast iron and castings</h3>
+          <p>Growth in machinery, vehicle and industrial equipment industries can raise demand for cast iron and castings.</p>
+          <h2>Why does crossing 50 matter?</h2>
+          <p>The number 50 is an important analytical line in the PMI.</p>
+          <ul>
+          <li><strong>Above 50:</strong> economic activity expanded compared with the previous month</li>
+          <li><strong>Below 50:</strong> economic activity contracted compared with the previous month</li>
+          <li><strong>Near 50:</strong> a fairly stable situation or small changes in activity</li>
+          </ul>
+          <p>Of course an index above 50 alone does not mean metal prices will rise, because prices are also affected by supply, warehouse stocks, exchange rates, energy costs and trade policy.</p>
+          <h2>Summary and outlook</h2>
+          <p>China's manufacturing PMI of 49.4 in November 2026 is still in the contraction zone; however, the rise of the production index to 50.5 could be a sign of some improvement in factory activity. On the other hand, new orders staying at 49.4 show that industrial demand has not yet reached lasting expansion.</p>
+          <p>For the world metals market, a lasting move of new orders above 50 could be a stronger signal of better demand. So in analysing metals it is better to read the PMI together with steel output, warehouse stocks, raw material imports and China's property sector.</p>
+          <p><em>Main source: National Bureau of Statistics of China, November 2026 PMI report. This text is market information and estimates, not trading advice.</em></p>
+      - slug: rebar-shfe-technical-fundamental-dec-2026
+        type: analysis
+        status: draft
+        metal: iron
+        category: global
+        outlook: down
+        published_days_ago: 0.01
+        read_minutes: 4
+        author_fa: تحریریه الان‌فلز
+        author_en: Alan Felez Editorial
+        cover_url: /analysis/rebar-shfe-technical-fundamental-dec-2026/chart.png
+        keywords_fa: تحلیل میلگرد، میلگرد SHFE، قیمت میلگرد چین، تحلیل تکنیکال فولاد، بورس شانگهای
+        keywords_en: rebar analysis, SHFE rebar, China rebar price, steel technical analysis, Shanghai Futures Exchange
+        title_fa: تحلیل تکنیکال و فاندامنتال بازار فولاد؛ آیا فشار فروش ادامه‌دار خواهد بود؟
+        title_en: "Technical and fundamental analysis of the steel market: will selling pressure continue?"
+        summary_fa: "بررسی تکنیکال قراردادهای آتی میلگرد در بورس شانگهای و وضعیت بنیادی فولاد چین: مقاومت ۳۵۶۰ تا ۳۶۰۰ یوان و حمایت ۳۴۴۰ تا ۳۴۶۰ یوان."
+        summary_en: "A technical look at rebar futures on the Shanghai Futures Exchange and the fundamentals of China's steel: resistance at 3,560 to 3,600 yuan and support at 3,440 to 3,460 yuan."
+        body_fa: |
+          <figure><img src="/analysis/rebar-shfe-technical-fundamental-dec-2026/chart.png" alt="نمودار چهارساعته قرارداد آتی میلگرد فولادی در بورس کالای شانگهای با ناحیه عرضه و مسیر احتمالی قیمت" width="1036" height="612" loading="lazy"><figcaption>نمودار قرارداد آتی میلگرد SHFE (ارسالی).</figcaption></figure>
+          <p>بازار قراردادهای آتی میلگرد فولادی در بورس کالای شانگهای (SHFE) همچنان نشانه‌هایی از برتری فروشندگان را نشان می‌دهد. بررسی نمودار حاکی از آن است که قیمت پس از یک روند نزولی ممتد، از محدوده ۳۴۵۰ یوان وارد فاز اصلاح صعودی شده و تا محدوده ۳۶۱۰ یوان پیشروی کرده است؛ بااین‌حال، این رشد نتوانسته ساختار نزولی بازار را تغییر دهد و قیمت مجدداً با فشار فروش مواجه شده است.</p>
+          <h2>تحلیل تکنیکال</h2>
+          <p>محدوده ۳۵۶۰ تا ۳۶۰۰ یوان به‌عنوان یک ناحیه مقاومتی و عرضه کوتاه‌مدت اهمیت دارد. تا زمانی که قیمت پایین‌تر از این محدوده معامله شود، احتمال ادامه حرکت اصلاحی و بازگشت به حمایت‌های قبلی وجود دارد. محدوده ۳۴۴۰ تا ۳۴۶۰ یوان نیز حمایت مهم بازار محسوب می‌شود و شکست آن می‌تواند زمینه‌ساز افت بیشتر قیمت شود. در مقابل، تثبیت قیمت بالای مقاومت ۳۶۰۰ یوان می‌تواند نخستین نشانه تضعیف روند نزولی باشد.</p>
+          <h2>تحلیل فاندامنتال</h2>
+          <p>در بعد فاندامنتال، وضعیت صنعت فولاد چین همچنان با چالش تقاضا مواجه است. کاهش فعالیت‌های ساختمانی در فصل زمستان، احتیاط خریداران و محدودیت سفارش‌های پایین‌دستی از جمله عواملی هستند که مانع شکل‌گیری یک روند صعودی قدرتمند شده‌اند.</p>
+          <p>بر اساس گزارش بازار فولاد چین در ۵ دسامبر ۲۰۲۶، قیمت داخلی ورق گرم با افزایش ۲۰ یوانی به حدود ۳۱۱۰ یوان در هر تن رسید، درحالی‌که قیمت نقدی میلگرد در محدوده ۳۰۳۰ یوان تقریباً بدون تغییر باقی ماند. همچنین قیمت پیشنهادی صادراتی ورق گرم با کاهش ۵ دلاری به حدود ۴۹۰ دلار در هر تن رسید.</p>
+          <p>از سوی دیگر، موجودی فولاد ساختمانی در ۲۹ شهر چین کاهش یافته، اما کند شدن سرعت تخلیه موجودی‌ها نشان می‌دهد که بهبود تقاضا هنوز قدرت کافی برای حمایت از رشد پایدار قیمت را ندارد. در چنین شرایطی، افزایش تولید فولاد بدون رشد متناسب سفارش‌های مصرف‌کنندگان می‌تواند فشار عرضه را تشدید کند.</p>
+          <h2>جمع‌بندی</h2>
+          <p>ترکیب شرایط تکنیکال و فاندامنتال نشان می‌دهد که چشم‌انداز کوتاه‌مدت بازار فولاد همچنان متمایل به نزول است. محدوده ۳۵۶۰ تا ۳۶۰۰ یوان مقاومت کلیدی پیش‌روی قیمت محسوب می‌شود و واکنش بازار به این ناحیه می‌تواند جهت حرکت بعدی را مشخص کند. در سمت بنیادی نیز بهبود پایدار بازار مستلزم افزایش تقاضای واقعی، تداوم کاهش موجودی‌ها و بهبود شرایط تولید و صادرات فولاد چین خواهد بود.</p>
+          <p><em>منبع داده‌های بنیادی: گزارش بازار فولاد چین، NSTEEL، ۵ دسامبر ۲۰۲۶. تحلیل تکنیکال: نمودار قرارداد آتی میلگرد SHFE ارسالی. این متن اطلاعات و برآورد بازار است و پیشنهاد معامله نیست.</em></p>
+        body_en: |
+          <figure><img src="/analysis/rebar-shfe-technical-fundamental-dec-2026/chart.png" alt="Four-hour chart of the rebar futures contract on the Shanghai Futures Exchange with a supply zone and a possible price path" width="1036" height="612" loading="lazy"><figcaption>Chart of the SHFE rebar futures contract (supplied).</figcaption></figure>
+          <p>The market for steel rebar futures on the Shanghai Futures Exchange (SHFE) still shows signs of sellers' dominance. The chart shows that after a long downtrend the price entered an upward correction from about 3,450 yuan and advanced to about 3,610 yuan; however, this rise could not change the market's downward structure and the price again met selling pressure.</p>
+          <h2>Technical analysis</h2>
+          <p>The zone of 3,560 to 3,600 yuan matters as a resistance and short-term supply area. As long as the price trades below it, the corrective move may continue and the price may return to earlier supports. The zone of 3,440 to 3,460 yuan is also an important support, and breaking it could open the way to a further fall. On the other hand, settling above the 3,600 yuan resistance could be the first sign of a weakening downtrend.</p>
+          <h2>Fundamental analysis</h2>
+          <p>On the fundamentals, China's steel industry still faces a demand challenge. Less construction in winter, cautious buyers and limited downstream orders are among the factors that have stopped a strong upward trend from forming.</p>
+          <p>According to China's steel market report of 5 December 2026, the domestic hot rolled coil price rose 20 yuan to about 3,110 yuan per tonne, while the spot rebar price stayed almost unchanged around 3,030 yuan. The export offer price for hot rolled coil fell 5 dollars to about 490 dollars per tonne.</p>
+          <p>On the other hand, construction steel stocks in 29 Chinese cities fell, but the slower pace of the draw-down shows the recovery in demand is not yet strong enough to support a lasting price rise. In such conditions, higher steel output without matching growth in consumer orders could add supply pressure.</p>
+          <h2>Summary</h2>
+          <p>Taken together, the technical and fundamental picture suggests the short-term outlook of the steel market still leans downward. The 3,560 to 3,600 yuan zone is the key resistance ahead, and the market's reaction to it could set the next direction. On the fundamentals, a lasting recovery needs higher real demand, continued falling stocks and better conditions for China's steel production and exports.</p>
+          <p><em>Source of fundamental data: China steel market report, NSTEEL, 5 December 2026. Technical analysis: the SHFE rebar futures chart supplied. This text is market information and estimates, not trading advice.</em></p>
