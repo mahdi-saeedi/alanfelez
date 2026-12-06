@@ -117,6 +117,7 @@ Last updated: 2026-12-04 (aluminium intermediate products history)
       Each metal done the aluminium/copper way (IME rows per producer in groups, `is_base` true) joins the price ticker
       by itself: its world price, one average per IME group, loose IME rows one by one, mixed with the other metals. The aluminium redesign and products
       wait on staging for the client's OK before the next publish.
+- [ ] **SEO / GEO / AEO project** (owner 2026-12-06, "do everything you can"; report: docs/seo/AUDIT-PHASE-1.md). Phase 1 audit done. Phase 3/4/5 first part is on branch `feat/seo-metal-pages` (metal pages: intro, price factors, FAQ + FAQPage schema, related articles; longer meta descriptions for about/terms/privacy/faq/contact; Article `publisher`; `/llms.txt`). Left: heavy pages (`/analysis` 1.6 MB, `/prices` 0.9 MB), HTML caching, sitemap dates, links from articles to price pages, Search Console/Bing/GA4 (owner: DNS TXT + accounts), AI-crawler policy (owner), English on/off decision (it is ON in production, `englishSite: true`), launch-day `SITE_INDEXABLE=true`.
 - [ ] **SEO, part 2**: Google Search Console + Bing (DNS TXT on alanfelez.ir), then `indexable: true` at launch; track the
       real searches there and in the admin's «جست‌وجوهای سایت», and adjust the titles; one article per approved
       search, drafted by Claude and approved by the client (the first two are live).

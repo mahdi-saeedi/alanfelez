@@ -16,7 +16,8 @@ export const dynamic = "force-dynamic";
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "faq" });
-  return seo(locale, "/faq", { title: t("title"), description: t("subtitle") });
+  const ts = await getTranslations({ locale, namespace: "seo" });
+  return seo(locale, "/faq", { title: t("title"), description: ts("pages.faq") });
 }
 
 /** FAQ (SCOPE §5 #8, design 13, requirements in FAQ.docx / CLAUDE.md). Content from the CMS. */

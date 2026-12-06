@@ -7,6 +7,7 @@ import type { Locale } from "@alanfelez/ui/format";
 import { getMetals } from "@/lib/content";
 import { SITE_URL } from "@/lib/site";
 import { PricesView, type PricesQuery } from "@/components/prices/PricesView";
+import { MetalInfo } from "@/components/prices/MetalInfo";
 
 export const dynamic = "force-dynamic";
 
@@ -56,6 +57,7 @@ export default async function MetalPricesPage({ params, searchParams }: Params) 
     <>
       <JsonLd data={crumbs} />
       <PricesView locale={locale} metal={m.slug} query={query} title={t("metalTitle", { metal: m.name })} subtitle={t("metalSubtitle", { metal: m.name })} />
+      <MetalInfo locale={locale} slug={m.slug} name={m.name} />
     </>
   );
 }

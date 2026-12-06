@@ -18,7 +18,8 @@ const SUBJECTS = ["general", "support", "billing", "partnership", "feedback", "o
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "contact" });
-  return seo(locale, "/contact", { title: t("title"), description: t("subtitle") });
+  const ts = await getTranslations({ locale, namespace: "seo" });
+  return seo(locale, "/contact", { title: t("title"), description: ts("pages.contact") });
 }
 
 /**
