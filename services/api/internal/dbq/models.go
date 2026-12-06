@@ -11,35 +11,36 @@ import (
 )
 
 type AppArticle struct {
-	ID          pgtype.UUID
-	Type        string
-	Slug        string
-	Status      string
-	CategoryID  pgtype.Int2
-	MetalID     pgtype.Int2
-	Outlook     pgtype.Text
-	Featured    bool
-	TitleFa     string
-	TitleEn     pgtype.Text
-	SummaryFa   string
-	SummaryEn   pgtype.Text
-	BodyFa      string
-	BodyEn      pgtype.Text
-	AuthorFa    pgtype.Text
-	AuthorEn    pgtype.Text
-	CoverUrl    pgtype.Text
-	ReadMinutes int32
-	PublishedAt pgtype.Timestamptz
-	CreatedBy   pgtype.UUID
-	UpdatedBy   pgtype.UUID
-	CreatedAt   pgtype.Timestamptz
-	UpdatedAt   pgtype.Timestamptz
-	KeywordsFa  string
-	KeywordsEn  pgtype.Text
-	VideoUrl    pgtype.Text
-	VideoKey    pgtype.Text
-	VideoBytes  pgtype.Int8
-	VideoType   pgtype.Text
+	ID           pgtype.UUID
+	Type         string
+	Slug         string
+	Status       string
+	CategoryID   pgtype.Int2
+	MetalID      pgtype.Int2
+	Outlook      pgtype.Text
+	Featured     bool
+	TitleFa      string
+	TitleEn      pgtype.Text
+	SummaryFa    string
+	SummaryEn    pgtype.Text
+	BodyFa       string
+	BodyEn       pgtype.Text
+	AuthorFa     pgtype.Text
+	AuthorEn     pgtype.Text
+	CoverUrl     pgtype.Text
+	ReadMinutes  int32
+	PublishedAt  pgtype.Timestamptz
+	CreatedBy    pgtype.UUID
+	UpdatedBy    pgtype.UUID
+	CreatedAt    pgtype.Timestamptz
+	UpdatedAt    pgtype.Timestamptz
+	KeywordsFa   string
+	KeywordsEn   pgtype.Text
+	VideoUrl     pgtype.Text
+	VideoKey     pgtype.Text
+	VideoBytes   pgtype.Int8
+	VideoType    pgtype.Text
+	AnalysisKind pgtype.Text
 }
 
 type AppArticleCategory struct {

@@ -133,6 +133,42 @@ func TestArticlesLockedBodiesNeverSent(t *testing.T) {
 	}
 }
 
+// The analysis kind (technical / fundamental) is saved, returned, filterable, and «technical» also lists the unclassified ones.
+func TestArticlesAnalysisKind(t *testing.T) {
+	e := setup(t)
+	for slug, kind := range map[string]any{"kind-tech": "technical", "kind-fund": "fundamental", "kind-none": nil} {
+		a := article("analysis", slug, "published")
+		a["metal"] = "lead" // keeps these apart from the other tests' and the reference data's copper rows
+		if kind != nil {
+			a["analysisKind"] = kind
+		}
+		if st, body, raw := e.call(http.MethodPost, "/v1/admin/articles", "editor", a); st != 201 || body["analysisKind"] != kind {
+			t.Fatalf("create %s: %d %s", slug, st, raw)
+		}
+	}
+	bad := article("analysis", "kind-bad", "draft")
+	bad["analysisKind"] = "astrology"
+	if st, _, _ := e.call(http.MethodPost, "/v1/admin/articles", "editor", bad); st != 400 {
+		t.Fatalf("unknown kind: %d", st)
+	}
+	count := func(q string) (int, string) {
+		st, body, raw := e.call(http.MethodGet, "/v1/articles?type=analysis&metal=lead"+q, "", nil)
+		if st != 200 {
+			t.Fatalf("list %q: %d %s", q, st, raw)
+		}
+		return int(body["total"].(float64)), raw
+	}
+	if n, _ := count(""); n != 3 {
+		t.Fatalf("all = %d", n)
+	}
+	if n, raw := count("&analysisKind=fundamental"); n != 1 || !strings.Contains(raw, "kind-fund") {
+		t.Fatalf("fundamental = %d %s", n, raw)
+	}
+	if n, raw := count("&analysisKind=technical"); n != 2 || !strings.Contains(raw, "kind-tech") || !strings.Contains(raw, "kind-none") || strings.Contains(raw, "kind-fund") {
+		t.Fatalf("technical = %d %s", n, raw)
+	}
+}
+
 func TestFaqPagesAndSettings(t *testing.T) {
 	e := setup(t)
 

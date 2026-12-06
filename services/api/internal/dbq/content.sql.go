@@ -252,16 +252,24 @@ WHERE a.status = 'published' AND a.published_at <= now()
   AND ($1::text[] IS NULL OR a.type = ANY ($1::text[]))
   AND ($2::text IS NULL OR c.slug = $2::text)
   AND ($3::text IS NULL OR m.slug = $3::text)
+  AND ($4::text IS NULL OR a.analysis_kind = $4::text
+       OR ($4::text = 'technical' AND a.analysis_kind IS NULL))
 `
 
 type CountPublishedArticlesParams struct {
-	Types    []string
-	Category pgtype.Text
-	Metal    pgtype.Text
+	Types        []string
+	Category     pgtype.Text
+	Metal        pgtype.Text
+	AnalysisKind pgtype.Text
 }
 
 func (q *Queries) CountPublishedArticles(ctx context.Context, arg CountPublishedArticlesParams) (int64, error) {
-	row := q.db.QueryRow(ctx, countPublishedArticles, arg.Types, arg.Category, arg.Metal)
+	row := q.db.QueryRow(ctx, countPublishedArticles,
+		arg.Types,
+		arg.Category,
+		arg.Metal,
+		arg.AnalysisKind,
+	)
 	var count int64
 	err := row.Scan(&count)
 	return count, err
@@ -313,17 +321,17 @@ func (q *Queries) CountUserCommunityPostsSince(ctx context.Context, arg CountUse
 }
 
 const createArticle = `-- name: CreateArticle :one
-INSERT INTO app.articles (type, slug, status, category_id, metal_id, outlook, featured, title_fa, title_en,
+INSERT INTO app.articles (type, slug, status, category_id, metal_id, outlook, analysis_kind, featured, title_fa, title_en,
                           summary_fa, summary_en, keywords_fa, keywords_en, body_fa, body_en, author_fa, author_en, cover_url, read_minutes,
                           published_at, created_by, updated_by, video_url)
 VALUES ($1, $2, $3,
         (SELECT ac.id FROM app.article_categories ac WHERE ac.slug = $4::text),
         (SELECT mm.id FROM market.metals mm WHERE mm.slug = $5::text),
-        $6, $7, $8, $9,
-        $10, $11, $12, $13, $14, $15,
-        $16, $17, $18, $19,
-        CASE WHEN $3::text = 'published' THEN coalesce($20::timestamptz, now()) ELSE $20::timestamptz END,
-        $21, $21, $22)
+        $6, $7, $8, $9, $10,
+        $11, $12, $13, $14, $15, $16,
+        $17, $18, $19, $20,
+        CASE WHEN $3::text = 'published' THEN coalesce($21::timestamptz, now()) ELSE $21::timestamptz END,
+        $22, $22, $23)
 RETURNING id
 `
 
@@ -334,6 +342,7 @@ type CreateArticleParams struct {
 	CategorySlug pgtype.Text
 	MetalSlug    pgtype.Text
 	Outlook      pgtype.Text
+	AnalysisKind pgtype.Text
 	Featured     bool
 	TitleFa      string
 	TitleEn      pgtype.Text
@@ -360,6 +369,7 @@ func (q *Queries) CreateArticle(ctx context.Context, arg CreateArticleParams) (p
 		arg.CategorySlug,
 		arg.MetalSlug,
 		arg.Outlook,
+		arg.AnalysisKind,
 		arg.Featured,
 		arg.TitleFa,
 		arg.TitleEn,
@@ -590,7 +600,7 @@ func (q *Queries) DeleteFaqItem(ctx context.Context, id pgtype.UUID) (int64, err
 }
 
 const getArticle = `-- name: GetArticle :one
-SELECT a.id, a.type, a.slug, a.status, a.outlook, a.featured, a.title_fa, a.title_en, a.summary_fa, a.summary_en,
+SELECT a.id, a.type, a.slug, a.status, a.outlook, a.analysis_kind, a.featured, a.title_fa, a.title_en, a.summary_fa, a.summary_en,
        a.keywords_fa, a.keywords_en, a.body_fa, a.body_en, a.author_fa, a.author_en, a.cover_url, a.read_minutes, a.published_at,
        a.created_at, a.updated_at, c.slug AS category_slug, m.slug AS metal_slug, a.video_url, a.video_key
 FROM app.articles a
@@ -605,6 +615,7 @@ type GetArticleRow struct {
 	Slug         string
 	Status       string
 	Outlook      pgtype.Text
+	AnalysisKind pgtype.Text
 	Featured     bool
 	TitleFa      string
 	TitleEn      pgtype.Text
@@ -636,6 +647,7 @@ func (q *Queries) GetArticle(ctx context.Context, id pgtype.UUID) (GetArticleRow
 		&i.Slug,
 		&i.Status,
 		&i.Outlook,
+		&i.AnalysisKind,
 		&i.Featured,
 		&i.TitleFa,
 		&i.TitleEn,
@@ -758,7 +770,7 @@ func (q *Queries) GetPage(ctx context.Context, slug string) (GetPageRow, error) 
 }
 
 const getPublishedArticle = `-- name: GetPublishedArticle :one
-SELECT a.id, a.type, a.slug, a.outlook, a.featured, a.title_fa, a.title_en, a.summary_fa, a.summary_en,
+SELECT a.id, a.type, a.slug, a.outlook, a.analysis_kind, a.featured, a.title_fa, a.title_en, a.summary_fa, a.summary_en,
        a.keywords_fa, a.keywords_en, a.body_fa, a.body_en, a.author_fa, a.author_en, a.cover_url, a.read_minutes, a.published_at, a.updated_at,
        a.video_url, a.video_key,
        c.slug AS category_slug, c.name_fa AS category_fa, c.name_en AS category_en,
@@ -774,6 +786,7 @@ type GetPublishedArticleRow struct {
 	Type         string
 	Slug         string
 	Outlook      pgtype.Text
+	AnalysisKind pgtype.Text
 	Featured     bool
 	TitleFa      string
 	TitleEn      pgtype.Text
@@ -807,6 +820,7 @@ func (q *Queries) GetPublishedArticle(ctx context.Context, slug string) (GetPubl
 		&i.Type,
 		&i.Slug,
 		&i.Outlook,
+		&i.AnalysisKind,
 		&i.Featured,
 		&i.TitleFa,
 		&i.TitleEn,
@@ -1268,7 +1282,7 @@ func (q *Queries) ListPages(ctx context.Context) ([]ListPagesRow, error) {
 }
 
 const listPublishedArticles = `-- name: ListPublishedArticles :many
-SELECT a.id, a.type, a.slug, a.outlook, a.featured, a.title_fa, a.title_en, a.summary_fa, a.summary_en,
+SELECT a.id, a.type, a.slug, a.outlook, a.analysis_kind, a.featured, a.title_fa, a.title_en, a.summary_fa, a.summary_en,
        a.keywords_fa, a.keywords_en, a.cover_url, a.read_minutes, a.published_at,
        c.slug AS category_slug, c.name_fa AS category_fa, c.name_en AS category_en,
        m.slug AS metal_slug, m.name_fa AS metal_fa, m.name_en AS metal_en
@@ -1279,16 +1293,19 @@ WHERE a.status = 'published' AND a.published_at <= now()
   AND ($1::text[] IS NULL OR a.type = ANY ($1::text[]))
   AND ($2::text IS NULL OR c.slug = $2::text)
   AND ($3::text IS NULL OR m.slug = $3::text)
+  AND ($4::text IS NULL OR a.analysis_kind = $4::text
+       OR ($4::text = 'technical' AND a.analysis_kind IS NULL))
 ORDER BY a.published_at DESC, a.id
-LIMIT $5 OFFSET $4
+LIMIT $6 OFFSET $5
 `
 
 type ListPublishedArticlesParams struct {
-	Types    []string
-	Category pgtype.Text
-	Metal    pgtype.Text
-	Off      int32
-	Lim      int32
+	Types        []string
+	Category     pgtype.Text
+	Metal        pgtype.Text
+	AnalysisKind pgtype.Text
+	Off          int32
+	Lim          int32
 }
 
 type ListPublishedArticlesRow struct {
@@ -1296,6 +1313,7 @@ type ListPublishedArticlesRow struct {
 	Type         string
 	Slug         string
 	Outlook      pgtype.Text
+	AnalysisKind pgtype.Text
 	Featured     bool
 	TitleFa      string
 	TitleEn      pgtype.Text
@@ -1314,12 +1332,13 @@ type ListPublishedArticlesRow struct {
 	MetalEn      pgtype.Text
 }
 
-// Newest first. Filters are optional (NULL = any).
+// Newest first. Filters are optional (NULL = any). analysis_kind 'technical' also lists the ones with no kind set.
 func (q *Queries) ListPublishedArticles(ctx context.Context, arg ListPublishedArticlesParams) ([]ListPublishedArticlesRow, error) {
 	rows, err := q.db.Query(ctx, listPublishedArticles,
 		arg.Types,
 		arg.Category,
 		arg.Metal,
+		arg.AnalysisKind,
 		arg.Off,
 		arg.Lim,
 	)
@@ -1335,6 +1354,7 @@ func (q *Queries) ListPublishedArticles(ctx context.Context, arg ListPublishedAr
 			&i.Type,
 			&i.Slug,
 			&i.Outlook,
+			&i.AnalysisKind,
 			&i.Featured,
 			&i.TitleFa,
 			&i.TitleEn,
@@ -1593,21 +1613,21 @@ UPDATE app.articles AS a SET
   type = $1, slug = $2, status = $3,
   category_id = (SELECT ac.id FROM app.article_categories ac WHERE ac.slug = $4::text),
   metal_id = (SELECT mm.id FROM market.metals mm WHERE mm.slug = $5::text),
-  outlook = $6, featured = $7,
-  title_fa = $8, title_en = $9,
-  summary_fa = $10, summary_en = $11,
-  keywords_fa = $12, keywords_en = $13,
-  body_fa = $14, body_en = $15,
-  author_fa = $16, author_en = $17,
+  outlook = $6, analysis_kind = $7, featured = $8,
+  title_fa = $9, title_en = $10,
+  summary_fa = $11, summary_en = $12,
+  keywords_fa = $13, keywords_en = $14,
+  body_fa = $15, body_en = $16,
+  author_fa = $17, author_en = $18,
   -- An uploaded picture owns cover_url (set by SetArticleImage), so a form sending an old value can't drop it.
-  cover_url = CASE WHEN EXISTS (SELECT 1 FROM app.article_images ai WHERE ai.article_id = a.id) THEN a.cover_url ELSE $18 END,
-  read_minutes = $19, video_url = $20,
+  cover_url = CASE WHEN EXISTS (SELECT 1 FROM app.article_images ai WHERE ai.article_id = a.id) THEN a.cover_url ELSE $19 END,
+  read_minutes = $20, video_url = $21,
   published_at = CASE
-    WHEN $21::timestamptz IS NOT NULL THEN $21::timestamptz
+    WHEN $22::timestamptz IS NOT NULL THEN $22::timestamptz
     WHEN $3::text = 'published' THEN coalesce(a.published_at, now())
     ELSE a.published_at END,
-  updated_by = $22
-WHERE a.id = $23
+  updated_by = $23
+WHERE a.id = $24
 RETURNING a.id
 `
 
@@ -1618,6 +1638,7 @@ type UpdateArticleParams struct {
 	CategorySlug pgtype.Text
 	MetalSlug    pgtype.Text
 	Outlook      pgtype.Text
+	AnalysisKind pgtype.Text
 	Featured     bool
 	TitleFa      string
 	TitleEn      pgtype.Text
@@ -1646,6 +1667,7 @@ func (q *Queries) UpdateArticle(ctx context.Context, arg UpdateArticleParams) (p
 		arg.CategorySlug,
 		arg.MetalSlug,
 		arg.Outlook,
+		arg.AnalysisKind,
 		arg.Featured,
 		arg.TitleFa,
 		arg.TitleEn,

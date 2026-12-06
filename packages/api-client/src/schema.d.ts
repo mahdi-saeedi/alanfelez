@@ -2929,6 +2929,11 @@ export interface components {
          * @enum {string}
          */
         Outlook: "up" | "down" | "neutral";
+        /**
+         * @description Kind of an analysis (technical = charts and levels, fundamental = supply, demand and economy). The analysis page lists technical first (client, 2026-12-06)
+         * @enum {string}
+         */
+        AnalysisKind: "technical" | "fundamental";
         ArticleSummary: {
             slug: string;
             type: components["schemas"]["ArticleType"];
@@ -2940,6 +2945,7 @@ export interface components {
             category?: components["schemas"]["Localized"];
             metal?: components["schemas"]["Localized"];
             outlook?: components["schemas"]["Outlook"];
+            analysisKind?: components["schemas"]["AnalysisKind"];
             featured: boolean;
             coverUrl?: string;
             readMinutes: number;
@@ -3412,6 +3418,7 @@ export interface components {
             /** @description Metal slug */
             metal?: string;
             outlook?: components["schemas"]["Outlook"];
+            analysisKind?: components["schemas"]["AnalysisKind"];
             featured: boolean;
             titleFa: string;
             titleEn?: string;
@@ -5639,6 +5646,8 @@ export interface operations {
                 type?: components["schemas"]["ArticleType"][];
                 category?: string;
                 metal?: string;
+                /** @description `technical` also lists the ones with no kind set */
+                analysisKind?: components["schemas"]["AnalysisKind"];
                 page?: number;
                 limit?: number;
             };

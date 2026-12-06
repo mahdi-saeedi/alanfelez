@@ -282,7 +282,7 @@ type Querier interface {
 	ListMarkets(ctx context.Context) ([]ListMarketsRow, error)
 	ListMetals(ctx context.Context) ([]ListMetalsRow, error)
 	ListPages(ctx context.Context) ([]ListPagesRow, error)
-	// Newest first. Filters are optional (NULL = any).
+	// Newest first. Filters are optional (NULL = any). analysis_kind 'technical' also lists the ones with no kind set.
 	ListPublishedArticles(ctx context.Context, arg ListPublishedArticlesParams) ([]ListPublishedArticlesRow, error)
 	// Review of quarantined points -----------------------------------------------------------------------------
 	ListQuarantined(ctx context.Context) ([]ListQuarantinedRow, error)
