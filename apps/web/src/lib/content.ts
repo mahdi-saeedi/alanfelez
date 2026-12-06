@@ -57,4 +57,7 @@ export const getPage = cache(async (locale: Locale, slug: string): Promise<Page 
   return res.data;
 });
 
+/** Today's dollar price (typed in by staff once a day); null when none is set or the API failed. */
+export const getDollarRate = cache(async (): Promise<Schemas["DollarRate"] | null> => (await api.GET("/v1/dollar-rate", { next: { revalidate: CONTENT_TTL } })).data ?? null);
+
 export const getSite = cache(async (locale: Locale): Promise<SiteInfo | null> => (await api.GET("/v1/site", anon(locale))).data ?? null);

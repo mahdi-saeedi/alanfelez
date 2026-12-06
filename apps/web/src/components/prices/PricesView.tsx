@@ -1,9 +1,9 @@
 import { getTranslations } from "next-intl/server";
-import { formatDate, formatNumber, type Locale } from "@alanfelez/ui/format";
+import { formatDate, formatNumber, formatTime, formatToman, type Locale } from "@alanfelez/ui/format";
 import { Link } from "@/i18n/navigation";
 import { api } from "@/lib/api";
 import { filterPrices, getPrices } from "@/lib/prices";
-import { getMetals } from "@/lib/content";
+import { getDollarRate, getMetals } from "@/lib/content";
 import { PriceTable } from "@/components/prices/PriceTable";
 import { Movers } from "@/components/prices/Movers";
 import { TodayCard } from "@/components/prices/TodayCard";
@@ -27,11 +27,12 @@ export async function PricesView({ locale, metal, query, title, subtitle }: { lo
   const tl = await getTranslations("lock");
 
   const lang = { params: { header: { "Accept-Language": locale } }, next: { revalidate: 300 } } as const;
-  const [all, markets, cats, metalList] = await Promise.all([
+  const [all, markets, cats, metalList, dollarRate] = await Promise.all([
     getPrices(locale),
     api.GET("/v1/markets", lang),
     api.GET("/v1/categories", lang),
     getMetals(locale),
+    getDollarRate(),
   ]);
   if (!all) {
     return <p className="mx-auto max-w-7xl px-4 py-16 text-down">{(await getTranslations())("error.apiDown")}</p>;
@@ -137,7 +138,13 @@ export async function PricesView({ locale, metal, query, title, subtitle }: { lo
 
         <aside className="min-w-0 space-y-4">
           {/* Today's date (both calendars) and time from the server's clock, Tehran time (owner, 2026-12-06). */}
-          <TodayCard serverNow={new Date().toISOString()} locale={locale} title={t("today.title")} zoneNote={t("today.zone")} />
+          <TodayCard
+            serverNow={new Date().toISOString()}
+            locale={locale}
+            title={t("today.title")}
+            zoneNote={t("today.zone")}
+            dollar={dollarRate ? { label: t("today.dollar"), price: formatToman(String(dollarRate.rial), locale), updated: `${t("today.updated")} ${formatDate(dollarRate.updatedAt, locale)}، ${formatTime(dollarRate.updatedAt, locale)}`, source: t("today.source") } : undefined}
+          />
           {/* One metal chosen: the movers are that metal's, whatever the category or market (client, 2026-12-02). */}
           <Movers rows={metal ? all.items.filter((r) => r.series.metal.slug === metal) : all.items} />
           <section className="rounded-card border border-border bg-surface p-4 shadow-soft">

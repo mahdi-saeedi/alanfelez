@@ -19,6 +19,7 @@ const NAV: { group: string; items: { to: string; key: string; badge?: BadgeKey }
     items: [
       { to: "/prices", key: "nav.prices" },
       { to: "/prices/bulk", key: "nav.bulk" },
+      { to: "/dollar-rate", key: "nav.dollar" },
       { to: "/prices/quarantine", key: "nav.quarantine", badge: "quarantined" },
       { to: "/catalog", key: "nav.catalog" },
       { to: "/auctions", key: "nav.auctions" },

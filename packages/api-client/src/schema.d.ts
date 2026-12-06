@@ -1196,6 +1196,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/dollar-rate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Today's dollar price (typed in by staff once a day; no history is kept) */
+        get: operations["getDollarRate"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/visits": {
         parameters: {
             query?: never;
@@ -1824,6 +1841,23 @@ export interface paths {
         get: operations["adminGetSettings"];
         /** Save site settings. Role, admin */
         put: operations["adminUpdateSettings"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/dollar-rate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Set today's dollar price, replacing the previous one. Roles, editor and admin */
+        put: operations["adminUpdateDollarRate"];
         post?: never;
         delete?: never;
         options?: never;
@@ -3005,6 +3039,25 @@ export interface components {
             email?: string;
             address?: string;
             hours?: string;
+        };
+        DollarRate: {
+            /**
+             * Format: int64
+             * @description Dollar price in Rial (shown in Toman)
+             */
+            rial: number;
+            /**
+             * Format: date-time
+             * @description When staff last typed the price
+             */
+            updatedAt: string;
+        };
+        DollarRateInput: {
+            /**
+             * Format: int64
+             * @description Dollar price in Rial (the admin types Toman and the page sends Rial)
+             */
+            rial: number;
         };
         SiteInfo: {
             /** @description The English site at /en is public (flag locale.en). Off: /en redirects to Persian */
@@ -5794,6 +5847,27 @@ export interface operations {
             default: components["responses"]["Problem"];
         };
     };
+    getDollarRate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The dollar price */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DollarRate"];
+                };
+            };
+            default: components["responses"]["Problem"];
+        };
+    };
     recordVisit: {
         parameters: {
             query?: never;
@@ -7098,6 +7172,31 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["AdminSettings"];
+                };
+            };
+            default: components["responses"]["Problem"];
+        };
+    };
+    adminUpdateDollarRate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["DollarRateInput"];
+            };
+        };
+        responses: {
+            /** @description Saved */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DollarRate"];
                 };
             };
             default: components["responses"]["Problem"];

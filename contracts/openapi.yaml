@@ -1648,6 +1648,19 @@ paths:
               schema: { $ref: '#/components/schemas/SiteInfo' }
         default: { $ref: '#/components/responses/Problem' }
 
+  /v1/dollar-rate:
+    get:
+      operationId: getDollarRate
+      tags: [content]
+      summary: Today's dollar price (typed in by staff once a day; no history is kept)
+      responses:
+        '200':
+          description: The dollar price
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/DollarRate' }
+        default: { $ref: '#/components/responses/Problem' }
+
   # --- support (M4) --------------------------------------------------------------
 
   /v1/visits:
@@ -2624,6 +2637,25 @@ paths:
           content:
             application/json:
               schema: { $ref: '#/components/schemas/AdminSettings' }
+        default: { $ref: '#/components/responses/Problem' }
+
+  /v1/admin/dollar-rate:
+    put:
+      operationId: adminUpdateDollarRate
+      tags: [admin]
+      summary: Set today's dollar price, replacing the previous one. Roles, editor and admin
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/DollarRateInput' }
+      responses:
+        '200':
+          description: Saved
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/DollarRate' }
         default: { $ref: '#/components/responses/Problem' }
 
   # --- admin: support (roles support, admin) -------------------------------------------
@@ -4098,6 +4130,17 @@ components:
         address: { type: string }
         hours: { type: string }
 
+    DollarRate:
+      type: object
+      required: [rial, updatedAt]
+      properties:
+        rial: { type: integer, format: int64, description: Dollar price in Rial (shown in Toman) }
+        updatedAt: { type: string, format: date-time, description: When staff last typed the price }
+    DollarRateInput:
+      type: object
+      required: [rial]
+      properties:
+        rial: { type: integer, format: int64, minimum: 1, description: Dollar price in Rial (the admin types Toman and the page sends Rial) }
     SiteInfo:
       type: object
       required: [contact, social, licensesPage, englishSite]
