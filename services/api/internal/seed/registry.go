@@ -119,6 +119,7 @@ var Datasets = map[string]Dataset{
 			"metal":             {Ref: &Ref{Table: "market.metals", By: "slug", IDColumn: "metal_id"}},
 			"created_days_ago":  {Ago: "created_at"},
 			"deadline_days_ago": {Ago: "deadline_at"},
+			"deadline_at":       {}, // an exact time (RFC 3339), for real notices; use only one of deadline_at and deadline_days_ago
 		},
 	},
 	"faq_categories": {
