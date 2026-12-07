@@ -4,7 +4,7 @@ The one list of open work. **Keep it current:** whoever finishes, starts or disc
 same change (Claude: the `update-todo` skill). Newest decisions on top of each group; done items move to *Done* with
 the date, and *Done* keeps only the last 30 days (git history has the rest).
 
-Last updated: 2026-12-04 (aluminium intermediate products history)
+Last updated: 2026-12-07 (registry cleanup after the registry filled up)
 
 ## Now (in progress)
 - [ ] Postgres AppArmor fix (`fix/postgres-apparmor`): Ubuntu 26.04 AppArmor blocked signals inside the Postgres pod, so the
@@ -147,6 +147,10 @@ Last updated: 2026-12-04 (aluminium intermediate products history)
 - [ ] Google Search Console + Bing: verify the domain (DNS TXT), submit the sitemap.
 
 ## Done (last 30 days)
+- 2026-12-07 Registry cleanup (owner): the ArvanCloud registry filled up on 2026-12-06 (~265 builds per image, nothing
+  deleted), so Releases 298–300 couldn't push. *Registry cleanup* now deletes old tags after each Release and daily,
+  keeping the tags in use, the newest 15 `sha-…` and 10 `v…` (`deploy/ci/registry_cleanup.py`). Whether the space comes
+  back depends on ArvanCloud's garbage collection: check the used space in the panel after the first run.
 - 2026-12-06 Real auctions of 14 Azar 1405 (owner's Word file, «مزایدات ستاد ایران») added to STAGING through the demo seed `config/seed/demo/31-auctions-14-azar-1405.yaml` (13 notices; notice/party numbers, deposit and prices are in the Gold details text because the table has no such columns). Left out: two notices with no quantity (Shahrud 1105003309000010, Semnan 1105003309000009). Deadlines (owner): the 8 Anjirak notices end 6 Dey 1405 12:00 (from the picture in the file), the other 5 end 18 Azar 1405; status stays «در حال برگزاری». Deposit/base price stay as text (owner: no new columns). The 4 «(نمونه)» demo auctions are deleted (migration 00267 + their seed file removed). Production: the owner enters auctions in the admin himself.
 - 2026-12-06 20 SEO articles for the «مقالات» section (config/seed/reference/66-articles-metals.yaml, written by Claude at the owner's request; no price numbers, links to the live price pages): alloys, ingot purity, price factors (aluminium, copper, dollar, LME, IME), brass/zinc/lead/cast-iron/iron scrap and grades, rebar, safety, chart reading, scrap checklist, density and melting points. Each has a drawn cover (apps/web/public/articles/<slug>/cover.jpg, made by history-import-scripts/article_covers.cjs) and an English version (title_en, body_en). Later: the owner reads them (they are ordinary articles after the first deploy: the seed never overwrites edits, so a fix = admin or a migration), English is still switched off on the main site, a second batch.
 - 2026-12-06 Released v0.63.0 to production: all intermediate-product histories (00164-00263), the /prices crash fix, API gzip. The staging rollout had been stuck ~15 h because migration 00202 reached main after 00203-00219 (goose skips a lower number); the programmer ran it by hand. Rule: a new migration number must be above main's highest. Production checked: 36 pages 200 (fa/en, phone/tablet/desktop), 2,331 series as on staging.
