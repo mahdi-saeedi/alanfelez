@@ -1,0 +1,46 @@
+# Delete old image tags from the ArvanCloud registry so it doesn't fill up (it did on 2026-12-06: every Release adds
+# four images, nothing was deleted, and pushes failed with "no space left on device"). What stays and why:
+# deploy/ci/registry_cleanup.py. Runs after every successful Release, daily, and by hand (Actions → Registry cleanup →
+# Run workflow; leave "delete" off for a dry run that only lists what would go).
+name: Registry cleanup
+
+on:
+  workflow_run:
+    workflows: [Release]
+    types: [completed]
+  schedule:
+    - cron: "30 0 * * *" # 04:00 Tehran
+  workflow_dispatch:
+    inputs:
+      delete:
+        description: Really delete (off = dry run, only list)
+        type: boolean
+        default: false
+
+concurrency:
+  group: registry-cleanup
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  cleanup:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+          fetch-depth: 0 # the commit dates order the sha-… tags
+      - name: Test the selection rules
+        run: python3 -m unittest discover -s deploy/ci
+      - name: Clean up
+        env:
+          REGISTRY_HOST: ${{ vars.REGISTRY_HOST || 'registry-b73b5f9c02-alanfelez.apps.ir-central1.arvancaas.ir' }}
+          REGISTRY_USERNAME: ${{ secrets.REGISTRY_USERNAME }}
+          REGISTRY_PASSWORD: ${{ secrets.REGISTRY_PASSWORD }}
+          # Automatic runs delete; a manual run deletes only when asked.
+          DELETE: ${{ github.event_name != 'workflow_dispatch' || inputs.delete }}
+        run: python3 deploy/ci/registry_cleanup.py $([ "$DELETE" = true ] && echo --delete)
