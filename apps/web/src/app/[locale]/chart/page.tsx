@@ -91,15 +91,12 @@ export default async function ChartPage({ params, searchParams }: Params) {
   const limit = ent?.limits["chart.history_days"] ?? 30;
   const rangeAllowed = (r: Range) => limit === 0 || (RANGE_DAYS[r] > 0 && RANGE_DAYS[r] <= limit);
 
-  // Compare panel: up to 4 charts of any series the caller may see, one under another. Defaults: the global prices,
-  // else the first base series. "" in a slot = empty.
+  // Compare panel: up to 4 charts of any series the caller may see, one under another. It starts empty: no product is picked for
+  // the visitor (client, 2026-12-08). "" in a slot = empty.
   // Compare slots accept every product, the locked ones too: they show as 🔒 (client, 2026-10-28: comparing global and
   // IME prices is free, the rest needs a plan).
   const bySlug = new Map(all.map((r) => [r.series.slug, r]));
-  const global = rows.filter((r) => r.series.isBase && r.series.market.scope === "global");
-  const defaults = (global.length ? global : rows.filter((r) => r.series.isBase)).slice(0, 4).map((r) => r.series.slug);
-  const anySlot = SLOTS.some((k) => q[k] !== undefined);
-  const picked = SLOTS.map((k, i) => (anySlot ? (q[k] && bySlug.has(q[k]!) ? q[k]! : "") : (defaults[i] ?? "")));
+  const picked = SLOTS.map((k) => (q[k] && bySlug.has(q[k]!) ? q[k]! : ""));
   // The compare charts and the main chart load at the same time (they used to wait for each other). Compare uses the asked
   // range; in the rare case the main chart widens (an exchange series with no trade in it) they are read again for that range.
   const loadCompare = (rg: Range) => {
@@ -240,7 +237,7 @@ export default async function ChartPage({ params, searchParams }: Params) {
                   );
                 })}
                 {firstEmpty && (
-                  <form action={locale === "en" ? "/en/chart" : "/chart"} className="inline-flex">
+                  <form action={locale === "en" ? "/en/chart" : "/chart"} className="flex w-full min-w-0 sm:inline-flex sm:w-auto">
                     {Object.entries(chartHref({}).query).filter(([key]) => key !== firstEmpty).map(([key, v]) => <input key={key} type="hidden" name={key} value={String(v)} />)}
                     <SlotSelect name={firstEmpty} value="" selectedLabel="" noneLabel={t("compareAdd")} label={t("compareAdd")} hideLabel locale={locale} exclude={picked.filter(Boolean)} />
                     <noscript><button className="ms-2 rounded-control bg-graphite px-3 py-1 text-sm text-white">OK</button></noscript>
