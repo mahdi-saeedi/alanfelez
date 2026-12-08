@@ -63,6 +63,8 @@ func TestFormat(t *testing.T) {
 		{FormatPrice(1_850_000, "IRR", "kg", "en"), "185,000 Toman/kg"},
 		{FormatPrice(953_000, "USD", "ton", "en"), "$9,530/ton"},
 		{FormatPrice(953_000, "USD", "ton", "fa"), "۹٬۵۳۰ دلار/تن"},
+		{FormatPrice(196_170_000, "IRR", "bar", "fa"), "۱۹٬۶۱۷٬۰۰۰ تومان/شاخه"},
+		{FormatPrice(196_170_000, "IRR", "bar", "en"), "19,617,000 Toman/bar"},
 		{FormatBp(325, "en"), "+3.25%"},
 		{FormatBp(-5, "en"), "−0.05%"},
 		{FormatBp(325, "fa"), "+۳٫۲۵٪"},

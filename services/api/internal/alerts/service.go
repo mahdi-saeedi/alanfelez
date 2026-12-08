@@ -286,8 +286,11 @@ func FormatBp(bp int64, lang string) string {
 }
 
 func unitFa(unit string) string {
-	if unit == "ton" {
+	switch unit {
+	case "ton":
 		return "تن"
+	case "bar":
+		return "شاخه"
 	}
 	return "کیلوگرم"
 }

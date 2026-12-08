@@ -6,7 +6,7 @@
 ## 1. Principles
 - Two Postgres schemas: **`market`** (market data, high volume) and **`app`** (users, billing, content, support). Keycloak has its own database.
 - **Money:** `bigint` in the **minor unit of its currency**, with an explicit `currency` column. IRR is stored in **Rial** (Toman = Rial / 10, display only). USD is stored in **cents**. No floats, no `numeric` in the hot path.
-- **Quantities:** a price is always "per `unit`" (`kg`, `ton`). Conversions live in `market.units`. Weights in the calculator are in **grams** (`bigint`).
+- **Quantities:** a price is always "per `unit`" (`kg`, `ton`, `bar` = per bar/pipe/beam, never converted to kg or ton; migration 00269). Conversions live in `market.units`. Weights in the calculator are in **grams** (`bigint`).
 - **Time:** every timestamp is `timestamptz` (UTC). Jalali/Gregorian conversion happens only in the UI. Market-day logic uses `Asia/Tehran`.
 - **i18n:** user-facing names use paired columns `name_fa`, `name_en` (NOT NULL for fa, nullable for en until translated). Rich text is `body_fa` / `body_en` `jsonb` (TipTap) + `*_html` (sanitized, rendered at save time).
 - **IDs:** `uuid` (v7, time-ordered) for app entities. `bigint identity` for high-volume market rows. Public URLs use `slug`s, never IDs.
@@ -32,7 +32,7 @@ erDiagram
   products { int id PK; smallint metal_id FK; smallint category_id FK; text slug; text name_fa; text name_en; bool is_base "shown to Free" }
   markets { smallint id PK; text slug "ime|iron|free|lme|smm"; text name_fa; text name_en; text scope "domestic|global" }
   sources { smallint id PK; smallint market_id FK; text adapter; jsonb config; interval stale_after; bool enabled }
-  price_series { int id PK; int product_id FK; smallint market_id FK; char3 currency "IRR|USD"; text unit "kg|ton"; bool active }
+  price_series { int id PK; int product_id FK; smallint market_id FK; char3 currency "IRR|USD"; text unit "kg|ton|bar"; bool active }
   price_points { bigint id PK; int series_id FK; timestamptz observed_at; bigint price_minor; bool is_manual; uuid entered_by; smallint source_id FK }
   price_latest { int series_id PK; bigint price_minor; timestamptz observed_at; bigint prev_close_minor; timestamptz updated_at }
   source_runs { bigint id PK; smallint source_id FK; timestamptz started_at; text status; int points; text error }

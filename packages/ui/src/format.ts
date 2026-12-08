@@ -24,7 +24,7 @@ export function dirOf(locale: Locale): "rtl" | "ltr" {
 }
 
 /** A price as the API sends it: integer minor units per unit (Rial/kg for IRR, US cents/ton for USD). */
-export type ApiPrice = { amount: string; currency: "IRR" | "USD"; unit: "kg" | "ton" };
+export type ApiPrice = { amount: string; currency: "IRR" | "USD"; unit: "kg" | "ton" | "bar" };
 
 /**
  * How to show IRR prices (SCOPE §14): Toman in the series' own unit by default (per kg; raw materials per ton, client
@@ -46,6 +46,7 @@ function nf(locale: Locale, opts?: Intl.NumberFormatOptions): Intl.NumberFormat 
 export function displayAmount(p: Pick<ApiPrice, "amount" | "currency" | "unit">, d: PriceDisplay = {}): bigint {
   let v = BigInt(p.amount);
   if (p.currency === "USD") return (v + 50n) / 100n;
+  if (p.unit === "bar") return d.rial ? v : (v + 5n) / 10n; // per bar: never converted to kg or ton
   const perTon = d.perTon ?? p.unit === "ton";
   if (p.unit === "kg" && perTon) v *= 1000n;
   if (p.unit === "ton" && !perTon) v = v / 1000n;
@@ -61,6 +62,7 @@ export function formatPriceValue(p: ApiPrice, locale: Locale, d: PriceDisplay = 
 export function priceUnitLabel(p: Pick<ApiPrice, "currency" | "unit">, locale: Locale, d: PriceDisplay = {}): string {
   if (p.currency === "USD") return "$/ton";
   const money = d.rial ? (locale === "fa" ? "ریال" : "Rial") : locale === "fa" ? "تومان" : "Toman";
+  if (p.unit === "bar") return `${money}/${locale === "fa" ? "شاخه" : "bar"}`;
   return `${money}/${d.perTon ?? p.unit === "ton" ? "ton" : "kg"}`;
 }
 
