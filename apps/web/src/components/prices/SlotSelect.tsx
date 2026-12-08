@@ -44,7 +44,7 @@ export function SlotSelect({ name, value, selectedLabel, noneLabel, label, hideL
         onFocus={load}
         onPointerEnter={load}
         onChange={(e) => { setV(e.target.value); e.currentTarget.form?.requestSubmit(); }}
-        className="max-w-full truncate rounded-control border border-border bg-surface px-3 py-2 text-sm text-text"
+        className="w-full min-w-0 max-w-full truncate rounded-control sm:w-auto sm:max-w-xs border border-border bg-surface px-3 py-2 text-sm text-text"
       >
         <option value="">{noneLabel}</option>
         {groups

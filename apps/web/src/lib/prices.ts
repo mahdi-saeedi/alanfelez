@@ -21,11 +21,11 @@ export const getPrices = cache(async (locale: Locale, metal?: string, category?:
  * (and one 1 MB parse) instead of two. Locked series are counted per filter, as the API does.
  */
 export function filterPrices(all: PriceList, f: { metal?: string; category?: string; market?: string }): PriceList {
-  // A world price (LME and the like) is filed under the metal's «مواد اولیه» in the data, but it is not a mineral: that category lists
-  // the minerals only (client, 2026-12-04: brass showed its world price there).
+  // A world price (LME and the like) is filed under a category in the data (aluminium and iron under «محصولات میانی», brass and cast iron
+  // under «مواد اولیه»), but it belongs to none of the three: it shows only under «همه» (client, 2026-12-04 for raw, 2026-12-08 for all).
   const keep = (r: PriceRow["series"]) =>
     (!f.metal || r.metal.slug === f.metal) &&
-    (!f.category || (r.category.slug === f.category && !(f.category === "raw" && r.market.scope === "global"))) &&
+    (!f.category || (r.category.slug === f.category && r.market.scope !== "global")) &&
     (!f.market || r.market.slug === f.market);
   const items = all.items.filter((r) => keep(r.series));
   const lockedSeries = (all.lockedSeries ?? []).filter(keep);
