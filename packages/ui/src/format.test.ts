@@ -74,3 +74,12 @@ test("tehranDaysAgo counts Tehran calendar days, not 24-hour spans", () => {
   assert.equal(tehranDaysAgo("2026-10-27T20:00:00Z", now), 1); // 23:30 Tehran the day before
   assert.equal(tehranDaysAgo("2026-10-23T12:00:00Z", now), 5);
 });
+
+test("a per-bar series (شاخه) is never converted to kg or ton", () => {
+  const pipe = { amount: "196170000", currency: "IRR", unit: "bar" } as const; // 196,170,000 Rial per bar
+  assert.equal(displayAmount(pipe), 19_617_000n);
+  assert.equal(displayAmount(pipe, { perTon: true }), 19_617_000n);
+  assert.equal(displayAmount(pipe, { rial: true }), 196_170_000n);
+  assert.equal(priceUnitLabel(pipe, "fa"), "تومان/شاخه");
+  assert.equal(priceUnitLabel(pipe, "en", { rial: true }), "Rial/bar");
+});

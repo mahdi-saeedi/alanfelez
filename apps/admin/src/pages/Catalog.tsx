@@ -270,7 +270,7 @@ function GroupsBar({ metal, category, groups }: { metal: Item; category: Item; g
 
 /** "catalog.unit.irrKg" etc.: the row's currency and unit in words. */
 function unitKey(s: { currency: string; unit: string }) {
-  return `catalog.unit.${s.currency === "USD" ? "usd" : "irr"}${s.unit === "ton" ? "Ton" : "Kg"}`;
+  return `catalog.unit.${s.currency === "USD" ? "usd" : "irr"}${s.unit === "ton" ? "Ton" : s.unit === "bar" ? "Bar" : "Kg"}`;
 }
 
 /** Inline edit of a metal's or a product's names (and a product's category). */
@@ -338,7 +338,7 @@ function QuickAdd({ metal, categories, markets, groupsOf }: { metal: Item; categ
       const slug = autoSlug(metal.slug, f.nameEn);
       const nameEn = f.nameEn.trim();
       await unwrap(await api.POST("/v1/admin/products", { body: { slug, metal: metal.slug, category: f.category, nameFa: f.nameFa.trim(), ...(nameEn ? { nameEn } : {}) } }));
-      const [currency, unit] = f.unit.split("/") as ["IRR" | "USD", "kg" | "ton"];
+      const [currency, unit] = f.unit.split("/") as ["IRR" | "USD", "kg" | "ton" | "bar"];
       await unwrap(await api.POST("/v1/admin/series", { body: { slug: `${slug}-${f.market}`, product: slug, market: f.market, currency, unit, maxJumpBp: 1500 } }));
       if (f.group) ensureOk(await api.PUT("/v1/admin/products/{slug}/group", { params: { path: { slug } }, body: { group: f.group } }));
       return f.nameFa.trim();
@@ -377,6 +377,7 @@ function QuickAdd({ metal, categories, markets, groupsOf }: { metal: Item; categ
         <Select value={f.unit} onChange={(e) => setF({ ...f, unit: e.target.value })} className="w-full">
           <option value="IRR/kg">{t("catalog.unit.irrKg")}</option>
           <option value="IRR/ton">{t("catalog.unit.irrTon")}</option>
+          <option value="IRR/bar">{t("catalog.unit.irrBar")}</option>
           <option value="USD/ton">{t("catalog.unit.usdTon")}</option>
           <option value="USD/kg">{t("catalog.unit.usdKg")}</option>
         </Select>
@@ -467,7 +468,7 @@ function MetalForm() {
 function SeriesForm({ products, markets }: { products: Schemas["AdminProduct"][]; markets: Item[] }) {
   const t = useTranslate();
   const active = products.filter((p) => p.active);
-  const empty = { slug: "", product: active[0]?.slug ?? "", market: markets[0]?.slug ?? "", currency: "IRR" as "IRR" | "USD", unit: "kg" as "kg" | "ton", jump: "15" };
+  const empty = { slug: "", product: active[0]?.slug ?? "", market: markets[0]?.slug ?? "", currency: "IRR" as "IRR" | "USD", unit: "kg" as "kg" | "ton" | "bar", jump: "15" };
   const [f, setF] = useState(empty);
   return (
     <AddForm
@@ -496,7 +497,7 @@ function SeriesForm({ products, markets }: { products: Schemas["AdminProduct"][]
         <Select
           value={`${f.currency}/${f.unit}`}
           onChange={(e) => {
-            const [currency, unit] = e.target.value.split("/") as ["IRR" | "USD", "kg" | "ton"];
+            const [currency, unit] = e.target.value.split("/") as ["IRR" | "USD", "kg" | "ton" | "bar"];
             setF({ ...f, currency, unit });
           }}
           className="w-full"

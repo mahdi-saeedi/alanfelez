@@ -3239,7 +3239,7 @@ components:
       enum: [IRR, USD]
     Unit:
       type: string
-      enum: [kg, ton]
+      enum: [kg, ton, bar]
     Tier:
       type: string
       description: Subscription tier (plan code)

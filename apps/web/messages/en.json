@@ -236,7 +236,8 @@
     },
     "units": {
       "kg": "kg",
-      "ton": "ton"
+      "ton": "ton",
+      "bar": "bar"
     },
     "showing": "Showing {shown} of {total} rows",
     "lastUpdate": "Last update: {time}",
@@ -332,6 +333,8 @@
     "lockedSeries": "This price is available with the {plan} plan",
     "noHistory": "No history for this price yet.",
     "unitOptions": {
+      "toman-bar": "Toman / bar",
+      "rial-bar": "Rial / bar",
       "toman-kg": "Toman / kg",
       "toman-ton": "Toman / ton",
       "rial-kg": "Rial / kg",
