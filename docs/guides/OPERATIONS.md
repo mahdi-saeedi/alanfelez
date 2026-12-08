@@ -72,6 +72,19 @@ Keep each runbook short: symptoms → check → fix → verify → follow-up. St
 - **R5 Payments:** check the gateway status page → match `payments` against the gateway panel → never mark paid manually without a gateway reference. Use the admin "grant subscription" with a reason (it's audit-logged).
 - **R6 Backups:** re-run the backup job → check the Object Storage credentials and quota → confirm WAL archiving has resumed → the DR-1 RPO might be at risk, so raise it immediately.
 - **R7 Disk / Cert:** prune images and logs (`docker system prune` of old images only) → extend the volume → check Caddy's ACME logs.
+- **R8 Registry full / images that can't be pulled:** pushes fail with `no space left on device`, or a pod sits in
+  `ImagePullBackOff` with `not found` / `short read` for one of our `sha-…` images (Release's "Check the image can be
+  pulled" step fails the same way). *Registry cleanup* (DEPLOYMENT.md) only deletes tags; the disk is freed by the
+  registry's garbage collection, which is run by hand:
+  1. Check that no Release (or Publish / Mirror images) run is in progress in GitHub Actions. A garbage collection
+     during a push deletes blobs of the image being pushed (2026-12-07: staging stuck for a day).
+  2. ArvanCloud panel → Container → app `arvan-registry-docker-registry` → its pod → Console:
+     `registry garbage-collect --dry-run --delete-untagged /etc/distribution/config.yml`, read it, then the same without
+     `--dry-run`. `df -h /var/lib/registry` shows the freed space.
+  3. Delete that pod (the trash icon) so a fresh one starts; the old one's cache still lists the deleted blobs. The new
+     pod is Pending for a few minutes while the disk moves over.
+  4. Run Release again (Actions → Release → Run workflow on `main`), so the newest images are pushed whole, and check the
+     deploy on staging (Argo CD Synced, the `alanfelez-bootstrap` job Completed).
 
 ## 5. Backups & disaster recovery (NFR §5)
 ### 5.1 What gets backed up
