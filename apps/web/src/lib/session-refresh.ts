@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { NextRequest, type NextResponse } from "next/server";
 import { encode, getToken, type JWT } from "next-auth/jwt";
 import { keycloak, tokenEndpoint } from "./keycloak";
@@ -54,8 +55,39 @@ export type RefreshResult = SessionTokens | { fail: "ended" | "retry"; detail: s
  */
 const REUSED = /refresh token reuse|stale token/i;
 
+/**
+ * One renewal per refresh token on this server, shared by every request that arrives with it (owner, 2026-12-08: after ~5 minutes of
+ * browsing the header still said Gold but the pages showed the locked view, until a reload). When a token ends, a page's requests
+ * (the page, its prefetches, the 10-second ping) reach the proxy together, all with the same cookie. Keycloak lets a refresh token work
+ * once, so only the first got new tokens and the others rendered without a token (the guest view) and wrote nothing. Now they all
+ * wait for the one renewal and write the same new cookie; a request that comes in after it, still carrying the old cookie
+ * (a prefetch that was queued), gets the same answer from memory for a minute.
+ * This is per server process: with several web pods, requests that land on different pods still race (see docs/TODO.md).
+ */
+const inflight = new Map<string, Promise<RefreshResult>>();
+const recent = new Map<string, { at: number; result: RefreshResult }>();
+const SHARE_FOR_MS = 60_000;
+
+export function refreshTokens(refreshToken: string, renew: (t: string) => Promise<RefreshResult> = renewAtKeycloak, now = Date.now()): Promise<RefreshResult> {
+  for (const [k, v] of recent) if (now - v.at > SHARE_FOR_MS) recent.delete(k);
+  const key = createHash("sha256").update(refreshToken).digest("hex");
+  const done = recent.get(key);
+  if (done) return Promise.resolve(done.result);
+  const running = inflight.get(key);
+  if (running) return running;
+  const p = renew(refreshToken)
+    .then((result) => {
+      // Only a real answer is remembered; "retry" (Keycloak unreachable, or the token was used elsewhere) must be tried again.
+      if (!("fail" in result) || result.fail === "ended") recent.set(key, { at: Date.now(), result });
+      return result;
+    })
+    .finally(() => inflight.delete(key));
+  inflight.set(key, p);
+  return p;
+}
+
 /** Exchanges a refresh token at Keycloak. */
-export async function refreshTokens(refreshToken: string): Promise<RefreshResult> {
+async function renewAtKeycloak(refreshToken: string): Promise<RefreshResult> {
   const res = await fetch(tokenEndpoint, {
     method: "POST",
     headers: { "Content-Type": "application/x-www-form-urlencoded" },
