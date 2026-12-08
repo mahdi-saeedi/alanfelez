@@ -3,7 +3,11 @@
 -- STAGING ONLY: the prices are written only when the demo seed profile has run on this database (it is refused in production, so
 -- app.seed_runs has no 'demo' row there). Production gets these prices from the owner's bulk Excel («ورود گروهی»). Local databases are
 -- migrated before they are seeded, so they get nothing either. Prices are Rial (Toman x 10), source «بازار», 12:00 Tehran, 17 Azar 1405 = 2026-12-08.
-CREATE TEMP TABLE staging_prices ON COMMIT DROP AS
+-- +goose StatementBegin
+DO $mig$
+BEGIN
+CREATE TEMP TABLE staging_prices_00271 (slug text, price bigint) ON COMMIT DROP;
+INSERT INTO staging_prices_00271 (slug, price)
 SELECT w.slug, w.price FROM (VALUES
   ('aluminum-sheet-f006-free', 9774300),
   ('aluminum-sheet-f007-free', 9826800),
@@ -130,11 +134,11 @@ INSERT INTO market.price_points (series_id, observed_at, price_minor, source_id,
 SELECT s.id, (date '2026-12-08' + time '12:00') AT TIME ZONE 'Asia/Tehran', w.price,
        COALESCE((SELECT id FROM market.sources WHERE name_fa = 'بازار' ORDER BY id LIMIT 1),
                 (SELECT id FROM market.sources WHERE slug = 'manual')), true
-FROM staging_prices w JOIN market.price_series s ON s.slug = w.slug
+FROM staging_prices_00271 w JOIN market.price_series s ON s.slug = w.slug
 ON CONFLICT (series_id, observed_at) DO UPDATE
 SET price_minor = EXCLUDED.price_minor, status = 'published', is_manual = true, source_id = EXCLUDED.source_id, reviewed_at = NULL;
 
-DELETE FROM market.price_latest l USING market.price_series s, staging_prices w WHERE s.id = l.series_id AND s.slug = w.slug;
+DELETE FROM market.price_latest l USING market.price_series s, staging_prices_00271 w WHERE s.id = l.series_id AND s.slug = w.slug;
 INSERT INTO market.price_latest (series_id, point_id, price_minor, observed_at, source_id, prev_close_minor, updated_at)
 SELECT DISTINCT ON (p.series_id) p.series_id, p.id, p.price_minor, p.observed_at, p.source_id,
        (SELECT q.price_minor FROM market.price_points q
@@ -143,12 +147,16 @@ SELECT DISTINCT ON (p.series_id) p.series_id, p.id, p.price_minor, p.observed_at
        now()
 FROM market.price_points p
 JOIN market.price_series s ON s.id = p.series_id
-JOIN staging_prices w ON w.slug = s.slug
+JOIN staging_prices_00271 w ON w.slug = s.slug
 WHERE p.status = 'published'
 ORDER BY p.series_id, p.observed_at DESC;
 
 -- Today's prices are not sent as price SMS (the cursor moves to now).
-UPDATE app.price_update_cursor SET notified_through = now() WHERE EXISTS (SELECT 1 FROM staging_prices);
+UPDATE app.price_update_cursor SET notified_through = now() WHERE EXISTS (SELECT 1 FROM staging_prices_00271);
+
+END
+$mig$;
+-- +goose StatementEnd
 
 -- +goose Down
 -- Nothing: staff can void any price in the admin.
