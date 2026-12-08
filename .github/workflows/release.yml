@@ -89,6 +89,13 @@ jobs:
           provenance: true
           sbom: true
           cache-from: type=gha,scope=${{ matrix.image.name }}
+      # A push can "succeed" and still leave the image unpullable (2026-12-07: the registry's garbage collection ran
+      # during the push and deleted a blob). Check every blob is there before staging is pointed at it.
+      - name: Check the image can be pulled
+        env:
+          REGISTRY_USERNAME: ${{ secrets.REGISTRY_USERNAME }}
+          REGISTRY_PASSWORD: ${{ secrets.REGISTRY_PASSWORD }}
+        run: python3 deploy/ci/verify_image.py "${{ matrix.image.name }}" "${{ steps.tag.outputs.tag }}"
       # Same build again, all layers from the cache just written, loaded into the runner's Docker engine so the scan
       # reads it locally instead of downloading it back from the registry in Iran (that link drops long streams on the
       # large Keycloak image). It can't share the step above: load doesn't work together with provenance/SBOM.

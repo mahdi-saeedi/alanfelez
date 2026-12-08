@@ -132,7 +132,7 @@ So everything a cluster needs at run time **and** to deploy comes from inside Ir
 
 | Need | Comes from | How it gets there |
 |---|---|---|
-| Our images | ArvanCloud registry (`global.imageRegistry`) | Release workflow (builds in GitHub, pushes to the registry) . *Registry cleanup* keeps the tags in use, the newest 15 `sha-…` and 10 `v…` per image and deletes the rest (after each Release, daily; `deploy/ci/registry_cleanup.py`) |
+| Our images | ArvanCloud registry (`global.imageRegistry`) | Release workflow (builds in GitHub, pushes to the registry) . *Registry cleanup* keeps the tags in use, the newest 15 `sha-…` and 10 `v…` per image and deletes the rest (after each Release, daily; `deploy/ci/registry_cleanup.py`). Release checks each pushed image can be pulled before it bumps staging (`deploy/ci/verify_image.py`); freeing the disk (garbage collection) is by hand, OPERATIONS.md R8 |
 | Outside images (Argo CD, cert-manager, CNPG, Postgres, Redis…) | Registry, under `alanfelez/mirror/<original name>` | *Mirror images* workflow, list in `deploy/mirror-images.txt`; each node's `/etc/rancher/k3s/registries.yaml` (template `deploy/server/registries.yaml.example`, login typed on the server with `/root/set-registry-login.sh`) |
 | Outside Helm charts | This repo, `deploy/vendor/charts/` | Vendored by hand (README there) |
 | The git repo | A copy on the server: `ssh://git@<server>/home/git/alanfelez.git` | `alanfelez-git-sync.timer` fetches new commits from GitHub every minute with Argo CD's read-only deploy key; Argo CD reads the copy |

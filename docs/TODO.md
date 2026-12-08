@@ -4,7 +4,7 @@ The one list of open work. **Keep it current:** whoever finishes, starts or disc
 same change (Claude: the `update-todo` skill). Newest decisions on top of each group; done items move to *Done* with
 the date, and *Done* keeps only the last 30 days (git history has the rest).
 
-Last updated: 2026-12-07 (registry cleanup after the registry filled up)
+Last updated: 2026-12-08 (Release checks pushed images; registry garbage-collection runbook)
 
 ## Now (in progress)
 - [ ] Postgres AppArmor fix (`fix/postgres-apparmor`): Ubuntu 26.04 AppArmor blocked signals inside the Postgres pod, so the
@@ -147,6 +147,11 @@ Last updated: 2026-12-07 (registry cleanup after the registry filled up)
 - [ ] Google Search Console + Bing: verify the domain (DNS TXT), submit the sitemap.
 
 ## Done (last 30 days)
+- 2026-12-08 Broken image after garbage collection (owner): the registry's garbage collection ran while Release pushed,
+  so `api:sha-f6e62fd96622` lost its config blob; staging's migration job couldn't pull it and 00266–00267 waited a day.
+  Fixed by a new Release. Release now checks every pushed image can be pulled before it bumps staging
+  (`deploy/ci/verify_image.py`), and OPERATIONS.md R8 is the garbage-collection runbook (no Release running, restart
+  the registry pod after).
 - 2026-12-07 Registry cleanup (owner): the ArvanCloud registry filled up on 2026-12-06 (~265 builds per image, nothing
   deleted), so Releases 298–300 couldn't push. *Registry cleanup* now deletes old tags after each Release and daily,
   keeping the tags in use, the newest 15 `sha-…` and 10 `v…` (`deploy/ci/registry_cleanup.py`). Whether the space comes
