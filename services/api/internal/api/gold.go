@@ -61,8 +61,8 @@ func (s *Server) estimate(ctx context.Context, in CalculatorInput, lang string) 
 		if sr.Currency != "IRR" {
 			return out, "the calculator uses Rial prices (domestic series)", nil
 		}
-		if sr.Unit == "bar" {
-			return out, "this product is priced per bar, not per kg: enter a price per kg", nil
+		if sr.Unit == "bar" || sr.Unit == "meter" {
+			return out, "this product is priced per bar or per metre, not per kg: enter a price per kg", nil
 		}
 		latest, err := s.q.GetLatestPrice(ctx, sr.ID)
 		switch {

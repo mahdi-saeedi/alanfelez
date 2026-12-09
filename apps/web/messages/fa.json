@@ -237,7 +237,8 @@
     "units": {
       "kg": "کیلوگرم",
       "ton": "تن",
-      "bar": "شاخه"
+      "bar": "شاخه",
+      "meter": "متر"
     },
     "showing": "نمایش {shown} از {total} ردیف",
     "lastUpdate": "آخرین به‌روزرسانی: {time}",
@@ -335,6 +336,8 @@
     "unitOptions": {
       "toman-bar": "تومان / شاخه",
       "rial-bar": "ریال / شاخه",
+      "toman-meter": "تومان / متر",
+      "rial-meter": "ریال / متر",
       "toman-kg": "تومان / کیلوگرم",
       "toman-ton": "تومان / تن",
       "rial-kg": "ریال / کیلوگرم",

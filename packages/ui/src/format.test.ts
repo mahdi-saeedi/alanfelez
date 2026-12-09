@@ -83,3 +83,11 @@ test("a per-bar series (شاخه) is never converted to kg or ton", () => {
   assert.equal(priceUnitLabel(pipe, "fa"), "تومان/شاخه");
   assert.equal(priceUnitLabel(pipe, "en", { rial: true }), "Rial/bar");
 });
+
+test("a per-metre series (متر, cables) is never converted to kg or ton", () => {
+  const cable = { amount: "7409100", currency: "IRR", unit: "meter" } as const; // 7,409,100 Rial per metre
+  assert.equal(displayAmount(cable), 740_910n);
+  assert.equal(displayAmount(cable, { perTon: true }), 740_910n);
+  assert.equal(priceUnitLabel(cable, "fa"), "تومان/متر");
+  assert.equal(priceUnitLabel(cable, "en", { rial: true }), "Rial/m");
+});

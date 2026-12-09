@@ -17,7 +17,7 @@ import (
 // «تحلیل بازدید» (client, 2026-11-05; owner OK'd): nameless daily totals of what everyone looks at, where visitors come
 // from and what they search for (migration 00038), plus the sales funnel. Staff read it; tables export to Excel.
 
-var unitFa = map[string]string{"kg": "کیلوگرم", "ton": "تن", "bar": "شاخه"}
+var unitFa = map[string]string{"kg": "کیلوگرم", "ton": "تن", "bar": "شاخه", "meter": "متر"}
 
 func currencyLabel(c string, en bool) string {
 	switch {

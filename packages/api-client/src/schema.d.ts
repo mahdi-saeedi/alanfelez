@@ -2192,7 +2192,7 @@ export interface components {
         /** @enum {string} */
         Currency: "IRR" | "USD";
         /** @enum {string} */
-        Unit: "kg" | "ton" | "bar";
+        Unit: "kg" | "ton" | "bar" | "meter";
         /**
          * @description Subscription tier (plan code)
          * @enum {string}
