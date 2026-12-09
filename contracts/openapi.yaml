@@ -2829,6 +2829,8 @@ paths:
         - { name: metal, in: query, required: false, schema: { type: string, maxLength: 60 } }
         - { name: category, in: query, required: false, schema: { $ref: '#/components/schemas/AuctionCategory' } }
         - { name: status, in: query, required: false, schema: { $ref: '#/components/schemas/AuctionStatus' } }
+        - { name: q, in: query, required: false, description: 'Words of the title (Gold callers: also the place and details)', schema: { type: string, maxLength: 100 } }
+        - { name: date, in: query, required: false, description: 'Only the notices published on this day (Tehran)', schema: { type: string, format: date } }
         - { name: limit, in: query, required: false, schema: { type: integer, minimum: 1, maximum: 50, default: 24 } }
         - { name: offset, in: query, required: false, schema: { type: integer, minimum: 0, default: 0 } }
       responses:

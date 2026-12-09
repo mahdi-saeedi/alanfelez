@@ -703,7 +703,14 @@
     "filter": {
       "metal": "فلز",
       "category": "دسته",
+      "date": "تاریخ انتشار",
       "status": "وضعیت"
+    },
+    "search": {
+      "placeholder": "جستجو در عنوان مزایده‌ها…",
+      "label": "جستجوی مزایده",
+      "button": "جستجو",
+      "clear": "پاک کردن جستجو"
     },
     "category": {
       "intermediate": "شمش و محصولات میانی",

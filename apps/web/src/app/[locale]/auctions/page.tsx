@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { seo } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { formatNumber, type Locale } from "@alanfelez/ui/format";
+import { formatDate, formatNumber, type Locale } from "@alanfelez/ui/format";
 import type { Schemas } from "@alanfelez/api-client";
 import { Link } from "@/i18n/navigation";
 import { getAuctions } from "@/lib/gold";
@@ -15,7 +15,7 @@ const CATEGORIES = ["intermediate", "scrap", "raw"] as const satisfies readonly 
 const STATUSES = ["open", "paused", "closed"] as const satisfies readonly Schemas["AuctionStatus"][];
 const PAGE = 24;
 
-type Query = { metal?: string; category?: string; status?: string; page?: string };
+type Query = { metal?: string; category?: string; status?: string; q?: string; date?: string; page?: string };
 type Params = { params: Promise<{ locale: Locale }>; searchParams: Promise<Query> };
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
@@ -37,9 +37,11 @@ export default async function AuctionsPage({ params, searchParams }: Params) {
   const tl = await getTranslations("lock");
   const category = CATEGORIES.find((c) => c === sp.category);
   const status = STATUSES.find((s) => s === sp.status);
+  const q = sp.q?.trim().slice(0, 100) || undefined;
+  const date = /^\d{4}-\d{2}-\d{2}$/.test(sp.date ?? "") ? sp.date : undefined;
   const page = Math.max(1, Math.min(1000, Number.parseInt(sp.page ?? "1", 10) || 1));
   const [list, all, metals] = await Promise.all([
-    getAuctions(locale, { metal: sp.metal, category, status, limit: PAGE, offset: (page - 1) * PAGE }),
+    getAuctions(locale, { metal: sp.metal, category, status, q, date, limit: PAGE, offset: (page - 1) * PAGE }),
     // Every auction (titles only): how many there are of each status. All seven metals are offered (client, 2026-11-02).
     getAuctions(locale, { limit: 100 }),
     getMetals(locale),
@@ -47,7 +49,11 @@ export default async function AuctionsPage({ params, searchParams }: Params) {
   if (!list) return <p className="mx-auto max-w-7xl px-4 py-16 text-down">{(await getTranslations())("error.apiDown")}</p>;
   const plan = list.requiredPlan ?? "gold";
   const count = (s: string) => (all?.items ?? []).filter((a) => a.status === s).length;
-  const current = { metal: sp.metal, category, status };
+  const current = { metal: sp.metal, category, status, q, date };
+  // The days that have notices (Tehran day of publishing, newest first), from the titles-only list of every auction.
+  const dayOf = (iso: string) => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tehran" }).format(new Date(iso));
+  const days = [...new Set((all?.items ?? []).map((a) => dayOf(a.publishedAt)))].slice(0, 14);
+  const dayName = (d: string) => formatDate(`${d}T09:00:00Z`, locale);
   const href = (patch: Partial<typeof current> & { page?: number }) => ({
     pathname: "/auctions" as const,
     query: Object.fromEntries(
@@ -59,6 +65,7 @@ export default async function AuctionsPage({ params, searchParams }: Params) {
   const filters = [
     { label: t("filter.metal"), items: [{ v: undefined, name: t("all") }, ...metals.map((m) => ({ v: m.slug, name: m.name }))], key: "metal" as const },
     { label: t("filter.category"), items: [{ v: undefined, name: t("all") }, ...CATEGORIES.map((c) => ({ v: c, name: t(`category.${c}`) }))], key: "category" as const },
+    { label: t("filter.date"), items: [{ v: undefined, name: t("all") }, ...days.map((d) => ({ v: d, name: dayName(d) }))], key: "date" as const },
     { label: t("filter.status"), items: [{ v: undefined, name: t("all") }, ...STATUSES.map((s) => ({ v: s, name: `${t(`status.${s}`)} (${formatNumber(count(s), locale)})` }))], key: "status" as const },
   ];
 
@@ -68,6 +75,14 @@ export default async function AuctionsPage({ params, searchParams }: Params) {
         <h1 className="text-2xl font-extrabold sm:text-3xl">{t("title")}</h1>
         <p className="mt-2 max-w-3xl text-text-2">{t("subtitle")}</p>
       </header>
+
+      {/* Search by words of the title (Gold also looks into the place and details); the filters below stay. */}
+      <form action="" method="get" role="search" className="mb-4 flex max-w-xl items-center gap-2">
+        {Object.entries({ metal: sp.metal, category, status, date }).map(([k, v]) => (v ? <input key={k} type="hidden" name={k} value={v} /> : null))}
+        <input type="search" name="q" defaultValue={q} maxLength={100} placeholder={t("search.placeholder")} aria-label={t("search.label")} className="min-w-0 flex-1 rounded-lg border border-border bg-surface px-4 py-2 text-sm" />
+        <button type="submit" className="shrink-0 rounded-lg bg-graphite px-4 py-2 text-sm font-bold text-white">{t("search.button")}</button>
+        {q && <Link href={href({ q: undefined, page: 1 })} className="shrink-0 text-sm text-text-2 underline">{t("search.clear")}</Link>}
+      </form>
 
       <div className="mb-6 space-y-3">
         {filters.map((f) => (

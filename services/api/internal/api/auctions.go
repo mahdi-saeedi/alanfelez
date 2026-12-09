@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"io"
 	"mime"
+	"strings"
 	"time"
 
 	"github.com/jackc/pgx/v5"
@@ -30,15 +31,23 @@ func (s *Server) ListAuctions(ctx context.Context, req ListAuctionsRequestObject
 	if err != nil {
 		return nil, err
 	}
+	locked, requiredPlan := featureLock(cur.Tier, access.AuctionsRead)
+	var day pgtype.Date
+	if req.Params.Date != nil {
+		day = pgDate(req.Params.Date.Time)
+	}
 	rows, err := s.q.ListAuctions(ctx, dbq.ListAuctionsParams{
 		Metal: textOfPtr(req.Params.Metal), Category: enumText(req.Params.Category), Status: enumText(req.Params.Status),
-		Lim: clampInt32(req.Params.Limit, 24, 1, 50), Off: clampInt32(req.Params.Offset, 0, 0, 1_000_000),
+		Day: day, Pattern: likePattern(req.Params.Q),
+		// The place and details are Gold; a search never looks into them for anyone else.
+		Deep: !locked,
+		Lim:  clampInt32(req.Params.Limit, 24, 1, 50), Off: clampInt32(req.Params.Offset, 0, 0, 1_000_000),
 	})
 	if err != nil {
 		return nil, fmt.Errorf("auctions: %w", err)
 	}
 	out := ListAuctions200JSONResponse{Items: make([]Auction, 0, len(rows))}
-	out.Locked, out.RequiredPlan = featureLock(cur.Tier, access.AuctionsRead)
+	out.Locked, out.RequiredPlan = locked, requiredPlan
 	for _, r := range rows {
 		out.Total = int(r.Total)
 		a := Auction{
@@ -61,6 +70,19 @@ func (s *Server) ListAuctions(ctx context.Context, req ListAuctionsRequestObject
 		s.billing.RecordUsage(ctx, cur.SubscriptionID, access.AuctionsRead)
 	}
 	return out, nil
+}
+
+// likePattern turns the words a visitor typed into an ILIKE pattern («%words%») with the LIKE wildcards escaped; empty is no filter.
+func likePattern(q *string) pgtype.Text {
+	if q == nil {
+		return pgtype.Text{}
+	}
+	w := strings.TrimSpace(*q)
+	if w == "" {
+		return pgtype.Text{}
+	}
+	w = strings.NewReplacer(`\`, `\\`, `%`, `\%`, `_`, `\_`).Replace(w)
+	return textOf("%" + w + "%")
 }
 
 // GetAuctionPdf sends an auction's PDF notice to a Gold caller.
