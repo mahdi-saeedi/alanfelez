@@ -11,9 +11,9 @@ import (
 func TestDollarRate(t *testing.T) {
 	e := setup(t)
 
-	// the migration starts it at the owner's 290 000 Toman
+	// the migrations leave it at the owner's 293 000 Toman (17 Azar 1405, 00278)
 	st, body, raw := e.call(http.MethodGet, "/v1/dollar-rate", "", nil)
-	if st != 200 || body["rial"] != float64(2_900_000) || body["updatedAt"] == nil {
+	if st != 200 || body["rial"] != float64(2_930_000) || body["updatedAt"] == nil {
 		t.Fatalf("anonymous read: %d %s", st, raw)
 	}
 
@@ -23,7 +23,7 @@ func TestDollarRate(t *testing.T) {
 			t.Fatalf("%q must not write: %d", who, st)
 		}
 	}
-	if _, body, _ := e.call(http.MethodGet, "/v1/dollar-rate", "", nil); body["rial"] != float64(2_900_000) {
+	if _, body, _ := e.call(http.MethodGet, "/v1/dollar-rate", "", nil); body["rial"] != float64(2_930_000) {
 		t.Fatalf("a refused write changed the price: %v", body)
 	}
 
