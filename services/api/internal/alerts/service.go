@@ -291,6 +291,8 @@ func unitFa(unit string) string {
 		return "تن"
 	case "bar":
 		return "شاخه"
+	case "meter":
+		return "متر"
 	}
 	return "کیلوگرم"
 }

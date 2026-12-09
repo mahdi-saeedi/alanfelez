@@ -237,7 +237,8 @@
     "units": {
       "kg": "kg",
       "ton": "ton",
-      "bar": "bar"
+      "bar": "bar",
+      "meter": "m"
     },
     "showing": "Showing {shown} of {total} rows",
     "lastUpdate": "Last update: {time}",
@@ -335,6 +336,8 @@
     "unitOptions": {
       "toman-bar": "Toman / bar",
       "rial-bar": "Rial / bar",
+      "toman-meter": "Toman / m",
+      "rial-meter": "Rial / m",
       "toman-kg": "Toman / kg",
       "toman-ton": "Toman / ton",
       "rial-kg": "Rial / kg",

@@ -126,7 +126,7 @@ function SeriesName({ series: s }: { series: Series }) {
       <div className="font-bold">{locale === "en" && s.productEn ? s.productEn : s.productFa}</div>
       <div className="mt-0.5 flex flex-wrap items-center gap-1.5 text-xs text-text-3" dir="ltr">
         <code>{s.slug}</code>
-        <span>{s.currency === "USD" ? "$/ton" : s.unit === "ton" ? "Toman/ton" : s.unit === "bar" ? "Toman/bar" : "Toman/kg"}</span>
+        <span>{s.currency === "USD" ? "$/ton" : s.unit === "ton" ? "Toman/ton" : s.unit === "bar" ? "Toman/bar" : s.unit === "meter" ? "Toman/m" : "Toman/kg"}</span>
         {s.isBase && <Badge tone="gold">{t("prices.base")}</Badge>}
         {!s.active && <Badge>{t("prices.inactive")}</Badge>}
       </div>
@@ -228,7 +228,7 @@ function TableEntry({ rows }: { rows: Series[] }) {
                         setValues((v) => ({ ...v, [s.slug]: e.target.value }));
                         setResults(null);
                       }}
-                      placeholder={s.currency === "USD" ? "$/ton" : s.unit === "ton" ? "تومان/تن" : s.unit === "bar" ? "تومان/شاخه" : "تومان/kg"}
+                      placeholder={s.currency === "USD" ? "$/ton" : s.unit === "ton" ? "تومان/تن" : s.unit === "bar" ? "تومان/شاخه" : s.unit === "meter" ? "تومان/متر" : "تومان/kg"}
                       aria-label={`${t("prices.new")} ${s.productFa}`}
                       className={`w-36 tabular-nums ${bad ? "border-down" : ""}`}
                     />
@@ -435,7 +435,7 @@ function EntryForm({ series }: { series: Series }) {
     >
       <Input
         inputMode="decimal"
-        placeholder={series.currency === "USD" ? "$/ton" : series.unit === "ton" ? "تومان/تن" : series.unit === "bar" ? "تومان/شاخه" : "تومان/kg"}
+        placeholder={series.currency === "USD" ? "$/ton" : series.unit === "ton" ? "تومان/تن" : series.unit === "bar" ? "تومان/شاخه" : series.unit === "meter" ? "تومان/متر" : "تومان/kg"}
         value={amount}
         onChange={(e) => setAmount(e.target.value)}
         className="w-32 tabular-nums"

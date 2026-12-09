@@ -19,7 +19,7 @@ type Sort = "" | "up" | "down";
 function useUnitLabel() {
   const t = useTranslations("prices");
   return (s: Pick<Series, "currency" | "unit">, d: PriceDisplay) =>
-    s.currency === "USD" ? t("unitLabel.usd") : `${t(d.rial ? "unitLabel.rial" : "unitLabel.toman")}/${t(s.unit === "bar" ? "units.bar" : (d.perTon ?? s.unit === "ton") ? "units.ton" : "units.kg")}`;
+    s.currency === "USD" ? t("unitLabel.usd") : `${t(d.rial ? "unitLabel.rial" : "unitLabel.toman")}/${t(s.unit === "bar" ? "units.bar" : s.unit === "meter" ? "units.meter" : (d.perTon ?? s.unit === "ton") ? "units.ton" : "units.kg")}`;
 }
 
 /** "Last updated": the time for today's prices, «دیروز ۱۲:۱۷» for yesterday's, the date for older ones (client, 2026-10-28). */
@@ -383,7 +383,7 @@ export function PriceTable({ rows, locked = [], plan = "", display = {}, grouped
   const fold = !sort && !q;
   const blocks = (sec: Section) => (fold && !sec.key.startsWith("g") ? blocksOf(sec.items, seriesOf) : sec.items.map((it) => ({ kind: "item" as const, it })));
   const firstSeries = (items: Item[]) => seriesOf(items[0]!);
-  const price = (m: { amount: string; currency: "IRR" | "USD"; unit: "kg" | "ton" | "bar" }, usd?: boolean) => `${usd ? "$" : ""}${formatPriceValue(m as never, locale, display)}`;
+  const price = (m: { amount: string; currency: "IRR" | "USD"; unit: "kg" | "ton" | "bar" | "meter" }, usd?: boolean) => `${usd ? "$" : ""}${formatPriceValue(m as never, locale, display)}`;
   // An average only means something for the sizes of one product (a group), not for a category's mixed products.
   const summary = (key: string, items: Item[]) => (key.startsWith("g") ? summaryOf(items) : { ...summaryOf(items), avg: undefined, bp: undefined, locked: false });
 

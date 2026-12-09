@@ -26,8 +26,9 @@ type Range = Schemas["ChartRange"];
 const RANGES: Range[] = ["1D", "1W", "1M", "3M", "6M", "1Y", "3Y", "MAX"];
 const RANGE_DAYS: Record<Range, number> = { "1D": 1, "1W": 7, "1M": 30, "3M": 90, "6M": 180, "1Y": 365, "3Y": 1095, MAX: 0 };
 const UNITS = ["toman-kg", "toman-ton", "rial-kg", "rial-ton"] as const;
-const BAR_UNITS = ["toman-bar", "rial-bar"] as const; // a series priced per bar (شاخه) has no kg / ton view
-type UnitOpt = (typeof UNITS)[number] | (typeof BAR_UNITS)[number] | "usd-ton";
+const BAR_UNITS = ["toman-bar", "rial-bar"] as const;
+const METER_UNITS = ["toman-meter", "rial-meter"] as const; // per metre (cables): same idea // a series priced per bar (شاخه) has no kg / ton view
+type UnitOpt = (typeof UNITS)[number] | (typeof BAR_UNITS)[number] | (typeof METER_UNITS)[number] | "usd-ton";
 
 const SLOTS = ["c1", "c2", "c3", "c4"] as const; // the side panel compares up to 4 charts (client, 2026-10-25)
 type Slot = (typeof SLOTS)[number];
@@ -87,8 +88,9 @@ export default async function ChartPage({ params, searchParams }: Params) {
   let range: Range = askedRange;
   const usd = row.series.currency === "USD";
   // A series priced per ton (raw materials, client 2026-11-20) opens per ton; the select can still switch.
+  const meter = row.series.unit === "meter";
   const bar = row.series.unit === "bar";
-  const unit: UnitOpt = usd ? "usd-ton" : bar ? (q.unit === "rial-bar" ? "rial-bar" : "toman-bar") : UNITS.includes(q.unit as (typeof UNITS)[number]) ? (q.unit as UnitOpt) : row.series.unit === "ton" ? "toman-ton" : "toman-kg";
+  const unit: UnitOpt = usd ? "usd-ton" : meter ? (q.unit === "rial-meter" ? "rial-meter" : "toman-meter") : bar ? (q.unit === "rial-bar" ? "rial-bar" : "toman-bar") : UNITS.includes(q.unit as (typeof UNITS)[number]) ? (q.unit as UnitOpt) : row.series.unit === "ton" ? "toman-ton" : "toman-kg";
   const display: PriceDisplay = { rial: unit.startsWith("rial"), perTon: unit.endsWith("ton") };
   const limit = ent?.limits["chart.history_days"] ?? 30;
   const rangeAllowed = (r: Range) => limit === 0 || (RANGE_DAYS[r] > 0 && RANGE_DAYS[r] <= limit);
@@ -291,7 +293,7 @@ export default async function ChartPage({ params, searchParams }: Params) {
             />
             {!usd && (
               <AutoSubmitSelect name="unit" value={unit} label={t("unit")}>
-                {(bar ? BAR_UNITS : UNITS).map((u) => (
+                {(meter ? METER_UNITS : bar ? BAR_UNITS : UNITS).map((u) => (
                   <option key={u} value={u}>{t(`unitOptions.${u}`)}</option>
                 ))}
               </AutoSubmitSelect>

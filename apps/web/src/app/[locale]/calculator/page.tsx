@@ -38,7 +38,7 @@ export default async function CalculatorPage({ params, searchParams }: Params) {
   const allowed = ent?.features["calculator.use"] === true;
   // Gold sees every domestic product; the preview only needs the free base products.
   const [prices, saved, metals] = await Promise.all([allowed ? getPrices(locale) : getBasePrices(locale), allowed ? getMyCalculations() : [], getMetals(locale)]);
-  const products = (prices?.items ?? []).filter((r) => r.series.currency === "IRR" && r.series.unit !== "bar").map(toProduct);
+  const products = (prices?.items ?? []).filter((r) => r.series.currency === "IRR" && r.series.unit !== "bar" && r.series.unit !== "meter").map(toProduct);
   const initial: CalcForm = {
     ...EMPTY_FORM,
     ...Object.fromEntries(Object.entries(sp).filter(([k, v]) => k in EMPTY_FORM && typeof v === "string" && v.length <= 40)),
