@@ -12,6 +12,10 @@ LEFT JOIN market.auction_files f ON f.auction_id = a.id
 WHERE (sqlc.narg(metal)::text IS NULL OR m.slug = sqlc.narg(metal)::text)
   AND (sqlc.narg(category)::text IS NULL OR a.category = sqlc.narg(category)::text)
   AND (sqlc.narg(status)::text IS NULL OR a.status = sqlc.narg(status)::text)
+  AND (sqlc.narg(day)::date IS NULL OR (a.created_at AT TIME ZONE 'Asia/Tehran')::date = sqlc.narg(day)::date)
+  AND (sqlc.narg(pattern)::text IS NULL
+       OR a.title_fa ILIKE sqlc.narg(pattern)::text OR a.title_en ILIKE sqlc.narg(pattern)::text
+       OR (sqlc.arg(deep)::boolean AND (a.location_fa ILIKE sqlc.narg(pattern)::text OR a.details_fa ILIKE sqlc.narg(pattern)::text)))
 ORDER BY a.created_at DESC, a.id
 LIMIT sqlc.arg(lim) OFFSET sqlc.arg(off);
 

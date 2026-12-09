@@ -130,6 +130,19 @@ func TestMetalAuctions(t *testing.T) {
 	if _, body, _ := e.call(http.MethodGet, "/v1/auctions?status=paused", "gold", nil); len(body["items"].([]any)) != 0 {
 		t.Fatalf("status filter: %v", body)
 	}
+	// Search and the day filter: the title for everyone, the place only for Gold; a day with no notices is empty.
+	count := func(tok, query string) int {
+		_, body, _ := e.call(http.MethodGet, "/v1/auctions?"+query, tok, nil)
+		return len(body["items"].([]any))
+	}
+	place := "q=" + url.QueryEscape("اصفهان")
+	if count("gold", place) != 2 || count("silver", place) != 0 || count("silver", "q="+url.QueryEscape("ضایعات")) != 1 || count("gold", "q=%25") != 0 {
+		t.Fatalf("search: gold place %d, silver place %d, silver title %d, percent %d", count("gold", place), count("silver", place), count("silver", "q="+url.QueryEscape("ضایعات")), count("gold", "q=%25"))
+	}
+	today := time.Now().In(time.FixedZone("Tehran", 3*3600+1800)).Format("2006-01-02")
+	if count("gold", "date="+today) != 2 || count("gold", "date=2001-01-01") != 0 {
+		t.Fatalf("day filter: today %d", count("gold", "date="+today))
+	}
 	st, got, h := e.rawCall(http.MethodGet, "/v1/auctions/"+id+"/pdf", "gold", "", nil)
 	if st != 200 || !bytes.Equal(got, pdf) || h.Get("Content-Type") != "application/pdf" || !strings.Contains(h.Get("Content-Disposition"), "filename*=utf-8''") {
 		t.Fatalf("gold pdf: %d %v", st, h)

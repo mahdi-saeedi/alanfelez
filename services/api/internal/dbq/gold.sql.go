@@ -502,14 +502,21 @@ LEFT JOIN market.auction_files f ON f.auction_id = a.id
 WHERE ($1::text IS NULL OR m.slug = $1::text)
   AND ($2::text IS NULL OR a.category = $2::text)
   AND ($3::text IS NULL OR a.status = $3::text)
+  AND ($4::date IS NULL OR (a.created_at AT TIME ZONE 'Asia/Tehran')::date = $4::date)
+  AND ($5::text IS NULL
+       OR a.title_fa ILIKE $5::text OR a.title_en ILIKE $5::text
+       OR ($6::boolean AND (a.location_fa ILIKE $5::text OR a.details_fa ILIKE $5::text)))
 ORDER BY a.created_at DESC, a.id
-LIMIT $5 OFFSET $4
+LIMIT $8 OFFSET $7
 `
 
 type ListAuctionsParams struct {
 	Metal    pgtype.Text
 	Category pgtype.Text
 	Status   pgtype.Text
+	Day      pgtype.Date
+	Pattern  pgtype.Text
+	Deep     bool
 	Off      int32
 	Lim      int32
 }
@@ -546,6 +553,9 @@ func (q *Queries) ListAuctions(ctx context.Context, arg ListAuctionsParams) ([]L
 		arg.Metal,
 		arg.Category,
 		arg.Status,
+		arg.Day,
+		arg.Pattern,
+		arg.Deep,
 		arg.Off,
 		arg.Lim,
 	)

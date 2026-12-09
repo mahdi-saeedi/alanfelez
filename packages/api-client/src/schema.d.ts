@@ -7396,6 +7396,10 @@ export interface operations {
                 metal?: string;
                 category?: components["schemas"]["AuctionCategory"];
                 status?: components["schemas"]["AuctionStatus"];
+                /** @description Words of the title (Gold callers: also the place and details) */
+                q?: string;
+                /** @description Only the notices published on this day (Tehran) */
+                date?: string;
                 limit?: number;
                 offset?: number;
             };

@@ -19,7 +19,7 @@ type Problem = Schemas["Problem"];
 /** Metal auctions: the Gold fields are only in the answer when the caller has Gold. */
 export async function getAuctions(
   locale: Locale,
-  query: { metal?: string; category?: Schemas["AuctionCategory"]; status?: Schemas["AuctionStatus"]; limit?: number; offset?: number },
+  query: { metal?: string; category?: Schemas["AuctionCategory"]; status?: Schemas["AuctionStatus"]; q?: string; date?: string; limit?: number; offset?: number },
 ): Promise<AuctionList | null> {
   const { client } = await callerApi();
   const res = await client.GET("/v1/auctions", { params: { header: { "Accept-Language": locale }, query }, cache: "no-store" });
