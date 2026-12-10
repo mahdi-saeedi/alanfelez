@@ -703,14 +703,16 @@
     "filter": {
       "metal": "Metal",
       "category": "Category",
-      "date": "Published",
       "status": "Status"
     },
     "search": {
       "placeholder": "Search auction titles…",
       "label": "Search auctions",
       "button": "Search",
-      "clear": "Clear search"
+      "clear": "Clear search",
+      "dateLabel": "Published on",
+      "datePlaceholder": "Published: 2026-12-07",
+      "dateInvalid": "Write the date like 2026-12-07 or 1405/09/16."
     },
     "category": {
       "intermediate": "Ingots and intermediate products",

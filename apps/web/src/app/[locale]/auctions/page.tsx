@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { seo } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import { formatDate, formatNumber, type Locale } from "@alanfelez/ui/format";
+import { formatNumber, type Locale } from "@alanfelez/ui/format";
+import { jalaliToGregorian } from "@alanfelez/ui/jalali";
 import type { Schemas } from "@alanfelez/api-client";
 import { Link } from "@/i18n/navigation";
 import { getAuctions } from "@/lib/gold";
@@ -15,7 +16,23 @@ const CATEGORIES = ["intermediate", "scrap", "raw"] as const satisfies readonly 
 const STATUSES = ["open", "paused", "closed"] as const satisfies readonly Schemas["AuctionStatus"][];
 const PAGE = 24;
 
-type Query = { metal?: string; category?: string; status?: string; q?: string; date?: string; page?: string };
+/**
+ * The day a visitor typed («۱۴۰۵/۰۹/۱۶» or «2026-12-07», any digits, «/», «-» or «.» between the parts) as an ISO day for the API.
+ * A year under 1700 is Jalali, otherwise Gregorian. Undefined when it isn't a real date.
+ */
+function typedDay(text: string | undefined): string | undefined {
+  if (!text) return undefined;
+  const ascii = text.replace(/[۰-۹]/g, (c) => String(c.charCodeAt(0) - 0x06f0)).replace(/[٠-٩]/g, (c) => String(c.charCodeAt(0) - 0x0660));
+  const m = /^\s*(\d{4})\s*[/.-]\s*(\d{1,2})\s*[/.-]\s*(\d{1,2})\s*$/.exec(ascii);
+  if (!m) return undefined;
+  const [y, mo, d] = [Number(m[1]), Number(m[2]), Number(m[3])];
+  const g = y < 1700 ? jalaliToGregorian(y, mo, d) : { year: y, month: mo, day: d };
+  const iso = `${String(g.year).padStart(4, "0")}-${String(g.month).padStart(2, "0")}-${String(g.day).padStart(2, "0")}`;
+  const back = new Date(`${iso}T00:00:00Z`);
+  return Number.isNaN(back.getTime()) || back.toISOString().slice(0, 10) !== iso ? undefined : iso;
+}
+
+type Query = { metal?: string; category?: string; status?: string; q?: string; d?: string; page?: string };
 type Params = { params: Promise<{ locale: Locale }>; searchParams: Promise<Query> };
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
@@ -38,7 +55,8 @@ export default async function AuctionsPage({ params, searchParams }: Params) {
   const category = CATEGORIES.find((c) => c === sp.category);
   const status = STATUSES.find((s) => s === sp.status);
   const q = sp.q?.trim().slice(0, 100) || undefined;
-  const date = /^\d{4}-\d{2}-\d{2}$/.test(sp.date ?? "") ? sp.date : undefined;
+  const typed = sp.d?.trim().slice(0, 20) || undefined;
+  const date = typedDay(typed);
   const page = Math.max(1, Math.min(1000, Number.parseInt(sp.page ?? "1", 10) || 1));
   const [list, all, metals] = await Promise.all([
     getAuctions(locale, { metal: sp.metal, category, status, q, date, limit: PAGE, offset: (page - 1) * PAGE }),
@@ -49,11 +67,7 @@ export default async function AuctionsPage({ params, searchParams }: Params) {
   if (!list) return <p className="mx-auto max-w-7xl px-4 py-16 text-down">{(await getTranslations())("error.apiDown")}</p>;
   const plan = list.requiredPlan ?? "gold";
   const count = (s: string) => (all?.items ?? []).filter((a) => a.status === s).length;
-  const current = { metal: sp.metal, category, status, q, date };
-  // The days that have notices (Tehran day of publishing, newest first), from the titles-only list of every auction.
-  const dayOf = (iso: string) => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tehran" }).format(new Date(iso));
-  const days = [...new Set((all?.items ?? []).map((a) => dayOf(a.publishedAt)))].slice(0, 14);
-  const dayName = (d: string) => formatDate(`${d}T09:00:00Z`, locale);
+  const current = { metal: sp.metal, category, status, q, d: typed };
   const href = (patch: Partial<typeof current> & { page?: number }) => ({
     pathname: "/auctions" as const,
     query: Object.fromEntries(
@@ -65,7 +79,6 @@ export default async function AuctionsPage({ params, searchParams }: Params) {
   const filters = [
     { label: t("filter.metal"), items: [{ v: undefined, name: t("all") }, ...metals.map((m) => ({ v: m.slug, name: m.name }))], key: "metal" as const },
     { label: t("filter.category"), items: [{ v: undefined, name: t("all") }, ...CATEGORIES.map((c) => ({ v: c, name: t(`category.${c}`) }))], key: "category" as const },
-    { label: t("filter.date"), items: [{ v: undefined, name: t("all") }, ...days.map((d) => ({ v: d, name: dayName(d) }))], key: "date" as const },
     { label: t("filter.status"), items: [{ v: undefined, name: t("all") }, ...STATUSES.map((s) => ({ v: s, name: `${t(`status.${s}`)} (${formatNumber(count(s), locale)})` }))], key: "status" as const },
   ];
 
@@ -77,11 +90,14 @@ export default async function AuctionsPage({ params, searchParams }: Params) {
       </header>
 
       {/* Search by words of the title (Gold also looks into the place and details); the filters below stay. */}
-      <form action="" method="get" role="search" className="mb-4 flex max-w-xl items-center gap-2">
-        {Object.entries({ metal: sp.metal, category, status, date }).map(([k, v]) => (v ? <input key={k} type="hidden" name={k} value={v} /> : null))}
-        <input type="search" name="q" defaultValue={q} maxLength={100} placeholder={t("search.placeholder")} aria-label={t("search.label")} className="min-w-0 flex-1 rounded-lg border border-border bg-surface px-4 py-2 text-sm" />
+      <form action="" method="get" role="search" className="mb-4 flex max-w-3xl flex-wrap items-center gap-2">
+        {Object.entries({ metal: sp.metal, category, status }).map(([k, v]) => (v ? <input key={k} type="hidden" name={k} value={v} /> : null))}
+        <input type="search" name="q" defaultValue={q} maxLength={100} placeholder={t("search.placeholder")} aria-label={t("search.label")} className="min-w-0 flex-1 basis-56 rounded-lg border border-border bg-surface px-4 py-2 text-sm" />
+        {/* The day the notice was published on the site, typed by the visitor (Jalali in Persian, any digits). */}
+        <input type="text" name="d" defaultValue={typed} inputMode="numeric" maxLength={20} dir="ltr" placeholder={t("search.datePlaceholder")} aria-label={t("search.dateLabel")} aria-invalid={typed && !date ? true : undefined} className="w-44 rounded-lg border border-border bg-surface px-4 py-2 text-center text-sm" />
         <button type="submit" className="shrink-0 rounded-lg bg-graphite px-4 py-2 text-sm font-bold text-white">{t("search.button")}</button>
-        {q && <Link href={href({ q: undefined, page: 1 })} className="shrink-0 text-sm text-text-2 underline">{t("search.clear")}</Link>}
+        {(q || typed) && <Link href={href({ q: undefined, d: undefined, page: 1 })} className="shrink-0 text-sm text-text-2 underline">{t("search.clear")}</Link>}
+        {typed && !date && <p className="basis-full text-sm text-down">{t("search.dateInvalid")}</p>}
       </form>
 
       <div className="mb-6 space-y-3">
