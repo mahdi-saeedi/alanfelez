@@ -1,0 +1,189 @@
+=== rebar-types-iran
+TITLE: Types of rebar: plain, ribbed, A2 and A3 and how they differ
+SUMMARY: Rebar is the most important steel product in construction. This article explains what plain and ribbed rebar are, what A2 and A3 mean and what to watch when buying.
+KEYWORDS: rebar, types of rebar, ribbed rebar, plain rebar, A2 rebar, A3 rebar, A2 vs A3 rebar, rebar price
+BODY:
+<p>Rebar is a steel bar used to reinforce concrete in buildings, bridges and structures. Concrete is strong under compression but weak under tension, and rebar makes up for that weakness.</p>
+<h2>Plain and ribbed rebar</h2>
+<ul>
+<li><strong>Plain rebar:</strong> has a smooth surface. Because it bonds less with concrete, it is mostly used for stirrups, straps and secondary work.</li>
+<li><strong>Ribbed rebar:</strong> has ribs on its surface that raise the bond with concrete. The main rebar of buildings is ribbed.</li>
+</ul>
+<h2>What do A1, A2, A3 and A4 mean?</h2>
+<p>In Iran rebar is known by strength grades A1 to A4. The higher the number, the higher the yield strength (the strength before permanent deformation). A2 and A3 are used most in construction. A3 rebar is stronger than A2.</p>
+<p>The grade, diameter and producer affect the price. The exact specification should be read from the mill certificate or Iranian national standards, and the supervising engineer or structural designer decides which grade is needed.</p>
+<h2>What to watch when buying</h2>
+<ul>
+<li><strong>Mill name and grade:</strong> rebar prices differ from one producer to another. Write the grade and diameter on the invoice.</li>
+<li><strong>Real weight:</strong> the weight of each bar is set by diameter and length. If bars weigh less than the standard, the buyer loses.</li>
+<li><strong>Appearance:</strong> even ribs, no cracks and no heavy rust.</li>
+<li><strong>Certificate:</strong> ask for the test certificate and the mill label.</li>
+</ul>
+<p>Follow the price of rebar and steel products on the <a href="/en/prices/iron">iron price page</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>Is A3 rebar always better than A2?</h3>
+<p>A3 is stronger, but the designer chooses the grade based on calculations. Do not decide in their place.</p>
+<h3>Can rusty rebar be used?</h3>
+<p>Light surface rust is usually not a problem, but heavy rust and flaking reduce the section. Ask the supervising engineer.</p>
+=== ime-how-it-works
+TITLE: How does the Iran Mercantile Exchange work? A simple introduction to metal offers
+SUMMARY: The commodity exchange is one of the main price references for metals in Iran. This article explains in simple terms how metal is offered on it and why its prices become a market reference.
+KEYWORDS: commodity exchange, Iran Mercantile Exchange, offers on the commodity exchange, base price commodity exchange, buying metal from the commodity exchange, commodity exchange auction
+BODY:
+<p>The Iran Mercantile Exchange is an official market where goods such as metals, petrochemicals and farm products are traded. In the metals section, producers such as steel, copper and aluminium plants offer their products and buyers purchase them.</p>
+<h2>Offers and trading</h2>
+<p>In outline: the seller announces the quantity, the specification and the base price. Buyers bid through a broker. If a deal is made, its price is announced. The process is transparent, and prices are public after each trade.</p>
+<h2>Why does the exchange price matter?</h2>
+<ul>
+<li><strong>Transparency:</strong> prices and trading volumes are recorded and published.</li>
+<li><strong>Reference:</strong> many players in the open market take the exchange price as a benchmark.</li>
+<li><strong>Standard specification:</strong> each product is offered with a symbol, a specification and a named producer.</li>
+</ul>
+<h2>Is the exchange price the same as the open-market price?</h2>
+<p>Not necessarily. The commodity exchange price is for the producer's official offer, and the open-market price changes with purchase, transport and payment terms and with that day's supply. The gap between the two also changes over time.</p>
+<h2>Why do some products not have a price every day?</h2>
+<p>Some products are not offered every day. When there is no offer or trade, no new price is recorded. That is why some prices are older than others. At Alan Felez, the source and the time of the last update are written next to every price.</p>
+<p>See prices of the Iran Mercantile Exchange on the <a href="/en/prices?market=ime">commodity exchange prices</a> page and follow the latest auctions on the <a href="/en/auctions">auctions page</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>What do I need to do to buy on the commodity exchange?</h3>
+<p>Trading is done through a licensed broker. Ask the broker or the official exchange website about registration and conditions.</p>
+<h3>Is the commodity exchange price the price of my market today?</h3>
+<p>Not necessarily. The exchange price is information about recorded trades and may differ from today's market price and from your own conditions.</p>
+=== dollar-effect-on-metal-prices
+TITLE: How does the dollar affect metal prices in Iran?
+SUMMARY: World metal prices are in dollars and the exchange rate affects domestic prices. This article explains in simple terms the link between the world price, the dollar and the domestic price, and why they do not always move together.
+KEYWORDS: dollar effect on metal prices, metal prices and dollar, copper price and dollar, aluminium price and dollar, exchange rate and metals, world and domestic metal prices
+BODY:
+<p>Many players in Iran's metal market look at two numbers every day: the world price of the metal and the dollar rate. The reason is that metals such as copper, aluminium, zinc and lead are traded in dollars on the world market. This article is informational and does not predict prices.</p>
+<h2>The simple relation</h2>
+<p>If you multiply the world price of a metal by the dollar rate, you get a rough figure for its value in rials. In practice the domestic price is not exactly equal to it, but it moves on that basis. When the dollar goes up, the rial price of the metal usually goes up too, even if the world price has not changed.</p>
+<h2>Why is the domestic price not the same as this formula?</h2>
+<ul>
+<li><strong>Reference exchange rate:</strong> the rate used for imports or production differs from the open-market rate.</li>
+<li><strong>Transport and customs:</strong> the cost of bringing metal to Iran is added to the domestic price.</li>
+<li><strong>Domestic supply and demand:</strong> output of domestic plants, stocks and industry demand.</li>
+<li><strong>Policies and rules:</strong> duties and limits on imports and exports.</li>
+<li><strong>Expectations:</strong> when buyers expect the exchange rate to rise, they buy earlier and push the price up.</li>
+</ul>
+<h2>Delay in the effect</h2>
+<p>Prices do not always change at once with the dollar. Sometimes sellers wait to see whether the change in the rate lasts or is temporary. So it may take a few days for the metal price to catch up with a new rate.</p>
+<h2>How to use this information</h2>
+<p>Do not rely on one number. Look at the world price, the dollar rate and the commodity exchange and open-market prices together, and check the trend of the last few weeks. Follow prices on the <a href="/en/prices">metal prices page</a> and trends in the <a href="/en/chart">price chart</a>. The source and the time of the last update are written next to every price.</p>
+<h2>Frequently asked questions</h2>
+<h3>If the dollar goes up, do all metal prices go up?</h3>
+<p>The pressure is usually upward, but how much and how fast differs for each metal and depends on that metal's supply and demand.</p>
+<h3>Where can I see the world price?</h3>
+<p>In the "World price" section of Alan Felez, which shows world market prices with the source and the time of the last update.</p>
+=== how-to-read-metal-price-chart
+TITLE: A simple guide to reading metal price charts
+SUMMARY: A price chart shows how the price of a metal has moved in the past. This article teaches how to read the time range, trend and volatility and what to watch for.
+KEYWORDS: metal price chart, how to read a price chart, copper price chart, price trend, compare metal prices, price chart analysis
+BODY:
+<p>A price chart is the simplest way to see a price trend over time. Instead of one number for today, you see how the price moved over past weeks or years. This article is educational and is not buy or sell advice.</p>
+<h2>1. Choose the time range</h2>
+<p>On the chart you can see ranges from one day to several years. A short range shows daily swings and a long one shows the main trend. For important decisions look at both.</p>
+<h2>2. Find the trend</h2>
+<p>If the line goes up overall, the trend is up. If it goes down, the trend is down. If it moves between a high and a low, the trend is flat or choppy. One or two days of rise or fall does not set the trend.</p>
+<h2>3. Mind the unit and the currency</h2>
+<p>The world price is usually in dollars per tonne and the domestic price in Toman per kilogram or per tonne. If you compare two charts, make sure the units match, or use the compare tool, which shows percentage change.</p>
+<h2>4. Look for sudden jumps and drops</h2>
+<p>A sudden jump or drop may be real market news, such as a change in the exchange rate or a supply problem. It may also be a sign of thin trading. For products that trade rarely, one small trade can move the price.</p>
+<h2>5. Read the source and the date</h2>
+<p>Charts of commodity exchange, open market and world prices come from different sources, and their update times are not the same. Under each Alan Felez chart the source and the time of the last price are written.</p>
+<h2>6. Compare</h2>
+<p>To see whether two metals or two markets moved in the same direction, use the compare section. For example, you can put the world price of copper and its domestic price side by side.</p>
+<p>See price charts on the <a href="/en/chart">price chart page</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>Can a chart show tomorrow's price?</h3>
+<p>No. A chart shows the past and does not guarantee the future. It only helps you understand trend and volatility.</p>
+<h3>Why are some charts empty or have few points?</h3>
+<p>Because that product was not traded or priced in that range. Choose a longer range.</p>
+=== what-is-lme
+TITLE: What is the London Metal Exchange (LME) and why is its price a world reference?
+SUMMARY: The London Metal Exchange is the main pricing reference for non-ferrous metals in the world. This article explains simply what LME is, which metals trade on it and what its price is used for.
+KEYWORDS: London Metal Exchange, what is LME, world metal prices, LME price, metal futures, LME warehouses
+BODY:
+<p>The London Metal Exchange, shortened to <strong>LME</strong>, is a market for trading industrial metals. It started in London in 1877, and today its prices are the reference in many world contracts.</p>
+<h2>Which metals trade on LME?</h2>
+<p>The main LME metals are aluminium, copper, zinc, lead, nickel and tin. These metals are key inputs of construction, cars, power and electronics.</p>
+<h2>Futures contracts and warehouses</h2>
+<p>Most LME trades are futures contracts: buyer and seller agree today on a price for delivery in the future. The exchange has a network of approved warehouses in several countries. Stocks in these warehouses are one of the indicators market players use to judge supply and demand. Prices are quoted in US dollars per tonne.</p>
+<h2>Why does the LME price matter?</h2>
+<ul>
+<li><strong>Price reference:</strong> producers and large buyers set contract prices based on the LME price.</li>
+<li><strong>Risk cover:</strong> companies use futures to insure themselves against price swings.</li>
+<li><strong>Market indicator:</strong> price changes give a picture of the economy and industry.</li>
+</ul>
+<h2>LME and the Iranian market</h2>
+<p>Domestic prices in Iran are not directly the LME price. The dollar rate, transport cost, domestic supply and policies affect the domestic price. Still, the LME price is a good measure of the direction of the world market.</p>
+<p>See world prices in the <a href="/en/prices?market=global">world price section of Alan Felez</a>. Every price comes with its source and the time of the last update. To learn about the effect of the dollar, read <a href="/en/articles/dollar-effect-on-metal-prices">how the dollar affects metal prices</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>Is iron traded on LME?</h3>
+<p>The main LME metals are non-ferrous. Iron and steel products trade mostly on other exchanges and markets.</p>
+<h3>Is the LME price the price of the Iranian market?</h3>
+<p>No. The LME price is a world reference, and other factors such as the exchange rate and costs affect how it reaches the domestic price.</p>
+=== scrap-trading-checklist
+TITLE: Checklist for buying and selling scrap metal: from weighing to payment
+SUMMARY: Disputes in scrap deals usually come from weight, impurity deductions and payment terms. This simple checklist helps you make a clearer deal.
+KEYWORDS: buying scrap metal, selling scrap, tips for buying scrap, weighing scrap, moisture deduction scrap, scrap metal deal
+BODY:
+<p>A scrap metal deal deals with loads of different weight and quality, and if the terms are not clear in advance, disputes arise. This checklist is for buyer and seller and does not depend on the type of metal.</p>
+<h2>Before the deal</h2>
+<ul>
+<li><strong>Define the type and quality of the load:</strong> the metal, the category (for example bright copper wire, soft aluminium, heavy iron) and how clean it is.</li>
+<li><strong>Compare the price with a reliable source:</strong> check the day's price, the source and the time of the last update. Follow current prices on the <a href="/en/prices">metal prices page</a>.</li>
+<li><strong>Take a sample:</strong> look at samples from several places in the load, not only the top.</li>
+<li><strong>Check ownership:</strong> the buyer is responsible for knowing where the load came from. Avoid suspicious loads or public equipment.</li>
+</ul>
+<h2>At delivery</h2>
+<ul>
+<li><strong>Weigh on a reliable scale:</strong> ideally with both parties present, recording gross and net weight.</li>
+<li><strong>Moisture and impurity deduction:</strong> agree on the percentage and the method before weighing.</li>
+<li><strong>Photos and records:</strong> photograph the load before loading and at unloading.</li>
+<li><strong>Separation:</strong> separate unrelated pieces (iron in aluminium, plastic in copper) before weighing.</li>
+</ul>
+<h2>Payment and paperwork</h2>
+<ul>
+<li><strong>Invoice:</strong> write the metal, weight, unit price, deductions and date.</li>
+<li><strong>Payment method:</strong> state the amount and time of payment and use traceable methods.</li>
+<li><strong>Tax and law:</strong> check the legal requirements for the deal and invoice with an adviser or accountant.</li>
+</ul>
+<h2>Safety</h2>
+<p>When handling loads use gloves, safety shoes and, if needed, a mask. Do not open batteries, tanks or unknown containers without checking.</p>
+<h2>Frequently asked questions</h2>
+<h3>What if we disagree on weight after the deal?</h3>
+<p>If weight and deductions were recorded in advance on an invoice or message, settling is easier. Without written proof it is hard to prove.</p>
+<h3>Why does the buyer deduct for moisture?</h3>
+<p>Because water counts as weight in the load but is lost on melting.</p>
+=== metal-density-melting-point-table
+TITLE: Table of density and melting point of common metals: aluminium, copper, zinc, lead, brass and iron
+SUMMARY: Density and melting point are two simple but useful properties of metals. This article gives approximate values for common metals in a table and explains what they are used for.
+KEYWORDS: density of metals, melting point of metals, density of aluminium, density of copper, melting point of aluminium, specific gravity of metals, metal properties table
+BODY:
+<p>When you estimate the weight of a part or choose a melting method, you need the <strong>density</strong> and <strong>melting point</strong> of the metal. Density means how many grams one cubic centimetre of the metal weighs. The values below are approximate and vary a little with alloy and purity.</p>
+<table>
+<thead><tr><th>Metal</th><th>Density (g per cubic cm)</th><th>Melting point (degrees C)</th></tr></thead>
+<tbody>
+<tr><td>Aluminium</td><td>about 2.7</td><td>about 660</td></tr>
+<tr><td>Copper</td><td>about 8.96</td><td>about 1085</td></tr>
+<tr><td>Zinc</td><td>about 7.14</td><td>about 420</td></tr>
+<tr><td>Lead</td><td>about 11.34</td><td>about 327</td></tr>
+<tr><td>Brass</td><td>about 8.4 to 8.7</td><td>about 900 to 940</td></tr>
+<tr><td>Cast iron</td><td>about 6.8 to 7.3</td><td>about 1150 to 1200</td></tr>
+<tr><td>Steel</td><td>about 7.85</td><td>about 1400 to 1500</td></tr>
+</tbody>
+</table>
+<h2>What are these numbers used for?</h2>
+<ul>
+<li><strong>Estimating weight:</strong> weight = volume x density. If you know the volume of a part you can work out its approximate weight. For example, a ten-centimetre cube (1000 cubic cm) weighs about 2.7 kg in aluminium and about 9 kg in copper.</li>
+<li><strong>Telling metals apart:</strong> if you hold two pieces of the same size, aluminium and copper, the copper is much heavier. This is one simple way to separate metals.</li>
+<li><strong>Melting:</strong> lead and zinc melt easily. Copper and brass need a higher temperature. Steel is the hardest to melt. That is why furnaces and processes differ.</li>
+</ul>
+<h2>Safety note</h2>
+<p>Melting metal brings a risk of burns and fumes. When melting lead and zinc you need ventilation and a suitable mask. This table is for general information and does not replace a manufacturer's technical specification.</p>
+<p>See the current price of metals on the <a href="/en/prices">metal prices page</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>Which is the heaviest metal in this table?</h3>
+<p>Lead, with a density of about 11.34, is the heaviest metal in this table.</p>
+<h3>Why is aluminium so light?</h3>
+<p>The density of aluminium is about a third of steel. That is why it is used widely in aircraft, cars and buildings where weight matters.</p>

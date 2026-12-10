@@ -1,0 +1,185 @@
+=== aluminum-alloy-series-guide
+TITLE: Aluminium alloys: what is the difference between the 1000 and 7000 series?
+SUMMARY: Pure aluminium is soft, so most products are made from alloys. This article explains which element each alloy series contains and what it is used for.
+KEYWORDS: aluminium alloy, aluminium alloy series, 6063 aluminium, 6061 aluminium, 1050 aluminium, 3105 aluminium, 7075 aluminium
+BODY:
+<p>When we say "aluminium" we usually mean an alloy. Pure aluminium is soft and not very strong, so manufacturers add small amounts of other elements such as magnesium, silicon, copper or zinc. Each mix gives different properties. Aluminium alloys are named with a four-digit number, and the first digit tells you the series, or family.</p>
+<h2>What does each series contain?</h2>
+<ul>
+<li><strong>1000 series (for example 1050):</strong> almost pure aluminium, at least 99% aluminium. Soft, with good electrical and thermal conductivity and good corrosion resistance. Used for foil, electrical conductors and containers.</li>
+<li><strong>2000 series (for example 2024):</strong> the main element is copper. High strength, mostly seen in aerospace parts. Less resistant to corrosion.</li>
+<li><strong>3000 series (for example 3003 and 3105):</strong> the main element is manganese. Easy to form and low cost. Used for roofing sheet, coloured sheet, ventilation pipe and beverage can bodies.</li>
+<li><strong>4000 series:</strong> the main element is silicon. It melts at a lower temperature and is mostly used for welding wire and brazing.</li>
+<li><strong>5000 series (for example 5052 and 5083):</strong> the main element is magnesium. Resistant to sea water, so it is used for boats, tanks and ship hulls.</li>
+<li><strong>6000 series (for example 6063 and 6061):</strong> contains magnesium and silicon. It extrudes easily. Window, door and facade profiles are usually made of 6063, while 6061 is used for stronger structural parts.</li>
+<li><strong>7000 series (for example 7075):</strong> the main element is zinc. One of the strongest aluminium alloys, used in aerospace and professional sports equipment.</li>
+</ul>
+<h2>What does the T at the end of an alloy name mean?</h2>
+<p>After the alloy number you sometimes see a letter and number such as <strong>T5</strong> or <strong>T6</strong>. This is the heat treatment, or temper, of the part. A 6063 alloy in two different tempers does not have the same strength.</p>
+<h2>Why does this matter when buying and selling?</h2>
+<p>In the market, the price of aluminium profile, sheet and pipe depends on the alloy. When you trade, ask the seller for the alloy and temper and write them on the invoice. If the alloy is not recorded, a disagreement is hard to settle later.</p>
+<p>See current prices of aluminium products on the <a href="/en/prices/aluminum">aluminium price page</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>What alloy are window and door profiles made of?</h3>
+<p>Building profiles are usually made of 6063.</p>
+<h3>What is 1050 aluminium good for?</h3>
+<p>For jobs where electrical conductivity or corrosion resistance matters more than strength, such as containers, foil and some electrical parts.</p>
+<h3>How is 3105 different from 1050?</h3>
+<p>3105 contains manganese and is stronger than 1050. That is why it is used for coloured sheet and roof covering.</p>
+=== aluminum-ingot-purity-grades
+TITLE: Aluminium ingots and purity: why purity and iron content affect the price
+SUMMARY: Aluminium ingots are separated by purity and iron content. This article explains primary and secondary ingots and why a higher-purity ingot is usually more expensive.
+KEYWORDS: aluminium ingot, aluminium ingot purity, 99 aluminium ingot, aluminium ingot price, secondary aluminium ingot, iron in aluminium ingot
+BODY:
+<p>The aluminium ingot is the raw material of many foundries and extrusion plants. But ingots are not all the same. In the market each ingot is described by its <strong>purity</strong> and sometimes its <strong>iron content</strong>, and prices differ accordingly.</p>
+<h2>Primary and secondary ingots</h2>
+<p><strong>Primary ingots</strong> come straight from an aluminium smelter. Their aluminium is made from alumina and the purity is usually around 99.7% or higher.</p>
+<p><strong>Secondary ingots</strong> are made by remelting scrap. Because scrap contains different alloys, secondary ingots usually have lower purity, and ingots of 96 to 98.5% purity are seen in the market.</p>
+<h2>What is the role of iron?</h2>
+<p>Iron is a common impurity in aluminium. More iron makes the ingot brittle and lowers the quality of the finished part. That is why ingots in the market are traded with phrases such as "iron below 1" or "iron above 1.1". The lower the iron, the better the ingot suits demanding work.</p>
+<h2>Why do prices differ?</h2>
+<ul>
+<li><strong>Purity:</strong> higher purity means more smelting and refining, so usually a higher price.</li>
+<li><strong>Iron and silicon content:</strong> fewer impurities, more buyers.</li>
+<li><strong>Origin:</strong> domestic or imported ingots have different prices and payment terms.</li>
+<li><strong>Supply and demand:</strong> the ingot price also depends on the world aluminium price, the dollar rate and domestic supply.</li>
+</ul>
+<h2>What to check when buying</h2>
+<p>Ask for the analysis sheet of the ingot. It shows the percentage of aluminium and other elements. Compare the price with an ingot of similar purity and iron content, not just with "aluminium ingot" in general.</p>
+<p>See prices of ingots with different purities on the <a href="/en/prices/aluminum">aluminium price page</a>, and follow their trend in the <a href="/en/chart">price chart</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>Is a secondary ingot bad?</h3>
+<p>No. Secondary ingots suit many foundries perfectly and cost less. The analysis just has to match your need.</p>
+<h3>Where do I get the ingot analysis?</h3>
+<p>From the seller or the producer. For large shipments you can send a sample to a laboratory.</p>
+=== aluminum-price-factors
+TITLE: What makes the aluminium price go up and down?
+SUMMARY: The aluminium price is affected by energy, raw materials, the world market, the dollar and domestic supply. This article explains the main factors in simple terms.
+KEYWORDS: aluminium price, factors affecting aluminium price, world aluminium price, LME aluminium, electricity and aluminium, dollar and aluminium
+BODY:
+<p>The aluminium price changes every day. It is not random: a few clear factors sit behind it. Knowing them helps buyers and sellers decide better. This article is informational and does not predict future prices.</p>
+<h2>1. Energy and electricity</h2>
+<p>Aluminium is made from alumina with electricity and is one of the most power-hungry industries. A tonne of primary aluminium needs roughly 13 to 15 megawatt-hours. Any change in the electricity price or limit on supply affects production cost directly.</p>
+<h2>2. Raw materials</h2>
+<p>Alumina and bauxite are the main inputs. Changes in their prices, or limits on mines and exports, can move the market.</p>
+<h2>3. World production and consumption</h2>
+<p>China is the largest producer and consumer of aluminium. Its production policy and the activity of the construction and automotive industries have a strong effect on the world market.</p>
+<h2>4. Warehouse stocks</h2>
+<p>Stocks in London Metal Exchange (LME) warehouses are one of the indicators market players follow. Falling stocks usually point to tight supply and rising stocks to plenty.</p>
+<h2>5. The dollar and the domestic market</h2>
+<p>The world aluminium price is in dollars. In Iran the exchange rate, supply on the commodity exchange, demand from factories and import conditions affect the domestic price. So the domestic price may not move exactly with the world price.</p>
+<h2>How to follow the price</h2>
+<p>Do not rely on one number. Look at the world price, the commodity exchange price and the open-market price together, and check the trend of the last few weeks.</p>
+<p>Follow current prices on the <a href="/en/prices/aluminum">aluminium price page</a> and trends in the <a href="/en/chart">price chart</a>. The source and the time of the last update are always shown next to the price.</p>
+<h2>Frequently asked questions</h2>
+<h3>Why is the domestic price not the same as the world price?</h3>
+<p>Because factors such as the exchange rate, transport cost, domestic supply and market conditions in Iran affect the domestic price.</p>
+<h3>What is LME?</h3>
+<p>The London Metal Exchange, the main reference for world prices of non-ferrous metals. See the article "What is the London Metal Exchange (LME)?".</p>
+=== copper-price-factors
+TITLE: Why does the copper price change? Five main factors
+SUMMARY: Copper is called "Dr. Copper" for its link to the world economy. This article explains how mining, industrial demand, stocks, the dollar and the domestic market affect the copper price.
+KEYWORDS: copper price, factors affecting copper price, world copper price, LME copper, Dr. Copper, why copper price changes
+BODY:
+<p>Copper is one of the most important industrial metals and is used in wire and cable, pipes, motors, transformers and many electronic devices. Because its use depends on industry and construction, it is sometimes called "Dr. Copper": a change in the copper price is seen as a sign of the state of the economy. This article is informational and does not predict future prices.</p>
+<h2>1. Mine production</h2>
+<p>A large part of the world's copper comes from mines in a few countries such as Chile and Peru. A strike, accident, water shortage or permit problem at a large mine can cut supply and raise the price.</p>
+<h2>2. Industrial use and clean energy</h2>
+<p>Electric cars, the power grid and solar and wind plants use a lot of copper. Growth in these sectors raises long-term demand.</p>
+<h2>3. China</h2>
+<p>China is the largest consumer of copper. News about construction and industry in China is often visible in the world copper price.</p>
+<h2>4. Warehouse stocks</h2>
+<p>Copper stocks in London Metal Exchange (LME) and Shanghai warehouses are an indicator market players watch. Low stocks usually mean tighter supply.</p>
+<h2>5. The dollar and the domestic market</h2>
+<p>The world copper price is in dollars. In Iran, besides the exchange rate, the supply of cathode and ingots, import conditions and demand from wire and cable factories also affect the price. The price of copper scrap usually moves at some distance from the ingot and cathode price and depends on purity and cleanliness.</p>
+<p>See the price of copper and its scrap on the <a href="/en/prices/copper">copper price page</a>. To learn about scrap types, read <a href="/en/articles/copper-scrap-types">types of copper scrap</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>Why is copper called "Dr. Copper"?</h3>
+<p>Because copper use depends on industry and construction, and its price change is seen as a sign of the state of the economy. It is a common expression, not a guarantee for forecasting the economy.</p>
+<h3>What is copper cathode?</h3>
+<p>Very high-purity copper sheets obtained after refining, which serve as the reference for copper pricing.</p>
+=== copper-brass-bronze-difference
+TITLE: What is the difference between copper, brass and bronze? How to tell them apart
+SUMMARY: Copper, brass and bronze are similar yellow and red metals that differ in composition and price. This article explains what each is made of and how to tell them apart.
+KEYWORDS: copper vs brass, brass vs bronze, what is bronze, what is brass, tell copper from brass, brass and copper scrap
+BODY:
+<p>At first sight copper, brass and bronze look alike, all gold or red in colour. But they are three different metals and are traded at separate prices.</p>
+<h2>Copper</h2>
+<p><strong>Copper</strong> is a pure metal. It is reddish orange, conducts electricity and heat very well, and is soft and ductile. Electric wire, copper pipe and cable are made of copper.</p>
+<h2>Brass</h2>
+<p><strong>Brass</strong> is an alloy of copper and zinc. The more zinc, the yellower it looks. Brass is harder than copper and easier to machine and cast. Taps, fittings, cartridge cases and decorative parts are usually brass.</p>
+<h2>Bronze</h2>
+<p><strong>Bronze</strong> is an alloy of copper and tin. It is reddish brown and more resistant to wear and corrosion than brass. Bushings, bearings, statues and bells are made of bronze.</p>
+<h2>How to tell them apart</h2>
+<ul>
+<li><strong>Colour:</strong> copper red, brass yellow, bronze reddish brown. A dirty or oxidised surface can mislead, so clean the surface with a file or sandpaper.</li>
+<li><strong>Magnet:</strong> all three are non-magnetic. If a magnet sticks, the piece is iron or plated.</li>
+<li><strong>Sound:</strong> brass and bronze ring when struck, while copper sounds duller.</li>
+<li><strong>Laboratory:</strong> for a high-value load, analysis is the most reliable way.</li>
+</ul>
+<h2>Why does it matter when trading?</h2>
+<p>Copper scrap is usually priced higher than brass scrap because copper is purer. If you sell or buy brass as copper, the value of the load changes completely.</p>
+<p>See the current price of copper and brass on the <a href="/en/prices/copper">copper</a> and <a href="/en/prices/brass">brass</a> price pages.</p>
+<h2>Frequently asked questions</h2>
+<h3>How is yellow brass different from red copper?</h3>
+<p>Brass contains zinc, and its colour and strength differ from copper. Copper is softer and conducts better.</p>
+<h3>Do we see much bronze in the Iranian market?</h3>
+<p>It is mostly seen in industrial parts such as bushings and bearings. Taps and fittings are mostly brass.</p>
+=== brass-scrap-types
+TITLE: Types of brass scrap and what affects their price
+SUMMARY: Brass scrap ranges from taps and cartridge cases to machining chips, and the price of each type depends on cleanliness and composition. This article introduces the common types.
+KEYWORDS: brass scrap, types of brass scrap, brass scrap price, brass chips, brass cartridge cases, brass taps, brass radiator
+BODY:
+<p>Brass is one of the most traded scrap metals after copper and aluminium. Because brass is an alloy of copper and zinc and copper has high value, brass scrap usually has a good market. But not all brass scrap is the same, and the price depends on the type and cleanliness of the load.</p>
+<h2>Common types of brass scrap</h2>
+<ul>
+<li><strong>Taps and fittings:</strong> cast or forged brass parts such as valves, cores and connectors. They are worth more if plastic, rubber and iron have been removed.</li>
+<li><strong>Cartridge cases:</strong> uniform, clean brass that is well known in the market. Usually offered without special contamination.</li>
+<li><strong>Brass chips:</strong> fine pieces from machining. The amount of oil, moisture and iron (from tools) has a large effect on the price.</li>
+<li><strong>Brass sheet, strip and pipe:</strong> scrap from parts factories, usually clean and of one kind.</li>
+<li><strong>Radiators and mixed parts:</strong> parts where brass is combined with another metal or material and must be separated.</li>
+</ul>
+<h2>What lowers the price?</h2>
+<ul>
+<li><strong>Iron and other metals:</strong> screws, springs and steel parts inside the load reduce its value. A magnet can remove iron.</li>
+<li><strong>Oil, water and mud:</strong> in chips they add weight but no value. The buyer deducts for them.</li>
+<li><strong>Lead:</strong> free-machining brass sometimes contains a few percent lead. This matters in melting and when selling to some plants.</li>
+<li><strong>Mixing:</strong> brass mixed with copper, aluminium or zinc is priced as the cheaper category.</li>
+</ul>
+<h2>Tips for buying and selling</h2>
+<p>Sort the load by type before selling, remove iron and keep chips dry. Before the deal agree how weight is recorded and on what scale, and how much is deducted for moisture and impurities.</p>
+<p>See the current price of brass on the <a href="/en/prices/brass">brass price page</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I separate brass from copper?</h3>
+<p>Brass is yellow and copper is red. Clean the surface so the real colour shows. See the article "What is the difference between copper, brass and bronze".</p>
+<h3>Why are brass chips cheaper?</h3>
+<p>Because they are fine, contain oil, moisture and iron, and melting them gives more losses.</p>
+=== zinc-uses-and-galvanizing
+TITLE: What is zinc and why is it used for galvanizing?
+SUMMARY: Zinc is a fairly low-cost metal whose main use is protecting iron and steel from rust. This article explains the uses of zinc and how galvanizing works in simple terms.
+KEYWORDS: what is zinc, uses of zinc, what is galvanizing, hot-dip galvanizing, zinc ingot, zinc metal, rust protection
+BODY:
+<p>Zinc is a silvery metal with a slight blue tint. Its melting point is about 420 degrees Celsius, which is low for an industrial metal and makes it easy to melt and cast. Most of the world's zinc is used to protect steel from rust.</p>
+<h2>What is galvanizing?</h2>
+<p>Galvanizing means coating iron or steel with a layer of zinc. Bare steel rusts in moisture and air. A zinc layer prevents this in two ways:</p>
+<ul>
+<li><strong>Barrier:</strong> zinc acts like a skin and separates the steel from air and water.</li>
+<li><strong>Sacrificial protection:</strong> even if the coating is scratched, zinc corrodes before iron does and protects the steel next to the scratch.</li>
+</ul>
+<p>The most common methods are hot-dip galvanizing (dipping the part in molten zinc) and electro-galvanizing (plating with electric current). Sheet, pipe, lamp posts, steel structures and road barriers are usually coated this way.</p>
+<h2>Other uses of zinc</h2>
+<ul>
+<li><strong>Brass alloy:</strong> zinc with copper makes brass.</li>
+<li><strong>Die casting:</strong> zinc alloys are used to make small precise parts such as handles, locks and car parts.</li>
+<li><strong>Batteries:</strong> zinc is used in some batteries.</li>
+<li><strong>Sacrificial anodes:</strong> zinc blocks are attached to ship hulls or buried pipes so they corrode instead of the steel.</li>
+<li><strong>Zinc compounds:</strong> zinc oxide is used in rubber, paint and cosmetics.</li>
+</ul>
+<h2>What changes the zinc price?</h2>
+<p>Since a large part of zinc goes into galvanizing, construction and the steel industry affect its demand. Mines, warehouse stocks, the dollar and domestic supply also matter, as with other metals.</p>
+<p>See the price of zinc ingots and scrap on the <a href="/en/prices/zinc">zinc price page</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>Is hot-dip or electro-galvanizing better?</h3>
+<p>The hot-dip coating is usually thicker and lasts longer, and suits outdoor use. The electro coating is thinner and more even, and is used for delicate parts.</p>
+<h3>Does galvanized steel never rust?</h3>
+<p>No. Galvanizing delays rust, but how long it lasts depends on the coating thickness and the environment.</p>

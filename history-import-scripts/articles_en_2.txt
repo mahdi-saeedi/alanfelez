@@ -1,0 +1,172 @@
+=== zinc-ingot-grades
+TITLE: Zinc ingots and their purity grades: from 98.5 to 99.995 percent
+SUMMARY: Zinc ingots are sold in different purity grades, each with its own use. This article explains the common grades and what each is suited for.
+KEYWORDS: zinc ingot, zinc ingot purity, types of zinc ingot, 99.99 zinc ingot, 98.5 zinc ingot, zinc ingot price, zinc grade
+BODY:
+<p>Zinc ingots are the raw material of galvanizing, alloying and casting. Ingots are divided into several grades by purity. In the European standard EN 1179 the common grades are:</p>
+<ul>
+<li><strong>Z1:</strong> at least 99.995% zinc (the "special high grade")</li>
+<li><strong>Z2:</strong> at least 99.99%</li>
+<li><strong>Z3:</strong> at least 99.95%</li>
+<li><strong>Z4:</strong> at least 99.5%</li>
+<li><strong>Z5:</strong> at least 98.5%</li>
+</ul>
+<h2>What is each grade for?</h2>
+<p>Very high-purity ingots are needed for die-casting alloys, for example small precise parts, because impurities such as lead and cadmium affect their quality. Ingots of lower purity are usually enough for hot-dip galvanizing and uses that are less sensitive.</p>
+<h2>Why do prices differ?</h2>
+<p>Higher-purity zinc needs more refining, so it is usually more expensive. The price gap between grades is not fixed and changes with supply and demand. The London Metal Exchange (LME) trades ingots of 99.995% purity, and the world zinc price is based on that.</p>
+<h2>What to do when buying</h2>
+<p>Ask the seller for the grade and the analysis sheet. Compare prices only between ingots of the same grade.</p>
+<p>See current prices on the <a href="/en/prices/zinc">zinc price page</a> and their trend in the <a href="/en/chart">price chart</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>What ingot does galvanizing need?</h3>
+<p>It depends on the plant and the type of coating. Most galvanizing lines need high-purity ingot or specific alloys. Ask the coating producer for the specification.</p>
+<h3>How is a zinc ingot different from zinc scrap?</h3>
+<p>An ingot is made by melting and refining and has a defined analysis. Scrap may contain impurities and unknown alloys and is traded cheaper.</p>
+=== lead-uses-and-safety
+TITLE: What is lead? Uses and safety tips for working with it
+SUMMARY: Lead is a heavy, soft metal used mostly in batteries. This article covers the uses of lead and, more importantly, safety tips for melting and handling it.
+KEYWORDS: what is lead, uses of lead, dangers of lead, lead safety, lead ingot, battery lead, lead poisoning
+BODY:
+<p>Lead is a heavy, soft, blue-grey metal. Its density is about 11.3 times that of water and its melting point is about 327 degrees Celsius. These properties make it suitable for batteries, radiation shielding and some industrial uses.</p>
+<h2>Uses of lead</h2>
+<ul>
+<li><strong>Lead-acid batteries:</strong> most of the world's lead goes into car batteries and industrial and UPS batteries.</li>
+<li><strong>Radiation shielding:</strong> lead sheet is used in radiology rooms and protective equipment.</li>
+<li><strong>Alloys:</strong> some solders, bearings and casting alloys contain lead.</li>
+<li><strong>Weights:</strong> fishing weights, wheel balance weights and diving weights.</li>
+</ul>
+<h2>Why does safety matter?</h2>
+<p>Lead is toxic to the body. Breathing or swallowing its dust and fumes can damage the nervous system, kidneys and blood. Children and pregnant women are most at risk. Lead builds up in the body and its effects show slowly.</p>
+<h2>Safety tips</h2>
+<ul>
+<li>When melting lead use good ventilation and a proper mask for particles and metal fumes. A cloth mask is not enough.</li>
+<li>Do not eat or smoke at the workplace. Wash hands and face before eating.</li>
+<li>Keep work clothes separate from home clothes and do not wash them at home.</li>
+<li>Do not sweep lead dust. Use a vacuum with a suitable filter or a damp cloth.</li>
+<li>Keep lead scrap and dross in a closed container, out of reach of children.</li>
+<li>If you work with lead, ask an occupational physician about regular check-ups and blood lead tests.</li>
+</ul>
+<p>This article is educational and does not replace a doctor's advice or workplace safety rules.</p>
+<p>See the current price of lead and its scrap on the <a href="/en/prices/lead">lead price page</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>Is touching lead dangerous?</h3>
+<p>A short touch usually is not a big risk, but a contaminated hand that reaches the mouth is dangerous. Wash your hands thoroughly after work.</p>
+<h3>Where should I recycle lead?</h3>
+<p>Lead recycling must be done in workshops equipped with fume and wastewater control. See the article on recycling used batteries and lead scrap.</p>
+=== lead-battery-scrap-recycling
+TITLE: Recycling used batteries and lead scrap: market, types and buying tips
+SUMMARY: A large part of the world's lead comes from recycling used batteries. This article covers the types of lead scrap and what affects their price.
+KEYWORDS: lead scrap, used battery, battery recycling, lead scrap price, battery lead, types of lead scrap
+BODY:
+<p>Lead is one of the metals that is most commonly recycled. Lead-acid batteries (car and UPS batteries) have the biggest share. When a battery is worn out, its lead, plastic and acid are separated and the lead is melted again and returns to the market.</p>
+<h2>Types of lead scrap</h2>
+<ul>
+<li><strong>Used batteries:</strong> traded by weight and battery type. An intact battery is worth more than a broken one drained of acid.</li>
+<li><strong>Battery grids and plates:</strong> lead plates obtained after a battery is opened.</li>
+<li><strong>Soft lead:</strong> clean sheet, pipe and lead scrap, such as building sheet and shielding.</li>
+<li><strong>Hard or alloyed lead:</strong> lead alloyed with antimony or tin, such as some battery parts and bearings.</li>
+<li><strong>Dross and slag:</strong> melting residue with a lower lead content.</li>
+</ul>
+<h2>What changes the price?</h2>
+<ul>
+<li><strong>Lead content and alloy type:</strong> clean soft lead usually has a higher value than mixed scrap.</li>
+<li><strong>Contamination:</strong> plastic, acid and other metals add weight but no value.</li>
+<li><strong>World lead price:</strong> scrap prices move with the world price and the dollar rate.</li>
+<li><strong>Regulations:</strong> collecting and transporting used batteries has environmental rules, and following them matters for buyer and seller.</li>
+</ul>
+<h2>Safety and the environment</h2>
+<p>Battery acid and lead harm people and the environment. Do not keep batteries broken and do not drain them onto soil. Hand recycling only to licensed workshops with fume control. For safety tips, read the article "What is lead? Uses and safety tips".</p>
+<p>Follow prices on the <a href="/en/prices/lead">lead price page</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>Who should I sell a used battery to?</h3>
+<p>A licensed collection or recycling centre. Compare prices from several centres.</p>
+<h3>Why is a whole battery worth more than a broken one?</h3>
+<p>Because a whole battery holds more lead and is safer and easier to collect.</p>
+=== cast-iron-vs-steel
+TITLE: What is the difference between cast iron and steel? Carbon, strength and use
+SUMMARY: Cast iron and steel are both alloys of iron and carbon, but their carbon content and properties differ. This article explains the difference between cast iron, steel and iron in simple terms.
+KEYWORDS: cast iron vs steel, what is cast iron, what is steel, grey cast iron, ductile cast iron, iron steel cast iron difference, carbon in cast iron
+BODY:
+<p>Pure iron is rarely used in industry. Iron is usually combined with carbon to make an alloy. Two important alloys are <strong>steel</strong> and <strong>cast iron</strong>, and the main difference between them is the amount of carbon.</p>
+<h2>Carbon content</h2>
+<ul>
+<li><strong>Steel:</strong> less carbon, usually below about 2%. Structural steels contain very little carbon.</li>
+<li><strong>Cast iron:</strong> more carbon, usually above about 2% and often 2.5 to 4%, together with some silicon.</li>
+</ul>
+<h2>What difference does this make?</h2>
+<p><strong>Steel</strong> resists impact, can be rolled, forged and welded, and is used for springs and beams. Under heavy load it bends before it breaks.</p>
+<p><strong>Cast iron</strong> has a lower melting point (about 1150 to 1200 degrees Celsius) and is easy to cast. It is strong under compression and absorbs vibration well, but it is brittle under impact and may crack. Welding it is also harder.</p>
+<h2>Types of cast iron</h2>
+<ul>
+<li><strong>Grey cast iron:</strong> the most common type. Its carbon is in the form of graphite flakes. Used for engine blocks, brake discs and machine parts.</li>
+<li><strong>Ductile cast iron (spheroidal graphite):</strong> its graphite is spherical and it is tougher than grey cast iron. Water pipe and heavy parts are made of it.</li>
+<li><strong>White cast iron:</strong> very hard and brittle. For parts that resist wear.</li>
+</ul>
+<h2>What is the difference in the market?</h2>
+<p>Cast iron and steel are priced separately, and their scrap is traded separately. If a load of cast iron is mixed with steel scrap, the buyer may price the load as the lower category.</p>
+<p>See current prices of cast iron and iron on the <a href="/en/prices/cast-iron">cast iron</a> and <a href="/en/prices/iron">iron</a> price pages.</p>
+<h2>Frequently asked questions</h2>
+<h3>How do I tell cast iron from steel?</h3>
+<p>Cast iron usually breaks under a hammer and its fracture is grey and granular. Steel bends. The sparks from a grinder differ too, but for a high-value load it is better to analyse it.</p>
+<h3>Are iron and steel the same?</h3>
+<p>In market talk they are often treated as one, but steel is an alloy of iron and carbon and is not pure iron.</p>
+=== cast-iron-scrap-types
+TITLE: Types of cast iron scrap and tips for buying and selling
+SUMMARY: Cast iron scrap includes engine blocks, brake discs, pipes and machine parts. This article covers the common types and what affects their price.
+KEYWORDS: cast iron scrap, cast iron scrap price, types of cast iron scrap, engine block cast iron, cast iron ingot, heavy cast iron scrap
+BODY:
+<p>Cast iron is widely used in industry, and its scrap is always in the market. Cast iron scrap is raw material for foundries and is turned into parts again after melting.</p>
+<h2>Common types of cast iron scrap</h2>
+<ul>
+<li><strong>Engine blocks and cylinder heads:</strong> heavy parts from end-of-life vehicles. They are worth more if plastic and other parts have been removed.</li>
+<li><strong>Brake discs and drums:</strong> clean, uniform parts with a good market.</li>
+<li><strong>Cast iron pipe and fittings:</strong> sewage and water pipe, valves and covers.</li>
+<li><strong>Machine parts:</strong> machine bodies and heavy factory parts.</li>
+<li><strong>Small pieces and chips:</strong> small parts and machining chips that contain oil and moisture.</li>
+</ul>
+<h2>What changes the price?</h2>
+<ul>
+<li><strong>Piece size:</strong> a larger, heavier piece usually melts more easily. A very large piece has to be broken to enter the furnace, which costs money.</li>
+<li><strong>Cleanliness:</strong> pieces with plastic, rubber, non-ferrous metals or other iron parts are worth less.</li>
+<li><strong>Mixing with steel:</strong> cast iron and steel behave differently and are priced separately.</li>
+<li><strong>Moisture and oil:</strong> they add weight and the buyer deducts for them.</li>
+<li><strong>The iron market:</strong> cast iron scrap prices move with iron prices, ingots and domestic supply.</li>
+</ul>
+<h2>Tips for buying and selling</h2>
+<p>Separate cast iron pieces from steel scrap. A magnet attracts both, so use an impact test and the look of the fracture to separate them. Before the deal write down how weight is measured and how impurities are deducted.</p>
+<p>Follow prices on the <a href="/en/prices/cast-iron">cast iron price page</a>. For the difference between cast iron and steel, read <a href="/en/articles/cast-iron-vs-steel">the difference between cast iron and steel</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>Is an engine block cast iron or aluminium?</h3>
+<p>Both kinds exist. A cast iron block sticks to a magnet and is heavier. An aluminium block does not attract a magnet.</p>
+<h3>Why is a very large piece priced lower?</h3>
+<p>Because it must be broken up before it enters the furnace, which costs money and time.</p>
+=== iron-scrap-types
+TITLE: Types of iron scrap: heavy, light, chips and how their prices differ
+SUMMARY: Iron scrap has a large market and the price of each category depends on thickness, cleanliness and quality. This article covers the common types and key buying and selling tips.
+KEYWORDS: iron scrap, types of iron scrap, iron scrap price, heavy iron scrap, light iron scrap, scrap iron, iron pieces
+BODY:
+<p>Iron and steel scrap is the most widely used scrap metal and the raw material of melting furnaces, especially the electric arc furnace. Each category of iron scrap is traded at its own price.</p>
+<h2>Common categories of iron scrap</h2>
+<ul>
+<li><strong>Heavy scrap:</strong> thick, large pieces such as thick plate, beams, rail and structural remains. Best for melting and usually priced better.</li>
+<li><strong>Light scrap:</strong> thin sheet, thin pipe, cans and light parts. Bulky with little weight.</li>
+<li><strong>Small pieces and chips:</strong> small parts and machining chips. Usually carry oil, moisture and rust.</li>
+<li><strong>Car and appliance scrap:</strong> car bodies and appliances after shredding. Cleanliness depends on removing copper, rubber and plastic.</li>
+<li><strong>Factory scrap:</strong> sheet offcuts and pressing scrap. Clean and of one kind, with a good market.</li>
+</ul>
+<h2>What lowers the price?</h2>
+<ul>
+<li><strong>Non-ferrous material:</strong> copper, aluminium, rubber and plastic in the load.</li>
+<li><strong>Heavy rust:</strong> part of the weight of rusted iron is lost in melting.</li>
+<li><strong>Dirt and moisture:</strong> they add weight and the buyer deducts for them.</li>
+<li><strong>Unknown or contaminated alloy:</strong> alloy steels such as stainless are priced separately. A load contaminated with hazardous or radioactive material is not accepted at all.</li>
+</ul>
+<h2>Key points when trading</h2>
+<p>Sort the load by thickness and type, remove non-ferrous material and keep the place dry. Weighing on a reliable scale and writing deductions on the invoice prevents disputes.</p>
+<p>See the current price of iron, ingots and steel products on the <a href="/en/prices/iron">iron price page</a>.</p>
+<h2>Frequently asked questions</h2>
+<h3>What is the difference between heavy and light iron scrap?</h3>
+<p>Heavy scrap is thick and dense and better for melting. Light scrap is thin and bulky and gives a lower melting yield.</p>
+<h3>Should I price stainless steel as iron?</h3>
+<p>No. Stainless contains alloying elements and usually does not stick to a magnet or sticks weakly. Its price is separate.</p>
