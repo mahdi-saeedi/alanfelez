@@ -40,6 +40,11 @@ func (s *Server) AdminListSeries(ctx context.Context, _ AdminListSeriesRequestOb
 			Slug: r.Slug, ProductFa: r.ProductFa, ProductEn: textp(r.ProductEn), Product: &r.ProductSlug, Metal: &r.MetalSlug, Market: r.MarketSlug,
 			Currency: Currency(r.Currency), Unit: Unit(r.Unit), IsBase: r.IsBase, Active: r.Active, MaxJumpBp: int(r.MaxJumpBp),
 			LatestAt: timep(r.ObservedAt), LatestSource: textp(r.SourceSlug),
+			Category: &r.CategorySlug, CategorySort: intp(int(r.CategorySort)), SeriesSort: intp(int(r.SeriesSort)),
+		}
+		if r.GroupFa.Valid {
+			a.Group = &r.GroupFa.String
+			a.GroupSort = intp(int(r.GroupSort.Int32))
 		}
 		if r.PriceMinor.Valid {
 			a.LatestAmount = strp(i64s(r.PriceMinor.Int64))

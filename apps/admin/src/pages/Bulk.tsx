@@ -30,6 +30,7 @@ export function BulkPage() {
   const [results, setResults] = useState<Result[] | null>(null);
   const [skipped, setSkipped] = useState<Skipped[]>([]);
   const [unchanged, setUnchanged] = useState<Set<string>>(new Set());
+  const [newAmount, setNewAmount] = useState<Map<string, string>>(new Map());
   const [done, setDone] = useState<number | null>(null);
   const [series, setSeries] = useState<Map<string, Schemas["AdminSeries"]>>(new Map());
 
@@ -45,8 +46,9 @@ export function BulkPage() {
       const bySlug = await loadSeries();
       const csv = currentPricesCsv([...bySlug.values()], {
         metal: (m) => t(`signup.metal.${m}`, m),
+        category: (c) => t(`bulk.category.${c}`, c),
         market: (m) => t(`bulk.market.${m}`, m),
-        unit: (s) => t(s.currency === "USD" ? "bulk.unitUsd" : s.unit === "ton" ? "bulk.unitTomanTon" : s.unit === "bar" ? "bulk.unitTomanBar" : s.unit === "meter" ? "bulk.unitTomanMeter" : "bulk.unitToman"),
+        unit: unitLabel,
         date: (iso) => formatDate(iso, locale),
       });
       const url = URL.createObjectURL(new Blob([csv], { type: "text/csv;charset=utf-8" }));
@@ -58,12 +60,16 @@ export function BulkPage() {
     },
   });
 
+  const unitLabel = (s: Schemas["AdminSeries"]) =>
+    t(s.currency === "USD" ? "bulk.unitUsd" : s.unit === "ton" ? "bulk.unitTomanTon" : s.unit === "bar" ? "bulk.unitTomanBar" : s.unit === "meter" ? "bulk.unitTomanMeter" : "bulk.unitToman");
+
   const run = useMutation({
     mutationFn: async (dryRun: boolean) => {
       const bySlug = await loadSeries();
       const { planned, skipped: skip } = planUpload(parseCsv(text), bySlug);
       setSkipped(skip);
       setUnchanged(new Set(planned.filter((p) => p.unchanged).map((p) => p.series)));
+      setNewAmount(new Map(planned.map((p) => [p.series, p.amount])));
       if (planned.length === 0) return { items: [] as Result[], stored: 0 };
       const items = planned.map((p) => ({ series: p.series, amount: p.amount, force, ...(p.observedAt ? { observedAt: p.observedAt } : {}) }));
       // The API takes at most BULK_CHUNK rows per call; a bigger file (a metal with 1,200 products, or every metal's daily
@@ -174,7 +180,7 @@ export function BulkPage() {
           <div className="overflow-x-auto">
             <table className="w-full text-sm">
               <thead className="bg-surface-2">
-                <tr><Th>{t("bulk.row")}</Th><Th>{t("prices.series")}</Th><Th>{t("bulk.status")}</Th><Th>{t("bulk.previous")}</Th><Th>{t("bulk.jump")}</Th><Th /></tr>
+                <tr><Th>{t("bulk.row")}</Th><Th>{t("prices.series")}</Th><Th>{t("bulk.status")}</Th><Th>{t("bulk.previous")}</Th><Th>{t("bulk.newPrice")}</Th><Th>{t("bulk.jump")}</Th><Th /></tr>
               </thead>
               <tbody>
                 {results.map((r, i) => {
@@ -188,6 +194,7 @@ export function BulkPage() {
                           : <Badge tone={r.status === "ok" || r.status === "stored" ? "green" : r.status === "jump" ? "gold" : "red"}>{t(`bulk.status.${r.status}`)}</Badge>}
                       </Td>
                       <Td className="tabular-nums">{r.previousAmount ? previous(r.previousAmount, series.get(r.series), locale) : "—"}</Td>
+                      <Td className="tabular-nums">{newAmount.get(r.series) ? `${previous(newAmount.get(r.series)!, series.get(r.series), locale)} ${series.get(r.series) ? unitLabel(series.get(r.series)!) : ""}` : "—"}</Td>
                       <Td dir="ltr" className="tabular-nums">{r.jumpBp !== undefined ? formatBp(r.jumpBp, locale) : "—"}</Td>
                       <Td className="text-xs text-text-3">{r.status === "invalid" || r.status === "duplicate" ? r.message : ""}</Td>
                     </tr>
