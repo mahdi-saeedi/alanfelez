@@ -1235,6 +1235,205 @@ func (q *Queries) ListCustomerNotes(ctx context.Context, userID pgtype.UUID) ([]
 	return items, nil
 }
 
+const periodBuyers = `-- name: PeriodBuyers :many
+SELECT o.paid_at, o.plan_code, o.period, o.kind, o.amount_rial, o.status,
+       u.id AS user_id, u.username, u.first_name, u.last_name, u.company, u.province, u.created_at AS signed_up_at
+FROM app.orders o JOIN app.users u ON u.id = o.user_id
+WHERE o.status IN ('paid', 'refunded') AND o.paid_at IS NOT NULL
+  AND (o.paid_at AT TIME ZONE 'Asia/Tehran')::date BETWEEN $1::date AND $2::date
+ORDER BY o.paid_at, o.id
+`
+
+type PeriodBuyersParams struct {
+	FromDay pgtype.Date
+	ToDay   pgtype.Date
+}
+
+type PeriodBuyersRow struct {
+	PaidAt     pgtype.Timestamptz
+	PlanCode   string
+	Period     string
+	Kind       string
+	AmountRial int64
+	Status     string
+	UserID     pgtype.UUID
+	Username   string
+	FirstName  pgtype.Text
+	LastName   pgtype.Text
+	Company    pgtype.Text
+	Province   pgtype.Text
+	SignedUpAt pgtype.Timestamptz
+}
+
+// Every paid order of the range with the member (the buyers sheet).
+func (q *Queries) PeriodBuyers(ctx context.Context, arg PeriodBuyersParams) ([]PeriodBuyersRow, error) {
+	rows, err := q.db.Query(ctx, periodBuyers, arg.FromDay, arg.ToDay)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	items := []PeriodBuyersRow{}
+	for rows.Next() {
+		var i PeriodBuyersRow
+		if err := rows.Scan(
+			&i.PaidAt,
+			&i.PlanCode,
+			&i.Period,
+			&i.Kind,
+			&i.AmountRial,
+			&i.Status,
+			&i.UserID,
+			&i.Username,
+			&i.FirstName,
+			&i.LastName,
+			&i.Company,
+			&i.Province,
+			&i.SignedUpAt,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const periodPlanSummary = `-- name: PeriodPlanSummary :many
+SELECT o.plan_code, o.kind, count(*)::bigint AS orders, count(DISTINCT o.user_id)::bigint AS buyers, coalesce(sum(o.amount_rial), 0)::bigint AS amount_rial
+FROM app.orders o
+WHERE o.status IN ('paid', 'refunded') AND o.paid_at IS NOT NULL
+  AND (o.paid_at AT TIME ZONE 'Asia/Tehran')::date BETWEEN $1::date AND $2::date
+GROUP BY o.plan_code, o.kind ORDER BY o.plan_code, o.kind
+`
+
+type PeriodPlanSummaryParams struct {
+	FromDay pgtype.Date
+	ToDay   pgtype.Date
+}
+
+type PeriodPlanSummaryRow struct {
+	PlanCode   string
+	Kind       string
+	Orders     int64
+	Buyers     int64
+	AmountRial int64
+}
+
+// «گزارش دوره‌ای»: paid orders of a Tehran-day range per plan and kind (orders, distinct buyers, Rial).
+func (q *Queries) PeriodPlanSummary(ctx context.Context, arg PeriodPlanSummaryParams) ([]PeriodPlanSummaryRow, error) {
+	rows, err := q.db.Query(ctx, periodPlanSummary, arg.FromDay, arg.ToDay)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	items := []PeriodPlanSummaryRow{}
+	for rows.Next() {
+		var i PeriodPlanSummaryRow
+		if err := rows.Scan(
+			&i.PlanCode,
+			&i.Kind,
+			&i.Orders,
+			&i.Buyers,
+			&i.AmountRial,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const periodSignups = `-- name: PeriodSignups :many
+SELECT u.id, u.username, u.first_name, u.last_name, u.company, u.province, u.activity, u.metals, u.signup_source, u.created_at,
+       EXISTS (SELECT 1 FROM app.orders o WHERE o.user_id = u.id AND o.status IN ('paid', 'refunded')) AS has_paid
+FROM app.users u
+WHERE u.deleted_at IS NULL AND (u.created_at AT TIME ZONE 'Asia/Tehran')::date BETWEEN $1::date AND $2::date
+ORDER BY u.created_at, u.id
+`
+
+type PeriodSignupsParams struct {
+	FromDay pgtype.Date
+	ToDay   pgtype.Date
+}
+
+type PeriodSignupsRow struct {
+	ID           pgtype.UUID
+	Username     string
+	FirstName    pgtype.Text
+	LastName     pgtype.Text
+	Company      pgtype.Text
+	Province     pgtype.Text
+	Activity     pgtype.Text
+	Metals       []string
+	SignupSource pgtype.Text
+	CreatedAt    pgtype.Timestamptz
+	HasPaid      bool
+}
+
+// Members who signed up in the range, and whether they have ever paid (the sign-ups sheet).
+func (q *Queries) PeriodSignups(ctx context.Context, arg PeriodSignupsParams) ([]PeriodSignupsRow, error) {
+	rows, err := q.db.Query(ctx, periodSignups, arg.FromDay, arg.ToDay)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	items := []PeriodSignupsRow{}
+	for rows.Next() {
+		var i PeriodSignupsRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.Username,
+			&i.FirstName,
+			&i.LastName,
+			&i.Company,
+			&i.Province,
+			&i.Activity,
+			&i.Metals,
+			&i.SignupSource,
+			&i.CreatedAt,
+			&i.HasPaid,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const periodTotals = `-- name: PeriodTotals :one
+SELECT
+  (SELECT count(*) FROM app.users u WHERE u.deleted_at IS NULL AND (u.created_at AT TIME ZONE 'Asia/Tehran')::date BETWEEN $1::date AND $2::date)::bigint AS signups,
+  (SELECT count(DISTINCT o.user_id) FROM app.orders o WHERE o.status IN ('paid', 'refunded') AND (o.paid_at AT TIME ZONE 'Asia/Tehran')::date BETWEEN $1::date AND $2::date)::bigint AS buyers,
+  (SELECT coalesce(sum(r.amount_rial), 0) FROM app.refunds r WHERE r.status = 'approved' AND (r.decided_at AT TIME ZONE 'Asia/Tehran')::date BETWEEN $1::date AND $2::date)::bigint AS refunds_rial
+`
+
+type PeriodTotalsParams struct {
+	FromDay pgtype.Date
+	ToDay   pgtype.Date
+}
+
+type PeriodTotalsRow struct {
+	Signups     int64
+	Buyers      int64
+	RefundsRial int64
+}
+
+// Sign-ups, distinct buyers and approved refunds of a Tehran-day range.
+func (q *Queries) PeriodTotals(ctx context.Context, arg PeriodTotalsParams) (PeriodTotalsRow, error) {
+	row := q.db.QueryRow(ctx, periodTotals, arg.FromDay, arg.ToDay)
+	var i PeriodTotalsRow
+	err := row.Scan(&i.Signups, &i.Buyers, &i.RefundsRial)
+	return i, err
+}
+
 const renewalStats = `-- name: RenewalStats :one
 SELECT count(*)::bigint AS ended,
   count(*) FILTER (WHERE EXISTS (

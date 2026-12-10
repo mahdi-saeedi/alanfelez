@@ -527,6 +527,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/period-report": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** «گزارش دوره‌ای» for a period the staff picks (default the last 30 days): sign-ups, buyers and orders per plan and kind, revenue and refunds. The visit tables (metals, sections, products) come from /v1/admin/analytics. Roles staff */
+        get: operations["adminPeriodReport"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/period-report/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The whole report as one Excel (.xlsx) file with sheets: summary, plans, buyers, sign-ups, metals, sections, products, traffic. Roles staff, audited */
+        get: operations["adminExportPeriodReport"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/revenue": {
         parameters: {
             query?: never;
@@ -2653,6 +2687,42 @@ export interface components {
             /** Format: date-time */
             createdAt: string;
         };
+        PeriodReport: {
+            /** Format: date */
+            from: string;
+            /** Format: date */
+            to: string;
+            /**
+             * Format: int64
+             * @description Members who signed up in the period
+             */
+            signups: number;
+            /**
+             * Format: int64
+             * @description Members who paid in the period (each once)
+             */
+            buyers: number;
+            /** Format: int64 */
+            orders: number;
+            /** Format: int64 */
+            revenueRial: number;
+            /**
+             * Format: int64
+             * @description Refunds approved in the period
+             */
+            refundsRial: number;
+            plans: {
+                plan: string;
+                /** @description new, renewal, upgrade, downgrade or sms_addon */
+                kind: string;
+                /** Format: int64 */
+                orders: number;
+                /** Format: int64 */
+                buyers: number;
+                /** Format: int64 */
+                amountRial: number;
+            }[];
+        };
         AdminAnalytics: {
             /** Format: date */
             from: string;
@@ -4757,6 +4827,61 @@ export interface operations {
                 };
                 content: {
                     "text/csv": string;
+                };
+            };
+            default: components["responses"]["Problem"];
+        };
+    };
+    adminPeriodReport: {
+        parameters: {
+            query?: {
+                /** @description First day, Tehran (default: 29 days before `to`). At most 2 years before `to` */
+                from?: components["parameters"]["ActivityFrom"];
+                /** @description Last day, Tehran (default: today) */
+                to?: components["parameters"]["ActivityTo"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The period's sales summary */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PeriodReport"];
+                };
+            };
+            default: components["responses"]["Problem"];
+        };
+    };
+    adminExportPeriodReport: {
+        parameters: {
+            query?: {
+                /** @description First day, Tehran (default: 29 days before `to`). At most 2 years before `to` */
+                from?: components["parameters"]["ActivityFrom"];
+                /** @description Last day, Tehran (default: today) */
+                to?: components["parameters"]["ActivityTo"];
+            };
+            header?: {
+                "Accept-Language"?: components["parameters"]["AcceptLanguage"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description An .xlsx file */
+            200: {
+                headers: {
+                    "Content-Disposition"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet": string;
                 };
             };
             default: components["responses"]["Problem"];

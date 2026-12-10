@@ -712,6 +712,47 @@ paths:
               schema: { type: string, format: binary }
         default: { $ref: '#/components/responses/Problem' }
 
+  /v1/admin/period-report:
+    get:
+      operationId: adminPeriodReport
+      tags: [admin]
+      summary: >-
+        «گزارش دوره‌ای» for a period the staff picks (default the last 30 days): sign-ups, buyers and orders per plan and kind,
+        revenue and refunds. The visit tables (metals, sections, products) come from /v1/admin/analytics. Roles staff
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { $ref: '#/components/parameters/ActivityFrom' }
+        - { $ref: '#/components/parameters/ActivityTo' }
+      responses:
+        '200':
+          description: The period's sales summary
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PeriodReport' }
+        default: { $ref: '#/components/responses/Problem' }
+
+  /v1/admin/period-report/export:
+    get:
+      operationId: adminExportPeriodReport
+      tags: [admin]
+      summary: >-
+        The whole report as one Excel (.xlsx) file with sheets: summary, plans, buyers, sign-ups, metals, sections, products,
+        traffic. Roles staff, audited
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { $ref: '#/components/parameters/ActivityFrom' }
+        - { $ref: '#/components/parameters/ActivityTo' }
+        - { $ref: '#/components/parameters/AcceptLanguage' }
+      responses:
+        '200':
+          description: An .xlsx file
+          headers:
+            Content-Disposition: { schema: { type: string } }
+          content:
+            application/vnd.openxmlformats-officedocument.spreadsheetml.sheet:
+              schema: { type: string, format: binary }
+        default: { $ref: '#/components/responses/Problem' }
+
   /v1/admin/revenue:
     get:
       operationId: adminRevenue
@@ -3765,6 +3806,29 @@ components:
         enabled: { type: boolean }
         totp: { type: boolean, description: Has set up two-step sign-in }
         createdAt: { type: string, format: date-time }
+
+    PeriodReport:
+      type: object
+      required: [from, to, signups, buyers, orders, revenueRial, refundsRial, plans]
+      properties:
+        from: { type: string, format: date }
+        to: { type: string, format: date }
+        signups: { type: integer, format: int64, description: Members who signed up in the period }
+        buyers: { type: integer, format: int64, description: Members who paid in the period (each once) }
+        orders: { type: integer, format: int64 }
+        revenueRial: { type: integer, format: int64 }
+        refundsRial: { type: integer, format: int64, description: Refunds approved in the period }
+        plans:
+          type: array
+          items:
+            type: object
+            required: [plan, kind, orders, buyers, amountRial]
+            properties:
+              plan: { type: string }
+              kind: { type: string, description: 'new, renewal, upgrade, downgrade or sms_addon' }
+              orders: { type: integer, format: int64 }
+              buyers: { type: integer, format: int64 }
+              amountRial: { type: integer, format: int64 }
 
     AdminAnalytics:
       type: object

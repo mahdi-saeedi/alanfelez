@@ -297,3 +297,35 @@ LEFT JOIN LATERAL (SELECT n.body, n.outcome, n.created_at, n.author_name FROM ap
 WHERE u.deleted_at IS NULL AND (u.created_at AT TIME ZONE 'Asia/Tehran')::date BETWEEN sqlc.arg(from_day)::date AND sqlc.arg(to_day)::date
   AND NOT EXISTS (SELECT 1 FROM app.subscriptions s WHERE s.user_id = u.id)
 ORDER BY u.created_at, u.id;
+
+-- name: PeriodPlanSummary :many
+-- «گزارش دوره‌ای»: paid orders of a Tehran-day range per plan and kind (orders, distinct buyers, Rial).
+SELECT o.plan_code, o.kind, count(*)::bigint AS orders, count(DISTINCT o.user_id)::bigint AS buyers, coalesce(sum(o.amount_rial), 0)::bigint AS amount_rial
+FROM app.orders o
+WHERE o.status IN ('paid', 'refunded') AND o.paid_at IS NOT NULL
+  AND (o.paid_at AT TIME ZONE 'Asia/Tehran')::date BETWEEN sqlc.arg(from_day)::date AND sqlc.arg(to_day)::date
+GROUP BY o.plan_code, o.kind ORDER BY o.plan_code, o.kind;
+
+-- name: PeriodTotals :one
+-- Sign-ups, distinct buyers and approved refunds of a Tehran-day range.
+SELECT
+  (SELECT count(*) FROM app.users u WHERE u.deleted_at IS NULL AND (u.created_at AT TIME ZONE 'Asia/Tehran')::date BETWEEN sqlc.arg(from_day)::date AND sqlc.arg(to_day)::date)::bigint AS signups,
+  (SELECT count(DISTINCT o.user_id) FROM app.orders o WHERE o.status IN ('paid', 'refunded') AND (o.paid_at AT TIME ZONE 'Asia/Tehran')::date BETWEEN sqlc.arg(from_day)::date AND sqlc.arg(to_day)::date)::bigint AS buyers,
+  (SELECT coalesce(sum(r.amount_rial), 0) FROM app.refunds r WHERE r.status = 'approved' AND (r.decided_at AT TIME ZONE 'Asia/Tehran')::date BETWEEN sqlc.arg(from_day)::date AND sqlc.arg(to_day)::date)::bigint AS refunds_rial;
+
+-- name: PeriodBuyers :many
+-- Every paid order of the range with the member (the buyers sheet).
+SELECT o.paid_at, o.plan_code, o.period, o.kind, o.amount_rial, o.status,
+       u.id AS user_id, u.username, u.first_name, u.last_name, u.company, u.province, u.created_at AS signed_up_at
+FROM app.orders o JOIN app.users u ON u.id = o.user_id
+WHERE o.status IN ('paid', 'refunded') AND o.paid_at IS NOT NULL
+  AND (o.paid_at AT TIME ZONE 'Asia/Tehran')::date BETWEEN sqlc.arg(from_day)::date AND sqlc.arg(to_day)::date
+ORDER BY o.paid_at, o.id;
+
+-- name: PeriodSignups :many
+-- Members who signed up in the range, and whether they have ever paid (the sign-ups sheet).
+SELECT u.id, u.username, u.first_name, u.last_name, u.company, u.province, u.activity, u.metals, u.signup_source, u.created_at,
+       EXISTS (SELECT 1 FROM app.orders o WHERE o.user_id = u.id AND o.status IN ('paid', 'refunded')) AS has_paid
+FROM app.users u
+WHERE u.deleted_at IS NULL AND (u.created_at AT TIME ZONE 'Asia/Tehran')::date BETWEEN sqlc.arg(from_day)::date AND sqlc.arg(to_day)::date
+ORDER BY u.created_at, u.id;
