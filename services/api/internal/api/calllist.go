@@ -42,7 +42,7 @@ func (s *Server) callList(ctx context.Context, tab CallListTab, days int, day ti
 	fromD, toD := pgDate(from), pgDate(to)
 	var out []CallListItem
 	add := func(it CallListItem) {
-		it.FromFriday = it.EventDay.Time.After(from)
+		it.FromFriday = it.EventDay.After(from)
 		out = append(out, it)
 	}
 	switch tab {
@@ -226,7 +226,7 @@ func callCSVHeader(en bool, tab CallListTab) []string {
 	if en {
 		return append(h, "From Friday", "Last call result", "Last note", "By", "When")
 	}
-	return append(h, "از لیست جمعه", "نتیجهٔ آخرین تماس", "آخرین یادداشت", "ثبت‌کننده", "زمان یادداشت")
+	return append(h, "از لیست جمعه", "نتیجهٔ آخرین تماس", "آخرین یادداشت", "ثبت\u200cکننده", "زمان یادداشت")
 }
 
 func callCSVRow(en bool, l csvLabels, tab CallListTab, it CallListItem, metalName map[string]string) []string {
