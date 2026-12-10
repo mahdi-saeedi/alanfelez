@@ -2483,6 +2483,16 @@ export interface components {
             /** Format: date-time */
             latestAt?: string;
             latestSource?: string;
+            /** @description Category slug: raw (minerals), intermediate, scrap */
+            category?: string;
+            /** @description Order of the category on the site */
+            categorySort?: number;
+            /** @description Product group name (the box on the site), empty when the product has none */
+            group?: string;
+            /** @description Order of the group inside its category */
+            groupSort?: number;
+            /** @description Order of the row inside its metal on the site */
+            seriesSort?: number;
         };
         SourceHealth: {
             slug: string;

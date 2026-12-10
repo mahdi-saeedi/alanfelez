@@ -3576,6 +3576,11 @@ components:
         latestAmount: { type: string }
         latestAt: { type: string, format: date-time }
         latestSource: { type: string }
+        category: { type: string, description: 'Category slug: raw (minerals), intermediate, scrap' }
+        categorySort: { type: integer, description: Order of the category on the site }
+        group: { type: string, description: 'Product group name (the box on the site), empty when the product has none' }
+        groupSort: { type: integer, description: Order of the group inside its category }
+        seriesSort: { type: integer, description: Order of the row inside its metal on the site }
 
     SourceHealth:
       type: object

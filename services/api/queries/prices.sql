@@ -9,7 +9,8 @@ SELECT s.id, s.slug, s.currency, s.unit, s.is_base, s.max_jump_bp, s.active,
        mk.slug AS market_slug, mk.name_fa AS market_fa, mk.name_en AS market_en, mk.scope AS market_scope,
        l.point_id, l.price_minor, l.observed_at, l.prev_close_minor,
        src.slug AS source_slug, src.provider AS source_provider, src.name_fa AS source_fa, src.name_en AS source_en,
-       g.id AS group_id, g.name_fa AS group_fa, g.name_en AS group_en, g.sort AS group_sort
+       g.id AS group_id, g.name_fa AS group_fa, g.name_en AS group_en, g.sort AS group_sort,
+       s.sort AS series_sort, c.sort AS category_sort
 FROM market.price_series s
 JOIN market.products p            ON p.id = s.product_id
 JOIN market.metals m              ON m.id = p.metal_id

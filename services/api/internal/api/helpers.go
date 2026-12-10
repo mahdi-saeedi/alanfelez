@@ -124,3 +124,5 @@ func cacheControl(ctx context.Context, maxAge int) *string {
 	}
 	return strp("public, max-age=" + strconv.Itoa(maxAge) + ", stale-while-revalidate=" + strconv.Itoa(maxAge*6))
 }
+
+func intp(i int) *int { return &i }

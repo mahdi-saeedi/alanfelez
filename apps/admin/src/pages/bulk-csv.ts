@@ -11,15 +11,35 @@ type Series = Schemas["AdminSeries"];
 
 /** The client's metal order (2026-11-02); metals added later go after these. */
 const METAL_ORDER = ["aluminum", "copper", "zinc", "lead", "brass", "cast-iron", "iron"];
-const MARKET_ORDER = ["ime", "free", "global"];
 
-/** Column titles of the file; "series" is the machine key the upload reads (with «قیمت جدید»). */
-export const HEADER = ["series", "فلز", "محصول", "بازار", "واحد", "قیمت فعلی", "تاریخ قیمت فعلی", "قیمت جدید"];
+/**
+ * Column titles of the file; "series" is the machine key the upload reads (with «قیمت جدید»). The upload finds those two
+ * columns by their titles, so the other columns can be added or moved without breaking it.
+ */
+export const HEADER = ["series", "فلز", "دسته", "گروه", "محصول", "بازار", "واحد", "قیمت فعلی", "تاریخ قیمت فعلی", "قیمت جدید"];
 
 const rank = (list: string[], v: string | undefined) => {
   const i = list.indexOf(v ?? "");
   return i < 0 ? list.length : i;
 };
+
+/**
+ * The order of the rows in the file is the order of the site (client, 2026-12-10: «میلگردها پشت سر هم باشند»): per metal,
+ * the world prices first, then the minerals, the intermediate products and the scrap; inside a category the exchange (IME)
+ * rows, then the market rows, each group (the box on the site) together in the site's group order, and inside a group the
+ * site's row order.
+ */
+export function siteOrder(a: Series, b: Series): number {
+  const world = (s: Series) => (s.market === "global" ? 0 : 1);
+  const ime = (s: Series) => (s.market === "ime" ? 0 : 1);
+  return rank(METAL_ORDER, a.metal) - rank(METAL_ORDER, b.metal) || (a.metal ?? "").localeCompare(b.metal ?? "")
+    || world(a) - world(b)
+    || (a.categorySort ?? 99) - (b.categorySort ?? 99)
+    || ime(a) - ime(b)
+    || (a.groupSort ?? Number.MAX_SAFE_INTEGER) - (b.groupSort ?? Number.MAX_SAFE_INTEGER) || (a.group ?? "").localeCompare(b.group ?? "", "fa")
+    || (a.seriesSort ?? 0) - (b.seriesSort ?? 0)
+    || a.slug.localeCompare(b.slug);
+}
 
 /** Today in Tehran, "YYYY-MM-DD". */
 export const tehranDay = (d: Date) => new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Tehran" }).format(d);
@@ -35,15 +55,11 @@ export const toCsv = (rows: string[][]) => rows.map((r) => r.map(cell).join(",")
  */
 export function currentPricesCsv(
   series: Series[],
-  labels: { metal: (slug: string) => string; market: (slug: string) => string; unit: (s: Series) => string; date: (iso: string) => string },
+  labels: { metal: (slug: string) => string; category: (slug: string) => string; market: (slug: string) => string; unit: (s: Series) => string; date: (iso: string) => string },
 ): string {
-  const rows = series
-    .filter((s) => s.active)
-    .sort((a, b) =>
-      rank(METAL_ORDER, a.metal) - rank(METAL_ORDER, b.metal) || (a.metal ?? "").localeCompare(b.metal ?? "") ||
-      rank(MARKET_ORDER, a.market) - rank(MARKET_ORDER, b.market) || a.productFa.localeCompare(b.productFa, "fa"));
+  const rows = series.filter((s) => s.active).sort(siteOrder);
   const lines = [HEADER, ...rows.map((s) => [
-    s.slug, labels.metal(s.metal ?? ""), s.productFa, labels.market(s.market), labels.unit(s),
+    s.slug, labels.metal(s.metal ?? ""), labels.category(s.category ?? ""), s.group ?? "", s.productFa, labels.market(s.market), labels.unit(s),
     s.latestAmount ? fromMinor(s.latestAmount, s.currency) : "", s.latestAt ? labels.date(s.latestAt) : "", "",
   ])];
   return "﻿" + lines.map((l) => l.map(cell).join(",")).join("\r\n") + "\r\n";
