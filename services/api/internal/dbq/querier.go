@@ -332,6 +332,14 @@ type Querier interface {
 	PageViewsForExport(ctx context.Context, arg PageViewsForExportParams) ([]PageViewsForExportRow, error)
 	// One user's page views on one day, in order.
 	PageViewsOfDay(ctx context.Context, arg PageViewsOfDayParams) ([]PageViewsOfDayRow, error)
+	// Every paid order of the range with the member (the buyers sheet).
+	PeriodBuyers(ctx context.Context, arg PeriodBuyersParams) ([]PeriodBuyersRow, error)
+	// «گزارش دوره‌ای»: paid orders of a Tehran-day range per plan and kind (orders, distinct buyers, Rial).
+	PeriodPlanSummary(ctx context.Context, arg PeriodPlanSummaryParams) ([]PeriodPlanSummaryRow, error)
+	// Members who signed up in the range, and whether they have ever paid (the sign-ups sheet).
+	PeriodSignups(ctx context.Context, arg PeriodSignupsParams) ([]PeriodSignupsRow, error)
+	// Sign-ups, distinct buyers and approved refunds of a Tehran-day range.
+	PeriodTotals(ctx context.Context, arg PeriodTotalsParams) (PeriodTotalsRow, error)
 	// The published price nearest to a moment, for the outlier gate of a back-dated quote: the last one before it, or
 	// (when there is none) the first one after it. No row = the series has no published price at all.
 	PriceAround(ctx context.Context, arg PriceAroundParams) (int64, error)
