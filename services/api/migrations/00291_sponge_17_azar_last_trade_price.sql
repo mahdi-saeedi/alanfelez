@@ -9,13 +9,13 @@ DO $mig$
 BEGIN
 CREATE TEMP TABLE sp_fix_00291 (series text, price bigint) ON COMMIT DROP;
 INSERT INTO sp_fix_00291 VALUES
-  ('iron-raw-0039-free', 615806000)  -- GHIR 2026-12-06,
-  ('iron-raw-0043-free', 635087000)  -- SJS 2026-12-06,
-  ('iron-raw-0044-free', 641472000)  -- BSC 2026-12-06,
-  ('iron-raw-0045-free', 642621000)  -- SSI 2026-11-29,
-  ('iron-raw-0046-free', 613788000)  -- BMIS 2026-12-06,
-  ('iron-raw-0047-free', 672986000)  -- GISD 2026-12-06,
-  ('iron-raw-0049-free', 445833000)  -- ARF 2026-11-29,
+  ('iron-raw-0039-free', 615806000),  -- GHIR 2026-12-06
+  ('iron-raw-0043-free', 635087000),  -- SJS 2026-12-06
+  ('iron-raw-0044-free', 641472000),  -- BSC 2026-12-06
+  ('iron-raw-0045-free', 642621000),  -- SSI 2026-11-29
+  ('iron-raw-0046-free', 613788000),  -- BMIS 2026-12-06
+  ('iron-raw-0047-free', 672986000),  -- GISD 2026-12-06
+  ('iron-raw-0049-free', 445833000),  -- ARF 2026-11-29
   ('iron-raw-0052-free', 664785000)  -- SPSC 2026-12-06
 ;
 UPDATE market.price_points pp SET price_minor = f.price, is_manual = true, status = 'published', reviewed_at = NULL
