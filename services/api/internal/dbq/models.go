@@ -155,6 +155,7 @@ type AppCustomerNote struct {
 	FollowUp   pgtype.Date
 	Done       bool
 	CreatedAt  pgtype.Timestamptz
+	Outcome    pgtype.Text
 }
 
 type AppDailyVisit struct {

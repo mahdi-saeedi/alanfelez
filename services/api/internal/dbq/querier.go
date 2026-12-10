@@ -102,6 +102,13 @@ type Querier interface {
 	// `since`. The alert is keyed by the price point, so one entry alerts once: a latest price nobody updates keeps its
 	// move against the old close, and alerted again every morning before (client, 2026-11-17).
 	BigDailyMoves(ctx context.Context, arg BigDailyMovesParams) ([]BigDailyMovesRow, error)
+	// «لیست تماس»: customers whose subscription began on a Tehran day in the range (paid in the shop or granted by staff).
+	// event_day is that day, so Thursday's list can show which rows belong to Friday (nobody works on Friday).
+	CallListBought(ctx context.Context, arg CallListBoughtParams) ([]CallListBoughtRow, error)
+	// Customers whose paid plan ends on a Tehran day in the range. renewed = another active plan starts at or after that end.
+	CallListEnding(ctx context.Context, arg CallListEndingParams) ([]CallListEndingRow, error)
+	// Customers who signed up on a Tehran day in the range and have never had a plan.
+	CallListNoPurchase(ctx context.Context, arg CallListNoPurchaseParams) ([]CallListNoPurchaseRow, error)
 	// Same rule as ReplaceSubscriptions: shorten a running plan to now, leave a queued one's dates (ends_at > starts_at).
 	CancelSubscription(ctx context.Context, id pgtype.UUID) error
 	// Which references of a new product or series exist (to answer 404 rather than 409).

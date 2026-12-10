@@ -623,6 +623,53 @@ paths:
               schema: { type: string, format: binary }
         default: { $ref: '#/components/responses/Problem' }
 
+  /v1/admin/call-list:
+    get:
+      operationId: adminCallList
+      tags: [admin]
+      summary: >-
+        «لیست تماس» for one day: who bought a plan N days ago (bought), whose plan ends in N days (ending) or who signed up
+        N days ago and never bought (nobuy). On a Thursday the list also holds what Friday's list would have (nobody works
+        on Friday), each such row marked fromFriday. Roles staff
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { $ref: '#/components/parameters/CallListTab' }
+        - { $ref: '#/components/parameters/CallListDays' }
+        - { $ref: '#/components/parameters/CallListDate' }
+      responses:
+        '200':
+          description: The people to call
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items, day]
+                properties:
+                  day: { type: string, format: date, description: The Tehran day the list is for }
+                  items: { type: array, items: { $ref: '#/components/schemas/CallListItem' } }
+        default: { $ref: '#/components/responses/Problem' }
+
+  /v1/admin/call-list/export:
+    get:
+      operationId: adminExportCallList
+      tags: [admin]
+      summary: The same list as a CSV file for Excel. Roles staff, audited
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { $ref: '#/components/parameters/CallListTab' }
+        - { $ref: '#/components/parameters/CallListDays' }
+        - { $ref: '#/components/parameters/CallListDate' }
+        - { $ref: '#/components/parameters/AcceptLanguage' }
+      responses:
+        '200':
+          description: UTF-8 CSV with a byte order mark (opens in Excel with Persian text)
+          headers:
+            Content-Disposition: { schema: { type: string } }
+          content:
+            text/csv:
+              schema: { type: string, format: binary }
+        default: { $ref: '#/components/responses/Problem' }
+
   /v1/admin/analytics:
     get:
       operationId: adminAnalytics
@@ -720,6 +767,7 @@ paths:
               properties:
                 body: { type: string, minLength: 1, maxLength: 2000 }
                 followUp: { type: string, format: date, description: Tehran day to call back }
+                outcome: { $ref: '#/components/schemas/CallOutcome' }
       responses:
         '201':
           description: Added
@@ -3163,6 +3211,9 @@ components:
       description: Keycloak access token (audience alanfelez-api)
 
   parameters:
+    CallListTab: { name: tab, in: query, required: true, schema: { type: string, enum: [bought, ending, nobuy] } }
+    CallListDays: { name: days, in: query, required: false, schema: { type: integer, minimum: 0, maximum: 365, default: 15 }, description: 'N days ago (bought, nobuy) or in N days (ending)' }
+    CallListDate: { name: date, in: query, required: false, schema: { type: string, format: date }, description: Tehran day the list is for (default today) }
     AcceptLanguage:
       name: Accept-Language
       in: header
@@ -3895,6 +3946,39 @@ components:
         plan: { $ref: '#/components/schemas/PaidPlan' }
         endsAt: { type: string, format: date-time }
 
+    CallOutcome:
+      type: string
+      enum: [answered, no_answer, will_renew, wont_renew, call_back]
+      description: The result of a sales call
+
+    CallListItem:
+      type: object
+      required: [userId, mobile, name, createdAt, lastSeenAt, metals, fromFriday, renewed, eventDay]
+      properties:
+        userId: { type: string, format: uuid }
+        mobile: { type: string }
+        name: { type: string }
+        company: { type: string }
+        province: { type: string }
+        activity: { type: string }
+        metals: { type: array, items: { type: string } }
+        source: { type: string }
+        createdAt: { type: string, format: date-time }
+        lastSeenAt: { type: string, format: date-time }
+        plan: { type: string, description: 'The plan (bought and ending lists)' }
+        startsAt: { type: string, format: date-time }
+        endsAt: { type: string, format: date-time }
+        origin: { type: string, enum: [manual, order] }
+        orderKind: { type: string }
+        amountRial: { type: integer, format: int64 }
+        eventDay: { type: string, format: date, description: 'The day the person is on the list for (before the Friday rule)' }
+        fromFriday: { type: boolean, description: 'On the list because Friday has no list' }
+        renewed: { type: boolean, description: 'Another plan already follows this one' }
+        lastNote: { type: string }
+        lastOutcome: { $ref: '#/components/schemas/CallOutcome' }
+        lastNoteAt: { type: string, format: date-time }
+        lastNoteBy: { type: string }
+
     CustomerNote:
       type: object
       required: [id, userId, author, body, done, createdAt]
@@ -3904,6 +3988,7 @@ components:
         author: { type: string }
         body: { type: string }
         followUp: { type: string, format: date }
+        outcome: { $ref: '#/components/schemas/CallOutcome' }
         done: { type: boolean }
         createdAt: { type: string, format: date-time }
         customer: { type: string, description: 'The customer (name, mobile), in the follow-ups list' }

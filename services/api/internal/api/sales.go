@@ -21,8 +21,12 @@ import (
 // Tools for the sales team and the admin (client, 2026-11-05): notes and follow-ups on a customer, what each staff
 // member did, and one search box for customers, orders and articles.
 
-func customerNoteOf(id, user pgtype.UUID, author, body string, followUp pgtype.Date, done bool, created pgtype.Timestamptz) CustomerNote {
+func customerNoteOf(id, user pgtype.UUID, author, body string, followUp pgtype.Date, done bool, created pgtype.Timestamptz, outcome pgtype.Text) CustomerNote {
 	n := CustomerNote{Id: uuid.UUID(id.Bytes), UserId: uuid.UUID(user.Bytes), Author: author, Body: body, Done: done, CreatedAt: created.Time.UTC()}
+	if outcome.Valid {
+		o := CallOutcome(outcome.String)
+		n.Outcome = &o
+	}
 	if followUp.Valid {
 		n.FollowUp = &openapi_types.Date{Time: followUp.Time}
 	}
@@ -40,7 +44,7 @@ func (s *Server) AdminListCustomerNotes(ctx context.Context, req AdminListCustom
 	}
 	out := make([]CustomerNote, 0, len(rows))
 	for _, r := range rows {
-		out = append(out, customerNoteOf(r.ID, r.UserID, r.AuthorName, r.Body, r.FollowUp, r.Done, r.CreatedAt))
+		out = append(out, customerNoteOf(r.ID, r.UserID, r.AuthorName, r.Body, r.FollowUp, r.Done, r.CreatedAt, r.Outcome))
 	}
 	return AdminListCustomerNotes200JSONResponse{Items: out}, nil
 }
@@ -56,11 +60,14 @@ func (s *Server) AdminAddCustomerNote(ctx context.Context, req AdminAddCustomerN
 	if !ok {
 		return fail[bad](badRequest(ctx, "a note is 1–2000 characters")), nil
 	}
+	if req.Body.Outcome != nil && !req.Body.Outcome.Valid() {
+		return fail[bad](badRequest(ctx, "outcome is answered, no_answer, will_renew, wont_renew or call_back")), nil
+	}
 	var row dbq.InsertCustomerNoteRow
 	err := s.tx(ctx, func(q *dbq.Queries) error {
 		var err error
 		row, err = q.InsertCustomerNote(ctx, dbq.InsertCustomerNoteParams{
-			UserID: pgtype.UUID{Bytes: req.Id, Valid: true}, AuthorID: p.ID, AuthorName: p.Username, Body: body, FollowUp: optDate(req.Body.FollowUp),
+			UserID: pgtype.UUID{Bytes: req.Id, Valid: true}, AuthorID: p.ID, AuthorName: p.Username, Body: body, FollowUp: optDate(req.Body.FollowUp), Outcome: callOutcomeText(req.Body.Outcome),
 		})
 		if err != nil {
 			return err //nolint:wrapcheck // pgx.ErrNoRows is checked below
@@ -73,7 +80,7 @@ func (s *Server) AdminAddCustomerNote(ctx context.Context, req AdminAddCustomerN
 	if err != nil {
 		return nil, fmt.Errorf("add note: %w", err)
 	}
-	return AdminAddCustomerNote201JSONResponse(customerNoteOf(row.ID, row.UserID, row.AuthorName, row.Body, row.FollowUp, row.Done, row.CreatedAt)), nil
+	return AdminAddCustomerNote201JSONResponse(customerNoteOf(row.ID, row.UserID, row.AuthorName, row.Body, row.FollowUp, row.Done, row.CreatedAt, row.Outcome)), nil
 }
 
 // AdminSetCustomerNoteDone marks a follow-up done or not (staff, audited).
@@ -111,7 +118,7 @@ func (s *Server) AdminFollowUps(ctx context.Context, _ AdminFollowUpsRequestObje
 	}
 	out := make([]CustomerNote, 0, len(rows))
 	for _, r := range rows {
-		n := customerNoteOf(r.ID, r.UserID, r.AuthorName, r.Body, r.FollowUp, r.Done, r.CreatedAt)
+		n := customerNoteOf(r.ID, r.UserID, r.AuthorName, r.Body, r.FollowUp, r.Done, r.CreatedAt, r.Outcome)
 		who := strings.TrimSpace(fullName(r.FirstName, r.LastName) + " " + r.Username)
 		n.Customer = &who
 		out = append(out, n)
@@ -174,4 +181,12 @@ func (s *Server) AdminSearch(ctx context.Context, req AdminSearchRequestObject) 
 		out.Articles = append(out.Articles, SearchArticle{Id: uuid.UUID(a.ID.Bytes), Title: pick(false, a.TitleFa, a.TitleEn), Type: ArticleType(a.Type)})
 	}
 	return out, nil
+}
+
+// callOutcomeText is the optional call result of a note as a nullable SQL text.
+func callOutcomeText(o *CallOutcome) pgtype.Text {
+	if o == nil || !o.Valid() {
+		return pgtype.Text{}
+	}
+	return pgtype.Text{String: string(*o), Valid: true}
 }

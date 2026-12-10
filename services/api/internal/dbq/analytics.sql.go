@@ -720,6 +720,260 @@ func (q *Queries) AnalyticsTraffic(ctx context.Context, arg AnalyticsTrafficPara
 	return items, nil
 }
 
+const callListBought = `-- name: CallListBought :many
+SELECT u.id, u.username, u.first_name, u.last_name, u.company, u.province, u.activity, u.metals, u.signup_source, u.created_at, u.last_seen_at,
+       s.plan_code, s.starts_at, s.ends_at, s.origin, o.kind AS order_kind, coalesce(o.amount_rial, 0)::bigint AS amount_rial,
+       (s.created_at AT TIME ZONE 'Asia/Tehran')::date AS event_day,
+       false AS renewed,
+       coalesce(ln.body, '')::text AS note_body, ln.outcome AS note_outcome, ln.created_at AS note_at, coalesce(ln.author_name, '')::text AS note_author
+FROM app.subscriptions s
+JOIN app.users u ON u.id = s.user_id AND u.deleted_at IS NULL
+LEFT JOIN app.orders o ON o.id = s.order_id
+LEFT JOIN LATERAL (SELECT n.body, n.outcome, n.created_at, n.author_name FROM app.customer_notes n WHERE n.user_id = u.id ORDER BY n.created_at DESC LIMIT 1) ln ON true
+WHERE s.status = 'active' AND (s.created_at AT TIME ZONE 'Asia/Tehran')::date BETWEEN $1::date AND $2::date
+ORDER BY s.created_at, u.id
+`
+
+type CallListBoughtParams struct {
+	FromDay pgtype.Date
+	ToDay   pgtype.Date
+}
+
+type CallListBoughtRow struct {
+	ID           pgtype.UUID
+	Username     string
+	FirstName    pgtype.Text
+	LastName     pgtype.Text
+	Company      pgtype.Text
+	Province     pgtype.Text
+	Activity     pgtype.Text
+	Metals       []string
+	SignupSource pgtype.Text
+	CreatedAt    pgtype.Timestamptz
+	LastSeenAt   pgtype.Timestamptz
+	PlanCode     string
+	StartsAt     pgtype.Timestamptz
+	EndsAt       pgtype.Timestamptz
+	Origin       string
+	OrderKind    pgtype.Text
+	AmountRial   int64
+	EventDay     pgtype.Date
+	Renewed      bool
+	NoteBody     string
+	NoteOutcome  pgtype.Text
+	NoteAt       pgtype.Timestamptz
+	NoteAuthor   string
+}
+
+// «لیست تماس»: customers whose subscription began on a Tehran day in the range (paid in the shop or granted by staff).
+// event_day is that day, so Thursday's list can show which rows belong to Friday (nobody works on Friday).
+func (q *Queries) CallListBought(ctx context.Context, arg CallListBoughtParams) ([]CallListBoughtRow, error) {
+	rows, err := q.db.Query(ctx, callListBought, arg.FromDay, arg.ToDay)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	items := []CallListBoughtRow{}
+	for rows.Next() {
+		var i CallListBoughtRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.Username,
+			&i.FirstName,
+			&i.LastName,
+			&i.Company,
+			&i.Province,
+			&i.Activity,
+			&i.Metals,
+			&i.SignupSource,
+			&i.CreatedAt,
+			&i.LastSeenAt,
+			&i.PlanCode,
+			&i.StartsAt,
+			&i.EndsAt,
+			&i.Origin,
+			&i.OrderKind,
+			&i.AmountRial,
+			&i.EventDay,
+			&i.Renewed,
+			&i.NoteBody,
+			&i.NoteOutcome,
+			&i.NoteAt,
+			&i.NoteAuthor,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const callListEnding = `-- name: CallListEnding :many
+SELECT u.id, u.username, u.first_name, u.last_name, u.company, u.province, u.activity, u.metals, u.signup_source, u.created_at, u.last_seen_at,
+       s.plan_code, s.starts_at, s.ends_at, s.origin, o.kind AS order_kind, coalesce(o.amount_rial, 0)::bigint AS amount_rial,
+       (s.ends_at AT TIME ZONE 'Asia/Tehran')::date AS event_day,
+       EXISTS (SELECT 1 FROM app.subscriptions n WHERE n.user_id = s.user_id AND n.id <> s.id AND n.status = 'active' AND n.ends_at > s.ends_at) AS renewed,
+       coalesce(ln.body, '')::text AS note_body, ln.outcome AS note_outcome, ln.created_at AS note_at, coalesce(ln.author_name, '')::text AS note_author
+FROM app.subscriptions s
+JOIN app.users u ON u.id = s.user_id AND u.deleted_at IS NULL
+LEFT JOIN app.orders o ON o.id = s.order_id
+LEFT JOIN LATERAL (SELECT n.body, n.outcome, n.created_at, n.author_name FROM app.customer_notes n WHERE n.user_id = u.id ORDER BY n.created_at DESC LIMIT 1) ln ON true
+WHERE s.status = 'active' AND (s.ends_at AT TIME ZONE 'Asia/Tehran')::date BETWEEN $1::date AND $2::date
+ORDER BY s.ends_at, u.id
+`
+
+type CallListEndingParams struct {
+	FromDay pgtype.Date
+	ToDay   pgtype.Date
+}
+
+type CallListEndingRow struct {
+	ID           pgtype.UUID
+	Username     string
+	FirstName    pgtype.Text
+	LastName     pgtype.Text
+	Company      pgtype.Text
+	Province     pgtype.Text
+	Activity     pgtype.Text
+	Metals       []string
+	SignupSource pgtype.Text
+	CreatedAt    pgtype.Timestamptz
+	LastSeenAt   pgtype.Timestamptz
+	PlanCode     string
+	StartsAt     pgtype.Timestamptz
+	EndsAt       pgtype.Timestamptz
+	Origin       string
+	OrderKind    pgtype.Text
+	AmountRial   int64
+	EventDay     pgtype.Date
+	Renewed      bool
+	NoteBody     string
+	NoteOutcome  pgtype.Text
+	NoteAt       pgtype.Timestamptz
+	NoteAuthor   string
+}
+
+// Customers whose paid plan ends on a Tehran day in the range. renewed = another active plan starts at or after that end.
+func (q *Queries) CallListEnding(ctx context.Context, arg CallListEndingParams) ([]CallListEndingRow, error) {
+	rows, err := q.db.Query(ctx, callListEnding, arg.FromDay, arg.ToDay)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	items := []CallListEndingRow{}
+	for rows.Next() {
+		var i CallListEndingRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.Username,
+			&i.FirstName,
+			&i.LastName,
+			&i.Company,
+			&i.Province,
+			&i.Activity,
+			&i.Metals,
+			&i.SignupSource,
+			&i.CreatedAt,
+			&i.LastSeenAt,
+			&i.PlanCode,
+			&i.StartsAt,
+			&i.EndsAt,
+			&i.Origin,
+			&i.OrderKind,
+			&i.AmountRial,
+			&i.EventDay,
+			&i.Renewed,
+			&i.NoteBody,
+			&i.NoteOutcome,
+			&i.NoteAt,
+			&i.NoteAuthor,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const callListNoPurchase = `-- name: CallListNoPurchase :many
+SELECT u.id, u.username, u.first_name, u.last_name, u.company, u.province, u.activity, u.metals, u.signup_source, u.created_at, u.last_seen_at,
+       (u.created_at AT TIME ZONE 'Asia/Tehran')::date AS event_day,
+       coalesce(ln.body, '')::text AS note_body, ln.outcome AS note_outcome, ln.created_at AS note_at, coalesce(ln.author_name, '')::text AS note_author
+FROM app.users u
+LEFT JOIN LATERAL (SELECT n.body, n.outcome, n.created_at, n.author_name FROM app.customer_notes n WHERE n.user_id = u.id ORDER BY n.created_at DESC LIMIT 1) ln ON true
+WHERE u.deleted_at IS NULL AND (u.created_at AT TIME ZONE 'Asia/Tehran')::date BETWEEN $1::date AND $2::date
+  AND NOT EXISTS (SELECT 1 FROM app.subscriptions s WHERE s.user_id = u.id)
+ORDER BY u.created_at, u.id
+`
+
+type CallListNoPurchaseParams struct {
+	FromDay pgtype.Date
+	ToDay   pgtype.Date
+}
+
+type CallListNoPurchaseRow struct {
+	ID           pgtype.UUID
+	Username     string
+	FirstName    pgtype.Text
+	LastName     pgtype.Text
+	Company      pgtype.Text
+	Province     pgtype.Text
+	Activity     pgtype.Text
+	Metals       []string
+	SignupSource pgtype.Text
+	CreatedAt    pgtype.Timestamptz
+	LastSeenAt   pgtype.Timestamptz
+	EventDay     pgtype.Date
+	NoteBody     string
+	NoteOutcome  pgtype.Text
+	NoteAt       pgtype.Timestamptz
+	NoteAuthor   string
+}
+
+// Customers who signed up on a Tehran day in the range and have never had a plan.
+func (q *Queries) CallListNoPurchase(ctx context.Context, arg CallListNoPurchaseParams) ([]CallListNoPurchaseRow, error) {
+	rows, err := q.db.Query(ctx, callListNoPurchase, arg.FromDay, arg.ToDay)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	items := []CallListNoPurchaseRow{}
+	for rows.Next() {
+		var i CallListNoPurchaseRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.Username,
+			&i.FirstName,
+			&i.LastName,
+			&i.Company,
+			&i.Province,
+			&i.Activity,
+			&i.Metals,
+			&i.SignupSource,
+			&i.CreatedAt,
+			&i.LastSeenAt,
+			&i.EventDay,
+			&i.NoteBody,
+			&i.NoteOutcome,
+			&i.NoteAt,
+			&i.NoteAuthor,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const dashboardTrend = `-- name: DashboardTrend :many
 WITH days AS (SELECT generate_series($1::date, $2::date, interval '1 day')::date AS day)
 SELECT d.day,
@@ -782,7 +1036,7 @@ func (q *Queries) DeleteOldReach(ctx context.Context, before pgtype.Date) (int64
 }
 
 const dueFollowUps = `-- name: DueFollowUps :many
-SELECT n.id, n.user_id, n.author_name, n.body, n.follow_up, n.done, n.created_at, u.username, u.first_name, u.last_name, u.company
+SELECT n.id, n.user_id, n.author_name, n.body, n.follow_up, n.done, n.created_at, n.outcome, u.username, u.first_name, u.last_name, u.company
 FROM app.customer_notes n JOIN app.users u ON u.id = n.user_id AND u.deleted_at IS NULL
 WHERE n.follow_up IS NOT NULL AND NOT n.done AND n.follow_up <= $1::date
 ORDER BY n.follow_up, n.created_at LIMIT 100
@@ -796,6 +1050,7 @@ type DueFollowUpsRow struct {
 	FollowUp   pgtype.Date
 	Done       bool
 	CreatedAt  pgtype.Timestamptz
+	Outcome    pgtype.Text
 	Username   string
 	FirstName  pgtype.Text
 	LastName   pgtype.Text
@@ -820,6 +1075,7 @@ func (q *Queries) DueFollowUps(ctx context.Context, day pgtype.Date) ([]DueFollo
 			&i.FollowUp,
 			&i.Done,
 			&i.CreatedAt,
+			&i.Outcome,
 			&i.Username,
 			&i.FirstName,
 			&i.LastName,
@@ -886,9 +1142,9 @@ func (q *Queries) ExpiringSoon(ctx context.Context) ([]ExpiringSoonRow, error) {
 }
 
 const insertCustomerNote = `-- name: InsertCustomerNote :one
-INSERT INTO app.customer_notes (user_id, author_id, author_name, body, follow_up)
-SELECT u.id, $1, $2, $3, $4 FROM app.users u WHERE u.id = $5
-RETURNING id, user_id, author_name, body, follow_up, done, created_at
+INSERT INTO app.customer_notes (user_id, author_id, author_name, body, follow_up, outcome)
+SELECT u.id, $1, $2, $3, $4, $5 FROM app.users u WHERE u.id = $6
+RETURNING id, user_id, author_name, body, follow_up, done, created_at, outcome
 `
 
 type InsertCustomerNoteParams struct {
@@ -896,6 +1152,7 @@ type InsertCustomerNoteParams struct {
 	AuthorName string
 	Body       string
 	FollowUp   pgtype.Date
+	Outcome    pgtype.Text
 	UserID     pgtype.UUID
 }
 
@@ -907,6 +1164,7 @@ type InsertCustomerNoteRow struct {
 	FollowUp   pgtype.Date
 	Done       bool
 	CreatedAt  pgtype.Timestamptz
+	Outcome    pgtype.Text
 }
 
 func (q *Queries) InsertCustomerNote(ctx context.Context, arg InsertCustomerNoteParams) (InsertCustomerNoteRow, error) {
@@ -915,6 +1173,7 @@ func (q *Queries) InsertCustomerNote(ctx context.Context, arg InsertCustomerNote
 		arg.AuthorName,
 		arg.Body,
 		arg.FollowUp,
+		arg.Outcome,
 		arg.UserID,
 	)
 	var i InsertCustomerNoteRow
@@ -926,12 +1185,13 @@ func (q *Queries) InsertCustomerNote(ctx context.Context, arg InsertCustomerNote
 		&i.FollowUp,
 		&i.Done,
 		&i.CreatedAt,
+		&i.Outcome,
 	)
 	return i, err
 }
 
 const listCustomerNotes = `-- name: ListCustomerNotes :many
-SELECT n.id, n.user_id, n.author_name, n.body, n.follow_up, n.done, n.created_at FROM app.customer_notes n
+SELECT n.id, n.user_id, n.author_name, n.body, n.follow_up, n.done, n.created_at, n.outcome FROM app.customer_notes n
 WHERE n.user_id = $1 ORDER BY n.created_at DESC LIMIT 200
 `
 
@@ -943,6 +1203,7 @@ type ListCustomerNotesRow struct {
 	FollowUp   pgtype.Date
 	Done       bool
 	CreatedAt  pgtype.Timestamptz
+	Outcome    pgtype.Text
 }
 
 func (q *Queries) ListCustomerNotes(ctx context.Context, userID pgtype.UUID) ([]ListCustomerNotesRow, error) {
@@ -962,6 +1223,7 @@ func (q *Queries) ListCustomerNotes(ctx context.Context, userID pgtype.UUID) ([]
 			&i.FollowUp,
 			&i.Done,
 			&i.CreatedAt,
+			&i.Outcome,
 		); err != nil {
 			return nil, err
 		}
