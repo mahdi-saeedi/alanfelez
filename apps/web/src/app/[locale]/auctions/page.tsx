@@ -16,6 +16,19 @@ const CATEGORIES = ["intermediate", "scrap", "raw"] as const satisfies readonly 
 const STATUSES = ["open", "paused", "closed"] as const satisfies readonly Schemas["AuctionStatus"][];
 const PAGE = 24;
 
+/** The page numbers to show: 1, the last, and two on each side of the current page; null is a gap («…»). */
+function pageNumbers(current: number, last: number): (number | null)[] {
+  const keep = new Set([1, last, ...[-2, -1, 0, 1, 2].map((d) => current + d)].filter((n) => n >= 1 && n <= last));
+  const out: (number | null)[] = [];
+  let prev = 0;
+  for (const n of [...keep].sort((x, y) => x - y)) {
+    if (n - prev > 1) out.push(null);
+    out.push(n);
+    prev = n;
+  }
+  return out;
+}
+
 /**
  * The day a visitor typed («۱۴۰۵/۰۹/۱۶» or «2026-12-07», any digits, «/», «-» or «.» between the parts) as an ISO day for the API.
  * A year under 1700 is Jalali, otherwise Gregorian. Undefined when it isn't a real date.
@@ -134,9 +147,19 @@ export default async function AuctionsPage({ params, searchParams }: Params) {
       )}
 
       {list.total > PAGE && (
-        <nav aria-label={t("pages")} className="mt-6 flex items-center justify-center gap-3 text-sm">
-          {page > 1 && <Link href={href({ page: page - 1 })} className={chip(false)}>{t("prev")}</Link>}
-          {page * PAGE < list.total && <Link href={href({ page: page + 1 })} className={chip(false)}>{t("next")}</Link>}
+        // Numbered pages (owner): the first, the last and two on each side of the current one, «…» for the gaps.
+        <nav aria-label={t("pages")} className="mt-6 flex flex-wrap items-center justify-center gap-2 text-sm">
+          {page > 1 && <Link href={href({ page: page - 1 })} rel="prev" className={chip(false)}>{t("prev")}</Link>}
+          {pageNumbers(page, Math.ceil(list.total / PAGE)).map((n, i) =>
+            n === null ? (
+              <span key={`gap${i}`} aria-hidden className="px-1 text-text-3">…</span>
+            ) : (
+              <Link key={n} href={href({ page: n })} aria-current={n === page ? "page" : undefined} className={`min-w-10 text-center ${chip(n === page)}`}>
+                {formatNumber(n, locale)}
+              </Link>
+            ),
+          )}
+          {page * PAGE < list.total && <Link href={href({ page: page + 1 })} rel="next" className={chip(false)}>{t("next")}</Link>}
         </nav>
       )}
       <p className="mt-6 text-xs text-text-3">{t("info")}</p>
