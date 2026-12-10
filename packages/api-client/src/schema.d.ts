@@ -459,6 +459,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/call-list": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** «لیست تماس» for one day: who bought a plan N days ago (bought), whose plan ends in N days (ending) or who signed up N days ago and never bought (nobuy). On a Thursday the list also holds what Friday's list would have (nobody works on Friday), each such row marked fromFriday. Roles staff */
+        get: operations["adminCallList"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/v1/admin/call-list/export": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The same list as a CSV file for Excel. Roles staff, audited */
+        get: operations["adminExportCallList"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/analytics": {
         parameters: {
             query?: never;
@@ -2810,6 +2844,51 @@ export interface components {
             /** Format: date-time */
             endsAt: string;
         };
+        /**
+         * @description The result of a sales call
+         * @enum {string}
+         */
+        CallOutcome: "answered" | "no_answer" | "will_renew" | "wont_renew" | "call_back";
+        CallListItem: {
+            /** Format: uuid */
+            userId: string;
+            mobile: string;
+            name: string;
+            company?: string;
+            province?: string;
+            activity?: string;
+            metals: string[];
+            source?: string;
+            /** Format: date-time */
+            createdAt: string;
+            /** Format: date-time */
+            lastSeenAt: string;
+            /** @description The plan (bought and ending lists) */
+            plan?: string;
+            /** Format: date-time */
+            startsAt?: string;
+            /** Format: date-time */
+            endsAt?: string;
+            /** @enum {string} */
+            origin?: "manual" | "order";
+            orderKind?: string;
+            /** Format: int64 */
+            amountRial?: number;
+            /**
+             * Format: date
+             * @description The day the person is on the list for (before the Friday rule)
+             */
+            eventDay: string;
+            /** @description On the list because Friday has no list */
+            fromFriday: boolean;
+            /** @description Another plan already follows this one */
+            renewed: boolean;
+            lastNote?: string;
+            lastOutcome?: components["schemas"]["CallOutcome"];
+            /** Format: date-time */
+            lastNoteAt?: string;
+            lastNoteBy?: string;
+        };
         CustomerNote: {
             /** Format: uuid */
             id: string;
@@ -2819,6 +2898,7 @@ export interface components {
             body: string;
             /** Format: date */
             followUp?: string;
+            outcome?: components["schemas"]["CallOutcome"];
             done: boolean;
             /** Format: date-time */
             createdAt: string;
@@ -3828,6 +3908,11 @@ export interface components {
         };
     };
     parameters: {
+        CallListTab: "bought" | "ending" | "nobuy";
+        /** @description N days ago (bought, nobuy) or in N days (ending) */
+        CallListDays: number;
+        /** @description Tehran day the list is for (default today) */
+        CallListDate: string;
         AcceptLanguage: "fa" | "en";
         /** @description Page number, from 1 (50 rows a page) */
         PageNumber: number;
@@ -4555,6 +4640,70 @@ export interface operations {
             default: components["responses"]["Problem"];
         };
     };
+    adminCallList: {
+        parameters: {
+            query: {
+                tab: components["parameters"]["CallListTab"];
+                /** @description N days ago (bought, nobuy) or in N days (ending) */
+                days?: components["parameters"]["CallListDays"];
+                /** @description Tehran day the list is for (default today) */
+                date?: components["parameters"]["CallListDate"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The people to call */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /**
+                         * Format: date
+                         * @description The Tehran day the list is for
+                         */
+                        day: string;
+                        items: components["schemas"]["CallListItem"][];
+                    };
+                };
+            };
+            default: components["responses"]["Problem"];
+        };
+    };
+    adminExportCallList: {
+        parameters: {
+            query: {
+                tab: components["parameters"]["CallListTab"];
+                /** @description N days ago (bought, nobuy) or in N days (ending) */
+                days?: components["parameters"]["CallListDays"];
+                /** @description Tehran day the list is for (default today) */
+                date?: components["parameters"]["CallListDate"];
+            };
+            header?: {
+                "Accept-Language"?: components["parameters"]["AcceptLanguage"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description UTF-8 CSV with a byte order mark (opens in Excel with Persian text) */
+            200: {
+                headers: {
+                    "Content-Disposition"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/csv": string;
+                };
+            };
+            default: components["responses"]["Problem"];
+        };
+    };
     adminAnalytics: {
         parameters: {
             query?: {
@@ -4682,6 +4831,7 @@ export interface operations {
                      * @description Tehran day to call back
                      */
                     followUp?: string;
+                    outcome?: components["schemas"]["CallOutcome"];
                 };
             };
         };

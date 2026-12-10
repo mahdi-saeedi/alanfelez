@@ -46,6 +46,7 @@ const NAV: { group: string; items: { to: string; key: string; badge?: BadgeKey }
   {
     group: "nav.group.commerce",
     items: [
+      { to: "/call-list", key: "nav.callList" },
       { to: "/users", key: "nav.users" },
       { to: "/revenue", key: "nav.revenue" },
       { to: "/orders", key: "nav.orders" },
