@@ -147,6 +147,9 @@ func serve(ctx context.Context, cfg config.Config, log *slog.Logger) error {
 	}
 	bill := billing.NewService(billing.Config{Pool: pool, Gateway: gw, CallbackURL: cfg.PaymentCallbackURL(), Log: log})
 	opts := []api.Option{api.WithLimiter(ratelimit.NewRedis(rdb)), api.WithLogger(log), api.WithGateway(gw.Name())}
+	if cfg.SMSProvider == "smsir" && cfg.SmsIr.APIKey != "" {
+		opts = append(opts, api.WithSmsCredit(notify.SmsIr{HTTP: &http.Client{Timeout: 15 * time.Second}, BaseURL: cfg.SmsIr.BaseURL, APIKey: cfg.SmsIr.APIKey}.Credit))
+	}
 	kc := cfg.KeycloakAdmin
 	if k := identity.NewKeycloak(kc.URL, kc.Realm, kc.ClientID, kc.ClientSecret); k != nil {
 		opts = append(opts, api.WithIdentity(k), api.WithStaffDirectory(k))
