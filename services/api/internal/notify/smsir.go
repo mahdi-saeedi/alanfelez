@@ -118,3 +118,40 @@ func (s SmsIr) Has(template string) bool {
 	_, ok := s.Templates[template]
 	return ok
 }
+
+// Credit is what the sms.ir panel says is left (GET {BaseURL}/credit, header x-api-key; "data" is the number), in sms.ir's own unit.
+func (s SmsIr) Credit(ctx context.Context) (float64, error) {
+	if s.APIKey == "" {
+		return 0, errors.New("sms.ir: no API key (SMSIR_API_KEY)")
+	}
+	base := s.BaseURL
+	if base == "" {
+		base = "https://api.sms.ir/v1"
+	}
+	ctx, cancel := context.WithTimeout(ctx, 10*time.Second)
+	defer cancel()
+	req, err := http.NewRequestWithContext(ctx, http.MethodGet, strings.TrimSuffix(base, "/")+"/credit", nil)
+	if err != nil {
+		return 0, fmt.Errorf("sms.ir: %w", err)
+	}
+	req.Header.Set("Accept", "application/json")
+	req.Header.Set("x-api-key", s.APIKey)
+	client := s.HTTP
+	if client == nil {
+		client = http.DefaultClient
+	}
+	res, err := client.Do(req)
+	if err != nil {
+		return 0, fmt.Errorf("sms.ir unreachable: %w", err)
+	}
+	defer func() { _ = res.Body.Close() }()
+	raw, _ := io.ReadAll(io.LimitReader(res.Body, 4096))
+	var reply struct {
+		Status int     `json:"status"`
+		Data   float64 `json:"data"`
+	}
+	if err := json.Unmarshal(raw, &reply); err != nil || res.StatusCode != http.StatusOK || reply.Status != 1 {
+		return 0, fmt.Errorf("sms.ir did not give the credit: HTTP %d %s", res.StatusCode, abbreviate(string(raw)))
+	}
+	return reply.Data, nil
+}

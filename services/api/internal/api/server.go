@@ -28,20 +28,21 @@ import (
 // Server implements the generated StrictServerInterface. Handlers stay thin:
 // parse → call a query/service → map to the API model.
 type Server struct {
-	pool     *pgxpool.Pool
-	q        dbq.Querier
-	prices   *prices.Service
-	billing  *billing.Service
-	support  *support.Service
-	limiter  ratelimit.Limiter
-	log      *slog.Logger
-	tiers    *subscription.Resolver
-	now      func() time.Time
-	gateway  string          // payment gateway name (mock, none, …): the flags screen won't switch payments on without a real one
-	identity Identity        // Keycloak Admin API for deleting users; nil = not set up here
-	store    *storage.Store  // article videos; nil = not set up here (upload answers NOT_CONFIGURED)
-	staff    StaffDirectory  // staff accounts in Keycloak; nil = not set up here
-	cache    respcache.Cache // response cache of the price endpoints; nil = off (every request is built)
+	pool      *pgxpool.Pool
+	q         dbq.Querier
+	prices    *prices.Service
+	billing   *billing.Service
+	support   *support.Service
+	limiter   ratelimit.Limiter
+	log       *slog.Logger
+	tiers     *subscription.Resolver
+	now       func() time.Time
+	gateway   string          // payment gateway name (mock, none, …): the flags screen won't switch payments on without a real one
+	identity  Identity        // Keycloak Admin API for deleting users; nil = not set up here
+	store     *storage.Store  // article videos; nil = not set up here (upload answers NOT_CONFIGURED)
+	staff     StaffDirectory  // staff accounts in Keycloak; nil = not set up here
+	cache     respcache.Cache // response cache of the price endpoints; nil = off (every request is built)
+	smsCredit SmsCreditFunc   // reads the credit left at the SMS provider; nil = the dashboard card says it is not set up
 }
 
 // WithCache turns on the Redis response cache of the price endpoints (default: off).
