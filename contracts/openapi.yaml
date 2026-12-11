@@ -753,6 +753,54 @@ paths:
               schema: { type: string, format: binary }
         default: { $ref: '#/components/responses/Problem' }
 
+  /v1/admin/audit-log:
+    get:
+      operationId: adminAuditLog
+      tags: [admin]
+      summary: >-
+        The audit log: who did what and when (every staff write), newest first, with filters and paging. Roles admin only
+      security: [{ bearerAuth: [] }]
+      parameters:
+        - { $ref: '#/components/parameters/ActivityFrom' }
+        - { $ref: '#/components/parameters/ActivityTo' }
+        - { name: actor, in: query, required: false, schema: { type: string, maxLength: 80 }, description: 'Part of the staff member''s name' }
+        - { name: action, in: query, required: false, schema: { type: string, maxLength: 80 }, description: 'Start of the action, e.g. price. or subscription.grant' }
+        - { name: limit, in: query, required: false, schema: { type: integer, minimum: 1, maximum: 500, default: 100 } }
+        - { name: offset, in: query, required: false, schema: { type: integer, minimum: 0, default: 0 } }
+      responses:
+        '200':
+          description: A page of the log
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items, total]
+                properties:
+                  total: { type: integer, format: int64 }
+                  items: { type: array, items: { $ref: '#/components/schemas/AuditEntry' } }
+        default: { $ref: '#/components/responses/Problem' }
+
+  /v1/admin/sms-credit:
+    get:
+      operationId: adminSmsCredit
+      tags: [admin]
+      summary: The credit left on the sms.ir panel (the dashboard card). Roles staff
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200':
+          description: The credit, or why it is not known
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [configured]
+                properties:
+                  configured: { type: boolean, description: False when SMS goes through no provider that can report credit }
+                  credit: { type: number, format: double, description: 'The number sms.ir reports, in its own unit' }
+                  checkedAt: { type: string, format: date-time }
+                  error: { type: string, description: Why the credit could not be read }
+        default: { $ref: '#/components/responses/Problem' }
+
   /v1/admin/revenue:
     get:
       operationId: adminRevenue
@@ -3806,6 +3854,18 @@ components:
         enabled: { type: boolean }
         totp: { type: boolean, description: Has set up two-step sign-in }
         createdAt: { type: string, format: date-time }
+
+    AuditEntry:
+      type: object
+      required: [id, at, actorName, action, entity, data]
+      properties:
+        id: { type: integer, format: int64 }
+        at: { type: string, format: date-time }
+        actorName: { type: string }
+        action: { type: string }
+        entity: { type: string }
+        entityId: { type: string }
+        data: { type: object, additionalProperties: true }
 
     PeriodReport:
       type: object

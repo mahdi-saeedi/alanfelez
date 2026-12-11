@@ -329,3 +329,14 @@ SELECT u.id, u.username, u.first_name, u.last_name, u.company, u.province, u.act
 FROM app.users u
 WHERE u.deleted_at IS NULL AND (u.created_at AT TIME ZONE 'Asia/Tehran')::date BETWEEN sqlc.arg(from_day)::date AND sqlc.arg(to_day)::date
 ORDER BY u.created_at, u.id;
+
+-- name: AuditLogPage :many
+-- The audit log, newest first, filtered by Tehran-day range, part of the actor's name and the start of the action.
+SELECT a.id, a.at, coalesce(a.actor_name, '')::text AS actor_name, a.action, a.entity, coalesce(a.entity_id, '')::text AS entity_id, a.data,
+       count(*) OVER ()::bigint AS total
+FROM app.audit_log a
+WHERE (a.at AT TIME ZONE 'Asia/Tehran')::date BETWEEN sqlc.arg(from_day)::date AND sqlc.arg(to_day)::date
+  AND (sqlc.arg(actor)::text = '' OR coalesce(a.actor_name, '') ILIKE '%' || sqlc.arg(actor)::text || '%')
+  AND (sqlc.arg(action)::text = '' OR a.action ILIKE sqlc.arg(action)::text || '%')
+ORDER BY a.at DESC, a.id DESC
+LIMIT sqlc.arg(lim)::int OFFSET sqlc.arg(off)::int;

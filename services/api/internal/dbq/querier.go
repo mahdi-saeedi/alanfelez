@@ -98,6 +98,8 @@ type Querier interface {
 	// Deleting a user (AdminDeleteUser): the row stays for orders and tickets, the personal details go. 0 rows: no local
 	// profile (never used the API) or already deleted.
 	AnonymizeUser(ctx context.Context, id pgtype.UUID) (int64, error)
+	// The audit log, newest first, filtered by Tehran-day range, part of the actor's name and the start of the action.
+	AuditLogPage(ctx context.Context, arg AuditLogPageParams) ([]AuditLogPageRow, error)
 	// Domestic latest prices that moved at least min_bp (either way) against the previous day's close, written since
 	// `since`. The alert is keyed by the price point, so one entry alerts once: a latest price nobody updates keeps its
 	// move against the old close, and alerted again every morning before (client, 2026-11-17).

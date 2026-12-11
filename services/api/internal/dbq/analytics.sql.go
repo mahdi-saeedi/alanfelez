@@ -720,6 +720,74 @@ func (q *Queries) AnalyticsTraffic(ctx context.Context, arg AnalyticsTrafficPara
 	return items, nil
 }
 
+const auditLogPage = `-- name: AuditLogPage :many
+SELECT a.id, a.at, coalesce(a.actor_name, '')::text AS actor_name, a.action, a.entity, coalesce(a.entity_id, '')::text AS entity_id, a.data,
+       count(*) OVER ()::bigint AS total
+FROM app.audit_log a
+WHERE (a.at AT TIME ZONE 'Asia/Tehran')::date BETWEEN $1::date AND $2::date
+  AND ($3::text = '' OR coalesce(a.actor_name, '') ILIKE '%' || $3::text || '%')
+  AND ($4::text = '' OR a.action ILIKE $4::text || '%')
+ORDER BY a.at DESC, a.id DESC
+LIMIT $6::int OFFSET $5::int
+`
+
+type AuditLogPageParams struct {
+	FromDay pgtype.Date
+	ToDay   pgtype.Date
+	Actor   string
+	Action  string
+	Off     int32
+	Lim     int32
+}
+
+type AuditLogPageRow struct {
+	ID        int64
+	At        pgtype.Timestamptz
+	ActorName string
+	Action    string
+	Entity    string
+	EntityID  string
+	Data      []byte
+	Total     int64
+}
+
+// The audit log, newest first, filtered by Tehran-day range, part of the actor's name and the start of the action.
+func (q *Queries) AuditLogPage(ctx context.Context, arg AuditLogPageParams) ([]AuditLogPageRow, error) {
+	rows, err := q.db.Query(ctx, auditLogPage,
+		arg.FromDay,
+		arg.ToDay,
+		arg.Actor,
+		arg.Action,
+		arg.Off,
+		arg.Lim,
+	)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	items := []AuditLogPageRow{}
+	for rows.Next() {
+		var i AuditLogPageRow
+		if err := rows.Scan(
+			&i.ID,
+			&i.At,
+			&i.ActorName,
+			&i.Action,
+			&i.Entity,
+			&i.EntityID,
+			&i.Data,
+			&i.Total,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const callListBought = `-- name: CallListBought :many
 SELECT u.id, u.username, u.first_name, u.last_name, u.company, u.province, u.activity, u.metals, u.signup_source, u.created_at, u.last_seen_at,
        s.plan_code, s.starts_at, s.ends_at, s.origin, o.kind AS order_kind, coalesce(o.amount_rial, 0)::bigint AS amount_rial,

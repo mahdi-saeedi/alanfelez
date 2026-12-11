@@ -5,6 +5,7 @@ import { Link } from "react-router";
 import { formatDate, formatNumber, formatToman, type Locale } from "@alanfelez/ui/format";
 import { DayBars } from "./charts";
 import { DueFollowUps } from "./Notes";
+import { DashboardWatch } from "./Watch";
 import { api, errorText, unwrap } from "../api";
 import { Button, Card, Notice, Page } from "./ui";
 import { Bar, DayPicker, RangePicker, type Range, addDays, lastDays, metalColor, noonOf, todayTehran } from "./dates";
@@ -104,6 +105,7 @@ export function Dashboard() {
             ))}
           </div>
 
+          <DashboardWatch />
           <DueFollowUps />
           <div className="grid gap-3 lg:grid-cols-2">
             <Card>
