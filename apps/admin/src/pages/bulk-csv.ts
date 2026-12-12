@@ -98,8 +98,8 @@ export function parseCsv(text: string): string[][] {
   return rows.filter((r) => r.some((v) => v !== ""));
 }
 
-export type Planned = { series: string; amount: string; observedAt?: string; unchanged: boolean };
-export type Skipped = { series: string; reason: "invalid" | "unknown" | "noPrice" | "today"; text: string };
+export type Planned = { series: string; amount: string; observedAt?: string; unchanged: boolean; row?: number };
+export type Skipped = { series: string; reason: "invalid" | "unknown" | "noPrice" | "today" | "duplicate"; text: string };
 
 /**
  * Turns the uploaded rows into what to save. With the downloaded file's header: a new price where one is written, the
@@ -114,21 +114,36 @@ export function planUpload(rows: string[][], bySlug: Map<string, Series>, now = 
   const newCol = head.findIndex((h) => h === "قیمت جدید" || h === "new price" || h === "new");
   const today = tehranDay(now);
   if (seriesCol >= 0 && newCol >= 0) {
+    // A series written twice in the file (owner, 2026-12-12): the preview used to show the LAST row's price while the save
+    // kept the FIRST (the same second means the same point). Same price twice: the first is used; different prices: none is,
+    // and both are listed so the file can be fixed.
+    const seen = new Map<string, { amount: string; conflict: boolean }>();
     for (const r of rows.slice(1)) {
+      const k = (r[seriesCol] ?? "").trim();
+      if (!k || k.startsWith("#")) continue;
+      const amount = normalizeDigits(r[newCol] ?? "");
+      const first = seen.get(k);
+      if (!first) seen.set(k, { amount, conflict: false });
+      else if (first.amount !== amount) first.conflict = true;
+    }
+    const used = new Set<string>();
+    for (const [at, r] of rows.slice(1).entries()) {
       const slug = (r[seriesCol] ?? "").trim();
       if (!slug || slug.startsWith("#")) continue;
+      if (used.has(slug) || seen.get(slug)?.conflict) { skipped.push({ series: slug, reason: "duplicate", text: `${slug} (${at + 2})` }); continue; }
+      used.add(slug);
       const s = bySlug.get(slug);
       if (!s) { skipped.push({ series: slug, reason: "unknown", text: r.join(", ") }); continue; }
       const raw = normalizeDigits(r[newCol] ?? "");
       if (raw === "") {
         if (!s.latestAmount) skipped.push({ series: slug, reason: "noPrice", text: s.productFa });
         else if (s.latestAt && tehranDay(new Date(s.latestAt)) === today) skipped.push({ series: slug, reason: "today", text: s.productFa });
-        else planned.push({ series: slug, amount: s.latestAmount, unchanged: true });
+        else planned.push({ series: slug, amount: s.latestAmount, unchanged: true, row: at + 2 });
         continue;
       }
       const minor = toMinor(raw, s.currency);
       if (!minor) { skipped.push({ series: slug, reason: "invalid", text: `${s.productFa}: ${r[newCol]}` }); continue; }
-      planned.push({ series: slug, amount: minor, unchanged: minor === s.latestAmount });
+      planned.push({ series: slug, amount: minor, unchanged: minor === s.latestAmount, row: at + 2 });
     }
     return { planned, skipped };
   }
