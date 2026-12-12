@@ -17,7 +17,7 @@ func TestAdminFlags(t *testing.T) {
 		}
 	}
 	st, body, raw := e.call(http.MethodGet, "/v1/admin/flags", "support", nil)
-	if st != 200 || len(body["items"].([]any)) != 3 {
+	if st != 200 || len(body["items"].([]any)) != 4 {
 		t.Fatalf("list: %d %s", st, raw)
 	}
 

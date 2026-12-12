@@ -217,6 +217,9 @@ type Querier interface {
 	GetTicket(ctx context.Context, id pgtype.UUID) (GetTicketRow, error)
 	GetTicketForUpdate(ctx context.Context, id pgtype.UUID) (GetTicketForUpdateRow, error)
 	GetUser(ctx context.Context, id pgtype.UUID) (GetUserRow, error)
+	// The launch gift: Gold until $2 for an account that has no running plan and never got the gift. Does nothing when the
+	// flag launch.gold is off. The unique index makes two requests at once safe.
+	GrantLaunchGold(ctx context.Context, arg GrantLaunchGoldParams) (int64, error)
 	// Users with SMS on and a phone who ticked this metal at sign-up or paid SMS for it: the IME "updated" SMS. Plan
 	// checked in Go.
 	ImeSmsSubscribers(ctx context.Context, arg ImeSmsSubscribersParams) ([]ImeSmsSubscribersRow, error)

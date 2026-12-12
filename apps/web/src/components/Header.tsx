@@ -14,7 +14,7 @@ import { StickyHeader } from "./StickyHeader";
 import { hiddenNav } from "@/lib/features";
 import { getEntitlements } from "@/lib/prices";
 import { getMe } from "@/lib/account";
-import { formatNumber } from "@alanfelez/ui/format";
+import { formatDate, formatNumber } from "@alanfelez/ui/format";
 import { AccountMenu } from "./AccountMenu";
 import { SessionWatch } from "./SessionWatch";
 import { RenewBanner } from "./RenewBanner";
@@ -51,6 +51,13 @@ export async function Header() {
   const tier = ent?.tier ?? "free";
   const renew = await renewReminder(ent?.tier, ent?.tierEndsAt);
   const chooseSms = !renew && tier === "gold" && (await smsReminder());
+
+  // The launch gift (flag launch.gold): guests see the offer, the people who got it see until when. The end is
+  // midnight after the last day, so the date shown is a minute earlier (the last day itself).
+  const giftEnd = site?.launchGold ? new Date(site.launchGold.endsAt) : null;
+  const launch = giftEnd && !expired && (!signedIn || (tier === "gold" && !!ent?.tierEndsAt && new Date(ent.tierEndsAt) <= new Date(giftEnd.getTime() + 60_000)))
+    ? { mine: signedIn, date: formatDate(new Date(giftEnd.getTime() - 60_000).toISOString(), locale as "fa" | "en") }
+    : null;
 
   // «ورود»: username + password first; «ثبت‌نام»: mobile number + SMS code (see PASSWORD_FIRST).
   async function login() {
@@ -140,6 +147,18 @@ export async function Header() {
           href={{ pathname: "/account", hash: "sms" }}
           cookie={SMS_HIDE_COOKIE}
         />
+      )}
+      {launch && (
+        <div role="status" className="border-t border-graphite-3 bg-gold/15">
+          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 py-2 text-center text-sm text-white">
+            <span>{launch.mine ? t("launch.mine", { date: launch.date }) : t("launch.promo", { date: launch.date })}</span>
+            {!session?.user && (
+              <form action={signup}>
+                <button className="rounded-lg bg-gold px-3 py-1 text-sm font-bold text-graphite hover:bg-gold-light">{t("launch.cta")}</button>
+              </form>
+            )}
+          </div>
+        </div>
       )}
       {expired && (
         <div role="status" className="border-t border-graphite-3 bg-gold/15">

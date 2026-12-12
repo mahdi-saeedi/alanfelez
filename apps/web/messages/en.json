@@ -32,6 +32,11 @@
     "skip": "Skip to main content",
     "articles": "Articles"
   },
+  "launch": {
+    "promo": "Launch gift: sign up by {date} and get a free Gold plan.",
+    "mine": "Your Gold plan is active until {date}.",
+    "cta": "Sign up free"
+  },
   "auth": {
     "login": "Log in",
     "signup": "Sign up",

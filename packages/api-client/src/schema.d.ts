@@ -3267,6 +3267,7 @@ export interface components {
             rial: number;
         };
         SiteInfo: {
+            launchGold?: components["schemas"]["LaunchGold"];
             /** @description The English site at /en is public (flag locale.en). Off: /en redirects to Persian */
             englishSite: boolean;
             contact: components["schemas"]["ContactInfo"];
@@ -3277,6 +3278,11 @@ export interface components {
             /** @description Show the licenses page and its footer link (flag page.licenses) */
             licensesPage: boolean;
             enamad?: components["schemas"]["Enamad"];
+        };
+        /** @description The launch gift is on (flag launch.gold): every account gets Gold for free until endsAt. Left out once it ends or the flag is off. */
+        LaunchGold: {
+            /** Format: date-time */
+            endsAt: string;
         };
         /** @description The eNamad trust seal (from its HTML snippet: id and Code). Public on every site that has one. Left out of SiteInfo until both are set; the site then shows the badge only if eNamad's image actually loads. */
         Enamad: {

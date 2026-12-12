@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"net/http"
 	"regexp"
+	"time"
 
 	"github.com/google/uuid"
 
@@ -18,6 +19,7 @@ import (
 	"github.com/alanfelez/alanfelez/services/api/internal/auth"
 	"github.com/alanfelez/alanfelez/services/api/internal/content"
 	"github.com/alanfelez/alanfelez/services/api/internal/dbq"
+	"github.com/alanfelez/alanfelez/services/api/internal/subscription"
 )
 
 // defaultProblem matches every generated `…defaultApplicationProblemPlusJSONResponse`: newer operations declare
@@ -36,6 +38,9 @@ const flagLicensesPage = "page.licenses"
 
 // The English site stays hidden until its copy is reviewed (F4); the website redirects /en while it's off.
 const flagEnglishSite = "locale.en"
+
+// flagLaunchGold: the free-Gold launch gift is on (migration 00296, internal/subscription).
+const flagLaunchGold = "launch.gold"
 
 // ListArticles lists published articles. Locked ones are teasers: the list never carries bodies anyway.
 func (s *Server) ListArticles(ctx context.Context, req ListArticlesRequestObject) (ListArticlesResponseObject, error) {
@@ -288,6 +293,11 @@ func (s *Server) GetSite(ctx context.Context, req GetSiteRequestObject) (GetSite
 	}
 	if info.EnglishSite, err = s.q.FeatureEnabled(ctx, flagEnglishSite); err != nil {
 		return nil, fmt.Errorf("feature flag: %w", err)
+	}
+	if on, err := s.q.FeatureEnabled(ctx, flagLaunchGold); err != nil {
+		return nil, fmt.Errorf("feature flag: %w", err)
+	} else if end := subscription.LaunchGoldEnds; on && time.Now().Before(end) {
+		info.LaunchGold = &LaunchGold{EndsAt: end}
 	}
 	return GetSite200JSONResponse(info), nil
 }
