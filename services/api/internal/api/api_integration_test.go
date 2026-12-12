@@ -70,6 +70,10 @@ type env struct {
 func setup(t *testing.T, opts ...api.Option) *env {
 	t.Helper()
 	pool := testdb.New(t)
+	// The launch gift (migration 00296) is on in a fresh database; most tests expect `user` to be on the free plan.
+	if _, err := pool.Exec(t.Context(), `UPDATE app.feature_flags SET enabled = false WHERE key = 'launch.gold'`); err != nil {
+		t.Fatal(err)
+	}
 	log := slog.New(slog.NewTextHandler(io.Discard, nil))
 	ps := prices.NewService(pool, nil, log)
 	gw := mock.NewMemory("http://api.test")

@@ -563,6 +563,33 @@ func (q *Queries) GetUser(ctx context.Context, id pgtype.UUID) (GetUserRow, erro
 	return i, err
 }
 
+const grantLaunchGold = `-- name: GrantLaunchGold :execrows
+INSERT INTO app.subscriptions (user_id, plan_code, starts_at, ends_at, origin, note)
+SELECT $1::uuid, 'gold', now(), $2::timestamptz, 'manual', 'launch-gift'
+WHERE $2::timestamptz > now()
+  AND coalesce((SELECT enabled FROM app.feature_flags WHERE key = 'launch.gold'), false)
+  AND NOT EXISTS (
+    SELECT 1 FROM app.subscriptions s
+    WHERE s.user_id = $1::uuid AND (s.note = 'launch-gift' OR (s.status = 'active' AND s.ends_at > now()))
+  )
+ON CONFLICT DO NOTHING
+`
+
+type GrantLaunchGoldParams struct {
+	UserID pgtype.UUID
+	EndsAt pgtype.Timestamptz
+}
+
+// The launch gift: Gold until $2 for an account that has no running plan and never got the gift. Does nothing when the
+// flag launch.gold is off. The unique index makes two requests at once safe.
+func (q *Queries) GrantLaunchGold(ctx context.Context, arg GrantLaunchGoldParams) (int64, error) {
+	result, err := q.db.Exec(ctx, grantLaunchGold, arg.UserID, arg.EndsAt)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
+}
+
 const insertNotification = `-- name: InsertNotification :one
 INSERT INTO app.notifications (user_id, channel, template, recipient, body, status, provider, cost_rial, error, dedupe_key)
 VALUES ($1, 'sms', $2, $3, $4, $5, $6, $7, $8, $9)

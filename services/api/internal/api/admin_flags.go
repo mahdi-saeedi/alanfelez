@@ -16,7 +16,7 @@ const flagPayments = "payments.enabled"
 
 // The flags the admin's «قابلیت‌ها» screen may switch (ADR-0016). Only flags the code reads are listed; the others in
 // app.feature_flags do nothing yet, so showing them would only confuse.
-var editableFlags = []string{flagPayments, flagEnglishSite, flagLicensesPage}
+var editableFlags = []string{flagPayments, flagEnglishSite, flagLicensesPage, flagLaunchGold}
 
 // paymentsLocked: buying with the test gateway (or none) would hand out plans for free, so payments can't be switched
 // on from the admin until a real gateway is configured. Switching them off always works.

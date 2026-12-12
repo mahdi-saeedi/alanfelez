@@ -4361,6 +4361,7 @@ components:
       type: object
       required: [contact, social, licensesPage, englishSite]
       properties:
+        launchGold: { $ref: '#/components/schemas/LaunchGold' }
         englishSite: { type: boolean, description: 'The English site at /en is public (flag locale.en). Off: /en redirects to Persian' }
         contact: { $ref: '#/components/schemas/ContactInfo' }
         social:
@@ -4369,6 +4370,15 @@ components:
           additionalProperties: { type: string }
         licensesPage: { type: boolean, description: Show the licenses page and its footer link (flag page.licenses) }
         enamad: { $ref: '#/components/schemas/Enamad' }
+
+    LaunchGold:
+      type: object
+      description: >-
+        The launch gift is on (flag launch.gold): every account gets Gold for free until endsAt. Left out once it ends
+        or the flag is off.
+      required: [endsAt]
+      properties:
+        endsAt: { type: string, format: date-time }
 
     Enamad:
       type: object

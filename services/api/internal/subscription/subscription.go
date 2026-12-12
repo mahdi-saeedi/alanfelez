@@ -7,6 +7,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"regexp"
 	"time"
 
 	"github.com/jackc/pgx/v5"
@@ -16,6 +17,11 @@ import (
 	"github.com/alanfelez/alanfelez/services/api/internal/auth"
 	"github.com/alanfelez/alanfelez/services/api/internal/dbq"
 )
+
+// LaunchGoldEnds is when the launch gift ends: the end of 30 Azar 1405 (22 Dec 2026 00:00 in Tehran, UTC+3:30).
+var LaunchGoldEnds = time.Date(2026, time.December, 21, 20, 30, 0, 0, time.UTC)
+
+var iranMobile = regexp.MustCompile(`^09\d{9}$`)
 
 // Resolver looks up the caller's current plan.
 type Resolver struct{ q dbq.Querier }
@@ -36,6 +42,9 @@ func (r *Resolver) Tier(ctx context.Context, p *auth.Principal) (Current, error)
 		return Current{Tier: access.Free}, nil
 	}
 	row, err := r.q.ActiveSubscription(ctx, p.ID)
+	if errors.Is(err, pgx.ErrNoRows) && r.launchGift(ctx, p) {
+		row, err = r.q.ActiveSubscription(ctx, p.ID)
+	}
 	if errors.Is(err, pgx.ErrNoRows) {
 		return Current{Tier: access.Free}, nil
 	}
@@ -48,4 +57,16 @@ func (r *Resolver) Tier(ctx context.Context, p *auth.Principal) (Current, error)
 	}
 	end := row.EndsAt.Time
 	return Current{Tier: t, EndsAt: &end, SubscriptionID: row.ID}, nil
+}
+
+// launchGift gives a free account its launch Gold (see migration 00296) and says whether it did. Only accounts that
+// signed up with a mobile number get it (staff don't), and only until LaunchGoldEnds. An error just means no gift now.
+func (r *Resolver) launchGift(ctx context.Context, p *auth.Principal) bool {
+	if !iranMobile.MatchString(p.Username) || !time.Now().Before(LaunchGoldEnds) {
+		return false
+	}
+	n, err := r.q.GrantLaunchGold(ctx, dbq.GrantLaunchGoldParams{
+		UserID: p.ID, EndsAt: pgtype.Timestamptz{Time: LaunchGoldEnds, Valid: true},
+	})
+	return err == nil && n > 0
 }

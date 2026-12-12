@@ -263,3 +263,16 @@ WHERE ssm.subscription_id = $1 ORDER BY m.sort, m.id;
 
 -- name: GetSubscription :one
 SELECT id, user_id, plan_code, starts_at, ends_at, status FROM app.subscriptions WHERE id = $1;
+
+-- name: GrantLaunchGold :execrows
+-- The launch gift: Gold until $2 for an account that has no running plan and never got the gift. Does nothing when the
+-- flag launch.gold is off. The unique index makes two requests at once safe.
+INSERT INTO app.subscriptions (user_id, plan_code, starts_at, ends_at, origin, note)
+SELECT sqlc.arg(user_id)::uuid, 'gold', now(), sqlc.arg(ends_at)::timestamptz, 'manual', 'launch-gift'
+WHERE sqlc.arg(ends_at)::timestamptz > now()
+  AND coalesce((SELECT enabled FROM app.feature_flags WHERE key = 'launch.gold'), false)
+  AND NOT EXISTS (
+    SELECT 1 FROM app.subscriptions s
+    WHERE s.user_id = sqlc.arg(user_id)::uuid AND (s.note = 'launch-gift' OR (s.status = 'active' AND s.ends_at > now()))
+  )
+ON CONFLICT DO NOTHING;
