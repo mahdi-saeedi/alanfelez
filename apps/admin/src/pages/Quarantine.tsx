@@ -1,7 +1,8 @@
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useGetLocale, useTranslate } from "@refinedev/core";
-import { formatBp, formatDate, formatPriceValue, type Locale } from "@alanfelez/ui/format";
+import { formatBp, formatDate, type Locale } from "@alanfelez/ui/format";
 import { api, canWritePrices, currentRoles, errorText, unwrap } from "../api";
+import { exactAmount } from "../amount";
 import { Button, Card, Notice, Page, Td, Th } from "./ui";
 
 /** Points held back by the outlier gate (SECURITY §6). Approving publishes; rejecting keeps them out for good. */
@@ -20,7 +21,7 @@ export function QuarantinePage() {
   });
   const fmt = (slug: string, amount: string) => {
     const s = series.data?.find((x) => x.slug === slug);
-    return s ? `${s.currency === "USD" ? "$" : ""}${formatPriceValue({ amount, currency: s.currency, unit: s.unit }, locale)}` : amount;
+    return s ? exactAmount(amount, s.currency, locale) : amount;
   };
 
   return (

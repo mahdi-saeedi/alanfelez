@@ -2,9 +2,9 @@ import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useGetLocale, useTranslate } from "@refinedev/core";
 import type { Schemas } from "@alanfelez/api-client";
-import { formatBp, formatDate, formatPriceValue, type Locale } from "@alanfelez/ui/format";
+import { formatBp, formatDate, type Locale } from "@alanfelez/ui/format";
 import { api, canWritePrices, currentRoles, errorText, problemOf, unwrap } from "../api";
-import { normalizeDigits, toMinor } from "../amount";
+import { exactAmount, normalizeDigits, toMinor } from "../amount";
 import { Badge, Button, Card, Input, Notice, Page, Select, Td, Th } from "./ui";
 import { ObservedAtPicker } from "./ObservedAtPicker";
 
@@ -115,7 +115,7 @@ function latestText(s: Series, locale: Locale): string {
 }
 
 function amountText(s: Series, amount: string | undefined, locale: Locale): string {
-  return amount ? `${s.currency === "USD" ? "$" : ""}${formatPriceValue({ amount, currency: s.currency, unit: s.unit }, locale)}` : "—";
+  return amount ? exactAmount(amount, s.currency, locale) : "—";
 }
 
 function SeriesName({ series: s }: { series: Series }) {
@@ -332,7 +332,7 @@ function HistoryDialog({ series, writable, onClose }: { series: Series; writable
       unwrap(await api.POST("/v1/admin/prices/{id}/void", { params: { path: { id: v.id } }, body: { reason: v.reason } })),
     onSuccess: () => void qc.invalidateQueries({ queryKey: ["admin"] }),
   });
-  const money = (amount: string) => `${series.currency === "USD" ? "$" : ""}${formatPriceValue({ amount, currency: series.currency, unit: series.unit }, locale)}`;
+  const money = (amount: string) => exactAmount(amount, series.currency, locale);
   const tone = (p: Point) => (p.status === "published" ? "green" : p.status === "quarantined" ? "gold" : "red");
 
   return (

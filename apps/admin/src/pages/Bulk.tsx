@@ -2,8 +2,9 @@ import { useState } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useGetLocale, useTranslate } from "@refinedev/core";
 import type { Schemas } from "@alanfelez/api-client";
-import { formatBp, formatDate, formatPriceValue, type Locale } from "@alanfelez/ui/format";
+import { formatBp, formatDate, type Locale } from "@alanfelez/ui/format";
 import { api, errorText, unwrap } from "../api";
+import { exactAmount } from "../amount";
 import { currentPricesCsv, decodeFile, parseCsv, planUpload, tehranDay, toCsv, type Skipped } from "./bulk-csv";
 import { isZip, readXlsx } from "./xlsx";
 import { Badge, Button, Card, Notice, Page, Td, Th } from "./ui";
@@ -31,6 +32,7 @@ export function BulkPage() {
   const [skipped, setSkipped] = useState<Skipped[]>([]);
   const [unchanged, setUnchanged] = useState<Set<string>>(new Set());
   const [newAmount, setNewAmount] = useState<Map<string, string>>(new Map());
+  const [fileRows, setFileRows] = useState<(number | undefined)[]>([]);
   const [done, setDone] = useState<number | null>(null);
   const [series, setSeries] = useState<Map<string, Schemas["AdminSeries"]>>(new Map());
 
@@ -70,6 +72,7 @@ export function BulkPage() {
       setSkipped(skip);
       setUnchanged(new Set(planned.filter((p) => p.unchanged).map((p) => p.series)));
       setNewAmount(new Map(planned.map((p) => [p.series, p.amount])));
+      setFileRows(planned.map((p) => p.row));
       if (planned.length === 0) return { items: [] as Result[], stored: 0 };
       const items = planned.map((p) => ({ series: p.series, amount: p.amount, force, ...(p.observedAt ? { observedAt: p.observedAt } : {}) }));
       // The API takes at most BULK_CHUNK rows per call; a bigger file (a metal with 1,200 products, or every metal's daily
@@ -187,7 +190,7 @@ export function BulkPage() {
                   const same = unchanged.has(r.series) && (r.status === "ok" || r.status === "stored");
                   return (
                     <tr key={i} className="border-t border-border">
-                      <Td className="tabular-nums">{r.index >= 0 ? r.index + 1 : "—"}</Td>
+                      <Td className="tabular-nums">{r.index >= 0 ? (fileRows[r.index] ?? r.index + 1) : "—"}</Td>
                       <Td>{series.get(r.series)?.productFa ?? ""} <code dir="ltr" className="text-xs text-text-3">{r.series || "—"}</code></Td>
                       <Td>
                         {same ? <Badge tone="gray">{t("bulk.status.same")}</Badge>
@@ -210,6 +213,5 @@ export function BulkPage() {
 }
 
 function previous(amount: string, s: Schemas["AdminSeries"] | undefined, locale: Locale): string {
-  if (!s) return "—";
-  return `${s.currency === "USD" ? "$" : ""}${formatPriceValue({ amount, currency: s.currency, unit: s.unit }, locale)}`;
+  return s ? exactAmount(amount, s.currency, locale) : "—";
 }

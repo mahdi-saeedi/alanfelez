@@ -33,3 +33,18 @@ export function fromMinor(amount: string, currency: "IRR" | "USD"): string {
   const cents = v % 100n;
   return `${v / 100n}${cents ? `.${cents.toString().padStart(2, "0")}` : ""}`;
 }
+
+/**
+ * An amount for staff to read, exactly as stored: dollars WITH cents ("$90.74"; the public formatter rounds to whole
+ * dollars) and Toman with a decimal when the Rial amount is not a multiple of 10. The rounded text made the preview look
+ * different from the Excel file (owner, 2026-12-12: the panel "reads the price wrong").
+ */
+export function exactAmount(amount: string, currency: "IRR" | "USD", locale: "fa" | "en"): string {
+  const tag = locale === "fa" ? "fa-IR" : "en-US";
+  const v = BigInt(amount);
+  if (currency === "USD") {
+    const cents = v % 100n;
+    return `$${new Intl.NumberFormat(tag, { minimumFractionDigits: cents ? 2 : 0, maximumFractionDigits: 2 }).format(Number(v) / 100)}`;
+  }
+  return new Intl.NumberFormat(tag, { minimumFractionDigits: 0, maximumFractionDigits: 1 }).format(Number(v) / 10);
+}
