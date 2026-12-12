@@ -5,6 +5,7 @@ import { Link } from "@/i18n/navigation";
 import { TierBadge } from "@/components/Locked";
 import { calculatorEnabled } from "@/lib/features";
 import { getSite } from "@/lib/content";
+import { getEntitlements } from "@/lib/prices";
 import { GiftNote } from "@/components/GiftNote";
 
 type Period = Schemas["BillingPeriod"];
@@ -26,7 +27,11 @@ export async function PlanCards({ plans: data, me, period, locale }: { plans: Pl
   const t = await getTranslations();
   const toman = (rial: string) => formatNumber(BigInt(rial) / 10n, locale);
   // While paying isn't open, the launch gift's note (the end is midnight after the last day: show the day before).
-  const gift = data.purchasable ? null : (await getSite(locale))?.launchGold;
+  // The launch gift's holder (Gold that ends with the gift) is told it is active instead of being asked to pay (owner, 2026-12-12).
+  const launchGold = (await getSite(locale))?.launchGold;
+  const ent = me && launchGold ? await getEntitlements() : null;
+  const holder = !!launchGold && ent?.tier === "gold" && !!ent.tierEndsAt && new Date(ent.tierEndsAt) <= new Date(new Date(launchGold.endsAt).getTime() + 60_000);
+  const gift = data.purchasable && !holder ? null : launchGold;
   const giftDate = gift ? formatDate(new Date(new Date(gift.endsAt).getTime() - 60_000).toISOString(), locale) : "";
   return (
       <ul className="mt-8 grid items-stretch gap-5 md:grid-cols-3">
@@ -69,7 +74,7 @@ export async function PlanCards({ plans: data, me, period, locale }: { plans: Pl
                   <Link href={me ? "/prices" : "/account"} className="block rounded-lg border border-border px-4 py-2.5 text-center text-sm font-bold hover:border-gold">
                     {t("plans.cta.free")}
                   </Link>
-                ) : data.purchasable ? (
+                ) : data.purchasable && !holder ? (
                   <Link
                     href={{ pathname: "/checkout", query: { plan: code, period } }}
                     className={`block rounded-lg px-4 py-2.5 text-center text-sm font-bold ${gold ? "bg-gold text-graphite hover:bg-gold-light" : "bg-graphite text-white hover:bg-graphite-2"}`}
@@ -79,7 +84,7 @@ export async function PlanCards({ plans: data, me, period, locale }: { plans: Pl
                 ) : gift ? (
                   <GiftNote
                     label={t(`plans.cta.${code}`)}
-                    message={t("launch.buyNote", { date: giftDate })}
+                    message={t(holder ? "launch.mine" : "launch.buyNote", { date: giftDate })}
                     className="block w-full rounded-lg bg-surface-2 px-4 py-2.5 text-center text-sm font-bold text-text-2 hover:bg-border"
                   />
                 ) : (
