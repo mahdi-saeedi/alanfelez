@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 
-export type PickerOption = { slug: string; label: string; cat: string; catLabel: string };
+export type PickerOption = { slug: string; label: string; cat: string; src?: string; catLabel: string };
 
 /** Persian and Arabic letters compare the same (ی/ي, ک/ك), case and half-spaces don't matter: «كابل» finds «کابل». */
 function norm(s: string) {
@@ -47,6 +47,8 @@ export function ProductPicker({ name, value, label, options, searchLabel, emptyL
     hidden.current.value = o.slug;
     const cat = form.elements.namedItem("cat");
     if (cat instanceof HTMLSelectElement) cat.value = o.cat;
+    const src = form.elements.namedItem("src");
+    if (src instanceof HTMLSelectElement && o.src) src.value = o.src;
     setOpen(false);
     form.requestSubmit();
   };

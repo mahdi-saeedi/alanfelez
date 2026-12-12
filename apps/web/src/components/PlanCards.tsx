@@ -1,9 +1,11 @@
 import { getTranslations } from "next-intl/server";
 import type { Schemas } from "@alanfelez/api-client";
-import { formatNumber, type Locale } from "@alanfelez/ui/format";
+import { formatDate, formatNumber, type Locale } from "@alanfelez/ui/format";
 import { Link } from "@/i18n/navigation";
 import { TierBadge } from "@/components/Locked";
 import { calculatorEnabled } from "@/lib/features";
+import { getSite } from "@/lib/content";
+import { GiftNote } from "@/components/GiftNote";
 
 type Period = Schemas["BillingPeriod"];
 type PlanList = { items: Schemas["Plan"][]; purchasable: boolean };
@@ -23,6 +25,9 @@ export const planFeatures = () => PLAN_FEATURES.filter((f) => f !== "calculator.
 export async function PlanCards({ plans: data, me, period, locale }: { plans: PlanList; me: { tier?: string } | null; period: Period; locale: Locale }) {
   const t = await getTranslations();
   const toman = (rial: string) => formatNumber(BigInt(rial) / 10n, locale);
+  // While paying isn't open, the launch gift's note (the end is midnight after the last day: show the day before).
+  const gift = data.purchasable ? null : (await getSite(locale))?.launchGold;
+  const giftDate = gift ? formatDate(new Date(new Date(gift.endsAt).getTime() - 60_000).toISOString(), locale) : "";
   return (
       <ul className="mt-8 grid items-stretch gap-5 md:grid-cols-3">
         {data.items.map((plan) => {
@@ -71,6 +76,12 @@ export async function PlanCards({ plans: data, me, period, locale }: { plans: Pl
                   >
                     {t(`plans.cta.${code}`)}
                   </Link>
+                ) : gift ? (
+                  <GiftNote
+                    label={t(`plans.cta.${code}`)}
+                    message={t("launch.buyNote", { date: giftDate })}
+                    className="block w-full rounded-lg bg-surface-2 px-4 py-2.5 text-center text-sm font-bold text-text-2 hover:bg-border"
+                  />
                 ) : (
                   <span className="block cursor-not-allowed rounded-lg bg-surface-2 px-4 py-2.5 text-center text-sm font-bold text-text-3">{t(`plans.cta.${code}`)}</span>
                 )}
