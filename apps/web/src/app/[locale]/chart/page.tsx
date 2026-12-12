@@ -12,7 +12,7 @@ import { COMPARE_COLORS } from "@/components/prices/compare-colors";
 import { LivePrice, LiveUpdated } from "@/components/prices/LivePrice";
 import { AutoSubmitSelect } from "@/components/AutoSubmitSelect";
 import { SlotSelect } from "@/components/prices/SlotSelect";
-import { CATS, catOf, type Cat } from "@/lib/chart-picker";
+import { CATS, KINDS, SOURCES, catOf, kindOf, sourceOf, type Cat } from "@/lib/chart-picker";
 import { ProductPicker } from "@/components/prices/ProductPicker";
 import { Locked, LockIcon } from "@/components/Locked";
 import { InsightCard } from "@/components/content/InsightCard";
@@ -32,7 +32,7 @@ type UnitOpt = (typeof UNITS)[number] | (typeof BAR_UNITS)[number] | (typeof MET
 
 const SLOTS = ["c1", "c2", "c3", "c4"] as const; // the side panel compares up to 4 charts (client, 2026-10-25)
 type Slot = (typeof SLOTS)[number];
-type Params = { params: Promise<{ locale: Locale }>; searchParams: Promise<{ series?: string; metal?: string; cat?: string; range?: string; unit?: string; view?: string } & Partial<Record<Slot, string>>> };
+type Params = { params: Promise<{ locale: Locale }>; searchParams: Promise<{ series?: string; metal?: string; cat?: string; src?: string; range?: string; unit?: string; view?: string } & Partial<Record<Slot, string>>> };
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { locale } = await params;
@@ -78,9 +78,15 @@ export default async function ChartPage({ params, searchParams }: Params) {
   const asked = all.find((r) => r.series.slug === q.series) ?? fallback ?? rows[0]!;
   const metal = metals.find((m) => m.slug === q.metal)?.slug ?? asked.series.metal.slug;
   const inMetal = all.filter((r) => r.series.metal.slug === metal);
-  const cats = CATS.filter((c) => inMetal.some((r) => catOf(r) === c));
-  const cat = cats.find((c) => c === q.cat) ?? (asked.series.metal.slug === metal ? catOf(asked) : cats[0]!);
-  const products = inMetal.filter((r) => catOf(r) === cat);
+  // Two filters after the metal (client, 2026-12-12): the kind (raw minerals / products / scrap) and the price source (world /
+  // exchange / market). Only the ones that exist for the choice before are listed; a stale choice falls back to the asked product's.
+  const kinds = KINDS.filter((c) => inMetal.some((r) => kindOf(r) === c));
+  const askedHere = asked.series.metal.slug === metal;
+  const cat = kinds.find((c) => c === q.cat) ?? (askedHere && kinds.includes(kindOf(asked)) ? kindOf(asked) : kinds[0]!);
+  const inKind = inMetal.filter((r) => kindOf(r) === cat);
+  const sources = SOURCES.filter((x) => inKind.some((r) => sourceOf(r) === x));
+  const src = sources.find((x) => x === q.src) ?? (askedHere && kindOf(asked) === cat && sources.includes(sourceOf(asked)) ? sourceOf(asked) : sources[0]!);
+  const products = inKind.filter((r) => sourceOf(r) === src);
   const row = products.find((r) => r.series.slug === q.series) ?? products.find((r) => !lockedSlugs.has(r.series.slug)) ?? products[0]!;
   // The related articles only need the metal: they load while the history does.
   const relatedPromise = getArticles(locale, { type: ["analysis", "forecast"], metal: row.series.metal.slug, limit: 3 });
@@ -158,7 +164,7 @@ export default async function ChartPage({ params, searchParams }: Params) {
     c && !c.locked && c.points.length > 1 ? [{ key: SLOTS[i]!, name: c.row.series.product.name, color: COMPARE_COLORS[i]!, points: c.points }] : [],
   );
   const firstEmpty = SLOTS.find((_, i) => !picked[i]);
-  const openHref = (r: PriceRow) => chartHref({ series: r.series.slug, metal: r.series.metal.slug, cat: catOf(r) });
+  const openHref = (r: PriceRow) => chartHref({ series: r.series.slug, metal: r.series.metal.slug, cat: kindOf(r), src: sourceOf(r) });
   const lockedPlan = "locked" in history && history.locked ? history.locked.plan : null;
   // chart.full: the price is visible but its history is paid; prices.full: the price itself is.
   const lockedText = (plan: string, historyOnly: boolean) => t(historyOnly ? "lockedHistory" : "lockedSeries", { plan: tl(`plan.${plan}`) });
@@ -274,7 +280,10 @@ export default async function ChartPage({ params, searchParams }: Params) {
               {pickerMetals.map((m) => <option key={m.slug} value={m.slug} disabled={m.empty}>{m.empty ? t("metalNoData", { metal: m.name }) : m.name}</option>)}
             </AutoSubmitSelect>
             <AutoSubmitSelect name="cat" value={cat} label={t("category")}>
-              {cats.map((c) => <option key={c} value={c}>{t(`categories.${c}`)}</option>)}
+              {kinds.map((c) => <option key={c} value={c}>{t(`kinds.${c}`)}</option>)}
+            </AutoSubmitSelect>
+            <AutoSubmitSelect name="src" value={src} label={t("source")}>
+              {sources.map((x) => <option key={x} value={x}>{t(`sources.${x}`)}</option>)}
             </AutoSubmitSelect>
             {/* With a search (client, 2026-11-20: too many to scroll through), over the products of the chosen category
                 only (client, 2026-12-01: «scrap» opens only the scrap products). */}
@@ -288,7 +297,8 @@ export default async function ChartPage({ params, searchParams }: Params) {
                 slug: r.series.slug,
                 label: `${r.series.product.name} — ${r.series.market.name}${chartLocked(r) ? ` (${t("lockedOption", { plan: lockedPlanName || tl("plan.silver") })})` : ""}`,
                 cat,
-                catLabel: t(`categories.${cat}`),
+                src,
+                catLabel: t(`kinds.${cat}`),
               }))}
             />
             {!usd && (
@@ -365,6 +375,7 @@ export default async function ChartPage({ params, searchParams }: Params) {
             <input type="hidden" name="series" value={row.series.slug} />
             <input type="hidden" name="metal" value={metal} />
             <input type="hidden" name="cat" value={cat} />
+            <input type="hidden" name="src" value={src} />
             <input type="hidden" name="range" value={range} />
             <input type="hidden" name="unit" value={unit} />
             {compareView && <input type="hidden" name="view" value="compare" />}

@@ -13,6 +13,23 @@ export function catOf(r: PriceRow): Cat {
   return c === "intermediate" || c === "scrap" ? c : "raw";
 }
 
+/**
+ * The chart page's two filters (client, 2026-12-12): the product kind (raw minerals, products, scrap) and, next to it, the
+ * price source (world, Iran Mercantile Exchange, domestic market). Any product has one of each.
+ */
+export const KINDS = ["raw", "intermediate", "scrap"] as const;
+export type Kind = (typeof KINDS)[number];
+export const SOURCES = ["global", "ime", "market"] as const;
+export type Source = (typeof SOURCES)[number];
+export function kindOf(r: PriceRow): Kind {
+  const c = r.series.category.slug;
+  return c === "intermediate" || c === "scrap" ? c : "raw";
+}
+export function sourceOf(r: PriceRow): Source {
+  if (r.series.market.scope === "global") return "global";
+  return r.series.market.slug === "ime" ? "ime" : "market";
+}
+
 /** Option groups "metal · category" (e.g. «مس · ضایعات», «مس · قیمت جهانی»), in the API's order. */
 export function groupByMetalAndCategory(rows: PriceRow[], label: (c: Cat) => string): [string, PriceRow[]][] {
   const m = new Map<string, PriceRow[]>();

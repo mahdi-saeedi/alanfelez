@@ -35,6 +35,7 @@
   "launch": {
     "promo": "Launch gift: sign up by {date} and get a free Gold plan.",
     "mine": "Your Gold plan is active until {date}.",
+    "buyNote": "Buying a plan isn't open yet. Anyone who signs up by {date} gets a free Gold plan.",
     "cta": "Sign up free"
   },
   "auth": {
@@ -357,6 +358,9 @@
     "compareNone": "— none —",
     "compareOpen": "Open the chart of {name}",
     "category": "Category",
+    "kinds": { "raw": "Raw minerals", "intermediate": "Products", "scrap": "Scrap" },
+    "source": "Price source",
+    "sources": { "global": "Global", "ime": "Commodity exchange", "market": "Market" },
     "categories": {
       "global": "Global price",
       "ime": "Iran Mercantile Exchange",
