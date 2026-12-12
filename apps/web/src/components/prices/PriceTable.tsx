@@ -75,29 +75,29 @@ function PriceRowView({ row, display, child }: { row: Row; display: PriceDisplay
   // The whole row opens the chart; the product name stays a real link for keyboards and screen readers.
   return (
     <tr className={`group cursor-pointer border-t border-border hover:bg-surface-2 ${child?.row ?? ""}`} onClick={() => router.push(chart)}>
-      <td className="px-4 py-3 font-bold">
+      <td className="px-2 py-3 xl:px-4 font-bold">
         <span className="flex items-center gap-2">
           <MetalIcon slug={s.metal.slug} className="h-8 w-8" />
           {s.metal.name}
         </span>
       </td>
-      <td className="px-4 py-3">
+      <td className="px-2 py-3 xl:px-4">
         <Link href={chart} title={t("openChart")} className="inline-flex items-center gap-1.5 group-hover:text-gold-dark" onClick={(e) => e.stopPropagation()}>
           <ProductIcon name={s.product.name} slug={s.slug} metal={s.metal.slug} className="h-6 w-6 text-silver" />
           {s.product.name}
           <ChartIcon />
         </Link>
       </td>
-      <td key={live?.tick} className={`px-4 py-3 text-base font-extrabold tabular-nums ${flash}`}>
+      <td key={live?.tick} className={`px-2 py-3 xl:px-4 text-base font-extrabold tabular-nums ${flash}`}>
         {live ? `${usd ? "$" : ""}${formatPriceValue(live.price, locale, display)}` : t("noData")}
       </td>
-      <td className="px-4 py-3 text-text-2">{unit(s, display)}</td>
-      <td className={`px-4 py-3 tabular-nums ${Number(live?.change?.bp ?? 0) >= 0 ? "text-up" : "text-down"}`} dir="ltr">
+      <td className="px-2 py-3 xl:px-4 text-text-2">{unit(s, display)}</td>
+      <td className={`px-2 py-3 xl:px-4 tabular-nums ${Number(live?.change?.bp ?? 0) >= 0 ? "text-up" : "text-down"}`} dir="ltr">
         {live?.change?.amount !== undefined ? formatChangeValue(live.change.amount, s, locale, display) : "—"}
       </td>
-      <td className="px-4 py-3"><ChangePill bp={live?.change?.bp} locale={locale} size="sm" /></td>
-      <td className="px-4 py-3 whitespace-nowrap text-text-3 tabular-nums">{updated(live?.observedAt)}</td>
-      <td className="px-4 py-3 text-text-3">{row.source ?? s.market.name}</td>
+      <td className="px-2 py-3 xl:px-4"><ChangePill bp={live?.change?.bp} locale={locale} size="sm" /></td>
+      <td className="px-2 py-3 xl:px-4 whitespace-nowrap text-text-3 tabular-nums">{updated(live?.observedAt)}</td>
+      <td className="px-2 py-3 xl:px-4 text-text-3">{row.source ?? s.market.name}</td>
     </tr>
   );
 }
@@ -107,7 +107,7 @@ function LockedRowView({ s, plan, display }: { s: Series; plan: string; display:
   const unit = useUnitLabel();
   return (
     <tr className="border-t border-border bg-gold/[0.03] text-text-2">
-      <td className="px-4 py-3 font-bold">
+      <td className="px-2 py-3 xl:px-4 font-bold">
         <span className="flex items-center gap-2 opacity-70">
           <MetalIcon slug={s.metal.slug} className="h-8 w-8" />
           {s.metal.name}
@@ -510,13 +510,13 @@ export function PriceTable({ rows, locked = [], plan = "", display = {}, grouped
     const s0 = firstSeries(items);
     return (
       <tr key={`s-${key}`} className={`cursor-pointer border-t border-border ${isOpen ? "bg-graphite text-white" : "bg-surface-2 hover:bg-gold/5"}`} onClick={() => toggle(key)} aria-expanded={isOpen}>
-        <td className="px-4 py-3 font-bold">
+        <td className="px-2 py-3 xl:px-4 font-bold">
           <span className="flex items-center gap-2">
             <MetalIcon slug={s0.metal.slug} className="h-8 w-8" />
             {s0.metal.name}
           </span>
         </td>
-        <td className="px-4 py-3">
+        <td className="px-2 py-3 xl:px-4">
           <span className="flex items-center gap-2 font-extrabold">
             <Chevron open={isOpen} />
             <ProductIcon name={name} metal={s0.metal.slug} className="h-6 w-6 opacity-80" />
@@ -524,7 +524,7 @@ export function PriceTable({ rows, locked = [], plan = "", display = {}, grouped
             <span className={`text-xs font-normal ${isOpen ? "text-white/60" : "text-text-3"}`}>({count(sum.count)})</span>
           </span>
         </td>
-        <td className="px-4 py-3">
+        <td className="px-2 py-3 xl:px-4">
           {sum.avg ? (
             <span className="block">
               <span className={`text-xs ${isOpen ? "text-white/60" : "text-text-3"}`}>{t("groupAvg")} </span>
@@ -535,11 +535,11 @@ export function PriceTable({ rows, locked = [], plan = "", display = {}, grouped
             <Link href="/plans" onClick={(e) => e.stopPropagation()} className="inline-flex items-center gap-1.5 rounded-full border border-gold/50 px-2.5 py-0.5 text-xs font-bold text-gold-dark hover:bg-gold/10"><LockIcon className="h-4 w-4" />{plan}</Link>
           ) : <span className="text-text-3">{t("noData")}</span>}
         </td>
-        <td className={`px-4 py-3 ${isOpen ? "text-white/70" : "text-text-2"}`}>{unit(s0, display)}</td>
-        <td className="px-4 py-3 text-text-3">—</td>
-        <td className="px-4 py-3">{sum.bp !== undefined ? <ChangePill bp={sum.bp} locale={locale} size="sm" /> : <span className="text-text-3">—</span>}</td>
-        <td className={`px-4 py-3 whitespace-nowrap tabular-nums ${isOpen ? "text-white/60" : "text-text-3"}`}>{updated(sum.observedAt)}</td>
-        <td className={`px-4 py-3 text-xs font-bold ${isOpen ? "text-gold-light" : "text-info"}`}>{isOpen ? t("groupClose") : t("groupShow", { n: sum.count })}</td>
+        <td className={`px-2 py-3 xl:px-4 ${isOpen ? "text-white/70" : "text-text-2"}`}>{unit(s0, display)}</td>
+        <td className="px-2 py-3 xl:px-4 text-text-3">—</td>
+        <td className="px-2 py-3 xl:px-4">{sum.bp !== undefined ? <ChangePill bp={sum.bp} locale={locale} size="sm" /> : <span className="text-text-3">—</span>}</td>
+        <td className={`px-2 py-3 xl:px-4 whitespace-nowrap tabular-nums ${isOpen ? "text-white/60" : "text-text-3"}`}>{updated(sum.observedAt)}</td>
+        <td className={`px-2 py-3 xl:px-4 text-xs font-bold ${isOpen ? "text-gold-light" : "text-info"}`}>{isOpen ? t("groupClose") : t("groupShow", { n: sum.count })}</td>
       </tr>
     );
   };
@@ -587,21 +587,21 @@ export function PriceTable({ rows, locked = [], plan = "", display = {}, grouped
       })}
     </ul>
     <div className="hidden overflow-x-auto md:block">
-      <table className="w-full min-w-[760px] text-start text-sm">
+      <table className="w-full text-start text-sm">
         <thead className="bg-surface-2 text-xs text-text-2">
           <tr>
-            <th className="px-4 py-3 text-start font-bold">{t("col.metal")}</th>
-            <th className="px-4 py-3 text-start font-bold">{t("col.type")}</th>
-            <th className="px-4 py-3 text-start font-bold">{t("col.priceOnly")}</th>
-            <th className="px-4 py-3 text-start font-bold">{t("col.unit")}</th>
-            <th className="px-4 py-3 text-start font-bold">{t("col.change")}</th>
-            <th className="px-4 py-3 text-start font-bold" aria-sort={sort === "up" ? "descending" : sort === "down" ? "ascending" : "none"}>
+            <th className="px-2 py-3 xl:px-4 text-start font-bold">{t("col.metal")}</th>
+            <th className="px-2 py-3 xl:px-4 text-start font-bold">{t("col.type")}</th>
+            <th className="px-2 py-3 xl:px-4 text-start font-bold">{t("col.priceOnly")}</th>
+            <th className="px-2 py-3 xl:px-4 text-start font-bold">{t("col.unit")}</th>
+            <th className="px-2 py-3 xl:px-4 text-start font-bold">{t("col.change")}</th>
+            <th className="px-2 py-3 xl:px-4 text-start font-bold" aria-sort={sort === "up" ? "descending" : sort === "down" ? "ascending" : "none"}>
               <button type="button" onClick={() => setSort(nextSort[sort])} className="inline-flex items-center gap-1 font-bold hover:text-gold-dark" title={t("sortBy")}>
                 {t("col.changePct")} <span aria-hidden>{arrow}</span>
               </button>
             </th>
-            <th className="px-4 py-3 text-start font-bold">{t("col.updated")}</th>
-            <th className="px-4 py-3 text-start font-bold">{t("col.source")}</th>
+            <th className="px-2 py-3 xl:px-4 text-start font-bold">{t("col.updated")}</th>
+            <th className="px-2 py-3 xl:px-4 text-start font-bold">{t("col.source")}</th>
           </tr>
         </thead>
         <tbody>
