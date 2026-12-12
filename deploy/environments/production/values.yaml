@@ -2,7 +2,7 @@
 #
 # TEST MODE UNTIL LAUNCH (docs/guides/LAUNCH.md §3 switches it): APP_ENV staging, demo prices, the mock gateway and
 # sign-in codes in the log, because the real SMS provider (F7) and payment gateway (F13) don't exist yet. Pages stay
-# noindex. At launch: env production, the real providers, indexable true.
+# indexable since 2026-12-12 (owner). At launch: env production, the real providers.
 global:
   env: staging # until launch; then: production
   hosts:
@@ -32,7 +32,7 @@ web:
   resources:
     requests: {cpu: 500m, memory: 256Mi}
     limits: {memory: 768Mi}
-  indexable: false # until launch; then: true
+  indexable: true # launch: search engines may index the site (owner, 2026-12-12)
   cspFormOrigins: [] # add the real gateway's payment page origin with F13, e.g. https://www.zarinpal.com
 keycloak:
   replicas: 1 # 2 after launch (clustered through the database)

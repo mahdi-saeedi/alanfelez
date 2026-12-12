@@ -34,7 +34,7 @@ file (the PR is the record). Environments and delivery: [DEPLOYMENT.md](DEPLOYME
 
 | | Setting | Value |
 |---|---|---|
-| ☐ | `web.indexable` | `true` (only here: staging must stay `noindex`) |
+| ☑ | `web.indexable` | `true` (done 2026-12-12; staging must stay `noindex`) |
 | ☐ | `web.cspFormOrigins` | the gateway's payment page origin (F13) |
 | ☐ | `api.paymentGateway` / `api.smsProvider` / `keycloak.otp.smsProvider` | the real providers (F13, F7) |
 | ☑ | `api.seedProfiles` | `reference` only (done 2026-11-08; demo data is refused in production anyway) |
