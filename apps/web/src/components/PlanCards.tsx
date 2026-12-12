@@ -41,8 +41,8 @@ export async function PlanCards({ plans: data, me, period, locale }: { plans: Pl
                 {current && <TierBadge plan={code} label={t("plans.current")} />}
               </div>
               <p className="mt-1 text-sm text-text-3">{t(`plans.audience.${code}`)}</p>
-              <p className="mt-5 text-3xl font-extrabold tabular-nums">{price ? toman(price.price.amount) : formatNumber(0, locale)}</p>
-              <p className="text-xs text-text-3">{t(`plans.unit.${price ? period : "month"}`)}</p>
+              <p className="mt-5 text-3xl font-extrabold tabular-nums">{price ? toman(price.price.amount) : t("plans.free")}</p>
+              {price && <p className="text-xs text-text-3">{t(`plans.unit.${period}`)}</p>}
               <ul className="mt-5 flex-1 space-y-2 text-sm">
                 {planFeatures().map((f) =>
                   plan.features[f] ? (

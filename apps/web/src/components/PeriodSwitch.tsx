@@ -12,7 +12,7 @@ export function PeriodSwitch({ tabs, panes }: { tabs: { period: Period; label: s
   const [period, setPeriod] = useState<Period>("month");
   return (
     <>
-      <div role="tablist" aria-label="period" className="mx-auto mt-8 flex w-fit gap-1 rounded-control border border-border bg-surface p-1">
+      <div role="tablist" aria-label="period" className="mx-auto mt-8 flex w-full max-w-md gap-1 rounded-control border border-border bg-surface p-1 sm:w-fit sm:max-w-none">
         {tabs.map((x) => (
           <button
             key={x.period}
@@ -20,10 +20,10 @@ export function PeriodSwitch({ tabs, panes }: { tabs: { period: Period; label: s
             role="tab"
             aria-selected={x.period === period}
             onClick={() => setPeriod(x.period)}
-            className={`relative rounded-lg px-4 py-1.5 text-sm ${x.period === period ? "bg-graphite font-bold text-white" : "text-text-2 hover:bg-surface-2"}`}
+            className={`relative flex flex-1 flex-col items-center justify-center rounded-lg px-2 py-1.5 text-sm sm:flex-none sm:flex-row sm:px-4 ${x.period === period ? "bg-graphite font-bold text-white" : "text-text-2 hover:bg-surface-2"}`}
           >
             {x.label}
-            {x.save && <span className="ms-2 rounded-full bg-gold-light/40 px-1.5 text-[10px] font-bold text-gold-dark">{x.save}</span>}
+            {x.save && <span className="mt-0.5 whitespace-nowrap rounded-full bg-gold-light/40 px-1.5 text-[10px] font-bold text-gold-dark sm:ms-2 sm:mt-0">{x.save}</span>}
           </button>
         ))}
       </div>
