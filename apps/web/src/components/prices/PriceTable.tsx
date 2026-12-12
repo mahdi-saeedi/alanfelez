@@ -92,7 +92,7 @@ function PriceRowView({ row, display, child }: { row: Row; display: PriceDisplay
         {live ? `${usd ? "$" : ""}${formatPriceValue(live.price, locale, display)}` : t("noData")}
       </td>
       <td className="px-2 py-3 xl:px-4 text-text-2">{unit(s, display)}</td>
-      <td className={`px-2 py-3 xl:px-4 tabular-nums ${Number(live?.change?.bp ?? 0) >= 0 ? "text-up" : "text-down"}`} dir="ltr">
+      <td className={`hidden xl:table-cell px-2 py-3 xl:px-4 tabular-nums ${Number(live?.change?.bp ?? 0) >= 0 ? "text-up" : "text-down"}`} dir="ltr">
         {live?.change?.amount !== undefined ? formatChangeValue(live.change.amount, s, locale, display) : "—"}
       </td>
       <td className="px-2 py-3 xl:px-4"><ChangePill bp={live?.change?.bp} locale={locale} size="sm" /></td>
@@ -121,7 +121,7 @@ function LockedRowView({ s, plan, display }: { s: Series; plan: string; display:
         </Link>
       </td>
       <td className="px-4 py-3">{unit(s, display)}</td>
-      <td className="px-4 py-3 text-text-3">—</td>
+      <td className="hidden xl:table-cell px-4 py-3 text-text-3">—</td>
       <td className="px-4 py-3 text-text-3">—</td>
       <td className="px-4 py-3 text-text-3">—</td>
       <td className="px-4 py-3 text-text-3">{s.market.name}</td>
@@ -536,7 +536,7 @@ export function PriceTable({ rows, locked = [], plan = "", display = {}, grouped
           ) : <span className="text-text-3">{t("noData")}</span>}
         </td>
         <td className={`px-2 py-3 xl:px-4 ${isOpen ? "text-white/70" : "text-text-2"}`}>{unit(s0, display)}</td>
-        <td className="px-2 py-3 xl:px-4 text-text-3">—</td>
+        <td className="hidden xl:table-cell px-2 py-3 xl:px-4 text-text-3">—</td>
         <td className="px-2 py-3 xl:px-4">{sum.bp !== undefined ? <ChangePill bp={sum.bp} locale={locale} size="sm" /> : <span className="text-text-3">—</span>}</td>
         <td className={`px-2 py-3 xl:px-4 whitespace-nowrap tabular-nums ${isOpen ? "text-white/60" : "text-text-3"}`}>{updated(sum.observedAt)}</td>
         <td className={`px-2 py-3 xl:px-4 text-xs font-bold ${isOpen ? "text-gold-light" : "text-info"}`}>{isOpen ? t("groupClose") : t("groupShow", { n: sum.count })}</td>
@@ -594,7 +594,7 @@ export function PriceTable({ rows, locked = [], plan = "", display = {}, grouped
             <th className="px-2 py-3 xl:px-4 text-start font-bold">{t("col.type")}</th>
             <th className="px-2 py-3 xl:px-4 text-start font-bold">{t("col.priceOnly")}</th>
             <th className="px-2 py-3 xl:px-4 text-start font-bold">{t("col.unit")}</th>
-            <th className="px-2 py-3 xl:px-4 text-start font-bold">{t("col.change")}</th>
+            <th className="hidden xl:table-cell px-2 py-3 xl:px-4 text-start font-bold">{t("col.change")}</th>
             <th className="px-2 py-3 xl:px-4 text-start font-bold" aria-sort={sort === "up" ? "descending" : sort === "down" ? "ascending" : "none"}>
               <button type="button" onClick={() => setSort(nextSort[sort])} className="inline-flex items-center gap-1 font-bold hover:text-gold-dark" title={t("sortBy")}>
                 {t("col.changePct")} <span aria-hidden>{arrow}</span>
