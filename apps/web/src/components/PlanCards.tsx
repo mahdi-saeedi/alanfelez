@@ -31,7 +31,8 @@ export async function PlanCards({ plans: data, me, period, locale }: { plans: Pl
   const launchGold = (await getSite(locale))?.launchGold;
   const ent = me && launchGold ? await getEntitlements() : null;
   const holder = !!launchGold && ent?.tier === "gold" && !!ent.tierEndsAt && new Date(ent.tierEndsAt) <= new Date(new Date(launchGold.endsAt).getTime() + 60_000);
-  const gift = data.purchasable && !holder ? null : launchGold;
+  // While the gift is on, the paid plans' buttons tell about it instead of opening the checkout (owner, 2026-12-12: the gateway is not connected yet).
+  const gift = launchGold;
   const giftDate = gift ? formatDate(new Date(new Date(gift.endsAt).getTime() - 60_000).toISOString(), locale) : "";
   return (
       <ul className="mt-8 grid items-stretch gap-5 md:grid-cols-3">
@@ -74,7 +75,7 @@ export async function PlanCards({ plans: data, me, period, locale }: { plans: Pl
                   <Link href={me ? "/prices" : "/account"} className="block rounded-lg border border-border px-4 py-2.5 text-center text-sm font-bold hover:border-gold">
                     {t("plans.cta.free")}
                   </Link>
-                ) : data.purchasable && !holder ? (
+                ) : data.purchasable && !gift ? (
                   <Link
                     href={{ pathname: "/checkout", query: { plan: code, period } }}
                     className={`block rounded-lg px-4 py-2.5 text-center text-sm font-bold ${gold ? "bg-gold text-graphite hover:bg-gold-light" : "bg-graphite text-white hover:bg-graphite-2"}`}
