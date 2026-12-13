@@ -9,7 +9,7 @@ type Row = Schemas["PriceRow"];
  */
 export type Member = [slug: string, amount: string, bp: number | null, observedAt: string];
 
-/** One entry of the bar: a world price, one IME product, or the average of an IME group («شمش آلومینیوم بورس کالا»). */
+/** One entry of the bar: a world price, one IME product, or the average of an IME group («شمش خالص آلومینیوم بورس کالا»). */
 export type TickerEntry = {
   key: string;
   label: string;
@@ -24,7 +24,7 @@ export type TickerEntry = {
   members: Member[];
 };
 
-/** «شمش 1000p-99.8 (آلومینیوم المهدی)» → «شمش 1000p-99.8»; «شمش آلومینیوم بورس کالا» → «شمش آلومینیوم» (the badge says IME). */
+/** «شمش 1000p-99.8 (آلومینیوم المهدی)» → «شمش 1000p-99.8»; «شمش خالص آلومینیوم بورس کالا» → «شمش خالص آلومینیوم» (the badge says IME). */
 const withoutProducer = (name: string) => name.replace(/\s*\([^()]*(\([^()]*\)[^()]*)*\)\s*$/, "").trim() || name;
 const withoutIme = (name: string) => name.replace(/\s*بورس کالا\s*$/, "").trim() || name;
 
