@@ -7,7 +7,11 @@ SELECT s.id, s.slug, s.currency, s.unit, s.is_base, s.max_jump_bp, s.active,
        m.slug AS metal_slug, m.name_fa AS metal_fa, m.name_en AS metal_en,
        c.slug AS category_slug, c.name_fa AS category_fa, c.name_en AS category_en,
        mk.slug AS market_slug, mk.name_fa AS market_fa, mk.name_en AS market_en, mk.scope AS market_scope,
-       l.point_id, l.price_minor, l.observed_at, l.prev_close_minor,
+       l.point_id, l.price_minor, l.observed_at,
+       -- World and IME prices come out in steps (weekends, weekly exchange files), and staff save the unchanged price again
+       -- with a new date; that would show 0 %. For those two markets an unchanged price is compared with the last DIFFERENT
+       -- price of the last 14 days instead (owner, 2026-12-13): step_prev_close_minor, used when above 0. Other markets: 0.
+       l.prev_close_minor, COALESCE(d.price_minor, 0)::bigint AS step_prev_close_minor,
        src.slug AS source_slug, src.provider AS source_provider, src.name_fa AS source_fa, src.name_en AS source_en,
        g.id AS group_id, g.name_fa AS group_fa, g.name_en AS group_en, g.sort AS group_sort,
        s.sort AS series_sort, c.sort AS category_sort
@@ -18,6 +22,13 @@ JOIN market.product_categories c  ON c.id = p.category_id
 JOIN market.markets mk            ON mk.id = s.market_id
 LEFT JOIN market.product_groups g ON g.id = p.group_id
 LEFT JOIN market.price_latest l   ON l.series_id = s.id
+LEFT JOIN LATERAL (
+  SELECT q.price_minor FROM market.price_points q
+  WHERE (mk.scope = 'global' OR mk.slug = 'ime') AND l.prev_close_minor IS NOT DISTINCT FROM l.price_minor
+    AND q.series_id = s.id AND q.status = 'published' AND q.price_minor <> l.price_minor
+    AND q.observed_at < l.observed_at AND q.observed_at >= l.observed_at - interval '14 days'
+  ORDER BY q.observed_at DESC LIMIT 1
+) d ON true
 LEFT JOIN market.sources src      ON src.id = l.source_id
 WHERE (s.active AND p.active) OR sqlc.arg(include_inactive)::boolean
 ORDER BY m.sort, s.sort, s.slug;
