@@ -231,10 +231,7 @@ func (s *Server) Snapshot(ctx context.Context) ([]prices.Event, error) {
 			PointID: r.PointID.Int64, SeriesID: r.ID, Series: r.Slug, IsBase: r.IsBase, Currency: r.Currency, Unit: r.Unit,
 			Price: r.PriceMinor.Int64, ObservedAt: r.ObservedAt.Time.UTC(),
 		}
-		if r.PrevCloseMinor.Valid {
-			v := r.PrevCloseMinor.Int64
-			ev.PrevClose = &v
-		}
+		ev.PrevClose = listedPrevClose(r)
 		out = append(out, ev)
 	}
 	return out, nil
@@ -286,6 +283,20 @@ func seriesRef(lang string, i seriesInfo) SeriesRef {
 	}
 }
 
+// listedPrevClose is the price a listed row's change is measured from: the last different price for an unchanged world or
+// exchange price (the query's step_prev_close_minor, owner 2026-12-13: no «0 %» after staff save a price again), else the previous close.
+func listedPrevClose(r dbq.ListLatestPricesRow) *int64 {
+	if r.StepPrevCloseMinor > 0 {
+		v := r.StepPrevCloseMinor
+		return &v
+	}
+	if r.PrevCloseMinor.Valid {
+		v := r.PrevCloseMinor.Int64
+		return &v
+	}
+	return nil
+}
+
 func priceRow(lang string, r dbq.ListLatestPricesRow) PriceRow {
 	row := PriceRow{Series: seriesRef(lang, seriesInfo{
 		Slug: r.Slug, Currency: r.Currency, Unit: r.Unit, IsBase: r.IsBase,
@@ -302,11 +313,7 @@ func priceRow(lang string, r dbq.ListLatestPricesRow) PriceRow {
 	}
 	row.Price = &Price{Amount: i64s(r.PriceMinor.Int64), Currency: Currency(r.Currency), Unit: Unit(r.Unit)}
 	row.ObservedAt = timep(r.ObservedAt)
-	var prev *int64
-	if r.PrevCloseMinor.Valid {
-		prev = &r.PrevCloseMinor.Int64
-	}
-	if ch, ok := prices.ChangeFrom(prev, r.PriceMinor.Int64); ok {
+	if ch, ok := prices.ChangeFrom(listedPrevClose(r), r.PriceMinor.Int64); ok {
 		row.Change = &PriceChange{Amount: i64s(ch.Amount), Bp: int(ch.Bp)}
 	}
 	// The source shown is the market, one of the three the client names («بورس کالای ایران», «بازار», «قیمت جهانی»;
