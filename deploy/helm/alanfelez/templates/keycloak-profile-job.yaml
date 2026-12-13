@@ -124,6 +124,15 @@ spec:
                 echo "access tokens live {{ .Values.keycloak.accessTokenLifespanSeconds }} s"
                 {{- end }}
               }
+              # One-time refresh tokens on or off (keycloak.revokeRefreshToken; owner OK 2026-12-13): with rotation on, two requests of one page
+              # that renew together on different web pods race, the loser renders the guest view («Gold» badge but locked pages).
+              set_revoke_refresh_token() {
+                : # (empty when not configured)
+                {{- if ne (toString .Values.keycloak.revokeRefreshToken) "" }}
+                $kcadm update realms/alanfelez -s revokeRefreshToken={{ .Values.keycloak.revokeRefreshToken }} --config $cfg
+                echo "revokeRefreshToken={{ .Values.keycloak.revokeRefreshToken }}"
+                {{- end }}
+              }
               # The password rule (keycloak.passwordPolicy): a running realm keeps its own until set here.
               set_password_policy() {
                 : # (empty when no policy is configured)
@@ -143,6 +152,7 @@ spec:
                   add_session_limit || echo "WARNING: the session limit was not checked"
                   set_session_idle || echo "WARNING: the idle sign-out time was not set"
                   set_access_token_lifespan || echo "WARNING: the access token lifespan was not set"
+                  set_revoke_refresh_token || echo "WARNING: revokeRefreshToken was not set"
                   set_password_policy || echo "WARNING: the password policy was not set"
                   add_api_admin_client || echo "WARNING: the API's service-account client was not checked"
                   add_grafana_client || echo "WARNING: Grafana's sign-in client was not checked"
