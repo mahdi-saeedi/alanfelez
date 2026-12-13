@@ -31,6 +31,12 @@ func JumpBp(prev, next int64) int64 {
 	return d * 10_000 / prev
 }
 
+// SignedJumpBp is the same move with its sign (-1500 = a fall of 15 %): what the admin shows (a fall must not look like a rise).
+// The gate itself uses JumpBp (absolute). prev must be > 0.
+func SignedJumpBp(prev, next int64) int64 {
+	return (next - prev) * 10_000 / prev
+}
+
 // Change is the move against the previous close. Bp is truncated toward zero (125 = +1.25 %).
 type Change struct {
 	Amount int64

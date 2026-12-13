@@ -22,6 +22,20 @@ func TestJumpBp(t *testing.T) {
 	}
 }
 
+func TestSignedJumpBp(t *testing.T) {
+	cases := []struct{ prev, next, want int64 }{
+		{100, 100, 0},
+		{100, 115, 1500},
+		{100, 85, -1500}, // a fall keeps its minus sign
+		{3_000_000, 2_900_000, -333},
+	}
+	for _, c := range cases {
+		if got := SignedJumpBp(c.prev, c.next); got != c.want {
+			t.Errorf("SignedJumpBp(%d, %d) = %d, want %d", c.prev, c.next, got, c.want)
+		}
+	}
+}
+
 func TestChangeFrom(t *testing.T) {
 	if _, ok := ChangeFrom(nil, 10); ok {
 		t.Fatal("no previous close must mean no change")

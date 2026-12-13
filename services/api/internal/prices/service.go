@@ -208,12 +208,13 @@ func (s *Service) ingestOne(ctx context.Context, q *dbq.Queries, o Origin, sr db
 			}
 		}
 		r.Previous = &prev
-		r.JumpBp = JumpBp(prev, qt.Price)
-		if r.JumpBp > int64(sr.MaxJumpBp) {
+		jump := JumpBp(prev, qt.Price)
+		r.JumpBp = SignedJumpBp(prev, qt.Price) // shown to staff with its sign; the gate below uses the absolute move
+		if jump > int64(sr.MaxJumpBp) {
 			switch {
 			case o.Manual && !qt.Force:
 				r.Outcome = Jump
-				r.Message = fmt.Sprintf("move of %s%% exceeds the %s%% threshold", pct(r.JumpBp), pct(int64(sr.MaxJumpBp)))
+				r.Message = fmt.Sprintf("move of %s%% exceeds the %s%% threshold", pct(jump), pct(int64(sr.MaxJumpBp)))
 				return nil, nil
 			case !o.Manual:
 				status = StatusQuarantined

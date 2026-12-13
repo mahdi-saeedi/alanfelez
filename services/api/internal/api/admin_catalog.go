@@ -52,7 +52,7 @@ func (s *Server) AdminSeriesPoints(ctx context.Context, req AdminSeriesPointsReq
 		}
 		if r.PreviousMinor > 0 {
 			a.PreviousAmount = strp(i64s(r.PreviousMinor))
-			jb := int(prices.JumpBp(r.PreviousMinor, r.PriceMinor))
+			jb := int(prices.SignedJumpBp(r.PreviousMinor, r.PriceMinor))
 			a.JumpBp = &jb
 		}
 		out = append(out, a)
