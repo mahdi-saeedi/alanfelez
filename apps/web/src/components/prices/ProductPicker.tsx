@@ -1,13 +1,9 @@
 "use client";
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
+import { norm } from "@/lib/search-norm";
 
 export type PickerOption = { slug: string; label: string; cat: string; src?: string; catLabel: string };
-
-/** Persian and Arabic letters compare the same (ی/ي, ک/ك), case and half-spaces don't matter: «كابل» finds «کابل». */
-function norm(s: string) {
-  return s.toLowerCase().replace(/ي/g, "ی").replace(/ك/g, "ک").replace(/‌/g, " ").replace(/\s+/g, " ").trim();
-}
 
 /**
  * The chart page's product field with a search (client, 2026-11-20: a metal now has a hundred products and more).

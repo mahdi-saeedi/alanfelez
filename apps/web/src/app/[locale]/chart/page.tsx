@@ -249,7 +249,7 @@ export default async function ChartPage({ params, searchParams }: Params) {
                 {firstEmpty && (
                   <form action={locale === "en" ? "/en/chart" : "/chart"} className="flex w-full min-w-0 sm:inline-flex sm:w-auto">
                     {Object.entries(chartHref({}).query).filter(([key]) => key !== firstEmpty).map(([key, v]) => <input key={key} type="hidden" name={key} value={String(v)} />)}
-                    <SlotSelect name={firstEmpty} value="" selectedLabel="" noneLabel={t("compareAdd")} label={t("compareAdd")} hideLabel locale={locale} exclude={picked.filter(Boolean)} />
+                    <SlotSelect name={firstEmpty} value="" selectedLabel="" noneLabel={t("compareAdd")} label={t("compareAdd")} hideLabel searchLabel={t("productSearch")} emptyLabel={t("productNoMatch")} locale={locale} exclude={picked.filter(Boolean)} />
                     <noscript><button className="ms-2 rounded-control bg-graphite px-3 py-1 text-sm text-white">OK</button></noscript>
                   </form>
                 )}
@@ -383,7 +383,7 @@ export default async function ChartPage({ params, searchParams }: Params) {
               const c = compare[i];
               return (
                 <div key={k} className={`min-w-0 rounded-card border bg-surface p-3 shadow-soft ${c && c.row.series.slug === row.series.slug ? "border-gold" : "border-border"}`}>
-                  <SlotSelect name={k} value={picked[i]!} selectedLabel={c ? optionName(c.row) : ""} noneLabel={t("compareNone")} label={t("compareSlot", { n: i + 1 })} locale={locale} exclude={picked.filter((x) => x && x !== picked[i])} />
+                  <SlotSelect name={k} value={picked[i]!} selectedLabel={c ? optionName(c.row) : ""} noneLabel={t("compareNone")} label={t("compareSlot", { n: i + 1 })} searchLabel={t("productSearch")} emptyLabel={t("productNoMatch")} locale={locale} exclude={picked.filter((x) => x && x !== picked[i])} />
                   {c && (
                     <Link href={openHref(c.row)} className="mt-2 block rounded-md hover:bg-surface-2" aria-label={t("compareOpen", { name: c.row.series.product.name })}>
                       <div className="flex items-baseline justify-between gap-2 text-xs">
