@@ -23,7 +23,7 @@ export const PLAN_FEATURES = [
 export const planFeatures = () => PLAN_FEATURES.filter((f) => f !== "calculator.use" || calculatorEnabled());
 
 /** The three plan cards (plans page and home page), from GET /v1/plans. */
-export async function PlanCards({ plans: data, me, period, locale }: { plans: PlanList; me: { tier?: string } | null; period: Period; locale: Locale }) {
+export async function PlanCards({ plans: data, me, period, locale, slider = false }: { plans: PlanList; me: { tier?: string } | null; period: Period; locale: Locale; slider?: boolean }) {
   const t = await getTranslations();
   const toman = (rial: string) => formatNumber(BigInt(rial) / 10n, locale);
   // While paying isn't open, the launch gift's note (the end is midnight after the last day: show the day before).
@@ -34,8 +34,9 @@ export async function PlanCards({ plans: data, me, period, locale }: { plans: Pl
   // While the gift is on, the paid plans' buttons tell about it instead of opening the checkout (owner, 2026-12-12: the gateway is not connected yet).
   const gift = launchGold;
   const giftDate = gift ? formatDate(new Date(new Date(gift.endsAt).getTime() - 60_000).toISOString(), locale) : "";
+  // slider: on phones the three cards slide sideways (home page, owner 2026-12-13).
   return (
-      <ul className="mt-8 grid items-stretch gap-5 md:grid-cols-3">
+      <ul className={slider ? "-mx-4 mt-8 flex snap-x snap-mandatory items-stretch gap-4 overflow-x-auto px-4 pb-3 pt-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:grid md:grid-cols-3 md:gap-5 md:overflow-visible md:px-0 md:pb-0 md:pt-0" : "mt-8 grid items-stretch gap-5 md:grid-cols-3"}>
         {data.items.map((plan) => {
           const code = plan.code;
           const gold = code === "gold";
@@ -44,7 +45,7 @@ export async function PlanCards({ plans: data, me, period, locale }: { plans: Pl
           return (
             <li
               key={code}
-              className={`relative flex flex-col rounded-card bg-surface p-6 ${gold ? "border-2 border-gold shadow-card md:-my-2 md:py-8" : "border border-border shadow-soft"}`}
+              className={`relative flex flex-col rounded-card bg-surface p-6 ${slider ? "w-[85%] shrink-0 snap-center md:w-auto" : ""} ${gold ? "border-2 border-gold shadow-card md:-my-2 md:py-8" : "border border-border shadow-soft"}`}
             >
               {gold && <span className="absolute -top-3 start-6 rounded-full bg-gold px-3 py-0.5 text-xs font-bold text-graphite">{t("plans.popular")}</span>}
               <div className="flex items-center justify-between">

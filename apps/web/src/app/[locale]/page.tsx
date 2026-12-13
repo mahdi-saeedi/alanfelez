@@ -224,9 +224,9 @@ export default async function HomePage({ params }: { params: Promise<{ locale: "
                 <PeriodSwitch
                   tabs={(["month", "quarter", "year"] as const).map((x) => ({ period: x, label: t(`plans.${x}`), save: x === "month" ? undefined : t(`plans.save.${x}`) }))}
                   panes={{
-                    month: <PlanCards plans={plans} me={me} period="month" locale={locale} />,
-                    quarter: <PlanCards plans={plans} me={me} period="quarter" locale={locale} />,
-                    year: <PlanCards plans={plans} me={me} period="year" locale={locale} />,
+                    month: <PlanCards plans={plans} me={me} period="month" locale={locale} slider />,
+                    quarter: <PlanCards plans={plans} me={me} period="quarter" locale={locale} slider />,
+                    year: <PlanCards plans={plans} me={me} period="year" locale={locale} slider />,
                   }}
                 />
                 <p className="mt-6 text-center text-sm">

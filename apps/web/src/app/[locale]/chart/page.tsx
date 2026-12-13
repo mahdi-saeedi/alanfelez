@@ -7,7 +7,7 @@ import { Link } from "@/i18n/navigation";
 import { getEntitlements, getHistory, getPrices, type PriceRow } from "@/lib/prices";
 import { AreaChart } from "@/components/prices/AreaChart";
 import { Sparkline } from "@/components/prices/Sparkline";
-import { CompareChart, type CompareLine } from "@/components/prices/CompareChart";
+import { CompareChart, type CompareLine, type CompareUnit } from "@/components/prices/CompareChart";
 import { COMPARE_COLORS } from "@/components/prices/compare-colors";
 import { LivePrice, LiveUpdated } from "@/components/prices/LivePrice";
 import { AutoSubmitSelect } from "@/components/AutoSubmitSelect";
@@ -160,9 +160,19 @@ export default async function ChartPage({ params, searchParams }: Params) {
   // «مقایسه‌ی کالاها» (client, 2026-10-28): the side panel's products on one chart, as % change over the range.
   const compareView = q.view === "compare";
   const chartHref = (qq: Record<string, string>) => ({ pathname: "/chart", query: { series: row.series.slug, range, unit, ...slotQuery, ...(compareView ? { view: "compare" } : {}), ...qq } });
-  const compareLines: CompareLine[] = compare.flatMap((c, i) =>
-    c && !c.locked && c.points.length > 1 ? [{ key: SLOTS[i]!, name: c.row.series.product.name, color: COMPARE_COLORS[i]!, points: c.points }] : [],
-  );
+  // Real prices on the compare chart (owner, 2026-12-13): each line in its own natural unit; when all lines share one unit
+  // (all $/ton, all Toman/kg …) the chart can draw the price itself, otherwise only the % change.
+  const compareShown = compare.flatMap((c, i) => (c && !c.locked && c.points.length > 1 ? [{ c, i }] : []));
+  const unitOf = (r: PriceRow) => priceUnitLabel(r.series, locale);
+  const compareLines: CompareLine[] = compareShown.map(({ c, i }) => ({
+    key: SLOTS[i]!,
+    name: c.row.series.product.name,
+    color: COMPARE_COLORS[i]!,
+    points: c.points.map((p) => ({ t: p.t, v: Number(displayAmount({ amount: String(p.v), currency: c.row.series.currency, unit: c.row.series.unit }, {})) })),
+  }));
+  const compareUnits = new Set(compareShown.map(({ c }) => unitOf(c.row)));
+  const compareUnit: CompareUnit | null =
+    compareUnits.size === 1 && compareShown.length > 0 ? { label: [...compareUnits][0]!, usd: compareShown[0]!.c.row.series.currency === "USD" } : null;
   const firstEmpty = SLOTS.find((_, i) => !picked[i]);
   const openHref = (r: PriceRow) => chartHref({ series: r.series.slug, metal: r.series.metal.slug, cat: kindOf(r), src: sourceOf(r) });
   const lockedPlan = "locked" in history && history.locked ? history.locked.plan : null;
@@ -257,11 +267,10 @@ export default async function ChartPage({ params, searchParams }: Params) {
               {rangeNav}
               <div className="p-5">
                 {compareLines.length ? (
-                  <CompareChart lines={compareLines} locale={locale} intraday={compareRange === "1D" || compareRange === "1W"} />
+                  <CompareChart lines={compareLines} locale={locale} intraday={compareRange === "1D" || compareRange === "1W"} unit={compareUnit} texts={{ price: t("compareModePrice"), pct: t("compareModePct"), notePrice: t("compareNotePrice"), notePct: t("compareNote") }} />
                 ) : (
                   <p className="py-16 text-center text-text-2">{t("compareEmpty")}</p>
                 )}
-                <p className="mt-3 text-xs text-text-3">{t("compareNote")}</p>
                 {lockedPlanName && (
                   <p className="mt-2 flex items-center gap-1.5 text-xs text-text-2">
                     <LockIcon className="h-4 w-4 shrink-0" />

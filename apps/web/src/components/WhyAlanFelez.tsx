@@ -28,9 +28,10 @@ export async function WhyAlanFelez({ locale, signedIn }: { locale: string; signe
         <h2 className="text-center text-2xl font-extrabold sm:text-3xl">{t("home.why.title")}</h2>
         <p className="mx-auto mt-3 max-w-3xl text-center leading-8 text-text-2">{t("home.why.subtitle")}</p>
         {/* Flex, not grid: the Gold row (3 cards, or 2 where the calculator is off) is centred under the first four. */}
-        <ul className="mt-8 flex flex-wrap justify-center gap-4">
+        {/* On phones the cards slide sideways (owner, 2026-12-13: stacked they made the page too long). */}
+        <ul className="mt-8 -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:flex-wrap sm:justify-center sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0">
           {BENEFITS.filter((b) => !hiddenNav().includes(b.key)).map((b) => (
-            <li key={b.key} className="w-full sm:w-[calc((100%-1rem)/2)] lg:w-[calc((100%-3rem)/4)]">
+            <li key={b.key} className="w-[82%] shrink-0 snap-center sm:w-[calc((100%-1rem)/2)] sm:shrink lg:w-[calc((100%-3rem)/4)]">
               <Link href={b.href} className="flex h-full flex-col gap-3 rounded-card border border-border bg-surface p-5 shadow-soft transition hover:border-gold">
                 <span className="flex items-start justify-between gap-3">
                   <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-gold/10 text-gold-dark">

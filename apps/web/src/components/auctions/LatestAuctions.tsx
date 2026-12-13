@@ -16,9 +16,10 @@ export async function LatestAuctions({ locale }: { locale: Locale }) {
           <h2 className="text-2xl font-extrabold sm:text-3xl">{t("latestTitle")}</h2>
           <Link href="/auctions" className="text-sm font-bold text-gold-dark hover:text-gold">{t("latestAll")}</Link>
         </div>
-        <ul className="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        {/* Sideways on phones (owner, 2026-12-13). */}
+        <ul className="mt-6 -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
           {list.items.map((a) => (
-            <li key={a.id}><AuctionCard a={a} locale={locale} locked={list.locked} compact /></li>
+            <li key={a.id} className="w-[85%] shrink-0 snap-center sm:w-auto"><AuctionCard a={a} locale={locale} locked={list.locked} compact /></li>
           ))}
         </ul>
       </div>

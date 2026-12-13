@@ -189,7 +189,7 @@ func (s *Server) AdminListQuarantine(ctx context.Context, _ AdminListQuarantineR
 		}
 		if r.LatestMinor.Valid {
 			a.PreviousAmount = strp(i64s(r.LatestMinor.Int64))
-			jb := int(prices.JumpBp(r.LatestMinor.Int64, r.PriceMinor))
+			jb := int(prices.SignedJumpBp(r.LatestMinor.Int64, r.PriceMinor))
 			a.JumpBp = &jb
 		}
 		out = append(out, a)
