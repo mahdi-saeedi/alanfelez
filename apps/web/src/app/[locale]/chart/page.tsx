@@ -23,7 +23,8 @@ import { LOOKS, NEUTRAL } from "@/components/prices/metal-colors";
 export const dynamic = "force-dynamic";
 
 type Range = Schemas["ChartRange"];
-const RANGES: Range[] = ["1D", "1W", "1M", "3M", "6M", "1Y", "3Y", "MAX"];
+// No one-day chart (owner, 2026-12-13: prices come a few times a day at most, so it says nothing); an old ?range=1D link falls back to 1M.
+const RANGES: Range[] = ["1W", "1M", "3M", "6M", "1Y", "3Y", "MAX"];
 const RANGE_DAYS: Record<Range, number> = { "1D": 1, "1W": 7, "1M": 30, "3M": 90, "6M": 180, "1Y": 365, "3Y": 1095, MAX: 0 };
 const UNITS = ["toman-kg", "toman-ton", "rial-kg", "rial-ton"] as const;
 const BAR_UNITS = ["toman-bar", "rial-bar"] as const;
