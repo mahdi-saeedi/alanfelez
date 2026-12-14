@@ -7,6 +7,12 @@ the date, and *Done* keeps only the last 30 days (git history has the rest).
 Last updated: 2026-12-08 (Release checks pushed images; registry garbage-collection runbook)
 
 ## Now (in progress)
+- [ ] Auctions from Excel (owner, 2026-12-14): built in the admin, not shipped yet (`apps/admin/src/pages/auctions-csv.ts`, `AuctionsBulk.tsx`,
+      button «ورود گروهی (اکسل)» on «مزایدات»). Sample file → fill → upload → preview → confirm; each row goes to the normal
+      add-auction call (no API change). Repeated rows are added again on purpose; deadline optional («1405/10/05» or with «14:00»);
+      empty cells are fine (only title and metal needed; no category = scrap, no quantity = 1 piece). Sample .xlsx is on the owner's Desktop.
+      Also 00306: the 9 metal auctions of 22 Azar (notices 1 and 3 have no metal, left out; owner decides).
+      PDFs are attached afterwards in each auction. Needs: look at it on staging, then ship.
 - [ ] Postgres AppArmor fix (`fix/postgres-apparmor`): Ubuntu 26.04 AppArmor blocked signals inside the Postgres pod, so the
       nightly backups failed 2026-11-06…08 (staging WAL archiving too) and production stuck in recovery 2026-11-07.
       Production moves to the new 50 GB server `alanfelez-production-2` (185.226.116.217) on 2026-11-08 with this fix:

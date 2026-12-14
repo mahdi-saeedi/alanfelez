@@ -6,6 +6,7 @@ import { formatDate, formatNumber, type Locale } from "@alanfelez/ui/format";
 import { JALALI_MONTHS, jalaliInTehran, jalaliMonthDays, tehranToUTC } from "@alanfelez/ui/jalali";
 import { api, canWritePrices, currentRoles, ensureOk, errorText, unwrap } from "../api";
 import { Badge, Button, Card, Field, Input, Notice, Page, Select, Textarea } from "./ui";
+import { AuctionsBulk } from "./AuctionsBulk";
 
 type Auction = Schemas["AdminAuction"];
 type AuctionInput = Schemas["AdminAuctionInput"];
@@ -27,6 +28,7 @@ export function AuctionsPage() {
   const qc = useQueryClient();
   const [status, setStatus] = useState<Status | "">("");
   const [editing, setEditing] = useState<Auction | "new">();
+  const [bulk, setBulk] = useState(false);
   const roles = useQuery({ queryKey: ["roles"], queryFn: currentRoles });
   const writable = canWritePrices(roles.data ?? []);
   const metals = useQuery({ queryKey: ["metals"], queryFn: async () => unwrap(await api.GET("/v1/metals", {})).items });
@@ -44,6 +46,7 @@ export function AuctionsPage() {
     <Page title={t("auctions.title")} hint={t("auctions.hint")}>
       <div className="flex flex-wrap items-center gap-2">
         {writable && <Button tone="gold" onClick={() => setEditing("new")}>{t("auctions.new")}</Button>}
+        {writable && <Button tone="ghost" onClick={() => setBulk((b) => !b)}>{t("auctions.bulk.open")}</Button>}
         <span className="ms-auto flex flex-wrap gap-1" role="group" aria-label={t("auctions.status")}>
           {(["", ...STATUSES] as const).map((s) => (
             <Button key={s || "all"} type="button" tone={status === s ? "dark" : "ghost"} onClick={() => setStatus(s)}>
@@ -52,6 +55,7 @@ export function AuctionsPage() {
           ))}
         </span>
       </div>
+      {bulk && writable && <AuctionsBulk metals={metals.data ?? []} onAdded={done} />}
       {editing === "new" && <AuctionForm key="new" metals={metals.data ?? []} writable={writable} locale={locale} onDone={done} />}
       {list.isError && <Notice tone="error">{errorText(list.error, t)}</Notice>}
       <Card>
