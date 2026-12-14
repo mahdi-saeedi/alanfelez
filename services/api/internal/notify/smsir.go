@@ -87,7 +87,7 @@ func (s SmsIr) Send(ctx context.Context, to string, m Message) (int, error) {
 	}
 	res, err := client.Do(req)
 	if err != nil {
-		return 0, fmt.Errorf("sms.ir unreachable: %w", err)
+		return 0, TemporaryError{fmt.Errorf("sms.ir unreachable: %w", err)}
 	}
 	defer func() { _ = res.Body.Close() }()
 	raw, _ := io.ReadAll(io.LimitReader(res.Body, 4096))
@@ -101,7 +101,11 @@ func (s SmsIr) Send(ctx context.Context, to string, m Message) (int, error) {
 	_ = json.Unmarshal(raw, &reply)
 	if res.StatusCode != http.StatusOK || reply.Status != 1 {
 		// sms.ir's reason (bad key, template not approved, no credit…); never the key itself.
-		return 0, fmt.Errorf("sms.ir refused the message: HTTP %d %s", res.StatusCode, abbreviate(string(raw)))
+		err := fmt.Errorf("sms.ir refused the message: HTTP %d %s", res.StatusCode, abbreviate(string(raw)))
+		if res.StatusCode >= 500 || res.StatusCode == http.StatusTooManyRequests || strings.Contains(string(raw), "اعتبار") {
+			return 0, TemporaryError{err} // sms.ir down or busy, or the account is out of credit: worth another try later
+		}
+		return 0, err
 	}
 	return int(reply.Data.Cost), nil
 }

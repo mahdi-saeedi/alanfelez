@@ -4,6 +4,7 @@ package notify
 
 import (
 	"context"
+	"errors"
 	"log/slog"
 )
 
@@ -45,4 +46,21 @@ func Configured(s SMS, t string) bool {
 		return c.Has(t)
 	}
 	return true
+}
+
+// TemporaryError marks a failed send that may work later: the provider couldn't be reached, answered with a server error
+// or "too many requests", or the account is out of credit. A refusal of the message itself (a bad parameter, a template
+// that isn't approved) is not temporary, and sending it again would be refused the same way.
+type TemporaryError struct{ Err error }
+
+// Error implements error.
+func (e TemporaryError) Error() string { return e.Err.Error() }
+
+// Unwrap returns the underlying error.
+func (e TemporaryError) Unwrap() error { return e.Err }
+
+// IsTemporary reports whether err (or an error it wraps) is a TemporaryError.
+func IsTemporary(err error) bool {
+	var t TemporaryError
+	return errors.As(err, &t)
 }
