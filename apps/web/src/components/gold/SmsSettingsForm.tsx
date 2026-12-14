@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { formatNumber, type Locale } from "@alanfelez/ui/format";
 import type { SmsSettings } from "@/lib/gold";
 import { Locked } from "@/components/Locked";
-import { buySmsMetalsAction, saveSmsSettingsAction } from "@/app/[locale]/account/actions";
+import { addGiftSmsMetalsAction, buySmsMetalsAction, saveSmsSettingsAction } from "@/app/[locale]/account/actions";
 import { SmsMetalPicker } from "./SmsMetalPicker";
 
 /**
@@ -44,7 +44,7 @@ export async function SmsSettingsForm({ settings, metals, locale, back, status }
 
           {/* No mobile number, no purchase: the API refuses it too (PHONE_REQUIRED). */}
           {settings.phone && (
-          <form action={buySmsMetalsAction} className="space-y-3">
+          <form action={settings.giftFree ? addGiftSmsMetalsAction : buySmsMetalsAction} className="space-y-3">
             <input type="hidden" name="locale" value={locale} />
             <input type="hidden" name="back" value={back} />
             <input type="hidden" name="key" value={randomUUID()} />
@@ -54,14 +54,14 @@ export async function SmsSettingsForm({ settings, metals, locale, back, status }
               <SmsMetalPicker
                 metals={metals}
                 paid={settings.metals}
-                unitRial={settings.addMetalPrice?.amount ?? "0"}
+                unitRial={settings.giftFree ? "0" : settings.addMetalPrice?.amount ?? "0"}
                 locale={locale}
-                labels={{ paid: t("paidMetal"), total: t("addTotal"), pay: t("addPay"), none: t("addNone"), toman: locale === "fa" ? "تومان" : "Toman" }}
+                labels={{ paid: t("paidMetal"), total: t("addTotal"), pay: t(settings.giftFree ? "giftPay" : "addPay"), none: t("addNone"), toman: locale === "fa" ? "تومان" : "Toman" }}
                 withButton={unpaid.length > 0}
               />
             </fieldset>
-            {unpaid.length > 0 && <p className="text-xs leading-6 text-text-3">{t("addHint", { price: toman(settings.addMetalPrice?.amount) })}</p>}
-            <p className="rounded-lg bg-gold/10 p-3 text-xs leading-6 text-gold-dark">{t("noRefund")}</p>
+            {settings.giftFree ? <p className="text-xs leading-6 text-text-3">{t("giftHint")}</p> : unpaid.length > 0 && <p className="text-xs leading-6 text-text-3">{t("addHint", { price: toman(settings.addMetalPrice?.amount) })}</p>}
+            <p className="rounded-lg bg-gold/10 p-3 text-xs leading-6 text-gold-dark">{t(settings.giftFree ? "giftNote" : "noRefund")}</p>
           </form>
           )}
 

@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
-import { buySmsMetals, closeTicket, createTicket, replyTicket, requestRefund } from "@/lib/account";
+import { addGiftSmsMetals, buySmsMetals, closeTicket, createTicket, replyTicket, requestRefund } from "@/lib/account";
 import { saveSmsSettings } from "@/lib/gold";
 
 export async function refundAction(form: FormData) {
@@ -62,4 +62,16 @@ export async function buySmsMetalsAction(form: FormData) {
   if (res.status === 201 && res.result?.redirectUrl) redirect(res.result.redirectUrl);
   if (res.status === 201 && res.result) redirect(`${prefix(form)}/checkout/result?order=${res.result.order.id}&status=${res.result.order.status}`);
   redirect(`${prefix(form)}${path}${sep}sms=${res.code === "PAYMENTS_DISABLED" ? "payments" : res.code === "PHONE_REQUIRED" ? "phone" : "failed"}#sms`);
+}
+
+/** The launch gift: the SMS metals are added for free, no order and no payment page. */
+export async function addGiftSmsMetalsAction(form: FormData) {
+  const metals = form.getAll("metals").map(String).filter(Boolean);
+  const back = String(form.get("back") ?? "/account");
+  const path = back.startsWith("/") && !back.startsWith("//") ? back : "/account";
+  const sep = path.includes("?") ? "&" : "?";
+  if (metals.length === 0) redirect(`${prefix(form)}${path}${sep}sms=pick#sms`);
+  const res = await addGiftSmsMetals(metals);
+  revalidatePath("/[locale]/account", "page");
+  redirect(`${prefix(form)}${path}${sep}sms=${res.status === 200 ? "saved" : res.code === "PHONE_REQUIRED" ? "phone" : "failed"}#sms`);
 }

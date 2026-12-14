@@ -3103,6 +3103,28 @@ paths:
               schema: { $ref: '#/components/schemas/SmsSettings' }
         default: { $ref: '#/components/responses/Problem' }
 
+  /v1/me/sms-settings/gift-metals:
+    post:
+      operationId: addGiftSmsMetals
+      tags: [gold]
+      summary: >-
+        Choose price-SMS metals for free while the launch gift (Gold until the end of 30 Azar) is the caller's plan
+        (owner, 2026-12-14). Any other plan → 409 (paid metals: POST /v1/checkout/sms-metals)
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/SmsMetalsInput' }
+      responses:
+        '200':
+          description: The settings after adding
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SmsSettings' }
+        '409': { $ref: '#/components/responses/Problem' }
+        default: { $ref: '#/components/responses/Problem' }
+
   /v1/me/alerts:
     get:
       operationId: listMyAlerts
@@ -5063,6 +5085,7 @@ components:
           items: { type: string }
           description: Metal slugs paid for (all price SMS) in the Gold plan active now; can't be changed (client, 2026-11-04)
         addMetalPrice: { $ref: '#/components/schemas/Money', description: 'Gold: adding one metal now (the full price of the plan''s length)' }
+        giftFree: { type: boolean, description: 'The caller''s plan is the launch gift: metals are added for free (POST /v1/me/sms-settings/gift-metals) until it ends' }
         signupMetals:
           type: array
           items: { type: string }

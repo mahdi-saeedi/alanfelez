@@ -911,7 +911,10 @@
     "addNone": "You haven't picked a metal to add.",
     "addHint": "Each metal until your plan ends: {price} (the full price of your plan's length, even if part of it has passed).",
     "noRefund": "Metals you choose and pay for can't be changed or refunded, but you can add and pay for another metal at any time during your plan.",
-    "paymentsOff": "Purchases aren't open yet."
+    "paymentsOff": "Purchases aren't open yet.",
+    "giftPay": "Add for free",
+    "giftHint": "Your Gold plan is the launch gift: choosing price-SMS metals is free until the end of 30 Azar.",
+    "giftNote": "The metals you choose get SMS until the gift plan ends (end of 30 Azar) and can't be changed, but you can add any other metal for free."
   },
   "strategy": {
     "badge": "Strategy map",

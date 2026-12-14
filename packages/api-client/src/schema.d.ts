@@ -2196,6 +2196,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/me/sms-settings/gift-metals": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Choose price-SMS metals for free while the launch gift (Gold until the end of 30 Azar) is the caller's plan (owner, 2026-12-14). Any other plan → 409 (paid metals: POST /v1/checkout/sms-metals) */
+        post: operations["addGiftSmsMetals"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/me/alerts": {
         parameters: {
             query?: never;
@@ -3948,6 +3965,8 @@ export interface components {
             metals: string[];
             /** @description Gold: adding one metal now (the full price of the plan's length) */
             addMetalPrice?: components["schemas"]["Money"];
+            /** @description The caller's plan is the launch gift: metals are added for free (POST /v1/me/sms-settings/gift-metals) until it ends */
+            giftFree?: boolean;
             /** @description Metal slugs ticked at sign-up (read only); they get the IME "updated" SMS */
             signupMetals: string[];
             /**
@@ -7997,6 +8016,32 @@ export interface operations {
                     "application/json": components["schemas"]["SmsSettings"];
                 };
             };
+            default: components["responses"]["Problem"];
+        };
+    };
+    addGiftSmsMetals: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SmsMetalsInput"];
+            };
+        };
+        responses: {
+            /** @description The settings after adding */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SmsSettings"];
+                };
+            };
+            409: components["responses"]["Problem"];
             default: components["responses"]["Problem"];
         };
     };

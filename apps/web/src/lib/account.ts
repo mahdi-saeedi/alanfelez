@@ -70,6 +70,15 @@ export async function buySmsMetals(metals: string[], idempotencyKey: string, loc
   return { status: res.response.status, result: res.data, code: problem?.code };
 }
 
+/** Launch-gift holders choose SMS metals for free (owner, 2026-12-14). */
+export async function addGiftSmsMetals(metals: string[]) {
+  const client = await signedIn();
+  if (!client) return { status: 401 as const };
+  const res = await client.POST("/v1/me/sms-settings/gift-metals", { body: { metals }, cache: "no-store" });
+  const problem = res.error as Schemas["Problem"] | undefined;
+  return { status: res.response.status, code: problem?.code };
+}
+
 export async function requestRefund(id: string, reason: string) {
   const client = await signedIn();
   if (!client) return { status: 401 };

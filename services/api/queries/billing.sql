@@ -276,3 +276,9 @@ WHERE sqlc.arg(ends_at)::timestamptz > now()
     WHERE s.user_id = sqlc.arg(user_id)::uuid AND (s.note = 'launch-gift' OR (s.status = 'active' AND s.ends_at > now()))
   )
 ON CONFLICT DO NOTHING;
+
+-- name: ActiveGiftSubscription :one
+-- The launch-gift Gold subscription the user holds right now (SMS metals are free on it).
+SELECT id FROM app.subscriptions
+WHERE user_id = $1 AND note = 'launch-gift' AND status = 'active' AND starts_at <= now() AND ends_at > now()
+LIMIT 1;

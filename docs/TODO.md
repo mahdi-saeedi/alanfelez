@@ -7,7 +7,10 @@ the date, and *Done* keeps only the last 30 days (git history has the rest).
 Last updated: 2026-12-08 (Release checks pushed images; registry garbage-collection runbook)
 
 ## Now (in progress)
-- [ ] Auctions from Excel (owner, 2026-12-14): built in the admin, not shipped yet (`apps/admin/src/pages/auctions-csv.ts`, `AuctionsBulk.tsx`,
+- [ ] Free price-SMS metals on the launch gift (owner, 2026-12-14): built, not shipped yet. A gift holder (subscription note `launch-gift`) chooses metals for free
+      until the gift ends (30 Azar): `POST /v1/me/sms-settings/gift-metals`, `SmsSettings.giftFree`, no order. Account page form shows «افزودن رایگان».
+      Test `TestGiftSmsMetalsFree`. Needs: staging check as a gift account, then ship.
+- [x] Auctions from Excel (owner, 2026-12-14): released v0.84.0 (2026-12-14) with the 22 Azar auctions (`apps/admin/src/pages/auctions-csv.ts`, `AuctionsBulk.tsx`,
       button «ورود گروهی (اکسل)» on «مزایدات»). Sample file → fill → upload → preview → confirm; each row goes to the normal
       add-auction call (no API change). Repeated rows are added again on purpose; deadline optional («1405/10/05» or with «14:00»);
       empty cells are fine (only title and metal needed; no category = scrap, no quantity = 1 piece). Sample .xlsx is on the owner's Desktop.

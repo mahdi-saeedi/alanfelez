@@ -29,6 +29,7 @@ var (
 	ErrUnknownMetal      = errors.New("unknown metal")
 	ErrNotGold           = errors.New("no active Gold plan")
 	ErrNothingToAdd      = errors.New("these metals are already paid for")
+	ErrNotGift           = errors.New("the plan is not the launch gift")
 )
 
 // PeriodMonths is how many months a billing period pays SMS metals for.
@@ -206,5 +207,40 @@ func (s *Service) fulfilAddon(ctx context.Context, q *dbq.Queries, o dbq.AppOrde
 		return fmt.Errorf("order paid: %w", err)
 	}
 	s.log.InfoContext(ctx, "sms metals added", "order", uid(o.ID), "metals", o.SmsMetals, "amount_rial", o.AmountRial)
+	return nil
+}
+
+// GiftSmsSubscription tells whether the user's Gold plan right now is the launch gift (SMS metals are free on it, owner
+// 2026-12-14): the subscription's id, or ErrNotGift.
+func (s *Service) GiftSmsSubscription(ctx context.Context, userID pgtype.UUID) (pgtype.UUID, error) {
+	id, err := dbq.New(s.pool).ActiveGiftSubscription(ctx, userID)
+	if errors.Is(err, pgx.ErrNoRows) {
+		return pgtype.UUID{}, ErrNotGift
+	}
+	if err != nil {
+		return pgtype.UUID{}, fmt.Errorf("gift subscription: %w", err)
+	}
+	return id, nil
+}
+
+// AddGiftSmsMetals attaches the SMS metals to the launch-gift subscription for free, with no order. They stop with the
+// gift (the SMS go to subscriptions active now), so the free choice ends on its own at the end of 30 Azar.
+func (s *Service) AddGiftSmsMetals(ctx context.Context, userID pgtype.UUID, metals []string) error {
+	sub, err := s.GiftSmsSubscription(ctx, userID)
+	if err != nil {
+		return err
+	}
+	q := dbq.New(s.pool)
+	clean, err := checkMetals(ctx, q, metals)
+	if err != nil {
+		return err
+	}
+	if len(clean) == 0 {
+		return ErrNothingToAdd
+	}
+	if err := q.AddSubscriptionSmsMetals(ctx, dbq.AddSubscriptionSmsMetalsParams{SubscriptionID: sub, Slugs: clean}); err != nil {
+		return fmt.Errorf("add gift sms metals: %w", err)
+	}
+	s.log.InfoContext(ctx, "gift sms metals added", "subscription", uid(sub), "metals", clean)
 	return nil
 }
