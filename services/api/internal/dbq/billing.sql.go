@@ -11,6 +11,20 @@ import (
 	"github.com/jackc/pgx/v5/pgtype"
 )
 
+const activeGiftSubscription = `-- name: ActiveGiftSubscription :one
+SELECT id FROM app.subscriptions
+WHERE user_id = $1 AND note = 'launch-gift' AND status = 'active' AND starts_at <= now() AND ends_at > now()
+LIMIT 1
+`
+
+// The launch-gift Gold subscription the user holds right now (SMS metals are free on it).
+func (q *Queries) ActiveGiftSubscription(ctx context.Context, userID pgtype.UUID) (pgtype.UUID, error) {
+	row := q.db.QueryRow(ctx, activeGiftSubscription, userID)
+	var id pgtype.UUID
+	err := row.Scan(&id)
+	return id, err
+}
+
 const addSubscriptionSmsMetals = `-- name: AddSubscriptionSmsMetals :exec
 INSERT INTO app.subscription_sms_metals (subscription_id, metal_id, order_id)
 SELECT $1, m.id, $2 FROM market.metals m WHERE m.slug = ANY($3::text[])

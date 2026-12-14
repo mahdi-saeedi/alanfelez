@@ -57,3 +57,33 @@ func TestLaunchGold(t *testing.T) {
 		t.Fatal("an ended gift came back")
 	}
 }
+
+// On the launch gift the price-SMS metals are free (owner, 2026-12-14); on any other plan they are bought.
+func TestGiftSmsMetalsFree(t *testing.T) {
+	e := setup(t)
+	pick := map[string]any{"metals": []string{"copper", "zinc"}}
+	// No gift yet (flag off, free plan): refused.
+	if st, _, _ := e.call(http.MethodPost, "/v1/me/sms-settings/gift-metals", "user", pick); st != 409 {
+		t.Fatalf("without the gift: %d", st)
+	}
+	if _, err := e.pool.Exec(t.Context(), `UPDATE app.feature_flags SET enabled = true WHERE key = 'launch.gold'`); err != nil {
+		t.Fatal(err)
+	}
+	e.call(http.MethodGet, "/v1/me/entitlements", "user", nil) // the first look gives the gift
+	if _, s, raw := e.call(http.MethodGet, "/v1/me/sms-settings", "user", nil); s["giftFree"] != true {
+		t.Fatalf("settings on the gift: %s", raw)
+	}
+	st, s, raw := e.call(http.MethodPost, "/v1/me/sms-settings/gift-metals", "user", pick)
+	if st != 200 || len(s["metals"].([]any)) != 2 {
+		t.Fatalf("free metals: %d %s", st, raw)
+	}
+	if e.count(`SELECT count(*) FROM app.orders`) != 0 {
+		t.Fatal("a free choice made an order")
+	}
+	if st, _, _ := e.call(http.MethodPost, "/v1/me/sms-settings/gift-metals", "user", map[string]any{"metals": []string{"copper"}}); st != 200 {
+		t.Fatalf("a metal already chosen is ignored: %d", st)
+	}
+	if st, _, _ := e.call(http.MethodPost, "/v1/me/sms-settings/gift-metals", "user", map[string]any{"metals": []string{"gold-bar"}}); st != 400 {
+		t.Fatalf("unknown metal: %d", st)
+	}
+}

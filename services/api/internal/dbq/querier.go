@@ -11,6 +11,8 @@ import (
 )
 
 type Querier interface {
+	// The launch-gift Gold subscription the user holds right now (SMS metals are free on it).
+	ActiveGiftSubscription(ctx context.Context, userID pgtype.UUID) (pgtype.UUID, error)
 	// Subscriptions and the audit log.
 	// The highest-ranked plan the user holds right now.
 	ActiveSubscription(ctx context.Context, userID pgtype.UUID) (ActiveSubscriptionRow, error)

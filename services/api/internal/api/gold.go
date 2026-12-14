@@ -7,6 +7,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"net/http"
 	"strconv"
 	"strings"
 
@@ -392,6 +393,36 @@ func (s *Server) SetMySmsSettings(ctx context.Context, req SetMySmsSettingsReque
 	return SetMySmsSettings200JSONResponse(out), nil
 }
 
+// AddGiftSmsMetals lets a launch-gift holder choose price-SMS metals for free (owner, 2026-12-14); any other plan buys
+// them at checkout.
+func (s *Server) AddGiftSmsMetals(ctx context.Context, req AddGiftSmsMetalsRequestObject) (AddGiftSmsMetalsResponseObject, error) {
+	type bad = AddGiftSmsMetalsdefaultApplicationProblemPlusJSONResponse
+	p := auth.FromContext(ctx)
+	if p == nil {
+		return fail[bad](unauthenticated(ctx)), nil
+	}
+	if phoneOf(p.Username) == "" {
+		return fail[bad](phoneRequired(ctx)), nil
+	}
+	if _, err := s.touchUser(ctx, p); err != nil {
+		return nil, err
+	}
+	err := s.billing.AddGiftSmsMetals(ctx, p.ID, smsMetalsOf(&req.Body.Metals))
+	switch {
+	case errors.Is(err, billing.ErrNotGift):
+		return fail[bad](problem(ctx, http.StatusConflict, codeConflict, "The plan is not the launch gift; SMS metals are bought at checkout", "")), nil
+	case errors.Is(err, billing.ErrUnknownMetal), errors.Is(err, billing.ErrNothingToAdd):
+		return fail[bad](badRequest(ctx, err.Error())), nil
+	case err != nil:
+		return nil, err
+	}
+	out, err := s.smsSettings(ctx, p)
+	if err != nil {
+		return nil, err
+	}
+	return AddGiftSmsMetals200JSONResponse(out), nil
+}
+
 func (s *Server) smsSettings(ctx context.Context, p *auth.Principal) (SmsSettings, error) {
 	cur, err := s.tiers.Tier(ctx, p)
 	if err != nil {
@@ -425,6 +456,11 @@ func (s *Server) smsSettings(ctx context.Context, p *auth.Principal) (SmsSetting
 		}
 		price := rial(billing.SmsMetalsPrice(1, billing.SubscriptionMonths(sub.StartsAt.Time, sub.EndsAt.Time)))
 		out.AddMetalPrice = &price
+		// The launch gift: the metals are free (owner, 2026-12-14).
+		if gift, err := s.billing.GiftSmsSubscription(ctx, p.ID); err == nil && gift == cur.SubscriptionID {
+			free := true
+			out.GiftFree = &free
+		}
 	}
 	// The "choose your metals" notice (client, 2026-11-04): Gold, nothing chosen, at most 7 days after buying.
 	if out.Allowed && len(out.Metals) == 0 && cur.SubscriptionID.Valid {
