@@ -189,6 +189,12 @@ RETURNING id;
 -- name: NotificationSent :one
 SELECT EXISTS (SELECT 1 FROM app.notifications WHERE dedupe_key = $1);
 
+-- name: NotificationTries :one
+-- Attempts of one SMS that failed for a temporary reason (rows keyed "<key>#try1", "#try2"…), and when the last one was.
+-- The SMS is retried (see alerts.deliver) until its final row, keyed "<key>", is written.
+SELECT count(*)::int AS tries, coalesce(max(created_at), 'epoch'::timestamptz)::timestamptz AS last_try
+FROM app.notifications WHERE starts_with(dedupe_key, sqlc.arg(key)::text || '#try');
+
 -- name: GetSiteSetting :one
 SELECT value FROM app.site_settings WHERE key = $1;
 

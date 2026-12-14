@@ -152,9 +152,10 @@ func (s *Service) AutoAt(ctx context.Context, now time.Time) (sent int, err erro
 			price, change := FormatPrice(m.PriceMinor, m.Currency, m.Unit, lang), FormatBp(ch.Bp, lang)
 			body := strings.NewReplacer("{product}", product, "{price}", price, "{change}", change).Replace(texts[tmplMove][lang])
 			key := fmt.Sprintf("%s:%s:%d:p%d", tmplMove, uuid.UUID(u.UserID.Bytes), m.SeriesID, m.PointID)
-			ok, err := s.deliver(ctx, q, perUser, u.UserID, u.PhoneE164.String, key, tmplMove, notify.Message{
-				Template: "price_alert", Body: body,
-				Params: []notify.Param{{Name: "PRODUCT", Value: product}, {Name: "PRICE", Value: price}, {Name: "CHANGE", Value: change}},
+			smsTemplate, productParams := ProductParams(product)
+			ok, _, err := s.deliver(ctx, q, perUser, u.UserID, u.PhoneE164.String, key, tmplMove, notify.Message{
+				Template: smsTemplate, Body: body,
+				Params: append(productParams, notify.Param{Name: "PRICE", Value: FitParam(price)}, notify.Param{Name: "CHANGE", Value: FitParam(change)}),
 			})
 			if err != nil {
 				return sent, err
@@ -201,6 +202,7 @@ func (s *Service) AutoAt(ctx context.Context, now time.Time) (sent int, err erro
 				list = append(list, sub{r.UserID, r.PhoneE164.String, r.Locale})
 			}
 		}
+		retryLater := false
 		for _, u := range list {
 			if ok, err := isGold(u.id); err != nil || !ok {
 				if err != nil {
@@ -227,7 +229,7 @@ func (s *Service) AutoAt(ctx context.Context, now time.Time) (sent int, err erro
 			body := strings.NewReplacer("{metal}", metal, "{count}", count).Replace(texts[tmpl][lang])
 			// Keyed by the phone, not the account: two accounts with one number get one SMS per batch.
 			key := fmt.Sprintf("%s:%s:%d:%d", tmpl, u.phone, c.MetalID, c.LastChange.Time.UnixMicro())
-			ok, err := s.deliver(ctx, q, perUser, u.id, u.phone, key, tmpl, notify.Message{
+			ok, again, err := s.deliver(ctx, q, perUser, u.id, u.phone, key, tmpl, notify.Message{
 				Template: tmpl, Body: body, Params: []notify.Param{{Name: "METAL", Value: metal}, {Name: "COUNT", Value: count}},
 			})
 			if err != nil {
@@ -236,6 +238,10 @@ func (s *Service) AutoAt(ctx context.Context, now time.Time) (sent int, err erro
 			if ok {
 				sent++
 			}
+			retryLater = retryLater || again
+		}
+		if retryLater {
+			continue // a send failed for a temporary reason: the cursor stays, the next run tries the missing ones again
 		}
 		if err := q.SetPriceUpdateCursor(ctx, dbq.SetPriceUpdateCursorParams{MetalID: c.MetalID, Market: c.Market, Through: c.LastChange}); err != nil {
 			return sent, fmt.Errorf("alerts: cursor: %w", err)
@@ -251,24 +257,40 @@ type userCap struct {
 	since     time.Time
 }
 
+// Retries of an SMS that failed for a temporary reason (sms.ir unreachable or busy, no credit): up to MaxTries attempts,
+// RetryAfter apart. Each failed attempt is logged under "<key>#tryN"; the final outcome is logged under the key itself,
+// which is what stops any further sending. A refusal of the message itself is final at once.
+const (
+	MaxTries   = 3
+	RetryAfter = 10 * time.Minute
+)
+
 // deliver sends one SMS unless its dedupe key was used or the member's daily limit is reached, and logs it in app.notifications.
-func (s *Service) deliver(ctx context.Context, q *dbq.Queries, limit userCap, user pgtype.UUID, phone, key, template string, m notify.Message) (bool, error) {
+// again is true when the send failed for a temporary reason and will be tried again by a later run.
+func (s *Service) deliver(ctx context.Context, q *dbq.Queries, limit userCap, user pgtype.UUID, phone, key, template string, m notify.Message) (sent, again bool, err error) {
 	if !notify.Configured(s.sms, m.Template) {
-		return false, nil // its sms.ir template isn't approved yet
+		return false, false, nil // its sms.ir template isn't approved yet
 	}
 	if limit.limitRial > 0 {
 		spent, err := q.UserSMSCostSince(ctx, dbq.UserSMSCostSinceParams{UserID: user, Since: pgtype.Timestamptz{Time: limit.since, Valid: true}})
 		if err != nil {
-			return false, fmt.Errorf("alerts: member spend: %w", err)
+			return false, false, fmt.Errorf("alerts: member spend: %w", err)
 		}
 		if spent >= limit.limitRial {
-			return false, nil // this member's daily SMS limit is reached; the rest waits for tomorrow's changes
+			return false, false, nil // this member's daily SMS limit is reached; the rest waits for tomorrow's changes
 		}
 	}
 	if done, err := q.NotificationSent(ctx, key); err != nil {
-		return false, fmt.Errorf("alerts: dedupe: %w", err)
+		return false, false, fmt.Errorf("alerts: dedupe: %w", err)
 	} else if done {
-		return false, nil
+		return false, false, nil
+	}
+	tries, err := q.NotificationTries(ctx, key)
+	if err != nil {
+		return false, false, fmt.Errorf("alerts: tries: %w", err)
+	}
+	if tries.Tries > 0 && time.Since(tries.LastTry.Time) < RetryAfter {
+		return false, true, nil // the last attempt failed a moment ago: wait before the next one
 	}
 	cost, sendErr := s.sms.Send(ctx, phone, m)
 	row := dbq.InsertNotificationParams{
@@ -278,11 +300,15 @@ func (s *Service) deliver(ctx context.Context, q *dbq.Queries, limit userCap, us
 	if sendErr != nil {
 		row.Status, row.Error = "failed", pgtype.Text{String: sendErr.Error(), Valid: true}
 		s.log.WarnContext(ctx, "price SMS failed", "template", template, "err", sendErr)
+		if notify.IsTemporary(sendErr) && int(tries.Tries)+1 < MaxTries {
+			row.DedupeKey = fmt.Sprintf("%s#try%d", key, tries.Tries+1)
+			again = true
+		}
 	}
 	if _, err := q.InsertNotification(ctx, row); err != nil && !isNoRows(err) {
-		return false, fmt.Errorf("alerts: log notification: %w", err)
+		return false, false, fmt.Errorf("alerts: log notification: %w", err)
 	}
-	return sendErr == nil, nil
+	return sendErr == nil, again, nil
 }
 
 // autoTexts are the sms_templates texts, with defaults for the ones the setting lacks.

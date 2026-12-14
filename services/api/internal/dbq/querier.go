@@ -330,6 +330,9 @@ type Querier interface {
 	// Every visitor's metal page views on one day (dashboard), most viewed first.
 	MetalViewsOfDay(ctx context.Context, day pgtype.Date) ([]MetalViewsOfDayRow, error)
 	NotificationSent(ctx context.Context, dedupeKey string) (bool, error)
+	// Attempts of one SMS that failed for a temporary reason (rows keyed "<key>#try1", "#try2"…), and when the last one was.
+	// The SMS is retried (see alerts.deliver) until its final row, keyed "<key>", is written.
+	NotificationTries(ctx context.Context, key string) (NotificationTriesRow, error)
 	// The metal an article is about (analysis pages); NULL when it has none.
 	PageMetalOfArticle(ctx context.Context, slug string) (string, error)
 	// User activity (admin «رفتار کاربران») and the dashboard. Migration 00029.

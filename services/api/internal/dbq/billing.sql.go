@@ -1106,6 +1106,25 @@ func (q *Queries) NotificationSent(ctx context.Context, dedupeKey string) (bool,
 	return exists, err
 }
 
+const notificationTries = `-- name: NotificationTries :one
+SELECT count(*)::int AS tries, coalesce(max(created_at), 'epoch'::timestamptz)::timestamptz AS last_try
+FROM app.notifications WHERE starts_with(dedupe_key, $1::text || '#try')
+`
+
+type NotificationTriesRow struct {
+	Tries   int32
+	LastTry pgtype.Timestamptz
+}
+
+// Attempts of one SMS that failed for a temporary reason (rows keyed "<key>#try1", "#try2"…), and when the last one was.
+// The SMS is retried (see alerts.deliver) until its final row, keyed "<key>", is written.
+func (q *Queries) NotificationTries(ctx context.Context, key string) (NotificationTriesRow, error) {
+	row := q.db.QueryRow(ctx, notificationTries, key)
+	var i NotificationTriesRow
+	err := row.Scan(&i.Tries, &i.LastTry)
+	return i, err
+}
+
 const recordUsage = `-- name: RecordUsage :exec
 
 INSERT INTO app.entitlement_usage (subscription_id, feature) VALUES ($1, $2) ON CONFLICT DO NOTHING

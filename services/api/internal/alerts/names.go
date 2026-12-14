@@ -1,0 +1,145 @@
+package alerts
+
+import (
+	"strings"
+	"unicode/utf8"
+
+	"github.com/alanfelez/alanfelez/services/api/internal/notify"
+)
+
+// MaxParam is the longest value sms.ir takes for one template parameter (its error: «طول رشته مقدار پارامتر، بیش از حد مجاز
+// (25 کاراکتر) میباشد», status 114). A longer value makes sms.ir refuse the whole message.
+const MaxParam = 25
+
+// Templates for a product name that doesn't fit one parameter: the name is cut at word boundaries into 2 or 4 parameters
+// (PRODUCT1..PRODUCT4), each up to MaxParam characters, so a name is never cut inside a word and nothing is dropped.
+const (
+	tmplAlert1 = "price_alert"   // PRODUCT PRICE CHANGE
+	tmplAlert2 = "price_alert_2" // PRODUCT1 PRODUCT2 PRICE CHANGE
+	tmplAlert4 = "price_alert_4" // PRODUCT1..PRODUCT4 PRICE CHANGE
+)
+
+// ProductParams returns the sms.ir template and the product parameters for a product name: one parameter when the name
+// fits, else 2 or 4 pieces split at word boundaries. A name that still can't be split to fit loses its trailing bracket
+// parts first (the producer), and as a last resort is cut with «…».
+func ProductParams(name string) (template string, params []notify.Param) {
+	name = strings.Join(strings.Fields(name), " ")
+	for _, candidate := range []string{name, withoutInnerBracket(name), withoutBrackets(name)} {
+		if candidate == "" {
+			continue
+		}
+		if utf8.RuneCountInString(candidate) <= MaxParam {
+			return tmplAlert1, []notify.Param{{Name: "PRODUCT", Value: candidate}}
+		}
+		for _, k := range []int{2, 4} {
+			if parts := splitWords(candidate, k); parts != nil {
+				names := []string{"PRODUCT1", "PRODUCT2", "PRODUCT3", "PRODUCT4"}
+				ps := make([]notify.Param, len(parts))
+				for i, p := range parts {
+					ps[i] = notify.Param{Name: names[i], Value: p}
+				}
+				return map[int]string{2: tmplAlert2, 4: tmplAlert4}[k], ps
+			}
+		}
+	}
+	return tmplAlert1, []notify.Param{{Name: "PRODUCT", Value: cut(name, MaxParam)}}
+}
+
+// FitParam makes a parameter value fit MaxParam: a price loses its «/unit» first, anything else is cut with «…».
+func FitParam(v string) string {
+	if utf8.RuneCountInString(v) <= MaxParam {
+		return v
+	}
+	if i := strings.LastIndex(v, "/"); i > 0 && utf8.RuneCountInString(v[:i]) <= MaxParam {
+		return v[:i]
+	}
+	return cut(v, MaxParam)
+}
+
+// withoutInnerBracket drops the last bracket group nested inside another one (the producer's parent company):
+// «A (B (C))» → «A (B)». A name with no nested brackets is returned empty (nothing to drop).
+func withoutInnerBracket(name string) string {
+	if !strings.HasSuffix(name, "))") {
+		return ""
+	}
+	i := strings.LastIndex(name, "(")
+	j := strings.Index(name[i:], ")")
+	if i < 0 || j < 0 {
+		return ""
+	}
+	return strings.ReplaceAll(strings.TrimSpace(name[:i]+name[i+j+1:]), " )", ")")
+}
+
+// withoutBrackets removes the bracket groups at the end of a name: «شمش بلوم (150*150)5SP (فولاد خوزستان)» → «شمش بلوم (150*150)5SP».
+func withoutBrackets(name string) string {
+	for strings.HasSuffix(name, ")") {
+		depth, i := 0, len(name)-1
+		for ; i >= 0; i-- {
+			if name[i] == ')' {
+				depth++
+			} else if name[i] == '(' {
+				depth--
+				if depth == 0 {
+					break
+				}
+			}
+		}
+		if i <= 0 {
+			break
+		}
+		name = strings.TrimSpace(name[:i])
+	}
+	return name
+}
+
+// splitWords cuts s into exactly k groups of whole words, each at most MaxParam characters, with the longest group as
+// short as possible; nil when there are fewer than k words or it can't be done.
+func splitWords(s string, k int) []string {
+	words := strings.Fields(s)
+	n := len(words)
+	if n < k {
+		return nil
+	}
+	width := func(from, to int) int { return utf8.RuneCountInString(strings.Join(words[from:to], " ")) }
+	const inf = 1 << 30
+	// best[j][i]: the smallest longest-group width for the first i words in j groups; cut[j][i]: where the last group starts.
+	best := make([][]int, k+1)
+	cutAt := make([][]int, k+1)
+	for j := range best {
+		best[j], cutAt[j] = make([]int, n+1), make([]int, n+1)
+		for i := range best[j] {
+			best[j][i] = inf
+		}
+	}
+	best[0][0] = 0
+	for j := 1; j <= k; j++ {
+		for i := j; i <= n; i++ {
+			for m := j - 1; m < i; m++ {
+				if best[j-1][m] == inf {
+					continue
+				}
+				if v := max(best[j-1][m], width(m, i)); v < best[j][i] {
+					best[j][i], cutAt[j][i] = v, m
+				}
+			}
+		}
+	}
+	if best[k][n] > MaxParam {
+		return nil
+	}
+	parts := make([]string, k)
+	for j, i := k, n; j >= 1; j-- {
+		m := cutAt[j][i]
+		parts[j-1] = strings.Join(words[m:i], " ")
+		i = m
+	}
+	return parts
+}
+
+func cut(s string, n int) string {
+	r := []rune(s)
+	if len(r) <= n {
+		return s
+	}
+	return strings.TrimSpace(string(r[:n-1])) + "…"
+}

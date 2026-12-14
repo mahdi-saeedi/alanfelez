@@ -22,6 +22,9 @@ import (
 	"github.com/alanfelez/alanfelez/services/api/internal/prices"
 )
 
+// errTemplatePending: the SMS needs an sms.ir template that has no approved id yet.
+var errTemplatePending = errors.New("alerts: sms.ir template not configured")
+
 // Service checks alerts and sends the SMS.
 type Service struct {
 	pool   *pgxpool.Pool
@@ -102,6 +105,9 @@ func (s *Service) Check(ctx context.Context) (sent int, err error) {
 			continue
 		}
 		ok, err := s.send(ctx, q, c, a, tmpl, now)
+		if errors.Is(err, errTemplatePending) {
+			continue // not marked as fired: the alert stays as it was and is checked again next run
+		}
 		if err != nil {
 			return sent, err
 		}
@@ -161,13 +167,16 @@ func (s *Service) send(ctx context.Context, q *dbq.Queries, c dbq.AlertCandidate
 	note := change
 	switch a.Kind {
 	case Above:
-		note = map[string]string{"fa": "بالاتر از ", "en": "above "}[lang] + FormatPrice(a.Threshold, c.Currency, c.Unit, lang)
+		note = map[string]string{"fa": "بیش از ", "en": "above "}[lang] + noUnit(FormatPrice(a.Threshold, c.Currency, c.Unit, lang))
 	case Below:
-		note = map[string]string{"fa": "پایین\u200cتر از ", "en": "below "}[lang] + FormatPrice(a.Threshold, c.Currency, c.Unit, lang)
+		note = map[string]string{"fa": "کمتر از ", "en": "below "}[lang] + noUnit(FormatPrice(a.Threshold, c.Currency, c.Unit, lang))
 	}
-	msg := notify.Message{Template: "price_alert", Body: body, Params: []notify.Param{
-		{Name: "PRODUCT", Value: product}, {Name: "PRICE", Value: FormatPrice(c.PriceMinor, c.Currency, c.Unit, lang)}, {Name: "CHANGE", Value: note},
-	}}
+	smsTemplate, productParams := ProductParams(product)
+	msg := notify.Message{Template: smsTemplate, Body: body, Params: append(productParams,
+		notify.Param{Name: "PRICE", Value: FitParam(FormatPrice(c.PriceMinor, c.Currency, c.Unit, lang))}, notify.Param{Name: "CHANGE", Value: FitParam(note)})}
+	if !notify.Configured(s.sms, msg.Template) {
+		return false, errTemplatePending // a long product name needs its 2- or 4-part sms.ir template (not approved yet): try again later
+	}
 	cost, sendErr := s.sms.Send(ctx, c.PhoneE164.String, msg)
 	row := dbq.InsertNotificationParams{
 		UserID: c.UserID, Template: template, Recipient: c.PhoneE164.String, Body: body, Status: "sent",
@@ -269,6 +278,14 @@ func FormatPrice(minor int64, currency, unit, lang string) string {
 		return v + " تومان/" + unitFa(unit)
 	}
 	return v + " Toman/" + unit
+}
+
+// noUnit drops the «/unit» of a formatted price, so «بیش از …» still fits sms.ir's 25 characters.
+func noUnit(price string) string {
+	if i := strings.LastIndex(price, "/"); i > 0 {
+		return price[:i]
+	}
+	return price
 }
 
 // FormatBp renders a signed change, e.g. +3.25% (Persian digits for fa).
