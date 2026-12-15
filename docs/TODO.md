@@ -7,6 +7,8 @@ the date, and *Done* keeps only the last 30 days (git history has the rest).
 Last updated: 2026-12-08 (Release checks pushed images; registry garbage-collection runbook)
 
 ## Now (in progress)
+- [x] IME prices of 24 Azar 1405 (owner, 2026-12-15): migration 00311, 35 prices from the four exchange files (script `history-import-scripts/ime_day_24.py`),
+      one new product (billet 6063-8, South Aluminum); the IME «updated» SMS goes out after 08:00 (as 00308).
 - [x] No SMS at night (owner, 2026-12-15): renewal reminders and welcome/thank-you SMS now also pause 22:00–08:00 Tehran
       (price SMS already did); they go out after 08:00. OTP login codes are not affected (Keycloak).
 - [x] Auctions from Excel (owner, 2026-12-14): released v0.84.0 (2026-12-14) with the 22 Azar auctions (`apps/admin/src/pages/auctions-csv.ts`, `AuctionsBulk.tsx`,
