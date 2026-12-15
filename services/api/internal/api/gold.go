@@ -457,9 +457,17 @@ func (s *Server) smsSettings(ctx context.Context, p *auth.Principal) (SmsSetting
 		price := rial(billing.SmsMetalsPrice(1, billing.SubscriptionMonths(sub.StartsAt.Time, sub.EndsAt.Time)))
 		out.AddMetalPrice = &price
 		// The launch gift: the metals are free (owner, 2026-12-14).
-		if gift, err := s.billing.GiftSmsSubscription(ctx, p.ID); err == nil && gift == cur.SubscriptionID {
-			free := true
-			out.GiftFree = &free
+		// Also while buying is closed: nothing can be paid for then, so a gift holder's choice is free even when a longer
+		// plan is the current one (owner, 2026-12-15).
+		if gift, err := s.billing.GiftSmsSubscription(ctx, p.ID); err == nil {
+			open, ferr := s.q.FeatureEnabled(ctx, "payments.enabled")
+			if ferr != nil {
+				return SmsSettings{}, fmt.Errorf("sms payments flag: %w", ferr)
+			}
+			if gift == cur.SubscriptionID || !open {
+				free := true
+				out.GiftFree = &free
+			}
 		}
 	}
 	// The "choose your metals" notice (client, 2026-11-04): Gold, nothing chosen, at most 7 days after buying.
