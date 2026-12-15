@@ -3259,10 +3259,18 @@ export interface components {
         };
         /** @description Empty fields are omitted (client answer #30: filled in later in the admin) */
         ContactInfo: {
+            /** @description The first phone number (kept for older readers; see phones) */
             phone?: string;
+            /** @description Up to 5 phone numbers in the order staff set, each with an optional role label */
+            phones?: components["schemas"]["ContactPhone"][];
             email?: string;
             address?: string;
             hours?: string;
+        };
+        ContactPhone: {
+            number: string;
+            /** @description Whose number it is: ceo, executive, support or sales (checked by the API; a plain string so the generated enum names do not clash with ContactSubject); left out = no label */
+            label?: string;
         };
         DollarRate: {
             /**
@@ -3781,7 +3789,10 @@ export interface components {
         };
         AdminSettings: {
             contact: {
+                /** @description The first number of phones when phones is sent (kept for older admin pages); alone it sets one number */
                 phone: string;
+                /** @description Phone numbers with labels. Left out = the single phone field decides */
+                phones?: components["schemas"]["ContactPhone"][];
                 email: string;
                 addressFa: string;
                 addressEn: string;

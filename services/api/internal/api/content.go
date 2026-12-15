@@ -201,12 +201,35 @@ func (s *Server) GetPage(ctx context.Context, req GetPageRequestObject) (GetPage
 
 // contactSettings is the `contact` site setting (config/seed/reference/30-platform.yaml).
 type contactSettings struct {
-	Phone     string `json:"phone"`
-	Email     string `json:"email"`
-	AddressFa string `json:"address_fa"`
-	AddressEn string `json:"address_en"`
-	HoursFa   string `json:"hours_fa"`
-	HoursEn   string `json:"hours_en"`
+	Phone     string         `json:"phone"` // the first number (kept for readers of the old setting)
+	Phones    []contactPhone `json:"phones,omitempty"`
+	Email     string         `json:"email"`
+	AddressFa string         `json:"address_fa"`
+	AddressEn string         `json:"address_en"`
+	HoursFa   string         `json:"hours_fa"`
+	HoursEn   string         `json:"hours_en"`
+}
+
+// contactPhone is one phone number with the role it belongs to (ceo, executive, support, sales; empty = none).
+type contactPhone struct {
+	Number string `json:"number"`
+	Label  string `json:"label,omitempty"`
+}
+
+// maxPhones is how many phone numbers the site shows (owner, 2026-12-15).
+const maxPhones = 5
+
+var phoneLabels = map[string]bool{"": true, "ceo": true, "executive": true, "support": true, "sales": true}
+
+// phonesOf is the phone list of the setting: `phones`, or the single old `phone` as a list of one.
+func (c contactSettings) phonesOf() []contactPhone {
+	if len(c.Phones) > 0 {
+		return c.Phones
+	}
+	if c.Phone != "" {
+		return []contactPhone{{Number: c.Phone}}
+	}
+	return nil
 }
 
 // socialSettings is the `social` site setting: network → URL.
@@ -272,8 +295,22 @@ func (s *Server) GetSite(ctx context.Context, req GetSiteRequestObject) (GetSite
 		}
 		return &fa
 	}
+	var phones *[]ContactPhone
+	var firstPhone *string
+	if list := c.phonesOf(); len(list) > 0 {
+		out := make([]ContactPhone, 0, len(list))
+		for _, ph := range list {
+			item := ContactPhone{Number: ph.Number}
+			if ph.Label != "" {
+				l := ph.Label
+				item.Label = &l
+			}
+			out = append(out, item)
+		}
+		phones, firstPhone = &out, &list[0].Number
+	}
 	info := SiteInfo{
-		Contact: ContactInfo{Phone: nonEmpty(c.Phone), Email: nonEmpty(c.Email), Address: pick(c.AddressFa, c.AddressEn), Hours: pick(c.HoursFa, c.HoursEn)},
+		Contact: ContactInfo{Phone: firstPhone, Phones: phones, Email: nonEmpty(c.Email), Address: pick(c.AddressFa, c.AddressEn), Hours: pick(c.HoursFa, c.HoursEn)},
 		Social:  map[string]string{},
 	}
 	for k, v := range social {

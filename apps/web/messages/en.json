@@ -1285,5 +1285,6 @@
         ]
       }
     }
-  }
+  },
+  "phoneLabels": { "ceo": "CEO", "executive": "Executive manager", "support": "Support", "sales": "Sales" }
 }

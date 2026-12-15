@@ -114,9 +114,11 @@ export async function Footer() {
         <div>
           <h2 className={heading}>{t("footer.contactTitle")}</h2>
           <ul className="space-y-2.5">
-            {contact.phone && (
-              <li>{t("footer.phone")}: <a href={`tel:${contact.phone.replace(/[^\d+]/g, "")}`} dir="ltr" className={`${link} tabular-nums`}>{contact.phone}</a></li>
-            )}
+            {(contact.phones ?? (contact.phone ? [{ number: contact.phone }] : [])).map((ph, i) => (
+              <li key={i}>
+                {ph.label ? t(`phoneLabels.${ph.label}`) : t("footer.phone")}: <a href={`tel:${ph.number.replace(/[^\d+]/g, "")}`} dir="ltr" className={`${link} tabular-nums`}>{ph.number}</a>
+              </li>
+            ))}
             {contact.email && <li>{t("footer.email")}: <a href={`mailto:${contact.email}`} dir="ltr" className={link}>{contact.email}</a></li>}
             {contact.address && <li className="leading-7">{t("footer.address")}: {contact.address}</li>}
             {contact.hours && <li>{t("footer.hours")}: {contact.hours}</li>}

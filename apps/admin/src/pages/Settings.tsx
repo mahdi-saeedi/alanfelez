@@ -3,9 +3,13 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useTranslate } from "@refinedev/core";
 import type { Schemas } from "@alanfelez/api-client";
 import { api, canEditSettings, currentRoles, errorText, unwrap } from "../api";
-import { Button, Card, Field, Input, Notice, Page } from "./ui";
+import { Button, Card, Field, Input, Notice, Page, Select } from "./ui";
 
 type Settings = Schemas["AdminSettings"];
+
+type Phone = NonNullable<Settings["contact"]["phones"]>[number];
+const PHONE_LABELS = ["", "ceo", "executive", "support", "sales"] as const;
+const MAX_PHONES = 5;
 
 const NETWORKS: (keyof Settings["social"])[] = ["instagram", "telegram", "whatsapp", "bale", "eitaa", "linkedin"];
 
@@ -35,7 +39,10 @@ function SettingsForm({ initial }: { initial: Settings }) {
     const code = /[?&]Code=([A-Za-z0-9]+)/.exec(text)?.[1];
     setV({ ...v, enamad: id && code ? { id, code } : { ...enamad, [field]: text } });
   };
-  const contact = (k: keyof Settings["contact"], ltr = false) => (
+  // The phone list: the old single number counts as the first row; `phone` always mirrors the first number.
+  const phones: Phone[] = v.contact.phones ?? (v.contact.phone ? [{ number: v.contact.phone }] : []);
+  const setPhones = (list: Phone[]) => setV({ ...v, contact: { ...v.contact, phones: list, phone: list.find((p) => p.number.trim())?.number ?? "" } });
+  const contact = (k: Exclude<keyof Settings["contact"], "phones">, ltr = false) => (
     <Field label={t(`settings.contact.${k}`)}>
       <Input dir={ltr ? "ltr" : undefined} disabled={!writable} value={v.contact[k]} onChange={(e) => setV({ ...v, contact: { ...v.contact, [k]: e.target.value } })} className="w-full" />
     </Field>
@@ -52,7 +59,22 @@ function SettingsForm({ initial }: { initial: Settings }) {
         <Card className="space-y-4 p-4">
           <h2 className="font-bold">{t("settings.contactTitle")}</h2>
           <div className="grid gap-4 md:grid-cols-2">
-            {contact("phone", true)}
+            <div className="space-y-2 md:col-span-2">
+              <span className="text-sm font-bold">{t("settings.contact.phones")}</span>
+              {phones.map((ph, i) => (
+                <div key={i} className="flex flex-wrap items-center gap-2">
+                  <Input dir="ltr" disabled={!writable} value={ph.number} maxLength={40} placeholder="021…" onChange={(e) => setPhones(phones.map((x, j) => (j === i ? { ...x, number: e.target.value } : x)))} className="w-56" />
+                  <Select disabled={!writable} value={ph.label ?? ""} onChange={(e) => setPhones(phones.map((x, j) => (j === i ? { ...x, label: e.target.value || undefined } : x)))}>
+                    {PHONE_LABELS.map((l) => <option key={l} value={l}>{l ? t(`settings.phoneLabel.${l}`) : t("settings.phoneLabel.none")}</option>)}
+                  </Select>
+                  {writable && <Button type="button" tone="danger" onClick={() => setPhones(phones.filter((_, j) => j !== i))}>{t("settings.phone.remove")}</Button>}
+                </div>
+              ))}
+              {writable && phones.length < MAX_PHONES && (
+                <Button type="button" tone="ghost" onClick={() => setPhones([...phones, { number: "" }])}>{t("settings.phone.add")}</Button>
+              )}
+              <span className="block text-xs text-text-3">{t("settings.phone.hint", { max: MAX_PHONES })}</span>
+            </div>
             {contact("email", true)}
             {contact("addressFa")}
             {contact("addressEn", true)}
