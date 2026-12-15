@@ -4363,10 +4363,21 @@ components:
       type: object
       description: "Empty fields are omitted (client answer #30: filled in later in the admin)"
       properties:
-        phone: { type: string }
+        phone: { type: string, description: The first phone number (kept for older readers; see phones) }
+        phones:
+          type: array
+          description: Up to 5 phone numbers in the order staff set, each with an optional role label
+          items: { $ref: '#/components/schemas/ContactPhone' }
         email: { type: string }
         address: { type: string }
         hours: { type: string }
+
+    ContactPhone:
+      type: object
+      required: [number]
+      properties:
+        number: { type: string, maxLength: 40 }
+        label: { type: string, maxLength: 20, description: 'Whose number it is: ceo, executive, support or sales (checked by the API; a plain string so the generated enum names do not clash with ContactSubject); left out = no label' }
 
     DollarRate:
       type: object
@@ -4907,7 +4918,12 @@ components:
           type: object
           required: [phone, email, addressFa, addressEn, hoursFa, hoursEn]
           properties:
-            phone: { type: string, maxLength: 40 }
+            phone: { type: string, maxLength: 40, description: 'The first number of phones when phones is sent (kept for older admin pages); alone it sets one number' }
+            phones:
+              type: array
+              maxItems: 5
+              description: Phone numbers with labels. Left out = the single phone field decides
+              items: { $ref: '#/components/schemas/ContactPhone' }
             email: { type: string, maxLength: 200 }
             addressFa: { type: string, maxLength: 300 }
             addressEn: { type: string, maxLength: 300 }

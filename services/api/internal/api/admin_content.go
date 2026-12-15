@@ -691,12 +691,19 @@ func (s *Server) AdminUpdateSettings(ctx context.Context, req AdminUpdateSetting
 		return fail[AdminUpdateSettingsdefaultApplicationProblemPlusJSONResponse](*pr), nil
 	}
 	in := req.Body
+	phones, msg := cleanPhones(in.Contact.Phone, in.Contact.Phones)
+	if msg != "" {
+		return fail[AdminUpdateSettingsdefaultApplicationProblemPlusJSONResponse](badRequest(ctx, msg)), nil
+	}
 	c := contactSettings{
-		Phone: strings.TrimSpace(in.Contact.Phone), Email: strings.TrimSpace(in.Contact.Email),
+		Phones: phones, Email: strings.TrimSpace(in.Contact.Email),
 		AddressFa: strings.TrimSpace(in.Contact.AddressFa), AddressEn: strings.TrimSpace(in.Contact.AddressEn),
 		HoursFa: strings.TrimSpace(in.Contact.HoursFa), HoursEn: strings.TrimSpace(in.Contact.HoursEn),
 	}
-	for _, v := range []string{c.Phone, c.HoursFa, c.HoursEn} {
+	if len(phones) > 0 {
+		c.Phone = phones[0].Number
+	}
+	for _, v := range []string{c.HoursFa, c.HoursEn} {
 		if tooLong(v, 200) {
 			return fail[AdminUpdateSettingsdefaultApplicationProblemPlusJSONResponse](badRequest(ctx, "a field is too long")), nil
 		}
@@ -762,9 +769,54 @@ func (s *Server) AdminUpdateSettings(ctx context.Context, req AdminUpdateSetting
 	return AdminUpdateSettings200JSONResponse(withSmsLimits(settingsOf(c, social, e), limits)), nil
 }
 
+// cleanPhones turns the admin's phone list (or, when it is left out, the single phone field) into the stored list: blank
+// numbers dropped, at most maxPhones, each number up to 40 characters, labels from the fixed set.
+func cleanPhones(single string, list *[]ContactPhone) ([]contactPhone, string) {
+	var in []ContactPhone
+	if list != nil {
+		in = *list
+	} else if v := strings.TrimSpace(single); v != "" {
+		in = []ContactPhone{{Number: v}}
+	}
+	out := make([]contactPhone, 0, len(in))
+	for _, ph := range in {
+		n := strings.TrimSpace(ph.Number)
+		if n == "" {
+			continue
+		}
+		label := ""
+		if ph.Label != nil {
+			label = *ph.Label
+		}
+		switch {
+		case len(out) >= maxPhones:
+			return nil, "at most 5 phone numbers"
+		case tooLong(n, 40):
+			return nil, "a phone number is too long"
+		case !phoneLabels[label]:
+			return nil, "unknown phone label"
+		}
+		out = append(out, contactPhone{Number: n, Label: label})
+	}
+	return out, ""
+}
+
 func settingsOf(c contactSettings, social socialSettings, e enamadSettings) AdminSettings {
 	var out AdminSettings
-	out.Contact.Phone, out.Contact.Email = c.Phone, c.Email
+	out.Contact.Email = c.Email
+	if list := c.phonesOf(); len(list) > 0 {
+		out.Contact.Phone = list[0].Number
+		items := make([]ContactPhone, 0, len(list))
+		for _, ph := range list {
+			item := ContactPhone{Number: ph.Number}
+			if ph.Label != "" {
+				l := ph.Label
+				item.Label = &l
+			}
+			items = append(items, item)
+		}
+		out.Contact.Phones = &items
+	}
 	out.Contact.AddressFa, out.Contact.AddressEn, out.Contact.HoursFa, out.Contact.HoursEn = c.AddressFa, c.AddressEn, c.HoursFa, c.HoursEn
 	out.Social.Telegram, out.Social.Instagram, out.Social.Linkedin = social["telegram"], social["instagram"], social["linkedin"]
 	out.Social.Bale, out.Social.Eitaa = social["bale"], social["eitaa"]

@@ -267,6 +267,39 @@ func TestFaqPagesAndSettings(t *testing.T) {
 	if _, site, _ := e.call(http.MethodGet, "/v1/site", "", nil); site["enamad"] != nil {
 		t.Fatalf("empty enamad must be left out: %v", site["enamad"])
 	}
+	// Several phone numbers with labels (owner, 2026-12-15): kept in order, blank ones dropped, `phone` is the first.
+	contact := settings["contact"].(map[string]any)
+	contact["phones"] = []map[string]any{{"number": "021-111", "label": "ceo"}, {"number": "  "}, {"number": "0912-222"}, {"number": "0912-333", "label": "sales"}}
+	if st, body, raw := e.call(http.MethodPut, "/v1/admin/settings", "admin", settings); st != 200 || len(body["contact"].(map[string]any)["phones"].([]any)) != 3 {
+		t.Fatalf("save phones: %d %s", st, raw)
+	}
+	_, site, _ = e.call(http.MethodGet, "/v1/site", "", nil)
+	cp := site["contact"].(map[string]any)
+	list := cp["phones"].([]any)
+	if cp["phone"] != "021-111" || len(list) != 3 || list[0].(map[string]any)["label"] != "ceo" || list[1].(map[string]any)["label"] != nil || list[2].(map[string]any)["number"] != "0912-333" {
+		t.Fatalf("site phones: %v", cp)
+	}
+	contact["phones"] = []map[string]any{{"number": "1", "label": "cook"}}
+	if st, _, _ := e.call(http.MethodPut, "/v1/admin/settings", "admin", settings); st != 400 {
+		t.Fatalf("unknown label: %d", st)
+	}
+	var six []map[string]any
+	for i := 0; i < 6; i++ {
+		six = append(six, map[string]any{"number": "021-0" + string(rune('0'+i))})
+	}
+	contact["phones"] = six
+	if st, _, _ := e.call(http.MethodPut, "/v1/admin/settings", "admin", settings); st != 400 {
+		t.Fatalf("six phones: %d", st)
+	}
+	// An older admin page sends only `phone`: it becomes the one number.
+	delete(contact, "phones")
+	contact["phone"] = "021-999"
+	if st, _, raw := e.call(http.MethodPut, "/v1/admin/settings", "admin", settings); st != 200 {
+		t.Fatalf("single phone: %d %s", st, raw)
+	}
+	if _, site, _ = e.call(http.MethodGet, "/v1/site", "", nil); len(site["contact"].(map[string]any)["phones"].([]any)) != 1 || site["contact"].(map[string]any)["phone"] != "021-999" {
+		t.Fatalf("single phone on the site: %v", site["contact"])
+	}
 	settings["social"].(map[string]any)["instagram"] = "javascript:alert(1)"
 	if st, _, _ := e.call(http.MethodPut, "/v1/admin/settings", "admin", settings); st != 400 {
 		t.Fatalf("unsafe link: %d", st)

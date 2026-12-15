@@ -33,7 +33,9 @@ export default async function ContactPage({ params }: Params) {
   const [site, session] = await Promise.all([getSite(locale), auth()]);
   const c = site?.contact ?? {};
   const cards: { key: string; title: string; value: string; href?: string; ltr?: boolean; icon: ReactNode }[] = [];
-  if (c.phone) cards.push({ key: "phone", title: t("phoneCard"), value: c.phone, href: `tel:${c.phone}`, ltr: true, icon: <PhoneIcon /> });
+  const tl = await getTranslations("phoneLabels");
+  (c.phones ?? (c.phone ? [{ number: c.phone }] : [])).forEach((ph, i) =>
+    cards.push({ key: `phone${i}`, title: ph.label ? tl(ph.label) : t("phoneCard"), value: ph.number, href: `tel:${ph.number.replace(/[^\d+]/g, "")}`, ltr: true, icon: <PhoneIcon /> }));
   if (c.email) cards.push({ key: "email", title: t("emailCard"), value: c.email, href: `mailto:${c.email}`, ltr: true, icon: <MailIcon /> });
   if (c.address) cards.push({ key: "address", title: t("addressCard"), value: c.address, icon: <BuildingIcon /> });
 

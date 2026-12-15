@@ -49,23 +49,25 @@ export async function StaticPage({ locale, slug, withContact = false, children }
 export async function ContactBlock({ site }: { site: SiteInfo }) {
   const t = await getTranslations("pages");
   const c = site.contact;
+  const tl = await getTranslations("phoneLabels");
+  const phones = (c.phones ?? (c.phone ? [{ number: c.phone }] : [])).map((ph, i) => [`phone${i}`, ph.number, true, ph.label ? tl(ph.label) : t("phone")] as const);
   const rows = [
-    ["phone", c.phone, true],
-    ["email", c.email, true],
-    ["address", c.address, false],
-    ["hours", c.hours, false],
-  ] as const;
+    ...phones,
+    ["email", c.email, true, t("email")] as const,
+    ["address", c.address, false, t("address")] as const,
+    ["hours", c.hours, false, t("hours")] as const,
+  ];
   const shown = rows.filter(([, v]) => !!v);
   if (shown.length === 0) return null;
   return (
     <section className="mt-6 rounded-card border border-border bg-surface p-5 shadow-soft">
       <h2 className="mb-3 font-bold">{t("contactTitle")}</h2>
       <dl className="space-y-2 text-sm">
-        {shown.map(([k, v, ltr]) => (
+        {shown.map(([k, v, ltr, title]) => (
           <div key={k} className="flex flex-wrap justify-between gap-2">
-            <dt className="text-text-2">{t(k)}</dt>
+            <dt className="text-text-2">{title}</dt>
             <dd dir={ltr ? "ltr" : undefined}>
-              {k === "email" ? <a href={`mailto:${v}`} className="hover:text-gold-dark">{v}</a> : k === "phone" ? <a href={`tel:${v}`} className="hover:text-gold-dark">{v}</a> : v}
+              {k === "email" ? <a href={`mailto:${v}`} className="hover:text-gold-dark">{v}</a> : k.startsWith("phone") ? <a href={`tel:${v}`} className="hover:text-gold-dark">{v}</a> : v}
             </dd>
           </div>
         ))}
