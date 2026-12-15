@@ -7,6 +7,8 @@ the date, and *Done* keeps only the last 30 days (git history has the rest).
 Last updated: 2026-12-08 (Release checks pushed images; registry garbage-collection runbook)
 
 ## Now (in progress)
+- [x] No SMS at night (owner, 2026-12-15): renewal reminders and welcome/thank-you SMS now also pause 22:00–08:00 Tehran
+      (price SMS already did); they go out after 08:00. OTP login codes are not affected (Keycloak).
 - [x] Auctions from Excel (owner, 2026-12-14): released v0.84.0 (2026-12-14) with the 22 Azar auctions (`apps/admin/src/pages/auctions-csv.ts`, `AuctionsBulk.tsx`,
       button «ورود گروهی (اکسل)» on «مزایدات»). Sample file → fill → upload → preview → confirm; each row goes to the normal
       add-auction call (no API change). Repeated rows are added again on purpose; deadline optional («1405/10/05» or with «14:00»);

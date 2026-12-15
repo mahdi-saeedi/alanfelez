@@ -260,6 +260,9 @@ type RemindWorker struct {
 
 // Work implements river.Worker.
 func (w *RemindWorker) Work(ctx context.Context, _ *river.Job[RemindArgs]) error {
+	if alerts.Quiet(time.Now()) { // night pause 22:00–08:00 Tehran: the hourly job sends what is due after it
+		return nil
+	}
 	n, err := w.Billing.SendReminders(ctx, w.SMS, w.PlansURL)
 	if err != nil {
 		return err
@@ -313,6 +316,9 @@ type GreetWorker struct {
 
 // Work implements river.Worker.
 func (w *GreetWorker) Work(ctx context.Context, _ *river.Job[GreetArgs]) error {
+	if alerts.Quiet(time.Now()) { // night pause 22:00–08:00 Tehran: no SMS at all; it goes out after 08:00
+		return nil
+	}
 	n, err := w.Billing.SendGreetings(ctx, w.SMS)
 	if err != nil {
 		return err //nolint:wrapcheck // billing errors say where they come from
