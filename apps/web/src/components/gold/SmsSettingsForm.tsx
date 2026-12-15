@@ -5,6 +5,7 @@ import type { SmsSettings } from "@/lib/gold";
 import { Locked } from "@/components/Locked";
 import { addGiftSmsMetalsAction, buySmsMetalsAction, saveSmsSettingsAction } from "@/app/[locale]/account/actions";
 import { SmsMetalPicker } from "./SmsMetalPicker";
+import { paymentsOpen } from "@/lib/plans";
 
 /**
  * Gold price SMS (client, 2026-11-04). The metals are bought: at checkout with the plan, or here during the plan
@@ -24,6 +25,8 @@ export async function SmsSettingsForm({ settings, metals, locale, back, status }
   const signup = metals.filter((m) => settings?.signupMetals.includes(m.slug)).map((m) => m.name);
   const toman = (rial?: string) => (rial ? `${formatNumber(BigInt(rial) / 10n, locale)} ${locale === "fa" ? "تومان" : "Toman"}` : "");
   const unpaid = metals.filter((m) => !settings?.metals.includes(m.slug));
+  // Buying closed and no launch gift: no price and no pay button, only the note (owner, 2026-12-15).
+  const canBuy = settings?.giftFree === true || (await paymentsOpen());
   return (
     <section id="sms" className="scroll-mt-24 overflow-hidden rounded-card border border-border bg-surface shadow-soft">
       <div className="border-b border-border px-5 py-4">
@@ -43,7 +46,8 @@ export async function SmsSettingsForm({ settings, metals, locale, back, status }
           )}
 
           {/* No mobile number, no purchase: the API refuses it too (PHONE_REQUIRED). */}
-          {settings.phone && (
+          {settings.phone && !canBuy && <p className="rounded-lg bg-surface-2 p-3 text-xs leading-6 text-text-2">{t("paymentsOff")}</p>}
+          {settings.phone && canBuy && (
           <form action={settings.giftFree ? addGiftSmsMetalsAction : buySmsMetalsAction} className="space-y-3">
             <input type="hidden" name="locale" value={locale} />
             <input type="hidden" name="back" value={back} />

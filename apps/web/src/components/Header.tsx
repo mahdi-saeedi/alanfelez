@@ -19,6 +19,7 @@ import { AccountMenu } from "./AccountMenu";
 import { SessionWatch } from "./SessionWatch";
 import { RenewBanner } from "./RenewBanner";
 import { RENEW_HIDE_COOKIE, SMS_HIDE_COOKIE } from "./renew-cookie";
+import { paymentsOpen } from "@/lib/plans";
 import { getSmsSettings } from "@/lib/gold";
 
 /** The renewal reminder shows when a paid plan ends within this many days (client, 2026-10-29). */
@@ -49,7 +50,8 @@ export async function Header() {
   const showLocale = !!site?.englishSite || locale === "en";
   const ent = signedIn ? await getEntitlements() : null;
   const tier = ent?.tier ?? "free";
-  const renew = await renewReminder(ent?.tier, ent?.tierEndsAt);
+  // No renewal reminder while buying is closed (owner, 2026-12-15): its button would lead to the checkout.
+  const renew = (await paymentsOpen()) ? await renewReminder(ent?.tier, ent?.tierEndsAt) : null;
   const chooseSms = !renew && tier === "gold" && (await smsReminder());
 
   // The launch gift (flag launch.gold): guests see the offer, the people who got it see until when. The end is
