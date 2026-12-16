@@ -18,7 +18,9 @@ export async function seo(locale: string, path: string, m: { title?: string; abs
     ...(m.description ? { description: m.description } : {}),
     alternates,
     // A page's openGraph replaces the layout's as a whole, so the share picture is repeated here (pages may override it).
-    openGraph: { ...(m.title ? { title: m.title } : {}), ...(m.description ? { description: m.description } : {}), url: alternates.canonical, type: m.type ?? "website", images: [shareImage(locale)] },
+    openGraph: { ...(m.title ? { title: m.title } : {}), ...(m.description ? { description: m.description } : {}), url: alternates.canonical, type: m.type ?? "website", images: [shareImage(locale)],
+      // Name and language of the site for link previews (Telegram, Bale, Eitaa, WhatsApp) and search engines.
+      siteName: locale === "en" ? "Alan Felez" : "الان‌فلز", locale: locale === "en" ? "en_US" : "fa_IR" },
     ...(m.noindex ? { robots: { index: false, follow: false } } : {}),
   };
 }

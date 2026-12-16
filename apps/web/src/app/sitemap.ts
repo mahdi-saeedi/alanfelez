@@ -17,7 +17,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const english = await englishEnabled();
   // If the API is unreachable, still answer with the fixed pages rather than failing.
   const site = await api.GET("/v1/site", { next: { revalidate: 600 } }).then((r) => r.data, () => undefined);
-  const articles: { type: string; slug: string; publishedAt: string }[] = [];
+  const articles: { type: string; slug: string; publishedAt: string; updatedAt?: string }[] = [];
   for (let page = 1; page <= 40; page++) { // up to 2,000 articles
     const res = await api.GET("/v1/articles", { params: { query: { limit: 50, page } }, next: { revalidate: 600 } }).then((r) => r.data, () => undefined);
     articles.push(...(res?.items ?? []));
@@ -34,5 +34,5 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       ...(english ? { alternates: { languages: { fa: `${SITE_URL}${clean || "/"}`, en: `${SITE_URL}/en${clean}` } } } : {}),
     };
   };
-  return [...paths.map((p) => entry(p)), ...articles.map((a) => entry(articleHref(a), a.publishedAt))];
+  return [...paths.map((p) => entry(p)), ...articles.map((a) => entry(articleHref(a), a.updatedAt ?? a.publishedAt))];
 }

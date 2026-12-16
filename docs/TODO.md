@@ -7,6 +7,7 @@ the date, and *Done* keeps only the last 30 days (git history has the rest).
 Last updated: 2026-12-08 (Release checks pushed images; registry garbage-collection runbook)
 
 ## Now (in progress)
+- [ ] SEO/GEO/AEO round 2 (owner, 2026-12-16; written, not shipped): link previews name the site and language (og:site_name, og:locale fa_IR / en_US: Telegram, Bale, Eitaa, WhatsApp), article JSON-LD gets keywords, articleSection and always an author (site as Organization), sitemap lists an article's last edit. Owner still to do: register the site at Yandex Webmaster, Parsijoo and Zarebin (verification tags go in the layout), submit sitemap.xml in Search Console and Bing.
 - [x] Auctions of 24 Azar (owner, 2026-12-16): migration 00312, 9 notices (b067-b075) from «مزایدات 24 آذر.docx»; mixed-goods notices (3, 5, 9) added as iron, batteries as lead.
 - [x] 4 new articles (owner, 2026-12-16; staging, waiting for his OK before production): beam/angle/channel, hot/cold/galvanized sheet, how to follow prices (site pictures), exchange vs free vs global price
       (`config/seed/reference/68-articles-steel-products.yaml`, pictures in `apps/web/public/articles/site-guide`); a «today's price» link under every public article that has a metal.
