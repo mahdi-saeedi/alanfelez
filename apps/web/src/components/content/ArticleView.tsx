@@ -57,7 +57,10 @@ export async function ArticleView({ locale, slug, section }: { locale: Locale; s
     inLanguage: locale,
     mainEntityOfPage: url,
     publisher: { "@type": "Organization", "@id": `${SITE_URL}/#org`, name: t("brand.name"), logo: { "@type": "ImageObject", url: `${SITE_URL}/logo.png` } },
-    ...(a.author ? { author: { "@type": "Person", name: a.author } } : {}),
+    // Google wants an author: the editor if named, otherwise the site itself.
+    author: a.author ? { "@type": "Person", name: a.author } : { "@type": "Organization", "@id": `${SITE_URL}/#org`, name: t("brand.name") },
+    ...(a.keywords?.length ? { keywords: a.keywords.join(", ") } : {}),
+    ...((a.category ?? a.metal)?.name ? { articleSection: (a.category ?? a.metal)?.name } : {}),
     ...(a.coverUrl ? { image: [a.coverUrl.startsWith("/") ? `${SITE_URL}${a.coverUrl}` : a.coverUrl] } : {}), // a picture of the site itself: a full address
     isAccessibleForFree: !a.locked,
   };
