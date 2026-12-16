@@ -7,6 +7,7 @@ the date, and *Done* keeps only the last 30 days (git history has the rest).
 Last updated: 2026-12-08 (Release checks pushed images; registry garbage-collection runbook)
 
 ## Now (in progress)
+- [x] Auctions of 24 Azar (owner, 2026-12-16): migration 00312, 9 notices (b067-b075) from «مزایدات 24 آذر.docx»; mixed-goods notices (3, 5, 9) added as iron, batteries as lead.
 - [x] 4 new articles (owner, 2026-12-16; staging, waiting for his OK before production): beam/angle/channel, hot/cold/galvanized sheet, how to follow prices (site pictures), exchange vs free vs global price
       (`config/seed/reference/68-articles-steel-products.yaml`, pictures in `apps/web/public/articles/site-guide`); a «today's price» link under every public article that has a metal.
 - [x] IME prices of 24 Azar 1405 (owner, 2026-12-15): migration 00311, 35 prices from the four exchange files (script `history-import-scripts/ime_day_24.py`),
