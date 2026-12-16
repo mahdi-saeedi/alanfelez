@@ -1,0 +1,255 @@
+# Four educational «مقالات» of 2026-12-16 (owner: «write suitable articles, I approve»): two on steel products (beam / angle / channel; hot, cold and
+# galvanized sheet) and two that use pictures of the site itself (apps/web/public/articles/site-guide: how to follow prices; exchange vs free vs global price). Written by Claude for the owner to read on staging before the main site.
+# insert_missing: added once; afterwards they are ordinary articles the client edits or archives in the admin (this file never overwrites them).
+# No price numbers inside: only facts that do not change and links to the live price pages. No cover picture yet (cover_url is optional):
+# the plan is a chart or a page of the site itself, not a picture taken from the web.
+version: 1
+datasets:
+  - name: articles
+    rows:
+      - slug: iron-beam-angle-channel-guide
+        type: article
+        status: published
+        metal: iron
+        category: economy
+        published_days_ago: 0.004
+        read_minutes: 4
+        author_fa: "تحریریه الان‌فلز"
+        author_en: "Alan Felez Editorial"
+        keywords_fa: "تیرآهن، نبشی، ناودانی، فرق تیرآهن و ناودانی، اندازه تیرآهن، نبشی بورس کالا، مقاطع فولادی"
+        title_fa: "تیرآهن، نبشی و ناودانی: چه فرقی دارند و برای چه کاری به کار می‌روند؟"
+        summary_fa: "تیرآهن، نبشی و ناودانی سه مقطع فولادی پرمصرف در ساختمان و صنعت‌اند. در این مقاله می‌خوانید شکل هر کدام چیست، عدد کنار نامشان چه معنایی دارد و هنگام خرید به چه چیزهایی دقت کنید."
+        body_fa: |
+          <p>تیرآهن، نبشی و ناودانی «مقاطع فولادی» نامیده می‌شوند: شمش فولاد را در کارخانه نورد می‌کنند تا به شکل مقطع دلخواه دربیاید. هر کدام شکل و کاربرد خودش را دارد و در بورس کالا هم با نام و نماد جدا عرضه می‌شود.</p>
+          <h2>هر کدام چه شکلی دارند؟</h2>
+          <ul>
+          <li><strong>تیرآهن:</strong> مقطعی شبیه حرف I دارد، یعنی یک جان عمودی و دو بال افقی. چون بار را خوب تحمل می‌کند، بیشتر به‌عنوان تیر و ستون سقف و اسکلت ساختمان استفاده می‌شود.</li>
+          <li><strong>نبشی:</strong> مقطعی شبیه حرف L دارد، با دو ضلع که زاویه‌ی ۹۰ درجه می‌سازند. برای اتصال‌ها، قاب‌ها، قفسه‌ها، دکل‌ها و مهاربندی به کار می‌رود.</li>
+          <li><strong>ناودانی:</strong> مقطعی شبیه حرف U دارد، با یک جان و دو بال هم‌جهت. در ساخت سازه‌های سبک، قاب ماشین‌آلات، پله و دیوارکوب‌ها دیده می‌شود.</li>
+          </ul>
+          <h2>عدد کنار نام یعنی چه؟</h2>
+          <p>در بازار، کنار نام این محصولات یک عدد می‌آید، مثل «تیرآهن ۱۴»، «نبشی ۵» یا «ناودانی ۸». این عدد اندازه‌ی مقطع را نشان می‌دهد: در تیرآهن و ناودانی ارتفاع مقطع بر حسب سانتی‌متر و در نبشی اندازه‌ی ضلع بر حسب سانتی‌متر. هرچه عدد بزرگ‌تر باشد، مقطع بزرگ‌تر و در هر متر سنگین‌تر است. گاهی دو اندازه با هم عرضه می‌شود، مثل «تیرآهن ۱۴ و ۱۶».</p>
+          <h2>هنگام خرید به چه چیزهایی دقت کنیم؟</h2>
+          <ul>
+          <li><strong>اندازه و طول:</strong> این محصولات معمولاً به‌صورت شاخه‌های ۶ یا ۱۲ متری فروخته می‌شوند. برخی عرضه‌ها «طول کوتاه» هستند و با شرایط جداگانه معامله می‌شوند. طول را از فروشنده بپرسید.</li>
+          <li><strong>تولیدکننده:</strong> قیمت محصول یک اندازه‌ی مشخص بین تولیدکننده‌ها فرق می‌کند. نام تولیدکننده را در فاکتور بنویسید.</li>
+          <li><strong>وزن واقعی:</strong> قیمت معمولاً بر حسب کیلوگرم یا تن است، پس باربرگ و وزن‌کشی اهمیت دارد.</li>
+          <li><strong>نوع معامله در بورس:</strong> در بورس کالا قراردادها می‌توانند نقدی، سلف یا نسیه باشند و زمان تحویل و پرداخت در آن‌ها فرق می‌کند. آشنایی بیشتر را در مقاله‌ی <a href="/articles/ime-how-it-works">بورس کالای ایران چطور کار می‌کند؟</a> بخوانید.</li>
+          </ul>
+          <p>قیمت‌های روز را در صفحه‌ی <a href="/prices/iron">قیمت آهن‌آلات امروز</a> ببینید. این قیمت‌ها اطلاعات بازار هستند و برای معامله باید با فروشنده یا بورس هماهنگ کنید.</p>
+          <h2>سؤال‌های رایج</h2>
+          <h3>فرق تیرآهن و ناودانی چیست؟</h3>
+          <p>تیرآهن شکل I دارد و دو بال در دو طرف جان دارد. ناودانی شکل U دارد و بال‌هایش فقط در یک طرف جان هستند. تیرآهن برای تحمل بار اصلی ساختمان به کار می‌رود و ناودانی بیشتر در سازه‌های سبک و قاب‌ها.</p>
+          <h3>نبشی را بیشتر برای چه کاری می‌خرند؟</h3>
+          <p>برای ساخت قاب، اتصال قطعات، مهاربندی و سازه‌هایی مثل قفسه و دکل، چون دو ضلع عمود بر هم دارد.</p>
+          <h3>عدد «۱۴» در تیرآهن ۱۴ چیست؟</h3>
+          <p>اندازه‌ی ارتفاع مقطع بر حسب سانتی‌متر است، یعنی حدود ۱۴ سانتی‌متر.</p>
+        title_en: "Beams, angles and channels: what is the difference and what are they used for?"
+        summary_en: "Beams, angles and channels are three widely used steel sections in building and industry. This article explains the shape of each, what the number next to the name means and what to check when you buy."
+        keywords_en: "steel beam, angle iron, steel channel, beam vs channel, beam sizes, angle on the commodity exchange, steel sections"
+        body_en: |
+          <p>Beams, angles and channels are called «steel sections»: steel is rolled in the mill into the shape needed. Each has its own shape and use, and each is offered on the Iran Mercantile Exchange under its own name and symbol.</p>
+          <h2>What does each one look like?</h2>
+          <ul>
+          <li><strong>Beam:</strong> its section looks like the letter I, one vertical web and two horizontal flanges. Because it carries load well, it is mostly used as beams and columns for floors and building frames.</li>
+          <li><strong>Angle:</strong> its section looks like the letter L, two legs at 90 degrees. It is used for joints, frames, shelves, towers and bracing.</li>
+          <li><strong>Channel:</strong> its section looks like the letter U, one web and two flanges on the same side. It is seen in light structures, machine frames, stairs and wall supports.</li>
+          </ul>
+          <h2>What does the number next to the name mean?</h2>
+          <p>In the market a number follows the name, such as «beam 14», «angle 5» or «channel 8». It shows the size of the section: for beams and channels the height of the section in centimetres, for angles the size of a leg in centimetres. The bigger the number, the bigger the section and the heavier each metre. Sometimes two sizes are offered together, such as «beam 14 and 16».</p>
+          <h2>What should I check when buying?</h2>
+          <ul>
+          <li><strong>Size and length:</strong> these products are usually sold in bars of 6 or 12 metres. Some offers are «short length» and are traded on separate terms. Ask the seller for the length.</li>
+          <li><strong>Producer:</strong> the price of the same size differs between producers. Write the producer's name on the invoice.</li>
+          <li><strong>Real weight:</strong> the price is usually per kilogram or ton, so the weighbridge slip matters.</li>
+          <li><strong>Contract type on the exchange:</strong> contracts can be cash, forward or credit, and delivery and payment differ between them. Read more in <a href="/en/articles/ime-how-it-works">How does the Iran Mercantile Exchange work?</a></li>
+          </ul>
+          <p>See today's prices on the <a href="/en/prices/iron">iron and steel prices page</a>. These prices are market information; for a deal, confirm with the seller or the exchange.</p>
+          <h2>Frequently asked questions</h2>
+          <h3>What is the difference between a beam and a channel?</h3>
+          <p>A beam is I-shaped with flanges on both sides of the web. A channel is U-shaped with flanges on one side of the web only. Beams carry the main load of a building; channels are used more in light structures and frames.</p>
+          <h3>What do people mostly buy angle for?</h3>
+          <p>For frames, joining parts, bracing and structures such as shelves and towers, because its two legs are at right angles.</p>
+          <h3>What is the «14» in beam 14?</h3>
+          <p>The height of the section in centimetres, so about 14 cm.</p>
+      - slug: steel-sheet-hot-cold-galvanized
+        type: article
+        status: published
+        metal: iron
+        category: economy
+        published_days_ago: 0.003
+        read_minutes: 4
+        author_fa: "تحریریه الان‌فلز"
+        author_en: "Alan Felez Editorial"
+        keywords_fa: "ورق گرم، ورق سرد، ورق گالوانیزه، فرق ورق گرم و سرد، ورق سیاه، ورق روغنی، ورق فولادی بورس کالا"
+        title_fa: "ورق گرم، سرد و گالوانیزه: چه فرقی دارند و کدام را انتخاب کنیم؟"
+        summary_fa: "ورق فولادی سه نوع پرمصرف دارد: گرم، سرد و گالوانیزه. در این مقاله می‌خوانید هر کدام چطور ساخته می‌شود، چه ویژگی‌ای دارد و برای چه کاری مناسب‌تر است."
+        body_fa: |
+          <p>ورق فولادی یکی از پرمصرف‌ترین محصولات فولادی است: از بدنه‌ی لوازم خانگی تا مخزن، کانال کولر و سازه. سه نوع رایج آن «گرم»، «سرد» و «گالوانیزه» است و فرق آن‌ها در روش ساخت و سطح ورق است.</p>
+          <h2>ورق گرم</h2>
+          <p>در ورق گرم (در بازار به آن «ورق سیاه» هم می‌گویند) تختال فولادی را در دمای بالا نورد می‌کنند. سطحش زبر و تیره است و روی آن پوسته‌ی اکسیدی دارد. ضخامت ورق گرم معمولاً بیشتر است و برای سازه، مخزن، لوله، شاسی و کارهایی که ظاهر ورق در آن‌ها مهم نیست، مناسب است.</p>
+          <h2>ورق سرد</h2>
+          <p>ورق سرد از نورد دوباره‌ی ورق گرم در دمای معمولی ساخته می‌شود. نتیجه ورقی نازک‌تر، با سطح صاف و براق و ابعاد دقیق‌تر است و برای رنگ‌کاری و شکل‌دهی راحت‌تر است. در بازار گاهی آن را «ورق روغنی» هم می‌گویند. لوازم خانگی، بدنه‌ی خودرو، کمد و قفسه از ورق سرد ساخته می‌شوند. چون سطحش پوشش ندارد، اگر در معرض رطوبت باشد زنگ می‌زند و معمولاً رنگ می‌شود.</p>
+          <h2>ورق گالوانیزه</h2>
+          <p>ورق گالوانیزه یک ورق فولادی است که سطحش با لایه‌ی روی پوشیده شده است. روی از فولاد در برابر زنگ‌زدگی محافظت می‌کند. به همین دلیل برای سقف، کانال کولر و تهویه، ناودان، قوطی و جاهایی که رطوبت وجود دارد استفاده می‌شود. میزان پوشش روی (بر حسب گرم در متر مربع) روی دوام ورق اثر دارد.</p>
+          <h2>کدام را انتخاب کنیم؟</h2>
+          <ul>
+          <li>اگر استحکام و ضخامت مهم است و ظاهر ورق اهمیت ندارد: ورق گرم.</li>
+          <li>اگر سطح صاف، ضخامت کم و دقت ابعاد لازم است: ورق سرد.</li>
+          <li>اگر ورق در معرض رطوبت است و زنگ‌نزدن مهم است: ورق گالوانیزه.</li>
+          </ul>
+          <p>هنگام خرید، ضخامت، عرض، تولیدکننده و (در گالوانیزه) پوشش روی را بپرسید و در فاکتور بنویسید. در بورس کالا ورق سرد و گالوانیزه با نام و نماد جدا عرضه می‌شوند. قیمت‌ها را در صفحه‌ی <a href="/prices/iron">قیمت آهن‌آلات امروز</a> ببینید و برای آشنایی با خرید از بورس، مقاله‌ی <a href="/articles/ime-how-it-works">بورس کالای ایران چطور کار می‌کند؟</a> را بخوانید.</p>
+          <h2>سؤال‌های رایج</h2>
+          <h3>ورق سیاه همان ورق گرم است؟</h3>
+          <p>بله، در بازار ورق گرم را به‌خاطر رنگ تیره‌اش «ورق سیاه» هم می‌گویند.</p>
+          <h3>چرا ورق سرد را رنگ می‌کنند؟</h3>
+          <p>چون ورق سرد پوشش ضدزنگ ندارد. رنگ یا پوشش‌های دیگر از زنگ‌زدن آن جلوگیری می‌کنند.</p>
+          <h3>ورق گالوانیزه زنگ نمی‌زند؟</h3>
+          <p>پوشش روی مدت زیادی از زنگ‌زدگی جلوگیری می‌کند، اما در لبه‌های برش‌خورده یا در محیط‌های خورنده دوام آن محدود است.</p>
+        title_en: "Hot-rolled, cold-rolled and galvanized sheet: what is the difference and which one to choose?"
+        summary_en: "Steel sheet comes in three common types: hot-rolled, cold-rolled and galvanized. This article explains how each is made, what it is good at and what it is best used for."
+        keywords_en: "hot rolled sheet, cold rolled sheet, galvanized sheet, hot vs cold rolled, black sheet, steel sheet on the commodity exchange"
+        body_en: |
+          <p>Steel sheet is one of the most widely used steel products: from the body of home appliances to tanks, air ducts and structures. Its three common types are «hot-rolled», «cold-rolled» and «galvanized», and they differ in how they are made and in the surface of the sheet.</p>
+          <h2>Hot-rolled sheet</h2>
+          <p>For hot-rolled sheet (called «black sheet» in the market) a steel slab is rolled at high temperature. Its surface is rough and dark with an oxide scale. Hot-rolled sheet is usually thicker and suits structures, tanks, pipes, chassis and work where the look of the sheet does not matter.</p>
+          <h2>Cold-rolled sheet</h2>
+          <p>Cold-rolled sheet is made by rolling hot-rolled sheet again at normal temperature. The result is a thinner sheet with a smooth, bright surface and more exact dimensions, easier to paint and to form. In the market it is sometimes called «oiled sheet». Home appliances, car bodies, cabinets and shelves are made of cold-rolled sheet. Its surface has no coating, so it rusts if it gets damp and is usually painted.</p>
+          <h2>Galvanized sheet</h2>
+          <p>Galvanized sheet is steel sheet whose surface is covered with a layer of zinc. The zinc protects the steel from rust. That is why it is used for roofs, air-conditioning and ventilation ducts, gutters, cans and places where there is moisture. The amount of zinc coating (in grams per square metre) affects how long the sheet lasts.</p>
+          <h2>Which one should I choose?</h2>
+          <ul>
+          <li>If strength and thickness matter and the look does not: hot-rolled sheet.</li>
+          <li>If you need a smooth surface, a thin sheet and exact dimensions: cold-rolled sheet.</li>
+          <li>If the sheet is exposed to moisture and must not rust: galvanized sheet.</li>
+          </ul>
+          <p>When buying, ask for the thickness, width, producer and (for galvanized) the zinc coating, and write them on the invoice. On the Iran Mercantile Exchange cold-rolled and galvanized sheet are offered under separate names and symbols. See prices on the <a href="/en/prices/iron">iron and steel prices page</a>, and for an introduction to buying on the exchange read <a href="/en/articles/ime-how-it-works">How does the Iran Mercantile Exchange work?</a></p>
+          <h2>Frequently asked questions</h2>
+          <h3>Is black sheet the same as hot-rolled sheet?</h3>
+          <p>Yes, in the market hot-rolled sheet is also called «black sheet» because of its dark colour.</p>
+          <h3>Why is cold-rolled sheet painted?</h3>
+          <p>Because cold-rolled sheet has no anti-rust coating. Paint or other coatings stop it rusting.</p>
+          <h3>Does galvanized sheet never rust?</h3>
+          <p>The zinc coating protects against rust for a long time, but at cut edges or in corrosive environments it lasts a shorter time.</p>
+      - slug: how-to-follow-metal-prices-on-alanfelez
+        type: article
+        status: published
+        metal: aluminum
+        category: economy
+        published_days_ago: 0.002
+        read_minutes: 3
+        author_fa: "تحریریه الان‌فلز"
+        author_en: "Alan Felez Editorial"
+        cover_url: /articles/site-guide/chart.png
+        keywords_fa: "قیمت فلزات امروز، نمودار قیمت فلزات، مقایسه نمودار فلزات، قیمت آلومینیوم، پیگیری قیمت فلز"
+        title_fa: "قیمت فلزات را در الان‌فلز چطور دنبال کنیم؟ راهنمای قدم‌به‌قدم صفحه‌ی قیمت و نمودار"
+        summary_fa: "صفحه‌ی قیمت فلزات و صفحه‌ی نمودار الان‌فلز را با تصویر خود سایت توضیح می‌دهیم: فیلتر فلز و بازار، خواندن جدول، تغییر روزانه، نمودار و مقایسه‌ی چند کالا."
+        body_fa: |
+          <p>در الان‌فلز قیمت فلزات را از دو راه می‌بینید: صفحه‌ی <strong>قیمت فلزات</strong> برای جدول قیمت امروز و صفحه‌ی <strong>نمودار قیمت</strong> برای روند قیمت در گذشته. این راهنما با تصویرهای خود سایت (گرفته‌شده در ۲۵ آذر ۱۴۰۵) هر دو را توضیح می‌دهد. قیمت‌های داخل تصویرها مربوط به همان روز است و با گذشت زمان عوض می‌شود.</p>
+          <h2>۱. صفحه‌ی قیمت فلزات</h2>
+          <figure><img src="/articles/site-guide/prices-copper.png" alt="صفحه‌ی قیمت مس امروز در الان‌فلز، با فیلتر فلز، دسته و بازار" width="1280" height="1000" loading="lazy"><figcaption>صفحه‌ی قیمت مس در الان‌فلز، ۲۵ آذر ۱۴۰۵ (تصویر از خود سایت)</figcaption></figure>
+          <ul>
+          <li><strong>فلز، دسته و بازار:</strong> بالای صفحه سه فیلتر هست. اول فلز را انتخاب کنید (مس، آلومینیوم، روی، سرب، برنج، چدن، آهن). بعد دسته (مواد اولیه، محصولات میانی، ضایعات) و بعد بازار (بورس کالای ایران، بازار آزاد، قیمت جهانی).</li>
+          <li><strong>جدول:</strong> هر ردیف یک گروه محصول است. با باز کردن آن، محصول‌ها با قیمت، تغییر روزانه، درصد تغییر و زمان آخرین به‌روزرسانی دیده می‌شوند.</li>
+          <li><strong>منبع و زمان:</strong> کنار هر قیمت منبع آن (مثلاً بورس کالا) و زمان آخرین به‌روزرسانی آمده است. همیشه به آن‌ها نگاه کنید.</li>
+          <li><strong>بیشترین رشد و کاهش:</strong> ستون کنار صفحه محصول‌هایی را که امروز بیشترین تغییر را داشته‌اند نشان می‌دهد.</li>
+          </ul>
+          <h2>۲. صفحه‌ی نمودار قیمت</h2>
+          <figure><img src="/articles/site-guide/chart.png" alt="صفحه‌ی نمودار قیمت فلزات در الان‌فلز، نمودار قیمت جهانی آلومینیوم در بازه‌ی یک ماه" width="1280" height="1000" loading="lazy"><figcaption>نمودار قیمت جهانی آلومینیوم در بازه‌ی یک ماه، ۲۵ آذر ۱۴۰۵ (تصویر از خود سایت)</figcaption></figure>
+          <ul>
+          <li><strong>یک کالا یا مقایسه:</strong> در حالت «نمودار یک کالا» فلز، دسته، منبع و محصول را انتخاب می‌کنید. در «مقایسه‌ی کالاها» تا چهار نمودار را زیر هم می‌بینید.</li>
+          <li><strong>بازه‌ی زمانی:</strong> از یک هفته تا سه سال و «بیشینه» را می‌توانید انتخاب کنید.</li>
+          <li><strong>عددهای بالای نمودار:</strong> قیمت فعلی، تغییر در بازه، بیشترین، کمترین و میانگین قیمت همان بازه.</li>
+          </ul>
+          <p>اگر بخواهید روند را بهتر بخوانید، مقاله‌ی <a href="/articles/how-to-read-metal-price-chart">راهنمای ساده‌ی خواندن نمودار قیمت فلزات</a> را ببینید. همه‌ی قیمت‌های سایت اطلاعات بازار هستند و برای معامله باید با فروشنده یا بورس هماهنگ کنید.</p>
+          <h2>سؤال‌های رایج</h2>
+          <h3>قیمت‌ها هر چند وقت یک‌بار به‌روز می‌شوند؟</h3>
+          <p>زمان آخرین به‌روزرسانی کنار هر قیمت نوشته شده است. هر منبع (بورس کالا، بازار آزاد، قیمت جهانی) برنامه‌ی خودش را دارد.</p>
+          <h3>تفاوت قیمت جهانی و بورس کالا چیست؟</h3>
+          <p>قیمت جهانی معمولاً به دلار و بر حسب تن است و از بازارهای جهانی می‌آید. قیمت بورس کالا به تومان در هر کیلوگرم و مربوط به معامله‌های بورس ایران است.</p>
+        title_en: "How to follow metal prices on Alan Felez: a step-by-step guide to the prices and chart pages"
+        summary_en: "We explain the Alan Felez metal prices page and the chart page with pictures of the site itself: the metal and market filters, reading the table, the daily change, the chart and comparing products."
+        keywords_en: "metal prices today, metal price chart, compare metal charts, aluminium price, follow metal prices"
+        body_en: |
+          <p>On Alan Felez you see metal prices in two ways: the <strong>metal prices</strong> page for today's price table and the <strong>price chart</strong> page for the trend over time. This guide explains both with pictures of the site itself (taken on 16 December 2026). The prices in the pictures belong to that day and change with time.</p>
+          <h2>1. The metal prices page</h2>
+          <figure><img src="/articles/site-guide/prices-copper.png" alt="The copper price page on Alan Felez, with the metal, category and market filters" width="1280" height="1000" loading="lazy"><figcaption>The copper price page on Alan Felez, 16 December 2026 (a picture of the site itself)</figcaption></figure>
+          <ul>
+          <li><strong>Metal, category and market:</strong> three filters sit at the top. First choose the metal (copper, aluminium, zinc, lead, brass, cast iron, iron). Then the category (raw materials, intermediate products, scrap) and then the market (Iran Mercantile Exchange, free market, global price).</li>
+          <li><strong>The table:</strong> each row is a product group. Open it to see the products with price, daily change, percentage change and the time of the last update.</li>
+          <li><strong>Source and time:</strong> next to each price are its source (for example the commodity exchange) and the time of its last update. Always look at them.</li>
+          <li><strong>Biggest rise and fall:</strong> the side column shows the products that moved the most today.</li>
+          </ul>
+          <h2>2. The price chart page</h2>
+          <figure><img src="/articles/site-guide/chart.png" alt="The metal price chart page on Alan Felez, a one-month chart of the global aluminium price" width="1280" height="1000" loading="lazy"><figcaption>A one-month chart of the global aluminium price, 16 December 2026 (a picture of the site itself)</figcaption></figure>
+          <ul>
+          <li><strong>One product or a comparison:</strong> in «single chart» mode you pick the metal, category, source and product. In «compare» mode you see up to four charts one under the other.</li>
+          <li><strong>Time range:</strong> from one week to three years, and «all».</li>
+          <li><strong>The numbers above the chart:</strong> the current price, the change over the range, the highest, the lowest and the average price of that range.</li>
+          </ul>
+          <p>To read trends better, see <a href="/en/articles/how-to-read-metal-price-chart">A simple guide to reading metal price charts</a>. All prices on the site are market information; for a deal, confirm with the seller or the exchange.</p>
+          <h2>Frequently asked questions</h2>
+          <h3>How often are prices updated?</h3>
+          <p>The time of the last update is written next to each price. Each source (the commodity exchange, the free market, the global price) has its own schedule.</p>
+          <h3>What is the difference between the global price and the exchange price?</h3>
+          <p>The global price is usually in dollars per ton and comes from world markets. The commodity exchange price is in Toman per kilogram and comes from trades on the Iranian exchange.</p>
+      - slug: ime-vs-free-market-metal-price
+        type: article
+        status: published
+        metal: copper
+        category: economy
+        published_days_ago: 0.001
+        read_minutes: 3
+        author_fa: "تحریریه الان‌فلز"
+        author_en: "Alan Felez Editorial"
+        cover_url: /articles/site-guide/prices-copper.png
+        keywords_fa: "قیمت بورس کالا و بازار آزاد، فرق قیمت بورس و بازار آزاد، قیمت مس بورس کالا، قیمت جهانی مس"
+        title_fa: "قیمت بورس کالا، بازار آزاد و قیمت جهانی: چرا یک فلز چند قیمت دارد؟"
+        summary_fa: "وقتی قیمت یک فلز را می‌بینید، ممکن است سه عدد متفاوت ببینید: بورس کالا، بازار آزاد و قیمت جهانی. در این مقاله با تصویر صفحه‌ی قیمت مس توضیح می‌دهیم هر کدام یعنی چه و چرا با هم فرق دارند."
+        body_fa: |
+          <p>در صفحه‌ی قیمت هر فلز در الان‌فلز، قیمت‌ها در سه بازار جدا دسته‌بندی شده‌اند. این تصویر صفحه‌ی قیمت مس در ۲۵ آذر ۱۴۰۵ است و بخش «قیمت جهانی و بورس کالا» و زیر آن «بازار آزاد» را نشان می‌دهد.</p>
+          <figure><img src="/articles/site-guide/prices-copper.png" alt="صفحه‌ی قیمت مس در الان‌فلز با بخش قیمت جهانی و بورس کالا و بخش بازار آزاد" width="1280" height="1000" loading="lazy"><figcaption>صفحه‌ی قیمت مس در الان‌فلز، ۲۵ آذر ۱۴۰۵ (تصویر از خود سایت)</figcaption></figure>
+          <h2>سه بازار، سه معنی</h2>
+          <ul>
+          <li><strong>بورس کالای ایران:</strong> قیمت معامله‌های واقعی در بورس، به تومان در هر کیلوگرم. هر ردیف یک نماد مشخص با تولیدکننده و شرایط عرضه‌ی مشخص است. قیمت‌ها از معامله‌ی همان روز می‌آیند.</li>
+          <li><strong>بازار آزاد:</strong> قیمت‌هایی که فروشنده‌ها و بازار داخلی اعلام می‌کنند. بسته به شهر، مقدار، کیفیت و شرایط پرداخت و تحویل فرق می‌کند.</li>
+          <li><strong>قیمت جهانی:</strong> قیمت بازارهای جهانی (مثلاً بورس فلزات لندن) معمولاً به دلار در هر تن.</li>
+          </ul>
+          <h2>چرا عددها با هم فرق دارند؟</h2>
+          <ul>
+          <li><strong>واحد:</strong> قیمت جهانی دلار بر تن است و بورس کالا و بازار آزاد معمولاً تومان بر کیلوگرم. برای مقایسه باید دلار و وزن را تبدیل کرد.</li>
+          <li><strong>شرایط معامله:</strong> نقدی یا اعتباری، محل تحویل، حداقل مقدار و تولیدکننده روی قیمت اثر دارند.</li>
+          <li><strong>زمان:</strong> هر قیمت در زمان خودش ثبت شده است. قیمت بورس مربوط به معامله‌های همان روز است و قیمت جهانی ممکن است ساعت دیگری به‌روز شده باشد.</li>
+          <li><strong>نوع کالا:</strong> «مس کاتد»، «مس مفتول» و «سیم و مفتول مسی» محصول‌های متفاوتی هستند و نباید قیمتشان را مستقیم مقایسه کرد.</li>
+          </ul>
+          <p>به همین دلیل، قبل از مقایسه به سه چیز نگاه کنید: منبع، واحد و زمان. در الان‌فلز این سه کنار هر قیمت نوشته می‌شود. برای آشنایی بیشتر با بورس کالا، مقاله‌ی <a href="/articles/ime-how-it-works">بورس کالای ایران چطور کار می‌کند؟</a> و برای آشنایی با قیمت جهانی، <a href="/articles/what-is-lme">بورس فلزات لندن (LME) چیست؟</a> را بخوانید. قیمت‌های روز را در صفحه‌ی <a href="/prices/copper">قیمت مس امروز</a> ببینید. این قیمت‌ها اطلاعات بازار هستند و برای معامله باید با فروشنده یا بورس هماهنگ کنید.</p>
+          <h2>سؤال‌های رایج</h2>
+          <h3>کدام قیمت درست است؟</h3>
+          <p>هر سه واقعی‌اند، اما مربوط به بازار، شرایط و زمان متفاوت. به‌جای جست‌وجوی «قیمت درست»، ببینید قیمت مربوط به کدام بازار و کدام کالا و چه زمانی است.</p>
+          <h3>چرا قیمت بورس کالا برای یک فلز چند عدد دارد؟</h3>
+          <p>چون در بورس هر نماد یک تولیدکننده و شرایط عرضه‌ی خودش را دارد. در صفحه‌ی قیمت، میانگین گروه و دامنه‌ی کمترین تا بیشترین قیمت آن گروه نشان داده می‌شود.</p>
+        title_en: "Exchange price, free-market price and global price: why does one metal have several prices?"
+        summary_en: "When you look up a metal you may see three different numbers: the commodity exchange, the free market and the global price. With a picture of the copper price page this article explains what each one means and why they differ."
+        keywords_en: "commodity exchange vs free market price, copper price Iran exchange, global copper price, why metal prices differ"
+        body_en: |
+          <p>On the price page of each metal on Alan Felez, prices are grouped into three separate markets. This picture is the copper price page on 16 December 2026 and shows the «global and exchange prices» section and, below it, «free market».</p>
+          <figure><img src="/articles/site-guide/prices-copper.png" alt="The copper price page on Alan Felez with the global and exchange price section and the free market section" width="1280" height="1000" loading="lazy"><figcaption>The copper price page on Alan Felez, 16 December 2026 (a picture of the site itself)</figcaption></figure>
+          <h2>Three markets, three meanings</h2>
+          <ul>
+          <li><strong>Iran Mercantile Exchange:</strong> the price of real trades on the exchange, in Toman per kilogram. Each row is one symbol with its own producer and offer terms. Prices come from that day's trades.</li>
+          <li><strong>Free market:</strong> the prices sellers and the domestic market quote. They differ by city, quantity, quality and the terms of payment and delivery.</li>
+          <li><strong>Global price:</strong> the price on world markets (for example the London Metal Exchange), usually in dollars per ton.</li>
+          </ul>
+          <h2>Why do the numbers differ?</h2>
+          <ul>
+          <li><strong>Unit:</strong> the global price is dollars per ton, while the exchange and the free market are usually Toman per kilogram. To compare, convert the dollar and the weight.</li>
+          <li><strong>Terms of the deal:</strong> cash or credit, place of delivery, minimum quantity and the producer all affect the price.</li>
+          <li><strong>Time:</strong> each price is recorded at its own time. The exchange price comes from that day's trades and the global price may have been updated at another hour.</li>
+          <li><strong>Kind of product:</strong> «copper cathode», «copper wire rod» and «copper wire and rod» are different products and their prices should not be compared directly.</li>
+          </ul>
+          <p>So before comparing, look at three things: the source, the unit and the time. Alan Felez writes all three next to each price. To learn more about the exchange read <a href="/en/articles/ime-how-it-works">How does the Iran Mercantile Exchange work?</a> and for the global price <a href="/en/articles/what-is-lme">What is the London Metal Exchange (LME)?</a> See today's prices on the <a href="/en/prices/copper">copper prices page</a>. These prices are market information; for a deal, confirm with the seller or the exchange.</p>
+          <h2>Frequently asked questions</h2>
+          <h3>Which price is the right one?</h3>
+          <p>All three are real, but they belong to different markets, terms and times. Instead of looking for «the right price», check which market, which product and what time the price is for.</p>
+          <h3>Why does the exchange show several numbers for one metal?</h3>
+          <p>Because each symbol on the exchange has its own producer and offer terms. The price page shows the average of the group and the range from the lowest to the highest price in it.</p>

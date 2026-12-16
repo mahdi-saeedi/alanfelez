@@ -107,6 +107,11 @@ export async function ArticleView({ locale, slug, section }: { locale: Locale; s
         )}
       </div>
 
+      {a.metal && !a.locked && (
+        <p className="mt-8 text-sm font-bold">
+          <Link href={`/prices/${a.metal.slug}`} className="text-gold-dark underline underline-offset-4 hover:text-gold">{t("analysis.priceLink", { metal: a.metal.name })}</Link>
+        </p>
+      )}
       {insight && <p className="mt-8 rounded-card border border-border bg-surface-2 p-4 text-xs leading-6 text-text-2">{t("analysis.disclaimer")}</p>}
       {/* Stars and comments for readers of the article (client, 2026-11-02): the experts' analyses are Gold. */}
       {a.id && !a.locked && (
