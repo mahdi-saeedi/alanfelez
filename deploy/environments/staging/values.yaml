@@ -18,7 +18,7 @@ api:
   seedProfiles: reference,demo
   demoPrices: false # off since 2026-10-23: staff enter prices by hand to try the price admin (the demo history stays)
   paymentGateway: mock # fake gateway page, no real money
-  smsProvider: smsir # renewal reminders and price alerts through sms.ir (2026-10-27)
+  smsProvider: none # off 2026-12-16 (owner): staging sent every price SMS a second time to real phones. Reminders, price SMS and greetings are tested on the main site; sign-in codes (otp below) stay real
   # Approved sms.ir templates (client, 2026-10-27): reminder, plan ended, price alert (PRODUCT, PRICE, CHANGE).
   smsir: {templates: "subscription_expiring=491453,subscription_ended=892531,price_alert=146260,price_alert_2=351984,price_alert_4=644369,price_update=919549,ime_update=937878,welcome=207508,purchase_thanks=493390"}
 keycloak:
