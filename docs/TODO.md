@@ -7,6 +7,9 @@ the date, and *Done* keeps only the last 30 days (git history has the rest).
 Last updated: 2026-12-08 (Release checks pushed images; registry garbage-collection runbook)
 
 ## Now (in progress)
+- [ ] **Daily:** SEO, AEO, GEO, AIO (AI answers) and SXO (search experience: speed, clarity, mobile) work, one small safe item a day (owner, 2026-12-17).
+      Found 2026-12-17 (production, uncompressed HTML): `/prices` is 1.1 MB and takes 2.7 s (all products are in the page; load the long lists on demand), the other pages 0.27–0.39 MB;
+      `llms.txt` lists only the section pages, not the individual articles (AIO: add them, generated, not by hand).
 - [x] Staging sends no price, reminder or greeting SMS any more (owner, 2026-12-16: every price SMS came twice, from staging and from the main site); sign-in codes stay real. To try SMS on staging again, set `api.smsProvider: smsir` in `deploy/environments/staging/values.yaml`.
 - [x] IME prices of 25 Azar 1405 (owner, 2026-12-16): migration 00313, 48 prices from three exchange files (script `history-import-scripts/ime_day_25.py`), one new product (short-length rebar A3-12); the IME «updated» SMS goes out after 08:00.
 - [ ] SEO/GEO/AEO round 2 (owner, 2026-12-16; written, not shipped): link previews name the site and language (og:site_name, og:locale fa_IR / en_US: Telegram, Bale, Eitaa, WhatsApp), article JSON-LD gets keywords, articleSection and always an author (site as Organization), sitemap lists an article's last edit. Owner still to do: register the site at Yandex Webmaster, Parsijoo and Zarebin (verification tags go in the layout), submit sitemap.xml in Search Console and Bing.
