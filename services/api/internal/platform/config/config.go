@@ -43,6 +43,7 @@ type Config struct {
 	WebURL        string        `env:"WEB_URL" envDefault:"http://localhost:3000"`
 	SMSProvider   string        `env:"SMS_PROVIDER" envDefault:"console"` // console | none (no reminders) | smsir
 	SmsIr         SmsIr         `envPrefix:"SMSIR_"`
+	ArzDigital    ArzDigital    `envPrefix:"ARZDIGITAL_"`
 	KeycloakAdmin KeycloakAdmin `envPrefix:"KEYCLOAK_ADMIN_"`
 	Storage       Storage       `envPrefix:"STORAGE_"`
 	// MCPUpstream is ArvanCloud's MCP server, reached at https://<api host>/mcp (internal/mcpproxy, ADR-0031).
@@ -81,6 +82,13 @@ type SmsIr struct {
 	// Templates maps our message templates to approved sms.ir template ids: "subscription_expiring=…,subscription_ended=…,price_alert=…".
 	Templates string `env:"TEMPLATES"`
 	BaseURL   string `env:"BASE_URL" envDefault:"https://api.sms.ir/v1"`
+}
+
+// ArzDigital configures the dollar-rate job (internal/jobs/usdrate.go). Without a key the job is off.
+type ArzDigital struct {
+	APIKey  string `env:"API_KEY"` // secret alanfelez-arzdigital (API_KEY); only the main site has it
+	BaseURL string `env:"BASE_URL" envDefault:"https://api.arzdigital.com"`
+	Slug    string `env:"SLUG" envDefault:"tether"` // the asset whose Toman price we show as the dollar price
 }
 
 // Payments configures checkout (internal/billing, internal/payment).

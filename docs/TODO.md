@@ -8,7 +8,7 @@ Last updated: 2026-12-08 (Release checks pushed images; registry garbage-collect
 
 ## Now (in progress)
 - [x] Admin «قیمت‌ها»: a «نوع قیمت» filter (world price, exchange, intermediate, raw, scrap) next to the metal filter; it also narrows the table-entry mode (owner, 2026-12-17).
-- [ ] Dollar rate from an API every 10 minutes (owner, 2026-12-17): waiting for the provider's details (name, docs/URL, answer format, unit, allowed IPs); the key goes in through the sealed secret, never in chat.
+- [ ] Dollar rate from ArzDigital every 10 minutes (owner, 2026-12-17): job `usd_rate.refresh` (tether price in Toman → `usd_rate` setting; held back if outside 10 000–5 000 000 Toman or >25 % jump) is written. Off until the owner runs `bash deploy/server/seal-arzdigital-key.sh` (hidden typing, production only), Claude commits the sealed file, then it is shipped and published. Check afterwards that the «امروز» card updates and that the worker log has no «dollar price not updated».
 - [ ] **Daily:** SEO, AEO, GEO, AIO (AI answers) and SXO (search experience: speed, clarity, mobile) work, one small safe item a day (owner, 2026-12-17).
       2026-12-17: `llms.txt` now lists every educational article (read from the API, on staging). Measured on production: transfer sizes are small (home 63 KB,
       `/prices` 90 KB, `/prices/copper` 54 KB compressed); only `/prices` is slow to start (first byte ~1.5 s, others ~0.4 s: it parses the whole 1 MB price list) —

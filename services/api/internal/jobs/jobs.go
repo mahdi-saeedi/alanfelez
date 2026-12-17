@@ -15,6 +15,7 @@ import (
 	"context"
 	"fmt"
 	"log/slog"
+	"net/http"
 	"time"
 
 	"github.com/jackc/pgx/v5"
@@ -335,9 +336,10 @@ type Config struct {
 	Prices   *prices.Service
 	Registry *source.Registry
 	Billing  *billing.Service
-	SMS      notify.SMS // nil: no reminders (SMS_PROVIDER=none)
-	PlansURL string     // link in reminder messages
-	WebURL   string     // links in price alerts
+	SMS      notify.SMS    // nil: no reminders (SMS_PROVIDER=none)
+	PlansURL string        // link in reminder messages
+	WebURL   string        // links in price alerts
+	USDRate  USDRateConfig // dollar price from ArzDigital; empty APIKey = job off
 	Log      *slog.Logger
 	// RiverLog receives River's own logs (keep it at warn: River is chatty at debug/info).
 	RiverLog *slog.Logger
@@ -353,6 +355,10 @@ func NewClient(ctx context.Context, c Config) (*river.Client[pgx.Tx], error) {
 	if c.SMS != nil {
 		river.AddWorker(workers, &AlertsWorker{Alerts: alerts.NewService(c.Pool, c.SMS, c.WebURL, c.Log), Log: c.Log})
 		river.AddWorker(workers, &GreetWorker{Billing: c.Billing, SMS: c.SMS, Log: c.Log})
+	}
+
+	if c.USDRate.APIKey != "" {
+		river.AddWorker(workers, &USDRateWorker{Pool: c.Pool, Cfg: c.USDRate, HTTP: &http.Client{Timeout: 20 * time.Second}, Log: c.Log})
 	}
 
 	sources, err := dbq.New(c.Pool).ListSources(ctx)
@@ -379,6 +385,11 @@ func NewClient(ctx context.Context, c Config) (*river.Client[pgx.Tx], error) {
 		periodic = append(periodic, river.NewPeriodicJob(river.PeriodicInterval(time.Minute), func() (river.JobArgs, *river.InsertOpts) {
 			return GreetArgs{}, &river.InsertOpts{UniqueOpts: river.UniqueOpts{ByPeriod: time.Minute}}
 		}, &river.PeriodicJobOpts{ID: "users.greet", RunOnStart: true}))
+	}
+	if c.USDRate.APIKey != "" {
+		periodic = append(periodic, river.NewPeriodicJob(river.PeriodicInterval(10*time.Minute), func() (river.JobArgs, *river.InsertOpts) {
+			return USDRateArgs{}, nil
+		}, &river.PeriodicJobOpts{ID: "usd_rate.refresh", RunOnStart: true}))
 	}
 	for _, s := range sources {
 		if !s.Active || s.Provider == source.ProviderManual {
