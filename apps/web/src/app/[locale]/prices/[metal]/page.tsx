@@ -7,6 +7,8 @@ import type { Locale } from "@alanfelez/ui/format";
 import { getMetals } from "@/lib/content";
 import { SITE_URL } from "@/lib/site";
 import { PricesView, type PricesQuery } from "@/components/prices/PricesView";
+import { filterPrices, getPrices } from "@/lib/prices";
+import { landingOf, landingPath, landingText, MIN_METAL_LANDING_ROWS } from "@/lib/price-landing";
 import { MetalInfo } from "@/components/prices/MetalInfo";
 
 export const dynamic = "force-dynamic";
@@ -17,10 +19,23 @@ async function metalOf(locale: Locale, slug: string) {
   return (await getMetals(locale)).find((m) => m.slug === slug);
 }
 
-export async function generateMetadata({ params }: Params): Promise<Metadata> {
+/** A single filter alone on a metal's page (?market=ime, ?category=scrap) with enough rows is a landing page of its own. */
+async function landingFor(locale: Locale, metal: string, name: string, query: Record<string, unknown>) {
+  const l = landingOf(query);
+  if (!l) return null;
+  const all = await getPrices(locale);
+  if (!all) return null;
+  const f = filterPrices(all, { metal, [l.kind]: l.value });
+  if (f.items.length < MIN_METAL_LANDING_ROWS) return null;
+  return { l, text: await landingText(await getTranslations({ locale, namespace: "seo" }), l, name) };
+}
+
+export async function generateMetadata({ params, searchParams }: Params): Promise<Metadata> {
   const { locale, metal } = await params;
   const m = await metalOf(locale, metal);
   if (!m) return {};
+  const land = await landingFor(locale, m.slug, m.name, await searchParams);
+  if (land) return seo(locale, landingPath(m.slug, land.l), { title: land.text.title, description: land.text.description });
   const t = await getTranslations({ locale, namespace: "seo" });
   // The seven metals have their own wording (their best-known products); a metal added later in the admin gets the general one.
   const own = t.has(`metals.${m.slug}.title`);
@@ -40,6 +55,7 @@ export default async function MetalPricesPage({ params, searchParams }: Params) 
   setRequestLocale(locale);
   const m = await metalOf(locale, metal);
   if (!m) notFound();
+  const land = await landingFor(locale, m.slug, m.name, query);
   const t = await getTranslations("prices");
   const tn = await getTranslations("nav");
   const base = `${SITE_URL}${locale === "en" ? "/en" : ""}`;
@@ -56,7 +72,7 @@ export default async function MetalPricesPage({ params, searchParams }: Params) 
   return (
     <>
       <JsonLd data={crumbs} />
-      <PricesView locale={locale} metal={m.slug} query={query} title={t("metalTitle", { metal: m.name })} subtitle={t("metalSubtitle", { metal: m.name })} />
+      <PricesView locale={locale} metal={m.slug} query={query} title={land?.text.h1 ?? t("metalTitle", { metal: m.name })} subtitle={t("metalSubtitle", { metal: m.name })} />
       <MetalInfo locale={locale} slug={m.slug} name={m.name} />
     </>
   );
