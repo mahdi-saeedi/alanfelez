@@ -4,12 +4,14 @@
 #
 #   bash deploy/server/seal-arzdigital-key.sh
 #
-# It asks for the key (typing is hidden), sends it over SSH to the server's kubeseal and writes the encrypted result to
-# deploy/environments/production/secrets/alanfelez-arzdigital.sealed.yaml. Only production gets it: the key is tied to
+# It asks for the key (typing is hidden), sends it over SSH to the production server's kubeseal (which only encrypts; it
+# changes nothing there) and writes the encrypted result to
+# deploy/environments/production/secrets/alanfelez-arzdigital.sealed.yaml. It must be sealed on production: each cluster
+# makes its own new sealing key every 30 days, so since 2026-11-11 production can't decrypt what staging seals. Only production gets it: the key is tied to
 # the production server's IPs, and without the secret the dollar-rate job simply stays off (staging).
 set -euo pipefail
 
-SERVER="${SERVER:-root@37.32.39.49}"
+SERVER="${SERVER:-root@185.226.116.217}"
 SSH_KEY="${SSH_KEY:-$HOME/.ssh/alanfelez_arvan_ed25519}"
 ROOT="$(cd "$(dirname "$0")/../.." && pwd)"
 
@@ -23,5 +25,8 @@ sealed="$(printf 'apiVersion: v1\nkind: Secret\nmetadata:\n  name: alanfelez-arz
 unset key
 
 grep -q 'kind: SealedSecret' <<< "$sealed" || { echo "Sealing failed." >&2; exit 1; }
+ssh -i "$SSH_KEY" -o IdentitiesOnly=yes "$SERVER" \
+  'KUBECONFIG=/etc/rancher/k3s/k3s.yaml kubeseal --controller-namespace kube-system --validate' <<< "$sealed" \
+  || { echo "The server can't decrypt the result; nothing written." >&2; exit 1; }
 printf '%s\n' "$sealed" > "$ROOT/deploy/environments/production/secrets/alanfelez-arzdigital.sealed.yaml"
 echo "Done: alanfelez-arzdigital.sealed.yaml written for production (encrypted, safe to commit)."
