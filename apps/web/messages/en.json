@@ -254,9 +254,9 @@
     "today": {
       "title": "Today",
       "zone": "Tehran time",
-      "dollar": "Tether (USDT) price",
+      "dollar": "US dollar",
       "updated": "Last updated:",
-      "source": "Source: ArzDigital"
+      "source": "Entered by Alan Felez"
     },
     "historyTitle": "Want to see the price history?",
     "historySub": "Price history charts over different ranges",
