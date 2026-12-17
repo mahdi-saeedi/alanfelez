@@ -9,6 +9,7 @@ import { Movers } from "@/components/prices/Movers";
 import { TodayCard } from "@/components/prices/TodayCard";
 import { LiveDot } from "@/components/prices/LiveDot";
 import { LockIcon } from "@/components/Locked";
+import { formMatcher, formsOf, formKey, type PriceForm } from "@/lib/price-landing";
 
 /**
  * Metal prices (SCOPE §5 #2, design 07-metal-prices): /prices (every metal) and /prices/<metal> (one metal, its own
@@ -21,10 +22,11 @@ export type PricesQuery = { category?: string; market?: string };
 // The 🔒 rows shown at most; the line under the table counts all of them.
 const LOCKED_ROWS = 10;
 
-export async function PricesView({ locale, metal, query, title, subtitle }: { locale: Locale; metal?: string; query: PricesQuery; title: string; subtitle: string }) {
+export async function PricesView({ locale, metal, query, title, subtitle, form }: { locale: Locale; metal?: string; query: PricesQuery; title: string; subtitle: string; form?: PriceForm }) {
   const { category, market } = query;
   const t = await getTranslations("prices");
   const tl = await getTranslations("lock");
+  const tf = await getTranslations({ locale, namespace: "seo.forms" });
 
   const lang = { params: { header: { "Accept-Language": locale } }, next: { revalidate: 300 } } as const;
   const [all, markets, cats, metalList, dollarRate] = await Promise.all([
@@ -39,7 +41,13 @@ export async function PricesView({ locale, metal, query, title, subtitle }: { lo
   }
 
   // The filtered list is cut from the full one (a second request for the same data cost a second parse of 1 MB).
-  const filtered = filterPrices(all, { metal, category, market });
+  const byMetal = filterPrices(all, { metal, category, market });
+  // A product type (/prices/aluminum/ingot): only the series of that type, by their product code.
+  const isForm = form ? formMatcher(form) : undefined;
+  const lockedOfForm = (byMetal.lockedSeries ?? []).filter((s) => !isForm || isForm.test(s.product.slug));
+  const filtered = isForm
+    ? { ...byMetal, items: byMetal.items.filter((r) => isForm.test(r.series.product.slug)), lockedSeries: lockedOfForm, lockedCount: lockedOfForm.length, lockedFeature: lockedOfForm.length ? byMetal.lockedFeature : undefined }
+    : byMetal;
   // Tabs from what the caller can see (names come localized from the API).
   // All seven metals in the client's order (2026-11-02), also those with no price yet (their table is empty until then).
   const metals: Tab[] = metalList.length ? metalList.map((m) => ({ slug: m.slug, name: m.name })) : unique(all.items.map((r) => r.series.metal));
@@ -94,6 +102,23 @@ export async function PricesView({ locale, metal, query, title, subtitle }: { lo
               </li>
             ))}
           </ol>
+
+          {metal && (formsOf(metal).length > 0 || form) && (
+            <nav aria-label={t("forms")} className="flex flex-wrap items-center gap-2 text-sm">
+              <span className="font-bold text-text-2">{t("forms")}</span>
+              {form && <Link href={`/prices/${metal}`} className="rounded-full border border-border bg-surface px-3 py-1 hover:border-gold">{t("allOfMetal")}</Link>}
+              {formsOf(metal).map((f) => (
+                <Link
+                  key={f.slug}
+                  href={`/prices/${metal}/${f.slug}`}
+                  aria-current={form?.slug === f.slug ? "page" : undefined}
+                  className={`rounded-full border px-3 py-1 ${form?.slug === f.slug ? "border-gold bg-gold/10 font-bold" : "border-border bg-surface hover:border-gold"}`}
+                >
+                  {tf(`${formKey(f)}.h1`)}
+                </Link>
+              ))}
+            </nav>
+          )}
 
           <div className="overflow-hidden rounded-card border border-border bg-surface shadow-soft">
             {rows.length || lockedSeries.length ? (

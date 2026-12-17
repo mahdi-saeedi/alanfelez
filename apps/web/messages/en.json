@@ -271,6 +271,8 @@
     "reconnecting": "Reconnecting…",
     "metalTitle": "{metal} price today",
     "metalSubtitle": "Today's {metal} prices in Iran's markets, on the IME and worldwide, with the source and the time of the last update.",
+    "forms": "Product type",
+    "allOfMetal": "All products of this metal",
     "unitLabel": {
       "toman": "Toman",
       "rial": "Rial",
@@ -1036,6 +1038,120 @@
     "next": "Next"
   },
   "seo": {
+    "landing": {
+      "market": {
+        "ime": {
+          "h1": "Metal prices on the Iran Mercantile Exchange",
+          "title": "Iran Mercantile Exchange (IME) metal prices today",
+          "description": "Today's metal prices on the Iran Mercantile Exchange: aluminum ingot and billet, copper, zinc and other products by producer, with the source and the last update."
+        },
+        "global": {
+          "h1": "World metal prices",
+          "title": "World metal prices today: aluminum, copper, zinc and lead",
+          "description": "Today's world prices for aluminum, copper, zinc, lead, iron, brass and cast iron, with the source and the last update."
+        },
+        "free": {
+          "h1": "Metal prices in the open market",
+          "title": "Open-market metal prices in Iran today",
+          "description": "Today's metal and scrap prices in Iran's open market, with the source and the last update."
+        }
+      },
+      "category": {
+        "scrap": {
+          "h1": "Metal scrap prices",
+          "title": "Metal scrap prices today: aluminum, copper and iron scrap rates",
+          "description": "Today's scrap rates: aluminum, copper, iron, brass, lead and cast iron scrap, with the source and the last update."
+        },
+        "raw": {
+          "h1": "Metal raw material prices",
+          "title": "Metal raw material prices today",
+          "description": "Today's prices for mined raw materials of metals such as copper and zinc, with the source and the last update."
+        },
+        "intermediate": {
+          "h1": "Intermediate metal product prices",
+          "title": "Intermediate metal product prices today: ingot and billet",
+          "description": "Today's prices for intermediate metal products: aluminum ingot and billet, copper rod and cathode, zinc ingot, with the source and the last update."
+        }
+      },
+      "metalMarket": {
+        "ime": {
+          "h1": "{metal} price on the IME",
+          "title": "{metal} price on the Iran Mercantile Exchange today",
+          "description": "Today's {metal} prices on the Iran Mercantile Exchange by product and producer, with the source and the last update."
+        },
+        "global": {
+          "h1": "World {metal} price",
+          "title": "World {metal} price today",
+          "description": "Today's world {metal} price, with the source and the last update."
+        },
+        "free": {
+          "h1": "{metal} price in the open market",
+          "title": "{metal} price in Iran's open market today",
+          "description": "Today's {metal} prices in Iran's open market, with the source and the last update."
+        }
+      },
+      "metalCategory": {
+        "scrap": {
+          "h1": "{metal} scrap prices",
+          "title": "{metal} scrap prices today",
+          "description": "Today's {metal} scrap rates in Iran, with the source and the last update."
+        },
+        "raw": {
+          "h1": "{metal} raw material prices",
+          "title": "{metal} raw material prices today",
+          "description": "Today's prices for mined raw materials of {metal}, with the source and the last update."
+        },
+        "intermediate": {
+          "h1": "{metal} intermediate product prices",
+          "title": "{metal} intermediate product prices today",
+          "description": "Today's {metal} intermediate product prices on the exchange and in the market, with the source and the last update."
+        }
+      }
+    },
+    "forms": {
+      "aluminum-ingot": {
+        "h1": "Aluminum ingot price",
+        "title": "Aluminum ingot price today on the Iran Mercantile Exchange",
+        "description": "Today's aluminum ingot prices on the Iran Mercantile Exchange: pure ingot and ADC12, LM2 and AS9U3 alloy ingot by producer, with the source and the last update.",
+        "subtitle": "Today's aluminum ingot prices on the Iran Mercantile Exchange, by grade and producer, with the source and the last update.",
+        "intro": "Aluminum ingot is cast from molten aluminum and is the raw material for parts and alloys. Its price depends on the grade (for example 99.7 or 99.8 percent) or alloy and on the producer, so each row above is one grade from one producer."
+      },
+      "aluminum-billet": {
+        "h1": "Aluminum billet price",
+        "title": "Aluminum billet price today: 6063 billet on the IME",
+        "description": "Today's 6063 aluminum billet prices on the Iran Mercantile Exchange by producer, with the source and the last update.",
+        "subtitle": "Today's aluminum billet prices on the Iran Mercantile Exchange, by type and producer, with the source and the last update.",
+        "intro": "Aluminum billet is a cylindrical ingot used for extrusion (making profiles). Its price depends on the alloy (for example 6063) and on the producer, so each row above is one type from one producer."
+      },
+      "aluminum-wire-rod": {
+        "h1": "Aluminum wire rod price",
+        "title": "Aluminum wire rod price today: 9.5 rod on the IME",
+        "description": "Today's 9.5 aluminum wire rod prices on the Iran Mercantile Exchange by producer, with the source and the last update.",
+        "subtitle": "Today's aluminum wire rod prices on the Iran Mercantile Exchange, by producer, with the source and the last update.",
+        "intro": "Aluminum wire rod is the raw material for aluminum wire and cable. Each row above is the price of one producer."
+      },
+      "copper-wire-rod": {
+        "h1": "Copper wire rod price",
+        "title": "Copper wire rod and copper wire price today on the IME",
+        "description": "Today's copper wire rod and copper wire prices on the Iran Mercantile Exchange by producer, with the source and the last update.",
+        "subtitle": "Today's copper wire rod and wire prices on the Iran Mercantile Exchange, by producer, with the source and the last update.",
+        "intro": "Copper wire rod is made from copper cathode and is the raw material for wire and cable. Each row above is the price of one producer."
+      },
+      "copper-cathode": {
+        "h1": "Copper cathode price",
+        "title": "Copper cathode price today on the Iran Mercantile Exchange",
+        "description": "Today's copper cathode prices on the Iran Mercantile Exchange by producer, with the source and the last update.",
+        "subtitle": "Today's copper cathode prices on the Iran Mercantile Exchange, by producer, with the source and the last update.",
+        "intro": "Copper cathode is refined copper in sheets and the base for copper rod and billet. Each row above is the price of one producer."
+      },
+      "zinc-ingot": {
+        "h1": "Zinc ingot price",
+        "title": "Zinc ingot price today on the Iran Mercantile Exchange",
+        "description": "Today's zinc ingot prices on the Iran Mercantile Exchange, from 99.93 to 99.99 percent purity by producer, with the source and the last update.",
+        "subtitle": "Today's zinc ingot prices on the Iran Mercantile Exchange, by purity and producer, with the source and the last update.",
+        "intro": "The price of zinc ingot depends on purity (for example 99.96 or 99.97 percent) and the producer, so each row above is one purity from one producer."
+      }
+    },
     "home": {
       "title": "Alan Felez | Today's metal and scrap prices: aluminum, copper, iron",
       "description": "Today's prices for metals and scrap: aluminum ingot, copper cathode, iron scrap, brass, lead, zinc and cast iron; Iran Mercantile Exchange and world prices, charts, expert analysis and auctions, with the source and the last update."

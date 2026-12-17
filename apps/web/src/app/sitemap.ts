@@ -3,6 +3,8 @@ import { articleHref } from "@/lib/article-href";
 import { api } from "@/lib/api";
 import { SITE_URL, englishEnabled } from "@/lib/site";
 import { calculatorEnabled } from "@/lib/features";
+import { filterPrices } from "@/lib/prices";
+import { LANDING_CATEGORIES, LANDING_MARKETS, MIN_METAL_LANDING_ROWS, PRICE_FORMS, landingPath } from "@/lib/price-landing";
 
 // Rendered on request, never at build time (it needs the API); the API calls below are cached for 10 minutes.
 export const dynamic = "force-dynamic";
@@ -24,8 +26,24 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     if (!res || page * res.limit >= res.total) break;
   }
   const metals = await api.GET("/v1/metals", { next: { revalidate: 600 } }).then((r) => r.data?.items ?? [], () => []);
+  // Search landing pages on the price tables: one filter alone («قیمت بورس کالا», «قیمت ضایعات»), alone on a metal's page
+  // only with enough rows, and the product types (شمش، بیلت…). Same rules as the pages' own metadata.
+  const prices = await api.GET("/v1/prices", { next: { revalidate: 600 } }).then((r) => r.data, () => undefined);
+  const landings: string[] = [];
+  if (prices) {
+    const filters = [...LANDING_MARKETS.map((v) => ({ kind: "market" as const, value: v })), ...LANDING_CATEGORIES.map((v) => ({ kind: "category" as const, value: v }))];
+    const rowsOf = (f: { metal?: string; category?: string; market?: string }) => {
+      const r = filterPrices(prices, f);
+      return r.items.length + (r.lockedSeries ?? []).length;
+    };
+    for (const l of filters) {
+      if (rowsOf({ [l.kind]: l.value }) > 0) landings.push(landingPath(undefined, l));
+      for (const m of metals) if (filterPrices(prices, { metal: m.slug, [l.kind]: l.value }).items.length >= MIN_METAL_LANDING_ROWS) landings.push(landingPath(m.slug, l));
+    }
+  }
+  const forms = PRICE_FORMS.filter((f) => metals.some((m) => m.slug === f.metal)).map((f) => `/prices/${f.metal}/${f.slug}`);
   const PAGES = PAGES_ALL.filter((p) => p !== "/calculator" || calculatorEnabled());
-  const paths = [...PAGES, ...metals.map((m) => `/prices/${m.slug}`), ...(site?.licensesPage ? ["/licenses"] : [])];
+  const paths = [...PAGES, ...metals.map((m) => `/prices/${m.slug}`), ...forms, ...landings, ...(site?.licensesPage ? ["/licenses"] : [])];
   const entry = (path: string, lastModified?: string): MetadataRoute.Sitemap[number] => {
     const clean = path === "/" ? "" : path;
     return {

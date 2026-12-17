@@ -4,13 +4,28 @@ import { seo } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Locale } from "@alanfelez/ui/format";
 import { PricesView, type PricesQuery } from "@/components/prices/PricesView";
+import { filterPrices, getPrices } from "@/lib/prices";
+import { landingOf, landingPath, landingText } from "@/lib/price-landing";
 
 export const dynamic = "force-dynamic";
 
 type Params = { params: Promise<{ locale: Locale }>; searchParams: Promise<{ metal?: string } & PricesQuery> };
 
-export async function generateMetadata({ params }: Params): Promise<Metadata> {
+/** A single filter alone (?market=ime, ?category=scrap) is a landing page of its own: own title, heading and canonical. */
+async function landingFor(locale: Locale, query: Record<string, unknown>) {
+  const l = landingOf(query);
+  if (!l) return null;
+  const all = await getPrices(locale);
+  if (!all) return null;
+  const f = filterPrices(all, { [l.kind]: l.value });
+  if (f.items.length + (f.lockedSeries ?? []).length === 0) return null;
+  return { l, text: await landingText(await getTranslations({ locale, namespace: "seo" }), l) };
+}
+
+export async function generateMetadata({ params, searchParams }: Params): Promise<Metadata> {
   const { locale } = await params;
+  const land = await landingFor(locale, await searchParams);
+  if (land) return seo(locale, landingPath(undefined, land.l), { title: land.text.title, description: land.text.description });
   const t = await getTranslations({ locale, namespace: "seo.prices" });
   return seo(locale, "/prices", { title: t("title"), description: t("description") });
 }
@@ -26,5 +41,6 @@ export default async function PricesPage({ params, searchParams }: Params) {
   }
   setRequestLocale(locale);
   const t = await getTranslations("prices");
-  return <PricesView locale={locale} query={query} title={t("title")} subtitle={t("subtitle")} />;
+  const land = await landingFor(locale, query);
+  return <PricesView locale={locale} query={query} title={land?.text.h1 ?? t("title")} subtitle={t("subtitle")} />;
 }
