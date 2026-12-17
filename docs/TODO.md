@@ -7,6 +7,10 @@ the date, and *Done* keeps only the last 30 days (git history has the rest).
 Last updated: 2026-12-08 (Release checks pushed images; registry garbage-collection runbook)
 
 ## Now (in progress)
+- [ ] **Daily:** SEO, AEO, GEO, AIO (AI answers) and SXO (search experience: speed, clarity, mobile) work, one small safe item a day (owner, 2026-12-17).
+      2026-12-17: `llms.txt` now lists every educational article (read from the API, on staging). Measured on production: transfer sizes are small (home 63 KB,
+      `/prices` 90 KB, `/prices/copper` 54 KB compressed); only `/prices` is slow to start (first byte ~1.5 s, others ~0.4 s: it parses the whole 1 MB price list) —
+      idea: cache that list or send fewer rows; HTML is `no-store` (nothing cached at the edge).
 - [x] Staging sends no price, reminder or greeting SMS any more (owner, 2026-12-16: every price SMS came twice, from staging and from the main site); sign-in codes stay real. To try SMS on staging again, set `api.smsProvider: smsir` in `deploy/environments/staging/values.yaml`.
 - [x] IME prices of 25 Azar 1405 (owner, 2026-12-16): migration 00313, 48 prices from three exchange files (script `history-import-scripts/ime_day_25.py`), one new product (short-length rebar A3-12); the IME «updated» SMS goes out after 08:00.
 - [ ] SEO/GEO/AEO round 2 (owner, 2026-12-16; written, not shipped): link previews name the site and language (og:site_name, og:locale fa_IR / en_US: Telegram, Bale, Eitaa, WhatsApp), article JSON-LD gets keywords, articleSection and always an author (site as Organization), sitemap lists an article's last edit. Owner still to do: register the site at Yandex Webmaster, Parsijoo and Zarebin (verification tags go in the layout), submit sitemap.xml in Search Console and Bing.

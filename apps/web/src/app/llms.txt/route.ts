@@ -1,3 +1,5 @@
+import { api } from "@/lib/api";
+import { articleHref } from "@/lib/article-href";
 import { SITE_URL } from "@/lib/site";
 
 // Evaluated per request (SITE_URL is runtime config).
@@ -6,9 +8,18 @@ export const dynamic = "force-dynamic";
 /**
  * /llms.txt: a short plain-text guide to the site for AI assistants and search tools (owner 2026-12-06). It is only a helper:
  * it promises no ranking or citation. Describes what the site really is (price information and analysis, not a shop) and
- * where the main public pages are. No prices here: they change all day and live on the pages, with source and time.
+ * where the main public pages are, and every published educational article (read from the API, so a new article appears by itself).
+ * No prices here: they change all day and live on the pages, with source and time.
  */
-export function GET() {
+export async function GET() {
+  const articles: { type: string; slug: string; title: string; summary?: string }[] = [];
+  for (let page = 1; page <= 10; page++) { // up to 500 articles
+    const res = await api.GET("/v1/articles", { params: { query: { type: ["article"], limit: 50, page } }, next: { revalidate: 3600 } }).then((x) => x.data, () => undefined);
+    articles.push(...(res?.items ?? []));
+    if (!res || page * res.limit >= res.total) break;
+  }
+  const oneLine = (t: string) => t.replace(/\s+/g, " ").trim();
+  const articleLines = articles.map((a) => `- [${oneLine(a.title)}](${SITE_URL}${articleHref(a)})${a.summary ? `: ${oneLine(a.summary).slice(0, 180)}` : ""}`).join("\n");
   const body = `# الان‌فلز (Alan Felez)
 
 > الان‌فلز یک پلتفرم اطلاع‌رسانی قیمت و تحلیل بازار فلزات ایران و جهان است: قیمت روز، نمودار و تاریخچه قیمت، تحلیل‌ها و مقاله‌های آموزشی و مزایده‌های بورس کالا. سایت فروشنده فلز نیست؛ قیمت‌ها اطلاعات و برآورد بازار هستند و کنار هر قیمت منبع و زمان آخرین به‌روزرسانی آمده است.
@@ -31,6 +42,7 @@ Metals covered / فلزهای تحت پوشش: aluminum, copper, iron, lead, zin
 - [مقالات آموزشی](${SITE_URL}/articles): guides on metals, scrap types, the Iran Mercantile Exchange, the LME
 - [اخبار و تحلیل](${SITE_URL}/analysis): market news and analysis
 - [مزایده‌ها](${SITE_URL}/auctions): Iran Mercantile Exchange auctions
+${articleLines ? `\n## Educational articles / مقالات آموزشی\n${articleLines}\n` : ""}
 
 ## About / درباره
 - [پرسش‌های متداول](${SITE_URL}/faq)
