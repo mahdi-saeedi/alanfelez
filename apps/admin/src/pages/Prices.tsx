@@ -23,6 +23,7 @@ export function PricesPage() {
   const writable = canWritePrices(roles.data ?? []);
   const [query, setQuery] = useState("");
   const [metal, setMetal] = useState("");
+  const [kind, setKind] = useState(""); // world price, exchange, or a category (owner, 2026-12-17)
   const [table, setTable] = useState(false);
   const [history, setHistory] = useState<Series | null>(null);
 
@@ -31,6 +32,7 @@ export function PricesPage() {
   const rows = (series.data ?? []).filter(
     (s) =>
       (!metal || s.metal === metal) &&
+      (!kind || (kind === "global" || kind === "ime" ? s.market === kind : s.category === kind)) &&
       (!q || s.slug.includes(q) || s.productFa.includes(query.trim()) || (s.productEn ?? "").toLowerCase().includes(q)),
   );
 
@@ -44,6 +46,12 @@ export function PricesPage() {
           <option value="">{t("prices.allMetals")}</option>
           {metals.map((m) => (
             <option key={m} value={m}>{m}</option>
+          ))}
+        </Select>
+        <Select value={kind} onChange={(e) => setKind(e.target.value)} aria-label={t("prices.kind")}>
+          <option value="">{t("prices.allKinds")}</option>
+          {(["global", "ime", "intermediate", "raw", "scrap"] as const).map((k) => (
+            <option key={k} value={k}>{t(`prices.kind.${k}`)}</option>
           ))}
         </Select>
         {writable && (
