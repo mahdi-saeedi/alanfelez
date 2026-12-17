@@ -7,6 +7,8 @@ the date, and *Done* keeps only the last 30 days (git history has the rest).
 Last updated: 2026-12-08 (Release checks pushed images; registry garbage-collection runbook)
 
 ## Now (in progress)
+- [x] Auctions of 25 Azar (migration 00314, 5 notices b076–b080; boilers and two scrap cars added as scrap iron, owner to confirm).
+- [ ] The «قیمت تتر» labels (web `today.dollar`/`today.source` fa+en, admin `nav/dollar.*` fa+en) were taken back out on 2026-12-17 so the main site keeps «قیمت دلار» until the ArzDigital key is sealed; put them back (see PR #347) when the key goes live.
 - [x] Admin «قیمت‌ها»: a «نوع قیمت» filter (world price, exchange, intermediate, raw, scrap) next to the metal filter; it also narrows the table-entry mode (owner, 2026-12-17).
 - [ ] Dollar rate from ArzDigital every 10 minutes (owner, 2026-12-17): job `usd_rate.refresh` (tether price in Toman → `usd_rate` setting; held back if outside 10 000–5 000 000 Toman or >25 % jump) is written. Off until the owner runs `bash deploy/server/seal-arzdigital-key.sh` (hidden typing, production only), Claude commits the sealed file, then it is shipped and published. Check afterwards that the «امروز» card updates and that the worker log has no «dollar price not updated».
 - [ ] **Daily:** SEO, AEO, GEO, AIO (AI answers) and SXO (search experience: speed, clarity, mobile) work, one small safe item a day (owner, 2026-12-17).
