@@ -249,6 +249,7 @@ func worker(ctx context.Context, cfg config.Config, log *slog.Logger) error {
 		SMS:      sms,
 		PlansURL: strings.TrimSuffix(cfg.WebURL, "/") + "/plans",
 		WebURL:   cfg.WebURL,
+		USDRate:  jobs.USDRateConfig{APIKey: cfg.ArzDigital.APIKey, BaseURL: cfg.ArzDigital.BaseURL, Slug: cfg.ArzDigital.Slug},
 		RiverLog: logx.New(os.Stdout, "warn", cfg.LogFormat).With("app", "alanfelez", "cmd", "worker", "component", "river"),
 	})
 	if err != nil {
