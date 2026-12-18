@@ -31,6 +31,8 @@ export function landingPath(metal: string | undefined, l: Landing): string {
 
 /** A metal page needs this many visible (unlocked) rows before its filter combination is worth a page of its own. */
 export const MIN_METAL_LANDING_ROWS = 3;
+/** A world price is one series per metal («قیمت جهانی مس»), so a single visible row is enough for its page. */
+export const minLandingRows = (l: Landing) => (l.kind === "market" && l.value === "global" ? 1 : MIN_METAL_LANDING_ROWS);
 
 /** Title, description and heading of a landing, from `seo.landing.*` (the metal's name fills `{metal}`). */
 export async function landingText(
@@ -51,6 +53,10 @@ export const PRICE_FORMS = [
   { metal: "copper", slug: "wire-rod", code: "cr" },
   { metal: "copper", slug: "cathode", code: "oac" },
   { metal: "zinc", slug: "ingot", code: "zi" },
+  // Iron products have no common code, so they are matched by name (Persian or English) and also include the locked open-market rows.
+  { metal: "iron", slug: "rebar", name: /(میلگرد|rebar)/i },
+  { metal: "iron", slug: "beam", name: /(تیرآهن|\bbeam)/i },
+  { metal: "iron", slug: "sheet", name: /^(ورق|sheet)/i },
 ] as const;
 
 export type PriceForm = (typeof PRICE_FORMS)[number];
@@ -59,5 +65,12 @@ export const formsOf = (metal: string): PriceForm[] => PRICE_FORMS.filter((f) =>
 export const formOf = (metal: string, slug: string): PriceForm | undefined => PRICE_FORMS.find((f) => f.metal === metal && f.slug === slug);
 export const formKey = (f: PriceForm) => `${f.metal}-${f.slug}`;
 
-/** Matches the product slugs of a form. Slugs are the same in both languages, so it works for `/en` too. */
-export const formMatcher = (f: PriceForm) => new RegExp(`^${f.metal}-ime-[a-z0-9]+-${f.code}`);
+/** True when a series belongs to the form: by IME product code (same in both languages) or, for forms with a `name`, by product name. */
+export function formMatcher(f: PriceForm): (s: { product: { slug: string; name: string } }) => boolean {
+  if ("name" in f) {
+    const re = f.name;
+    return (s) => re.test(s.product.name);
+  }
+  const re = new RegExp(`^${f.metal}-ime-[a-z0-9]+-${f.code}`);
+  return (s) => re.test(s.product.slug);
+}
