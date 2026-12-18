@@ -1109,6 +1109,27 @@
       }
     },
     "forms": {
+      "iron-rebar": {
+        "h1": "Rebar price",
+        "title": "Rebar price today on the Iran Mercantile Exchange",
+        "description": "Today's rebar prices on the Iran Mercantile Exchange: A1 and A3 rebar, coil and alloy rebar by size and producer, with the source and the last update.",
+        "subtitle": "Today's rebar prices on the Iran Mercantile Exchange, by grade, size and producer, with the source and the last update.",
+        "intro": "The price of rebar depends on the grade (for example A1 or A3), the size and the producer, so each row above is one size from one producer. Open-market prices are in the same table, marked with a lock, for subscribers."
+      },
+      "iron-beam": {
+        "h1": "I-beam price",
+        "title": "I-beam price today on the Iran Mercantile Exchange",
+        "description": "Today's I-beam prices on the Iran Mercantile Exchange: sizes 10 to 30 and wide-flange, 12 m bars and short lengths by producer, with the source and the last update.",
+        "subtitle": "Today's I-beam prices on the Iran Mercantile Exchange, by size and producer, with the source and the last update.",
+        "intro": "The price of an I-beam depends on its number (for example 14 or 18), its length and the producer, so each row above is one size from one producer. Open-market prices are in the same table, marked with a lock, for subscribers."
+      },
+      "iron-sheet": {
+        "h1": "Steel sheet price",
+        "title": "Steel sheet price today on the Iran Mercantile Exchange",
+        "description": "Today's steel sheet prices on the Iran Mercantile Exchange by type and producer, with the source and the last update.",
+        "subtitle": "Today's steel sheet prices on the Iran Mercantile Exchange, by type and producer, with the source and the last update.",
+        "intro": "The price of sheet depends on the type (for example black, colored or galvanized), the thickness and the producer, so each row above is one type from one producer. Open-market prices are in the same table, marked with a lock, for subscribers."
+      },
       "aluminum-ingot": {
         "h1": "Aluminum ingot price",
         "title": "Aluminum ingot price today on the Iran Mercantile Exchange",

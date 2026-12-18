@@ -44,9 +44,9 @@ export async function PricesView({ locale, metal, query, title, subtitle, form }
   const byMetal = filterPrices(all, { metal, category, market });
   // A product type (/prices/aluminum/ingot): only the series of that type, by their product code.
   const isForm = form ? formMatcher(form) : undefined;
-  const lockedOfForm = (byMetal.lockedSeries ?? []).filter((s) => !isForm || isForm.test(s.product.slug));
+  const lockedOfForm = (byMetal.lockedSeries ?? []).filter((s) => !isForm || isForm(s));
   const filtered = isForm
-    ? { ...byMetal, items: byMetal.items.filter((r) => isForm.test(r.series.product.slug)), lockedSeries: lockedOfForm, lockedCount: lockedOfForm.length, lockedFeature: lockedOfForm.length ? byMetal.lockedFeature : undefined }
+    ? { ...byMetal, items: byMetal.items.filter((r) => isForm(r.series)), lockedSeries: lockedOfForm, lockedCount: lockedOfForm.length, lockedFeature: lockedOfForm.length ? byMetal.lockedFeature : undefined }
     : byMetal;
   // Tabs from what the caller can see (names come localized from the API).
   // All seven metals in the client's order (2026-11-02), also those with no price yet (their table is empty until then).

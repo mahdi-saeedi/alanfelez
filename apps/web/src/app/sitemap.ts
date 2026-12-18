@@ -4,7 +4,7 @@ import { api } from "@/lib/api";
 import { SITE_URL, englishEnabled } from "@/lib/site";
 import { calculatorEnabled } from "@/lib/features";
 import { filterPrices } from "@/lib/prices";
-import { LANDING_CATEGORIES, LANDING_MARKETS, MIN_METAL_LANDING_ROWS, PRICE_FORMS, landingPath } from "@/lib/price-landing";
+import { LANDING_CATEGORIES, LANDING_MARKETS, minLandingRows, PRICE_FORMS, landingPath } from "@/lib/price-landing";
 
 // Rendered on request, never at build time (it needs the API); the API calls below are cached for 10 minutes.
 export const dynamic = "force-dynamic";
@@ -38,7 +38,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     };
     for (const l of filters) {
       if (rowsOf({ [l.kind]: l.value }) > 0) landings.push(landingPath(undefined, l));
-      for (const m of metals) if (filterPrices(prices, { metal: m.slug, [l.kind]: l.value }).items.length >= MIN_METAL_LANDING_ROWS) landings.push(landingPath(m.slug, l));
+      for (const m of metals) if (filterPrices(prices, { metal: m.slug, [l.kind]: l.value }).items.length >= minLandingRows(l)) landings.push(landingPath(m.slug, l));
     }
   }
   const forms = PRICE_FORMS.filter((f) => metals.some((m) => m.slug === f.metal)).map((f) => `/prices/${f.metal}/${f.slug}`);

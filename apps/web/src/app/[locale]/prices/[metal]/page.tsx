@@ -8,7 +8,7 @@ import { getMetals } from "@/lib/content";
 import { SITE_URL } from "@/lib/site";
 import { PricesView, type PricesQuery } from "@/components/prices/PricesView";
 import { filterPrices, getPrices } from "@/lib/prices";
-import { landingOf, landingPath, landingText, MIN_METAL_LANDING_ROWS } from "@/lib/price-landing";
+import { landingOf, landingPath, landingText, minLandingRows } from "@/lib/price-landing";
 import { MetalInfo } from "@/components/prices/MetalInfo";
 
 export const dynamic = "force-dynamic";
@@ -26,7 +26,7 @@ async function landingFor(locale: Locale, metal: string, name: string, query: Re
   const all = await getPrices(locale);
   if (!all) return null;
   const f = filterPrices(all, { metal, [l.kind]: l.value });
-  if (f.items.length < MIN_METAL_LANDING_ROWS) return null;
+  if (f.items.length < minLandingRows(l)) return null;
   return { l, text: await landingText(await getTranslations({ locale, namespace: "seo" }), l, name) };
 }
 
