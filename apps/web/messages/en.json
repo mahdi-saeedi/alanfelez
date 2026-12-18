@@ -1109,6 +1109,48 @@
       }
     },
     "forms": {
+      "iron-angle": {
+        "h1": "Steel angle price",
+        "title": "Steel angle price today on the Iran Mercantile Exchange",
+        "description": "Today's steel angle prices on the Iran Mercantile Exchange by size and producer, with the source and the last update.",
+        "subtitle": "Today's steel angle prices on the Iran Mercantile Exchange, by size and producer, with the source and the last update.",
+        "intro": "The price of steel angle depends on the size (for example 5 or 8) and the producer, so each row above is one size from one producer."
+      },
+      "iron-channel": {
+        "h1": "Steel channel price",
+        "title": "Steel channel price today on the Iran Mercantile Exchange",
+        "description": "Today's steel channel prices on the Iran Mercantile Exchange by size and producer, with the source and the last update.",
+        "subtitle": "Today's steel channel prices on the Iran Mercantile Exchange, by size and producer, with the source and the last update.",
+        "intro": "The price of steel channel depends on the size (for example 6.5 or 10) and the producer, so each row above is one size from one producer."
+      },
+      "iron-billet": {
+        "h1": "Steel bloom and billet price",
+        "title": "Steel bloom and billet price today on the IME",
+        "description": "Today's steel bloom and billet prices on the Iran Mercantile Exchange by section and producer, with the source and the last update.",
+        "subtitle": "Today's steel bloom and billet prices on the Iran Mercantile Exchange, by section and producer, with the source and the last update.",
+        "intro": "Steel bloom is the raw material for rolling rebar and beams. Its price depends on the section, the alloy and the producer, so each row above is one type from one producer."
+      },
+      "iron-slab": {
+        "h1": "Steel slab price",
+        "title": "Steel slab price today on the Iran Mercantile Exchange",
+        "description": "Today's steel slab prices on the Iran Mercantile Exchange by type and producer, with the source and the last update.",
+        "subtitle": "Today's steel slab prices on the Iran Mercantile Exchange, by type and producer, with the source and the last update.",
+        "intro": "Slab is the raw material for rolling sheet. Its price depends on the type and the producer, so each row above is one type from one producer."
+      },
+      "iron-sponge-iron": {
+        "h1": "Sponge iron price",
+        "title": "Sponge iron price today on the Iran Mercantile Exchange",
+        "description": "Today's sponge iron prices on the Iran Mercantile Exchange by type and producer, with the source and the last update.",
+        "subtitle": "Today's sponge iron prices on the Iran Mercantile Exchange, by type and producer, with the source and the last update.",
+        "intro": "Sponge iron is a raw material for making steel. Its price depends on the type (for example briquette) and the producer, so each row above is one type from one producer."
+      },
+      "iron-iron-ore": {
+        "h1": "Iron ore, pellet and concentrate price",
+        "title": "Iron ore, pellet and concentrate price today on the IME",
+        "description": "Today's iron ore, pellet and iron ore concentrate prices on the Iran Mercantile Exchange by producer, with the source and the last update.",
+        "subtitle": "Today's iron ore, pellet and concentrate prices on the Iran Mercantile Exchange, by producer, with the source and the last update.",
+        "intro": "Iron ore, concentrate and pellet are the raw material stages of iron and steel. Each row above is the price of one type from one producer."
+      },
       "iron-rebar": {
         "h1": "Rebar price",
         "title": "Rebar price today on the Iran Mercantile Exchange",

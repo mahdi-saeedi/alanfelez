@@ -57,6 +57,12 @@ export const PRICE_FORMS = [
   { metal: "iron", slug: "rebar", name: /(میلگرد|rebar)/i },
   { metal: "iron", slug: "beam", name: /(تیرآهن|\bbeam)/i },
   { metal: "iron", slug: "sheet", name: /^(ورق|sheet)/i },
+  { metal: "iron", slug: "angle", name: /^(نبشی|angle)/i },
+  { metal: "iron", slug: "channel", name: /^(ناودانی|channel)/i },
+  { metal: "iron", slug: "billet", name: /^(شمش|bloom|billet)/i },
+  { metal: "iron", slug: "slab", name: /^(تختال|slab)/i },
+  { metal: "iron", slug: "sponge-iron", name: /(آهن اسفنجی|sponge iron)/i },
+  { metal: "iron", slug: "iron-ore", name: /(سنگ آهن|iron ore|گندله|pellet|کنسانتره|concentrate)/i },
 ] as const;
 
 export type PriceForm = (typeof PRICE_FORMS)[number];
