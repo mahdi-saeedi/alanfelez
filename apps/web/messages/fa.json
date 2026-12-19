@@ -302,7 +302,6 @@
     "tickerWorld": "جهانی",
     "tickerIme": "بورس کالا",
     "moversNone": "فعلاً تغییری ثبت نشده است.",
-    "groupAvg": "میانگین",
     "groupRange": "از {min} تا {max}",
     "groupClose": "بستن",
     "groupShow": "نمایش {n, plural, other {# محصول}}",
@@ -325,7 +324,6 @@
     "change": "تغییر ({range})",
     "high": "بیشترین",
     "low": "کمترین",
-    "avg": "میانگین",
     "ranges": {
       "1D": "۱ روز",
       "1W": "۱ هفته",

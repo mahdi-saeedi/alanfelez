@@ -302,7 +302,6 @@
     "tickerWorld": "World",
     "tickerIme": "IME",
     "moversNone": "No changes recorded yet.",
-    "groupAvg": "average",
     "groupRange": "{min} to {max}",
     "groupClose": "Close",
     "groupShow": "Show {n, plural, one {# product} other {# products}}",
@@ -325,7 +324,6 @@
     "change": "Change ({range})",
     "high": "High",
     "low": "Low",
-    "avg": "Average",
     "ranges": {
       "1D": "1D",
       "1W": "1W",

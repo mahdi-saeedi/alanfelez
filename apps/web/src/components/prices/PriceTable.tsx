@@ -443,10 +443,8 @@ export function PriceTable({ rows, locked = [], plan = "", display = {}, grouped
             <span className={`flex w-full items-center justify-between gap-4 ps-10 text-xs sm:w-auto sm:ps-0 ${isOpen ? "text-white/70" : "text-text-2"}`}>
               {sum.avg ? (
                 <span className="flex flex-wrap items-baseline gap-x-1.5">
-                  {t("groupAvg")}
-                  <span className={`text-sm font-extrabold tabular-nums ${isOpen ? "text-white" : "text-text"}`}>{price(sum.avg, sum.usd)}</span>
+                  <span className={`text-sm font-extrabold tabular-nums ${isOpen ? "text-white" : "text-text"}`}>{t("groupRange", { min: price(sum.min!, sum.usd), max: price(sum.max!, sum.usd) })}</span>
                   {unit(s0, display)}
-                  <span className="hidden tabular-nums lg:inline">· {t("groupRange", { min: price(sum.min!, sum.usd), max: price(sum.max!, sum.usd) })}</span>
                 </span>
               ) : sum.locked ? (
                 <span className="inline-flex items-center gap-1 font-bold text-gold-dark"><LockIcon className="h-4 w-4" />{plan}</span>
@@ -503,7 +501,7 @@ export function PriceTable({ rows, locked = [], plan = "", display = {}, grouped
     );
   }
 
-  // The folded group of a flat list: name, number of sizes, average price, lowest–highest, average change; a click opens its rows.
+  // The folded group of a flat list: name, number of sizes, lowest–highest price, average change; a click opens its rows.
   const groupRow = (key: string, name: string, items: Item[]) => {
     const isOpen = opened(key, items);
     const sum = summary(key, items);
@@ -527,9 +525,7 @@ export function PriceTable({ rows, locked = [], plan = "", display = {}, grouped
         <td className="px-2 py-3 xl:px-3 2xl:px-4">
           {sum.avg ? (
             <span className="block">
-              <span className={`text-xs ${isOpen ? "text-white/60" : "text-text-3"}`}>{t("groupAvg")} </span>
-              <span className="text-base font-extrabold tabular-nums">{price(sum.avg, sum.usd)}</span>
-              <span className={`block text-xs tabular-nums ${isOpen ? "text-white/60" : "text-text-3"}`}>{t("groupRange", { min: price(sum.min!, sum.usd), max: price(sum.max!, sum.usd) })}</span>
+              <span className="text-base font-extrabold tabular-nums">{t("groupRange", { min: price(sum.min!, sum.usd), max: price(sum.max!, sum.usd) })}</span>
             </span>
           ) : sum.locked ? (
             <Link href="/plans" onClick={(e) => e.stopPropagation()} className="inline-flex items-center gap-1.5 rounded-full border border-gold/50 px-2.5 py-0.5 text-xs font-bold text-gold-dark hover:bg-gold/10"><LockIcon className="h-4 w-4" />{plan}</Link>
