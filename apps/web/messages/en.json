@@ -1109,6 +1109,13 @@
       }
     },
     "forms": {
+      "lead-ingot": {
+        "h1": "Lead ingot price",
+        "title": "Lead ingot price today on the Iran Mercantile Exchange",
+        "description": "Today's lead ingot prices on the Iran Mercantile Exchange, from 99.95 to 99.99 percent purity by producer, with the source and the last update.",
+        "subtitle": "Today's lead ingot prices on the Iran Mercantile Exchange, by purity and producer, with the source and the last update.",
+        "intro": "The price of lead ingot depends on purity (for example 99.98 or 99.99 percent) and the producer, so each row above is one purity from one producer."
+      },
       "iron-angle": {
         "h1": "Steel angle price",
         "title": "Steel angle price today on the Iran Mercantile Exchange",

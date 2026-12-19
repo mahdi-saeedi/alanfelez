@@ -53,6 +53,7 @@ export const PRICE_FORMS = [
   { metal: "copper", slug: "wire-rod", code: "cr" },
   { metal: "copper", slug: "cathode", code: "oac" },
   { metal: "zinc", slug: "ingot", code: "zi" },
+  { metal: "lead", slug: "ingot", code: "lead" },
   // Iron products have no common code, so they are matched by name (Persian or English) and also include the locked open-market rows.
   { metal: "iron", slug: "rebar", name: /(میلگرد|rebar)/i },
   { metal: "iron", slug: "beam", name: /(تیرآهن|\bbeam)/i },
