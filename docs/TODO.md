@@ -664,3 +664,5 @@ Last updated: 2026-12-08 (Release checks pushed images; registry garbage-collect
 - [ ] **TEMPORARY, remove on 2026-12-20:** zinc and iron big-move SMS is muted for prices entered before 20 Dec 08:00 Tehran (`mutedMoves` in `services/api/internal/alerts/auto.go`, owner 2026-12-19). Tomorrow: delete `mutedMoves`/`moveMuted` and `mute_test.go`, ship, publish.
 
 - [x] 2026-12-19: Next.js 16.4.1 → 16.5.3 and `qs` pinned to >=6.16.1 (pnpm audit: no known vulnerabilities). Owner approved; on staging, publish waits for his OK.
+
+- [x] 2026-12-19: plain `/prices` is now a per-metal summary (owner OK); movers no longer carry every row into the browser (972 KB → 329 KB, 2.8 s → ~0.4 s locally). Filtered pages list rows as before.
