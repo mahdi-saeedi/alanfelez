@@ -52,6 +52,7 @@ ${articleLines ? `\n## Educational articles / مقالات آموزشی\n${artic
 ## About / درباره
 - [پرسش‌های متداول](${SITE_URL}/faq)
 - [درباره الان‌فلز](${SITE_URL}/about)
+- [روش و منبع قیمت‌ها](${SITE_URL}/methodology): where each price comes from (Iran Mercantile Exchange, LME, market contacts) and how often it is updated
 - [تماس با ما](${SITE_URL}/contact)
 - [پلن‌ها](${SITE_URL}/plans)
 

@@ -23,6 +23,22 @@ const COMPANY = [
   ["methodology", "/methodology"],
 ] as const;
 
+// The most searched price pages, linked from every page so search engines and visitors find them (SEO, owner 2026-12-19).
+// Labels are the pages' own headings (messages seo.forms / seo.landing).
+const POPULAR = [
+  ["forms", "aluminum-ingot", "/prices/aluminum/ingot"],
+  ["forms", "aluminum-billet", "/prices/aluminum/billet"],
+  ["forms", "copper-cathode", "/prices/copper/cathode"],
+  ["forms", "zinc-ingot", "/prices/zinc/ingot"],
+  ["forms", "lead-ingot", "/prices/lead/ingot"],
+  ["forms", "iron-rebar", "/prices/iron/rebar"],
+  ["forms", "iron-beam", "/prices/iron/beam"],
+  ["forms", "iron-sheet", "/prices/iron/sheet"],
+  ["landing.category", "scrap", "/prices?category=scrap"],
+  ["landing.market", "global", "/prices?market=global"],
+  ["landing.market", "ime", "/prices?market=ime"],
+] as const;
+
 // Networks as set in the admin (Settings); only the ones with a URL are shown, then email (contact settings).
 // Simple line icons in the site's style (self-hosted, no brand assets from foreign CDNs).
 const NETWORKS = ["instagram", "telegram", "whatsapp", "bale", "eitaa", "linkedin"] as const;
@@ -130,6 +146,15 @@ export async function Footer() {
           {site?.enamad && <EnamadBadge id={site.enamad.id} code={site.enamad.code} className="mt-5" />}
         </div>
       </div>
+
+      <nav aria-label={t("footer.popular")} className="border-t border-graphite-3">
+        <div className="mx-auto max-w-7xl px-4 py-5">
+          <h2 className={heading}>{t("footer.popular")}</h2>
+          <ul className="flex flex-wrap gap-x-5 gap-y-2">
+            {POPULAR.map(([ns, key, href]) => <li key={href}><Link href={href} className={link}>{t(`seo.${ns}.${key}.h1`)}</Link></li>)}
+          </ul>
+        </div>
+      </nav>
 
       <div className="border-t border-graphite-3">
         <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-5 text-xs sm:flex-row sm:flex-wrap sm:items-center sm:justify-between">
