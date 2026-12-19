@@ -9,7 +9,7 @@ import { LANDING_CATEGORIES, LANDING_MARKETS, minLandingRows, PRICE_FORMS, landi
 // Rendered on request, never at build time (it needs the API); the API calls below are cached for 10 minutes.
 export const dynamic = "force-dynamic";
 
-const PAGES_ALL = ["/", "/prices", "/chart", "/analysis", "/articles", "/auctions", "/calculator", "/plans", "/faq", "/about", "/contact", "/terms", "/privacy"];
+const PAGES_ALL = ["/", "/prices", "/chart", "/analysis", "/articles", "/auctions", "/calculator", "/plans", "/faq", "/methodology", "/about", "/contact", "/terms", "/privacy"];
 
 /**
  * sitemap.xml (NFR SEO-2): every public page, each metal's price page and published article, with the English alternate when the English
