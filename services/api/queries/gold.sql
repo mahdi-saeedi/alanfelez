@@ -216,15 +216,25 @@ WHERE u.phone_e164 IS NOT NULL AND u.blocked_at IS NULL AND u.deleted_at IS NULL
 -- `since`. The alert is keyed by the price point, so one entry alerts once: a latest price nobody updates keeps its
 -- move against the old close, and alerted again every morning before (client, 2026-11-17).
 SELECT s.id AS series_id, s.slug AS series_slug, s.currency, s.unit, pr.metal_id, pr.name_fa AS product_fa, pr.name_en AS product_en,
+       m.name_fa AS metal_fa, m.name_en AS metal_en,
        l.price_minor, l.prev_close_minor::bigint AS prev_close_minor, l.point_id
 FROM market.price_latest l
 JOIN market.price_series s ON s.id = l.series_id AND s.active
 JOIN market.markets mk ON mk.id = s.market_id AND mk.scope = 'domestic'
 JOIN market.products pr ON pr.id = s.product_id
+JOIN market.metals m ON m.id = pr.metal_id
 WHERE l.prev_close_minor IS NOT NULL AND l.prev_close_minor > 0
   AND l.updated_at >= sqlc.arg(since)::timestamptz
   AND abs(l.price_minor - l.prev_close_minor) * 10000 >= sqlc.arg(min_bp)::bigint * l.prev_close_minor;
 
+
+-- name: LastMoveAlertPoint :one
+-- The newest price point a user's big-move SMS for one metal already covered (0 = none): the move alert is one SMS per
+-- metal listing its products, keyed price_move:<user>:m<metal>:<newest point> (client, 2026-12-19).
+SELECT coalesce(max(split_part(n.dedupe_key, ':', 4)::bigint), 0)::bigint
+FROM app.notifications n
+WHERE n.user_id = sqlc.arg(user_id) AND n.template = 'price_move' AND n.status = 'sent'
+  AND n.dedupe_key LIKE 'price_move:' || sqlc.arg(user_id)::text || ':m' || (sqlc.arg(metal_id)::int)::text || ':%';
 
 -- name: UncoveredPriceChanges :one
 -- How many of a metal's changed prices in one market (since its cursor) the user hasn't had a move alert for since
@@ -245,8 +255,10 @@ WHERE l.updated_at > c.notified_through AND l.price_minor IS DISTINCT FROM l.pre
   AND NOT EXISTS (
     SELECT 1 FROM app.notifications n
     WHERE n.user_id = sqlc.arg(user_id) AND n.template = 'price_move' AND n.status = 'sent'
-      AND n.dedupe_key LIKE 'price_move:' || sqlc.arg(user_id)::text || ':' || s.id || ':%'
-      AND n.created_at >= l.updated_at);
+      AND n.dedupe_key LIKE 'price_move:' || sqlc.arg(user_id)::text || ':m' || p.metal_id || ':%'
+      AND n.created_at >= l.updated_at
+      AND l.prev_close_minor > 0
+      AND abs(l.price_minor - l.prev_close_minor) * 10000 >= sqlc.arg(min_bp)::bigint * l.prev_close_minor);
 
 -- name: SubscriptionBoughtAt :one
 -- When a subscription was created (bought or granted): the "choose your SMS metals" notice runs 7 days from it.

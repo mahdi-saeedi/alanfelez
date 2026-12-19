@@ -263,6 +263,9 @@ type Querier interface {
 	InsertTicketMessage(ctx context.Context, arg InsertTicketMessageParams) (InsertTicketMessageRow, error)
 	// The last published price before a moment (used for prev_close when the latest point is replaced out of order).
 	LastCloseBefore(ctx context.Context, arg LastCloseBeforeParams) (int64, error)
+	// The newest price point a user's big-move SMS for one metal already covered (0 = none): the move alert is one SMS per
+	// metal listing its products, keyed price_move:<user>:m<metal>:<newest point> (client, 2026-12-19).
+	LastMoveAlertPoint(ctx context.Context, arg LastMoveAlertPointParams) (int64, error)
 	// For manual grants: extend after the latest active subscription of the same plan.
 	LatestEndForPlan(ctx context.Context, arg LatestEndForPlanParams) (pgtype.Timestamptz, error)
 	LatestPriceBySlug(ctx context.Context) ([]LatestPriceBySlugRow, error)
