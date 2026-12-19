@@ -6,9 +6,11 @@ import { filterPrices, getPrices } from "@/lib/prices";
 import { getDollarRate, getMetals } from "@/lib/content";
 import { PriceTable } from "@/components/prices/PriceTable";
 import { Movers } from "@/components/prices/Movers";
+import { moverRows } from "@/lib/movers";
 import { TodayCard } from "@/components/prices/TodayCard";
 import { LiveDot } from "@/components/prices/LiveDot";
 import { LockIcon } from "@/components/Locked";
+import { MetalIcon } from "@/components/prices/MetalIcon";
 import { formMatcher, formsOf, formKey, type PriceForm } from "@/lib/price-landing";
 
 /**
@@ -71,6 +73,22 @@ export async function PricesView({ locale, metal, query, title, subtitle, form }
     const m = "metal" in q ? q.metal : metal;
     return { pathname: m ? `/prices/${m}` : "/prices", query: clean({ category, market, ...q, metal: undefined }) };
   };
+  // The plain /prices (no filter chosen) is a summary: one card per metal with its categories, so the page stays light
+  // (owner, 2026-12-19: ~870 rows took 2-3 s). Every metal's prices are on its own page; a chosen filter lists rows as before.
+  const summary = !metal && !category && !market && !form;
+  const summaryCards = summary
+    ? metals.flatMap((tab) => {
+        const m = { slug: tab.slug ?? "", name: tab.name };
+        if (!m.slug) return [];
+        const series = [...all.items.map((r) => r.series), ...(all.lockedSeries ?? [])].filter((s) => s.metal.slug === m.slug);
+        const perCategory = allCategories.flatMap((c) => {
+          const n = series.filter((s) => s.category.slug === c.slug).length;
+          return n && c.slug ? [{ slug: c.slug, name: c.name, n }] : [];
+        });
+        const newest = all.items.filter((r) => r.series.metal.slug === m.slug).map((r) => r.observedAt).filter(Boolean).sort().at(-1);
+        return [{ ...m, count: series.length, perCategory, newest }];
+      })
+    : [];
   const steps = [
     { key: "metal", items: [{ slug: undefined, name: t("all") }, ...metals], active: metal, link: (slug?: string) => href({ metal: slug }) },
     { key: "category", items: [{ slug: undefined, name: t("all") }, ...categories], active: category, link: (slug?: string) => href({ category: slug }) },
@@ -120,6 +138,38 @@ export async function PricesView({ locale, metal, query, title, subtitle, form }
             </nav>
           )}
 
+          {summary ? (
+            <div>
+              <p className="mb-3 text-sm text-text-2">{t("summaryHint")}</p>
+              <ul className="grid gap-3 sm:grid-cols-2">
+                {summaryCards.map((m) => (
+                  <li key={m.slug} className="rounded-card border border-border bg-surface p-4 shadow-soft">
+                    <Link href={`/prices/${m.slug}`} className="flex items-center gap-3 hover:text-gold-dark">
+                      <MetalIcon slug={m.slug} className="h-10 w-10" />
+                      <span className="flex-1">
+                        <span className="block text-lg font-extrabold">{t("summaryOpen", { metal: m.name })}</span>
+                        <span className="block text-xs text-text-3">
+                          {t("summaryProducts", { count: m.count })}
+                          {m.newest ? ` · ${t("lastUpdate", { time: formatDate(m.newest, locale, true) })}` : ""}
+                        </span>
+                      </span>
+                    </Link>
+                    {m.perCategory.length > 0 && (
+                      <ul className="mt-3 flex flex-wrap gap-2 text-xs">
+                        {m.perCategory.map((c) => (
+                          <li key={c.slug}>
+                            <Link href={`/prices/${m.slug}?category=${c.slug}`} className="rounded-full border border-border bg-surface-2 px-3 py-1 hover:border-gold">
+                              {c.name} <span className="text-text-3">({formatNumber(c.n, locale)})</span>
+                            </Link>
+                          </li>
+                        ))}
+                      </ul>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ) : (
           <div className="overflow-hidden rounded-card border border-border bg-surface shadow-soft">
             {rows.length || lockedSeries.length ? (
               <PriceTable rows={rows} locked={lockedSeries.slice(0, LOCKED_ROWS)} plan={plan} grouped={!!metal} />
@@ -148,6 +198,7 @@ export async function PricesView({ locale, metal, query, title, subtitle, form }
               {latest && <span>{t("lastUpdate", { time: formatDate(latest, locale, true) })}</span>}
             </div>
           </div>
+          )}
           <p className="text-xs text-text-3">{t("info")}</p>
 
           <div className="flex flex-wrap items-center justify-between gap-4 rounded-card border border-border bg-surface p-5 shadow-soft">
@@ -171,7 +222,7 @@ export async function PricesView({ locale, metal, query, title, subtitle, form }
             dollar={dollarRate ? { label: t("today.dollar"), price: formatToman(String(dollarRate.rial), locale), updated: `${t("today.updated")} ${formatDate(dollarRate.updatedAt, locale)}، ${formatTime(dollarRate.updatedAt, locale)}`, source: t("today.source") } : undefined}
           />
           {/* One metal chosen: the movers are that metal's, whatever the category or market (client, 2026-12-02). */}
-          <Movers rows={metal ? all.items.filter((r) => r.series.metal.slug === metal) : all.items} />
+          <Movers rows={moverRows(metal ? all.items.filter((r) => r.series.metal.slug === metal) : all.items)} />
           <section className="rounded-card border border-border bg-surface p-4 shadow-soft">
             <h2 className="mb-2 text-sm font-bold">{t("sources")}</h2>
             <ul className="space-y-1.5 text-sm text-text-2">

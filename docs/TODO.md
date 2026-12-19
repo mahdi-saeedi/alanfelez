@@ -666,3 +666,4 @@ Last updated: 2026-12-08 (Release checks pushed images; registry garbage-collect
 - [x] 2026-12-19: Next.js 16.4.1 → 16.5.3 and `qs` pinned to >=6.16.1 (pnpm audit: no known vulnerabilities). Owner approved; on staging, publish waits for his OK.
 
 - [x] 2026-12-19: HSTS header on the API (`api.alanfelez.ir`). Still open from the security list: Keycloak master console is public (ingress; auth/deploy, ask owner first).
+- [x] 2026-12-19: plain `/prices` is now a per-metal summary (owner OK); movers no longer carry every row into the browser (972 KB → 329 KB, 2.8 s → ~0.4 s locally). Filtered pages list rows as before.
