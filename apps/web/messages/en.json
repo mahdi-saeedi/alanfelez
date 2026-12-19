@@ -18,6 +18,7 @@
     "contact": "Contact",
     "terms": "Terms",
     "privacy": "Privacy",
+    "methodology": "Price method and sources",
     "licenses": "Licences & trust",
     "menu": "Menu",
     "close": "Close menu",
@@ -1034,6 +1035,18 @@
     "read": "Read the article",
     "prev": "Previous",
     "next": "Next"
+  },
+  "methodology": {
+    "title": "Price method and sources",
+    "description": "Where Alan Felez prices come from: the Iran Mercantile Exchange, the London Metal Exchange (LME) and market contacts, and how often each price is updated.",
+    "intro": "Alan Felez publishes price information and analysis of the metals market; it does not buy or sell. Next to every price you see its source and the time of its last update.",
+    "sections": [
+      { "h": "Iran Mercantile Exchange prices", "p": "Taken from the official site of the Iran Mercantile Exchange (ime.co.ir) and shown by product and producer." },
+      { "h": "World prices", "p": "Taken from the London Metal Exchange (LME) and shown in US dollars per ton for each metal." },
+      { "h": "Scrap and open-market prices", "p": "Gathered from a network of market contacts. These prices are updated one to three times a day, depending on how much the market moves." },
+      { "h": "How firm are the prices?", "p": "Prices are market information and estimates, not firm prices. Before any deal, ask the seller or buyer for the price." }
+    ],
+    "contact": "Seen a wrong price? Tell us on the contact page."
   },
   "seo": {
     "landing": {

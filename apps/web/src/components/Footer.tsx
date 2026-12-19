@@ -20,6 +20,7 @@ const COMPANY = [
   ["about", "/about"],
   ["contact", "/contact"],
   ["faq", "/faq"],
+  ["methodology", "/methodology"],
 ] as const;
 
 // Networks as set in the admin (Settings); only the ones with a URL are shown, then email (contact settings).
