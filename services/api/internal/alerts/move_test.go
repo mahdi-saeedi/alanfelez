@@ -10,20 +10,17 @@ import (
 	"github.com/alanfelez/alanfelez/services/api/internal/dbq"
 )
 
-func move(fa string, price, prev int64) dbq.BigDailyMovesRow {
-	return dbq.BigDailyMovesRow{ProductFa: fa, MetalFa: "آهن", MetalEn: pgtype.Text{String: "Iron", Valid: true}, Currency: "IRR", Unit: "kg", PriceMinor: price, PrevCloseMinor: prev}
+func move(fa string, price int64) dbq.BigDailyMovesRow {
+	return dbq.BigDailyMovesRow{ProductFa: fa, MetalFa: "آهن", MetalEn: pgtype.Text{String: "Iron", Valid: true}, Currency: "IRR", Unit: "kg", PriceMinor: price, PrevCloseMinor: 1000}
 }
 
 func TestMoveMessageList(t *testing.T) {
 	texts := autoDefaults
 	moves := []dbq.BigDailyMovesRow{
-		move("میلگرد ۲", 1120, 1000), move("تیرآهن", 865, 1000), move("ضایعات آهن", 875, 1000),
-		move("نبشی", 1100, 1000), move("ورق", 1150, 1000), move("قوطی (تولیدکننده بسیار طولانی)", 1300, 1000),
+		move("میلگرد ۲", 1120), move("تیرآهن", 865), move("ضایعات آهن", 875),
+		move("نبشی", 1100), move("ورق", 1150), move("قوطی (تولیدکننده بسیار طولانی)", 1300),
 	}
-	m, err := moveMessage(texts, moves, "fa")
-	if err != nil {
-		t.Fatal(err)
-	}
+	m := moveMessage(texts, moves, "fa")
 	if m.Template != "price_alert_list_4" || len(m.Params) != 6 {
 		t.Fatalf("4 biggest of 6: %s %v", m.Template, m.Params)
 	}
@@ -39,11 +36,11 @@ func TestMoveMessageList(t *testing.T) {
 			t.Fatalf("%s too long: %q", p.Name, p.Value)
 		}
 	}
-	two, _ := moveMessage(texts, moves[:2], "fa")
+	two := moveMessage(texts, moves[:2], "fa")
 	if two.Template != "price_alert_list_2" || len(two.Params) != 4 {
 		t.Fatalf("two: %s %v", two.Template, two.Params)
 	}
-	one, _ := moveMessage(texts, moves[:1], "fa")
+	one := moveMessage(texts, moves[:1], "fa")
 	if one.Template != "price_alert" {
 		t.Fatalf("one product keeps the per-product SMS: %s", one.Template)
 	}

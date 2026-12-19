@@ -174,11 +174,7 @@ func (s *Service) AutoAt(ctx context.Context, now time.Time) (sent int, err erro
 		}
 		lang := langOf(u.Locale)
 		key := fmt.Sprintf("%s:%s:m%d:%d", tmplMove, uuid.UUID(u.UserID.Bytes), u.MetalID, newest)
-		msg, err := moveMessage(texts, fresh, lang)
-		if err != nil {
-			return sent, err
-		}
-		ok, _, err := s.deliver(ctx, q, perUser, u.UserID, u.PhoneE164.String, key, tmplMove, msg)
+		ok, _, err := s.deliver(ctx, q, perUser, u.UserID, u.PhoneE164.String, key, tmplMove, moveMessage(texts, fresh, lang))
 		if err != nil {
 			return sent, err
 		}
@@ -362,7 +358,7 @@ func isNoRows(err error) bool { return errors.Is(err, pgx.ErrNoRows) }
 
 // moveMessage builds the big-move SMS for one metal: a single product keeps the per-product message (price and change);
 // several give the metal, how many moved and the MaxMoveLines biggest moves, one «name change» line each.
-func moveMessage(texts map[string]map[string]string, moves []dbq.BigDailyMovesRow, lang string) (notify.Message, error) {
+func moveMessage(texts map[string]map[string]string, moves []dbq.BigDailyMovesRow, lang string) notify.Message {
 	name := func(m dbq.BigDailyMovesRow) string {
 		if lang == "en" && m.ProductEn.Valid && m.ProductEn.String != "" {
 			return m.ProductEn.String
@@ -381,7 +377,7 @@ func moveMessage(texts map[string]map[string]string, moves []dbq.BigDailyMovesRo
 			Template: smsTemplate,
 			Body:     strings.NewReplacer("{product}", name(m), "{price}", price, "{change}", change).Replace(texts[tmplMove][lang]),
 			Params:   append(productParams, notify.Param{Name: "PRICE", Value: FitParam(price)}, notify.Param{Name: "CHANGE", Value: FitParam(change)}),
-		}, nil
+		}
 	}
 	sorted := append([]dbq.BigDailyMovesRow(nil), moves...)
 	sort.SliceStable(sorted, func(i, j int) bool { return abs64(bp(sorted[i])) > abs64(bp(sorted[j])) })
@@ -402,7 +398,7 @@ func moveMessage(texts map[string]map[string]string, moves []dbq.BigDailyMovesRo
 		params = append(params, notify.Param{Name: fmt.Sprintf("LINE%d", i+1), Value: line})
 	}
 	body := strings.NewReplacer("{metal}", metal, "{count}", count, "{lines}", strings.Join(lines, "\n")).Replace(texts[tmplMoveList][lang])
-	return notify.Message{Template: fmt.Sprintf("price_alert_list_%d", len(shown)), Body: body, Params: params}, nil
+	return notify.Message{Template: fmt.Sprintf("price_alert_list_%d", len(shown)), Body: body, Params: params}
 }
 
 func abs64(v int64) int64 {
