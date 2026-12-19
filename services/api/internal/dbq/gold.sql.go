@@ -105,7 +105,7 @@ func (q *Queries) AlertsSentSince(ctx context.Context, arg AlertsSentSinceParams
 
 const bigDailyMoves = `-- name: BigDailyMoves :many
 SELECT s.id AS series_id, s.slug AS series_slug, s.currency, s.unit, pr.metal_id, pr.name_fa AS product_fa, pr.name_en AS product_en,
-       m.name_fa AS metal_fa, m.name_en AS metal_en,
+       m.name_fa AS metal_fa, m.name_en AS metal_en, m.slug AS metal_slug, l.updated_at,
        l.price_minor, l.prev_close_minor::bigint AS prev_close_minor, l.point_id
 FROM market.price_latest l
 JOIN market.price_series s ON s.id = l.series_id AND s.active
@@ -132,6 +132,8 @@ type BigDailyMovesRow struct {
 	ProductEn      pgtype.Text
 	MetalFa        string
 	MetalEn        pgtype.Text
+	MetalSlug      string
+	UpdatedAt      pgtype.Timestamptz
 	PriceMinor     int64
 	PrevCloseMinor int64
 	PointID        int64
@@ -159,6 +161,8 @@ func (q *Queries) BigDailyMoves(ctx context.Context, arg BigDailyMovesParams) ([
 			&i.ProductEn,
 			&i.MetalFa,
 			&i.MetalEn,
+			&i.MetalSlug,
+			&i.UpdatedAt,
 			&i.PriceMinor,
 			&i.PrevCloseMinor,
 			&i.PointID,
