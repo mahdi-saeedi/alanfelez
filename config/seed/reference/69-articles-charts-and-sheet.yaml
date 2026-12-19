@@ -1,0 +1,224 @@
+# Three educational «مقالات» of 2026-12-19 (owner: «do what gives the best result; two articles on the price chart of an IME product with a picture of the site's own chart,
+# for example an aluminium ingot and copper cathode»), plus one on aluminium sheet. Written by Claude for the owner to read on staging before the main site.
+# The two chart pictures are screenshots of the site's own chart page (apps/web/public/articles/ime-*-chart/chart.png, taken 2026-12-19, 6-month range,
+# prices of 26 Azar 1405); the numbers that are inside a picture are dated in its caption. The text itself has no price numbers.
+# insert_missing: added once; afterwards they are ordinary articles the client edits or archives in the admin (this file never overwrites them).
+version: 1
+datasets:
+  - name: articles
+    rows:
+      - slug: ime-aluminum-ingot-price-chart
+        type: article
+        status: published
+        metal: aluminum
+        category: economy
+        published_days_ago: 0.0003
+        read_minutes: 4
+        author_fa: "تحریریه الان‌فلز"
+        author_en: "Alan Felez Editorial"
+        keywords_fa: "نمودار قیمت شمش آلومینیوم، قیمت شمش آلومینیوم بورس کالا، شمش ۹۹٫۸، روند قیمت آلومینیوم، خواندن نمودار بورس کالا"
+        title_fa: "نمودار قیمت شمش آلومینیوم در بورس کالا را چطور بخوانیم؟ نمونه‌ی شمش ۹۹٫۸"
+        summary_fa: "با یک نمونه‌ی واقعی، یعنی نمودار شش‌ماهه‌ی شمش ۱۰۰۰p-۹۹٫۸ در بورس کالا، یاد بگیرید عددهای بالای نمودار، بازه‌ی زمانی و فاصله‌ی بین نقطه‌ها چه می‌گویند و چه چیزی را نباید از نمودار نتیجه گرفت."
+        cover_url: /articles/ime-aluminum-ingot-chart/chart.png
+        body_fa: |
+          <p>قیمت شمش آلومینیوم در بورس کالا هر روز تغییر نمی‌کند و هر تولیدکننده و هر عیار قیمت خودش را دارد. نمودار کمک می‌کند به‌جای یک عدد، روند را ببینید. در این مقاله با یک نمونه‌ی واقعی، شمش ۱۰۰۰p-۹۹٫۸ آلومینیوم المهدی، نمودار الان‌فلز را قدم‌به‌قدم می‌خوانیم.</p>
+          <figure><img src="/articles/ime-aluminum-ingot-chart/chart.png" alt="نمودار شش‌ماهه‌ی قیمت شمش 1000p-99.8 آلومینیوم المهدی در بورس کالا، از صفحه‌ی نمودار قیمت الان‌فلز" width="924" height="514" loading="lazy"><figcaption>نمودار شش‌ماهه‌ی شمش ۱۰۰۰p-۹۹٫۸ (آلومینیوم المهدی) در بورس کالا، گرفته‌شده در ۲۶ آذر ۱۴۰۵. در آن روز قیمت فعلی ۷۸۴٬۱۴۷ تومان برای هر کیلوگرم بود. منبع: الان‌فلز (بورس کالای ایران).</figcaption></figure>
+          <h2>عددهای بالای نمودار</h2>
+          <ul>
+          <li><strong>قیمت فعلی:</strong> آخرین قیمت ثبت‌شده برای همین محصول، با واحد کنار آن (تومان برای هر کیلوگرم).</li>
+          <li><strong>تغییر:</strong> درصد تغییر قیمت در بازه‌ی انتخاب‌شده، یعنی قیمت فعلی نسبت به اولین نقطه‌ی همان بازه. در تصویر بازه‌ی «۶ ماه» انتخاب شده است.</li>
+          <li><strong>بیشترین، کمترین و میانگین:</strong> بالاترین، پایین‌ترین و میانگین قیمت‌های ثبت‌شده در همان بازه. فاصله‌ی بیشترین و کمترین نشان می‌دهد قیمت در آن بازه چقدر نوسان داشته است.</li>
+          </ul>
+          <h2>بازه‌ی زمانی را عوض کنید</h2>
+          <p>بالای نمودار دکمه‌های «۱ هفته» تا «بیشینه» هست. بازه‌ی کوتاه حرکت‌های اخیر را نشان می‌دهد و بازه‌ی بلند روند کلی را. یک جهش در نمودار یک‌ماهه ممکن است در نمودار شش‌ماهه فقط بخشی از یک روند بلندتر باشد.</p>
+          <h2>چرا بین بعضی نقطه‌ها فاصله هست؟</h2>
+          <p>قیمت بورس کالا از معامله‌های بورس می‌آید. در روزی که برای یک محصول معامله‌ای ثبت نشود، قیمت تازه‌ای هم نداریم، پس ممکن است بین دو نقطه چند روز فاصله باشد. این طبیعی است و خطای نمودار نیست.</p>
+          <h2>چه چیزی را نباید از نمودار نتیجه گرفت؟</h2>
+          <ul>
+          <li><strong>نمودار پیش‌بینی نیست.</strong> روندی که در گذشته دیده‌اید ممکن است ادامه پیدا نکند.</li>
+          <li><strong>هر تولیدکننده قیمت خودش را دارد.</strong> شمش همان عیار از تولیدکننده‌ی دیگر ممکن است قیمت متفاوتی داشته باشد. تولیدکننده را از فهرست «محصول» عوض کنید و دو نمودار را کنار هم ببینید.</li>
+          <li><strong>عیار و آلیاژ مهم است.</strong> قیمت شمش خالص با شمش آلیاژی قابل مقایسه نیست. درباره‌ی عیار بیشتر در مقاله‌ی <a href="/articles/aluminum-ingot-purity-grades">شمش آلومینیوم و درصد خلوص</a> بخوانید.</li>
+          </ul>
+          <h2>خودتان امتحان کنید</h2>
+          <p>نمودار همین محصول را در <a href="/chart?series=aluminum-ime-alm-ap06101-ime&amp;range=6M">صفحه‌ی نمودار قیمت</a> ببینید و قیمت‌های روز شمش‌ها را در <a href="/prices/aluminum/ingot">صفحه‌ی قیمت شمش آلومینیوم</a> مرور کنید. اگر می‌خواهید بدانید چرا قیمت آلومینیوم تغییر می‌کند، مقاله‌ی <a href="/articles/aluminum-price-factors">عوامل مؤثر بر قیمت آلومینیوم</a> را بخوانید.</p>
+          <p>قیمت‌ها و نمودارها اطلاعات و برآورد بازار هستند و برای معامله باید قیمت را از فروشنده یا خریدار استعلام کنید.</p>
+          <h2>سؤال‌های رایج</h2>
+          <h3>قیمت شمش آلومینیوم در بورس کالا از کجا می‌آید؟</h3>
+          <p>از سایت رسمی بورس کالای ایران (ime.co.ir). کنار هر قیمت، منبع و زمان آخرین به‌روزرسانی آن را می‌بینید.</p>
+          <h3>تغییر شش‌ماهه یعنی چه؟</h3>
+          <p>یعنی قیمت فعلی نسبت به اولین قیمت ثبت‌شده‌ی شش ماه پیش چند درصد فرق دارد.</p>
+          <h3>نمودار چند وقت یک‌بار به‌روز می‌شود؟</h3>
+          <p>هر بار که قیمت تازه‌ای از بورس کالا برسد. در روزهایی که معامله‌ای نباشد، نقطه‌ی تازه‌ای اضافه نمی‌شود.</p>
+        title_en: "How to read the price chart of aluminum ingot on the exchange: the 99.8 example"
+        summary_en: "With a real example, the six-month chart of 1000p-99.8 ingot on the Iran Mercantile Exchange, learn what the numbers above the chart, the time range and the gaps between points tell you, and what you should not conclude from a chart."
+        keywords_en: "aluminum ingot price chart, aluminum ingot price Iran Mercantile Exchange, 99.8 ingot, aluminum price trend, reading an exchange chart"
+        body_en: |
+          <p>The price of aluminum ingot on the Iran Mercantile Exchange does not change every day, and each producer and each grade has its own price. A chart lets you see the trend instead of one number. In this article we read the Alan Felez chart step by step with a real example: the 1000p-99.8 ingot of Aluminium Al-Mahdi.</p>
+          <figure><img src="/articles/ime-aluminum-ingot-chart/chart.png" alt="Six-month price chart of 1000p-99.8 aluminum ingot (Aluminium Al-Mahdi) on the Iran Mercantile Exchange, from the Alan Felez price chart page" width="924" height="514" loading="lazy"><figcaption>Six-month chart of the 1000p-99.8 ingot (Aluminium Al-Mahdi) on the exchange, taken on 26 Azar 1405 (17 December 2026). That day the current price was 784,147 toman per kilogram. Source: Alan Felez (Iran Mercantile Exchange).</figcaption></figure>
+          <h2>The numbers above the chart</h2>
+          <ul>
+          <li><strong>Current price:</strong> the last recorded price of this product, with its unit beside it (toman per kilogram).</li>
+          <li><strong>Change:</strong> the percentage change over the chosen range: the current price against the first point of that range. In the picture the «6 months» range is chosen.</li>
+          <li><strong>Highest, lowest and average:</strong> the highest, lowest and average of the recorded prices in that range. The gap between highest and lowest shows how much the price moved in that period.</li>
+          </ul>
+          <h2>Change the time range</h2>
+          <p>Above the chart there are buttons from «1 week» to «Max». A short range shows recent moves and a long range the overall trend. A jump on the one-month chart may be only part of a longer trend on the six-month chart.</p>
+          <h2>Why are there gaps between some points?</h2>
+          <p>The exchange price comes from the trades on the exchange. On a day with no recorded trade for a product there is no new price, so a few days can pass between two points. This is normal and not an error of the chart.</p>
+          <h2>What should you not conclude from a chart?</h2>
+          <ul>
+          <li><strong>A chart is not a forecast.</strong> A trend you saw in the past may not continue.</li>
+          <li><strong>Each producer has its own price.</strong> The same grade from another producer may have a different price. Change the producer in the «product» list and compare two charts.</li>
+          <li><strong>Grade and alloy matter.</strong> The price of pure ingot cannot be compared with alloy ingot. Read more about grades in <a href="/articles/aluminum-ingot-purity-grades">aluminum ingot and purity</a>.</li>
+          </ul>
+          <h2>Try it yourself</h2>
+          <p>See this product's chart on the <a href="/chart?series=aluminum-ime-alm-ap06101-ime&amp;range=6M">price chart page</a> and today's ingot prices on the <a href="/prices/aluminum/ingot">aluminum ingot price page</a>. To learn why aluminum prices move, read <a href="/articles/aluminum-price-factors">what moves the price of aluminum</a>.</p>
+          <p>Prices and charts are market information and estimates; before a deal, ask the seller or buyer for the price.</p>
+          <h2>Common questions</h2>
+          <h3>Where does the exchange price of aluminum ingot come from?</h3>
+          <p>From the official site of the Iran Mercantile Exchange (ime.co.ir). Next to every price you see its source and the time of its last update.</p>
+          <h3>What does a six-month change mean?</h3>
+          <p>It is how many percent the current price differs from the first recorded price six months ago.</p>
+          <h3>How often is the chart updated?</h3>
+          <p>Each time a new price arrives from the exchange. On days with no trade no new point is added.</p>
+
+      - slug: ime-copper-cathode-price-chart
+        type: article
+        status: published
+        metal: copper
+        category: economy
+        published_days_ago: 0.0002
+        read_minutes: 4
+        author_fa: "تحریریه الان‌فلز"
+        author_en: "Alan Felez Editorial"
+        keywords_fa: "نمودار قیمت مس کاتد، قیمت مس کاتد بورس کالا، روند قیمت مس، کاتد مس ملی صنایع مس ایران، خواندن نمودار قیمت مس"
+        title_fa: "نمودار قیمت مس کاتد در بورس کالا: روند شش‌ماهه و نکته‌هایی که باید بدانید"
+        summary_fa: "با نمودار شش‌ماهه‌ی مس کاتد ملی صنایع مس ایران در بورس کالا ببینید چطور روند قیمت را بخوانید، چرا قیمت کاتد با قیمت جهانی مس و دلار هم‌جهت می‌شود و چه چیزی را نباید از نمودار نتیجه گرفت."
+        cover_url: /articles/ime-copper-cathode-chart/chart.png
+        body_fa: |
+          <p>مس کاتد صفحه‌های مس پالایش‌شده است که مبنای ساخت مفتول و سیم و کابل است و در بورس کالا معامله می‌شود. نمودار قیمت آن به شما نشان می‌دهد در ماه‌های اخیر قیمت کجا بوده و به کجا رسیده است. اینجا نمودار شش‌ماهه‌ی مس کاتد ملی صنایع مس ایران را از صفحه‌ی نمودار الان‌فلز می‌خوانیم.</p>
+          <figure><img src="/articles/ime-copper-cathode-chart/chart.png" alt="نمودار شش‌ماهه‌ی قیمت مس کاتد ملی صنایع مس ایران در بورس کالا، از صفحه‌ی نمودار قیمت الان‌فلز" width="924" height="515" loading="lazy"><figcaption>نمودار شش‌ماهه‌ی مس کاتد (ملی صنایع مس ایران) در بورس کالا، گرفته‌شده در ۲۶ آذر ۱۴۰۵. در آن روز قیمت فعلی ۳٬۰۶۶٬۶۹۲ تومان برای هر کیلوگرم بود. منبع: الان‌فلز (بورس کالای ایران).</figcaption></figure>
+          <h2>در نمودار چه می‌بینیم؟</h2>
+          <ul>
+          <li><strong>قیمت فعلی و تغییر:</strong> آخرین قیمت ثبت‌شده و درصد تغییر آن نسبت به ابتدای بازه (در تصویر، شش ماه).</li>
+          <li><strong>بیشترین، کمترین و میانگین:</strong> نشان می‌دهند قیمت در این بازه در چه محدوده‌ای حرکت کرده است.</li>
+          <li><strong>شکل منحنی:</strong> شیب تند یعنی تغییر سریع قیمت در آن دوره و بخش تقریباً افقی یعنی قیمت در آن دوره ثابت‌تر بوده است.</li>
+          </ul>
+          <h2>چه چیزهایی روی قیمت کاتد اثر می‌گذارند؟</h2>
+          <p>قیمت مس در ایران معمولاً از چند چیز اثر می‌گیرد: قیمت جهانی مس در LME، نرخ دلار، میزان عرضه و تقاضا در بورس کالا و هزینه‌ی تولید. برای توضیح بیشتر مقاله‌ی <a href="/articles/copper-price-factors">قیمت مس چرا تغییر می‌کند؟</a> و <a href="/articles/dollar-effect-on-metal-prices">اثر دلار بر قیمت فلزات</a> را بخوانید. نمودار جهانی مس را هم در <a href="/chart">صفحه‌ی نمودار قیمت</a> می‌توانید کنار نمودار کاتد بگذارید و ببینید دو قیمت چقدر هم‌جهت‌اند.</p>
+          <h2>چند نکته‌ی مهم</h2>
+          <ul>
+          <li><strong>تولیدکننده‌ها قیمت یکسان ندارند.</strong> در فهرست «محصول» می‌توانید مس کاتد تولیدکننده‌ی دیگر را انتخاب کنید و نمودارها را کنار هم ببینید.</li>
+          <li><strong>مس کاتد و «مس کاتد ۲» دو محصول جدا هستند.</strong> قیمت آن‌ها را با هم مقایسه نکنید.</li>
+          <li><strong>نمودار پیش‌بینی نیست.</strong> رفتار گذشته‌ی قیمت تضمینی برای آینده نیست.</li>
+          <li><strong>واحد را بررسی کنید.</strong> قیمت در این نمودار تومان برای هر کیلوگرم است.</li>
+          </ul>
+          <h2>خودتان ببینید</h2>
+          <p>نمودار زنده‌ی همین محصول را در <a href="/chart?series=copper-ime-nci-oaccaa-ime&amp;range=6M">صفحه‌ی نمودار قیمت</a> و قیمت روز کاتدها را در <a href="/prices/copper/cathode">صفحه‌ی قیمت مس کاتد</a> ببینید. این قیمت‌ها اطلاعات و برآورد بازار هستند و برای معامله باید از فروشنده یا خریدار استعلام کنید.</p>
+          <h2>سؤال‌های رایج</h2>
+          <h3>مس کاتد چیست؟</h3>
+          <p>صفحه‌های مس پالایش‌شده با خلوص بالا که ماده‌ی اولیه‌ی ساخت مفتول مسی، سیم و کابل است.</p>
+          <h3>قیمت مس کاتد در بورس کالا از کجا می‌آید؟</h3>
+          <p>از سایت رسمی بورس کالای ایران (ime.co.ir)، با ذکر منبع و زمان آخرین به‌روزرسانی.</p>
+          <h3>چرا نمودار مس کاتد و نمودار جهانی مس یکی نیست؟</h3>
+          <p>قیمت جهانی به دلار برای هر تن در LME است و قیمت بورس کالا به تومان برای هر کیلوگرم، و عرضه و تقاضا و نرخ دلار در بازار داخل هم روی آن اثر دارند.</p>
+        title_en: "Copper cathode price chart on the exchange: the six-month trend and what to know"
+        summary_en: "With the six-month chart of National Iranian Copper Industries cathode on the Iran Mercantile Exchange, see how to read a price trend, why the cathode price moves with the world copper price and the dollar, and what not to conclude from a chart."
+        keywords_en: "copper cathode price chart, copper cathode price Iran Mercantile Exchange, copper price trend, National Iranian Copper Industries cathode, reading a copper price chart"
+        body_en: |
+          <p>Copper cathode is sheets of refined copper, the base for copper rod, wire and cable, and it trades on the Iran Mercantile Exchange. Its price chart shows where the price has been in recent months and where it stands now. Here we read the six-month chart of National Iranian Copper Industries cathode from the Alan Felez chart page.</p>
+          <figure><img src="/articles/ime-copper-cathode-chart/chart.png" alt="Six-month price chart of National Iranian Copper Industries copper cathode on the Iran Mercantile Exchange, from the Alan Felez price chart page" width="924" height="515" loading="lazy"><figcaption>Six-month chart of copper cathode (National Iranian Copper Industries) on the exchange, taken on 26 Azar 1405 (17 December 2026). That day the current price was 3,066,692 toman per kilogram. Source: Alan Felez (Iran Mercantile Exchange).</figcaption></figure>
+          <h2>What do we see in the chart?</h2>
+          <ul>
+          <li><strong>Current price and change:</strong> the last recorded price and its percentage change from the start of the range (in the picture, six months).</li>
+          <li><strong>Highest, lowest and average:</strong> they show the band the price moved in during the range.</li>
+          <li><strong>The shape of the curve:</strong> a steep slope means a fast price change in that period and a nearly flat part means a steadier price.</li>
+          </ul>
+          <h2>What moves the cathode price?</h2>
+          <p>Copper prices in Iran are usually influenced by a few things: the world copper price on the LME, the dollar rate, supply and demand on the exchange, and production cost. For more, read <a href="/articles/copper-price-factors">why the copper price changes</a> and <a href="/articles/dollar-effect-on-metal-prices">how the dollar affects metal prices</a>. You can also put the world copper chart beside the cathode chart on the <a href="/chart">price chart page</a> and see how closely the two move together.</p>
+          <h2>A few important points</h2>
+          <ul>
+          <li><strong>Producers do not have the same price.</strong> In the «product» list you can choose another producer's cathode and compare the charts.</li>
+          <li><strong>Copper cathode and «copper cathode 2» are two separate products.</strong> Do not compare their prices.</li>
+          <li><strong>A chart is not a forecast.</strong> Past behavior of the price is no guarantee of the future.</li>
+          <li><strong>Check the unit.</strong> The price in this chart is toman per kilogram.</li>
+          </ul>
+          <h2>See for yourself</h2>
+          <p>See this product's live chart on the <a href="/chart?series=copper-ime-nci-oaccaa-ime&amp;range=6M">price chart page</a> and today's cathode prices on the <a href="/prices/copper/cathode">copper cathode price page</a>. These prices are market information and estimates; ask the seller or buyer before a deal.</p>
+          <h2>Common questions</h2>
+          <h3>What is copper cathode?</h3>
+          <p>Sheets of high-purity refined copper that are the raw material for copper rod, wire and cable.</p>
+          <h3>Where does the exchange price of copper cathode come from?</h3>
+          <p>From the official site of the Iran Mercantile Exchange (ime.co.ir), with its source and the time of the last update.</p>
+          <h3>Why is the cathode chart not the same as the world copper chart?</h3>
+          <p>The world price is in dollars per ton on the LME, and the exchange price is in toman per kilogram; supply and demand and the dollar rate inside the country affect it too.</p>
+
+      - slug: aluminum-sheet-types-guide
+        type: article
+        status: published
+        metal: aluminum
+        category: economy
+        published_days_ago: 0.0001
+        read_minutes: 4
+        author_fa: "تحریریه الان‌فلز"
+        author_en: "Alan Felez Editorial"
+        keywords_fa: "ورق آلومینیوم، قیمت ورق آلومینیوم، انواع ورق آلومینیوم، ورق آلومینیوم ۱۰۵۰، ورق آلومینیوم ۳۰۰۳، ضخامت ورق آلومینیوم"
+        title_fa: "ورق آلومینیوم: انواع، آلیاژ و ضخامت، و آنچه روی قیمت اثر می‌گذارد"
+        summary_fa: "ورق آلومینیوم بر اساس آلیاژ، ضخامت، عرض و حالت سطح قیمت‌گذاری می‌شود. در این مقاله می‌خوانید آلیاژهای رایج چه کاربردی دارند، هنگام خرید به چه چیزهایی باید دقت کرد و چرا قیمت دو ورق ظاهراً مشابه فرق می‌کند."
+        body_fa: |
+          <p>ورق آلومینیوم از نورد شمش آلومینیوم ساخته می‌شود و در ساختمان، بسته‌بندی، خودرو، تجهیزات آشپزخانه و صنایع غذایی و بسیاری جاهای دیگر به کار می‌رود. دو ورق که ظاهرشان شبیه است، می‌توانند قیمت خیلی متفاوتی داشته باشند. دلیلش چند مشخصه‌ی فنی است که در این مقاله مرور می‌کنیم.</p>
+          <h2>قیمت ورق به چه چیزهایی بستگی دارد؟</h2>
+          <ul>
+          <li><strong>آلیاژ:</strong> ورق‌ها از آلیاژهای مختلفی ساخته می‌شوند. آلیاژ را با عدد چهاررقمی می‌شناسند، مثل ۱۰۵۰ یا ۳۰۰۳. درباره‌ی معنای این اعداد در مقاله‌ی <a href="/articles/aluminum-alloy-series-guide">آلیاژهای آلومینیوم: سری ۱۰۰۰ تا ۷۰۰۰</a> بخوانید.</li>
+          <li><strong>ضخامت و عرض:</strong> ورق ضخیم‌تر و پهن‌تر آلومینیوم بیشتری دارد و معمولاً قیمت هر کیلوگرمش هم به نوع و اندازه بستگی دارد.</li>
+          <li><strong>حالت یا «تمپر» ورق:</strong> ورق نرم و ورق سخت‌شده‌ی نورد سرد کاربرد و قیمت متفاوتی دارند.</li>
+          <li><strong>سطح ورق:</strong> ورق ساده، آج‌دار یا رنگی با هم فرق دارند.</li>
+          <li><strong>تولیدکننده و ورق وارداتی:</strong> مشخصات و قیمت از کارخانه‌ای به کارخانه‌ی دیگر فرق می‌کند.</li>
+          <li><strong>قیمت شمش و دلار:</strong> ورق از شمش ساخته می‌شود، پس قیمت جهانی آلومینیوم و نرخ دلار هم در قیمت ورق اثر می‌گذارند. بیشتر در مقاله‌ی <a href="/articles/aluminum-price-factors">عوامل مؤثر بر قیمت آلومینیوم</a> آمده است.</li>
+          </ul>
+          <h2>هنگام خرید به چه چیزهایی دقت کنیم؟</h2>
+          <ul>
+          <li>آلیاژ، ضخامت، عرض و حالت ورق را در فاکتور بنویسید.</li>
+          <li>مشخص کنید قیمت برای هر کیلوگرم است یا برای هر ورق.</li>
+          <li>وزن واقعی را هنگام تحویل بررسی کنید.</li>
+          <li>قیمت را از چند فروشنده استعلام کنید و با قیمت شمش مقایسه کنید.</li>
+          </ul>
+          <h2>قیمت ورق آلومینیوم را از کجا ببینیم؟</h2>
+          <p>قیمت ورق در بازار آزاد از ارتباطات بازاری جمع‌آوری می‌شود و روزی یک تا سه بار، بسته به نوسان بازار، به‌روز می‌شود (<a href="/methodology">روش و منبع قیمت‌ها</a>). صفحه‌ی <a href="/prices/aluminum">قیمت آلومینیوم</a> را ببینید و برای دانستن قیمت پایه‌ی ماده‌ی اولیه، <a href="/prices/aluminum/ingot">قیمت شمش آلومینیوم</a> را هم نگاه کنید. این قیمت‌ها اطلاعات و برآورد بازار هستند و برای معامله باید از فروشنده استعلام کنید.</p>
+          <h2>سؤال‌های رایج</h2>
+          <h3>ورق آلومینیوم ۱۰۵۰ برای چه کاری استفاده می‌شود؟</h3>
+          <p>آلیاژ ۱۰۵۰ تقریباً خالص است و در جاهایی که شکل‌پذیری و مقاومت در برابر خوردگی مهم است مثل بسته‌بندی و تزئینات به کار می‌رود.</p>
+          <h3>چرا قیمت دو ورق هم‌ضخامت فرق دارد؟</h3>
+          <p>چون آلیاژ، عرض، حالت، سطح و تولیدکننده‌ی آن‌ها ممکن است متفاوت باشد.</p>
+          <h3>قیمت ورق را با قیمت شمش مقایسه کنم؟</h3>
+          <p>بله. ورق از شمش ساخته می‌شود و فاصله‌ی قیمت ورق و شمش به هزینه‌ی نورد و عرضه و تقاضا بستگی دارد.</p>
+        title_en: "Aluminum sheet: types, alloy and thickness, and what moves the price"
+        summary_en: "Aluminum sheet is priced by alloy, thickness, width and temper. This article explains what the common alloys are used for, what to check when you buy, and why two sheets that look alike can have different prices."
+        keywords_en: "aluminum sheet, aluminum sheet price, types of aluminum sheet, 1050 aluminum sheet, 3003 aluminum sheet, aluminum sheet thickness"
+        body_en: |
+          <p>Aluminum sheet is made by rolling aluminum ingot and is used in building, packaging, vehicles, kitchen equipment, the food industry and many other places. Two sheets that look alike can have very different prices. The reason is a few technical properties, which we go through in this article.</p>
+          <h2>What does the price of a sheet depend on?</h2>
+          <ul>
+          <li><strong>Alloy:</strong> sheets are made from different alloys, known by a four-digit number such as 1050 or 3003. Read what these numbers mean in <a href="/articles/aluminum-alloy-series-guide">aluminum alloys: the 1000 to 7000 series</a>.</li>
+          <li><strong>Thickness and width:</strong> a thicker and wider sheet has more aluminum, and the price per kilogram usually depends on the type and size too.</li>
+          <li><strong>Temper:</strong> soft sheet and cold-rolled hardened sheet have different uses and prices.</li>
+          <li><strong>Surface:</strong> plain, tread-pattern and coated sheet differ.</li>
+          <li><strong>Producer and imported sheet:</strong> properties and price vary from mill to mill.</li>
+          <li><strong>Ingot price and the dollar:</strong> sheet is made from ingot, so the world aluminum price and the dollar rate also affect it. More in <a href="/articles/aluminum-price-factors">what moves the price of aluminum</a>.</li>
+          </ul>
+          <h2>What should you check when buying?</h2>
+          <ul>
+          <li>Write the alloy, thickness, width and temper on the invoice.</li>
+          <li>State whether the price is per kilogram or per sheet.</li>
+          <li>Check the real weight on delivery.</li>
+          <li>Ask several sellers for the price and compare it with the ingot price.</li>
+          </ul>
+          <h2>Where can you see the price of aluminum sheet?</h2>
+          <p>Open-market sheet prices are gathered from market contacts and updated one to three times a day depending on how much the market moves (<a href="/methodology">price method and sources</a>). See the <a href="/prices/aluminum">aluminum price page</a>, and for the base price of the raw material look at the <a href="/prices/aluminum/ingot">aluminum ingot price page</a> too. These prices are market information and estimates; ask the seller before a deal.</p>
+          <h2>Common questions</h2>
+          <h3>What is 1050 aluminum sheet used for?</h3>
+          <p>The 1050 alloy is nearly pure and is used where formability and corrosion resistance matter, such as packaging and decoration.</p>
+          <h3>Why do two sheets of the same thickness have different prices?</h3>
+          <p>Because their alloy, width, temper, surface and producer may differ.</p>
+          <h3>Should I compare the sheet price with the ingot price?</h3>
+          <p>Yes. Sheet is made from ingot, and the gap between them depends on rolling cost and supply and demand.</p>
