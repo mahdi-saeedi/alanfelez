@@ -39,9 +39,12 @@ const (
 	QuietUntil = 8
 )
 
-// mutedMoves: metals whose big-move SMS is off for the prices entered before the given time (owner, 2026-12-19: zinc prices
+// mutedMoves: metals whose big-move SMS is off for the prices entered before the given time (owner, 2026-12-19: zinc and iron prices
 // are being entered today, no jump SMS for them). TEMPORARY: remove this on 2026-12-20 (docs/TODO.md).
-var mutedMoves = map[string]time.Time{"zinc": time.Date(2026, 12, 20, 8, 0, 0, 0, prices.Tehran)}
+var mutedMoves = map[string]time.Time{
+	"zinc": time.Date(2026, 12, 20, 8, 0, 0, 0, prices.Tehran),
+	"iron": time.Date(2026, 12, 20, 8, 0, 0, 0, prices.Tehran),
+}
 
 // moveMuted reports whether a move entered at updatedAt on a metal gets no SMS (see mutedMoves).
 func moveMuted(metalSlug string, updatedAt time.Time) bool {
