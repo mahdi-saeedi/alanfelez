@@ -4,6 +4,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"sort"
 	"strings"
 	"time"
 
@@ -46,12 +47,18 @@ const (
 	tmplIme    = "ime_update"   // {metal} {count}; sms.ir: METAL, COUNT
 	tmplUpdate = "price_update" // {metal} {count}; sms.ir: METAL, COUNT
 	tmplMove   = "price_move"   // {product} {price} {change}; sms.ir: the price_alert template (PRODUCT, PRICE, CHANGE)
+	// Several products of one metal moved: one SMS listing the biggest MaxMoveLines (client, 2026-12-19). Body only for
+	// logs and the template text; sms.ir templates price_alert_list_2..4 (METAL, COUNT, LINE1..LINEn).
+	tmplMoveList = "price_move_list" // {metal} {count} {lines}
+	// MaxMoveLines is how many products the list SMS names (the biggest moves); COUNT says how many moved in all.
+	MaxMoveLines = 4
 )
 
 var autoDefaults = map[string]map[string]string{
-	tmplIme:    {"fa": "الان\u200cفلز - به\u200cروزرسانی قیمت بورس کالا\nفلز: {metal}\nتعداد محصولات: {count}", "en": "Alan Felez: {metal} IME prices updated ({count} products)"},
-	tmplUpdate: {"fa": "الان\u200cفلز - به\u200cروزرسانی قیمت بازار\nفلز: {metal}\nتعداد محصولات: {count}", "en": "Alan Felez: {metal} market prices updated ({count} products)"},
-	tmplMove:   {"fa": "الان\u200cفلز - هشدار نوسان قیمت\nکالا: {product}\nقیمت: {price}\nتغییر: {change}", "en": "Alan Felez price alert: {product} {price} ({change})"},
+	tmplIme:      {"fa": "الان\u200cفلز - به\u200cروزرسانی قیمت بورس کالا\nفلز: {metal}\nتعداد محصولات: {count}", "en": "Alan Felez: {metal} IME prices updated ({count} products)"},
+	tmplUpdate:   {"fa": "الان\u200cفلز - به\u200cروزرسانی قیمت بازار\nفلز: {metal}\nتعداد محصولات: {count}", "en": "Alan Felez: {metal} market prices updated ({count} products)"},
+	tmplMoveList: {"fa": "الان\u200cفلز - هشدار نوسان شدید\nفلز: {metal}\nتعداد محصولات: {count}\n{lines}", "en": "Alan Felez - sharp moves in {metal} ({count} products)\n{lines}"},
+	tmplMove:     {"fa": "الان\u200cفلز - هشدار نوسان شدید\nکالا: {product}\nقیمت: {price}\nتغییر: {change}", "en": "Alan Felez price alert: {product} {price} ({change})"},
 }
 
 // Quiet reports whether t falls in the night pause (Tehran time).
@@ -132,37 +139,47 @@ func (s *Service) AutoAt(ctx context.Context, now time.Time) (sent int, err erro
 			return sent, fmt.Errorf("alerts: subscribers: %w", err)
 		}
 	}
-	for _, m := range moves {
-		ch, _ := prices.ChangeFrom(&m.PrevCloseMinor, m.PriceMinor)
-		for _, u := range subs {
-			if u.MetalID != m.MetalID {
-				continue
+	// One SMS per member and metal (client, 2026-12-19: members complained of one SMS per product).
+	for _, u := range subs {
+		var mine []dbq.BigDailyMovesRow
+		for _, m := range moves {
+			if m.MetalID == u.MetalID {
+				mine = append(mine, m)
 			}
-			if ok, err := isGold(u.UserID); err != nil || !ok {
-				if err != nil {
-					return sent, err
-				}
-				continue
-			}
-			lang := langOf(u.Locale)
-			product := m.ProductFa
-			if lang == "en" && m.ProductEn.Valid && m.ProductEn.String != "" {
-				product = m.ProductEn.String
-			}
-			price, change := FormatPrice(m.PriceMinor, m.Currency, m.Unit, lang), FormatBp(ch.Bp, lang)
-			body := strings.NewReplacer("{product}", product, "{price}", price, "{change}", change).Replace(texts[tmplMove][lang])
-			key := fmt.Sprintf("%s:%s:%d:p%d", tmplMove, uuid.UUID(u.UserID.Bytes), m.SeriesID, m.PointID)
-			smsTemplate, productParams := ProductParams(product)
-			ok, _, err := s.deliver(ctx, q, perUser, u.UserID, u.PhoneE164.String, key, tmplMove, notify.Message{
-				Template: smsTemplate, Body: body,
-				Params: append(productParams, notify.Param{Name: "PRICE", Value: FitParam(price)}, notify.Param{Name: "CHANGE", Value: FitParam(change)}),
-			})
+		}
+		if len(mine) == 0 {
+			continue
+		}
+		if ok, err := isGold(u.UserID); err != nil || !ok {
 			if err != nil {
 				return sent, err
 			}
-			if ok {
-				sent++
+			continue
+		}
+		// Only the moves the member hasn't been told about: newer than the last move SMS of this metal.
+		last, err := q.LastMoveAlertPoint(ctx, dbq.LastMoveAlertPointParams{UserID: u.UserID, MetalID: int32(u.MetalID)})
+		if err != nil {
+			return sent, fmt.Errorf("alerts: last move alert: %w", err)
+		}
+		var fresh []dbq.BigDailyMovesRow
+		var newest int64
+		for _, m := range mine {
+			if m.PointID > last {
+				fresh = append(fresh, m)
+				newest = max(newest, m.PointID)
 			}
+		}
+		if len(fresh) == 0 {
+			continue
+		}
+		lang := langOf(u.Locale)
+		key := fmt.Sprintf("%s:%s:m%d:%d", tmplMove, uuid.UUID(u.UserID.Bytes), u.MetalID, newest)
+		ok, _, err := s.deliver(ctx, q, perUser, u.UserID, u.PhoneE164.String, key, tmplMove, moveMessage(texts, fresh, lang))
+		if err != nil {
+			return sent, err
+		}
+		if ok {
+			sent++
 		}
 	}
 
@@ -210,7 +227,7 @@ func (s *Service) AutoAt(ctx context.Context, now time.Time) (sent int, err erro
 				}
 				continue
 			}
-			changed, err := q.UncoveredPriceChanges(ctx, dbq.UncoveredPriceChangesParams{Market: c.Market, MetalID: c.MetalID, UserID: u.id})
+			changed, err := q.UncoveredPriceChanges(ctx, dbq.UncoveredPriceChangesParams{Market: c.Market, MetalID: c.MetalID, UserID: u.id, MinBp: BigMoveBp})
 			if err != nil {
 				return sent, fmt.Errorf("alerts: uncovered changes: %w", err)
 			}
@@ -338,3 +355,55 @@ func langOf(locale string) string {
 }
 
 func isNoRows(err error) bool { return errors.Is(err, pgx.ErrNoRows) }
+
+// moveMessage builds the big-move SMS for one metal: a single product keeps the per-product message (price and change);
+// several give the metal, how many moved and the MaxMoveLines biggest moves, one «name change» line each.
+func moveMessage(texts map[string]map[string]string, moves []dbq.BigDailyMovesRow, lang string) notify.Message {
+	name := func(m dbq.BigDailyMovesRow) string {
+		if lang == "en" && m.ProductEn.Valid && m.ProductEn.String != "" {
+			return m.ProductEn.String
+		}
+		return m.ProductFa
+	}
+	bp := func(m dbq.BigDailyMovesRow) int64 {
+		ch, _ := prices.ChangeFrom(&m.PrevCloseMinor, m.PriceMinor)
+		return ch.Bp
+	}
+	if len(moves) == 1 {
+		m := moves[0]
+		price, change := FormatPrice(m.PriceMinor, m.Currency, m.Unit, lang), FormatBp(bp(m), lang)
+		smsTemplate, productParams := ProductParams(name(m))
+		return notify.Message{
+			Template: smsTemplate,
+			Body:     strings.NewReplacer("{product}", name(m), "{price}", price, "{change}", change).Replace(texts[tmplMove][lang]),
+			Params:   append(productParams, notify.Param{Name: "PRICE", Value: FitParam(price)}, notify.Param{Name: "CHANGE", Value: FitParam(change)}),
+		}
+	}
+	sorted := append([]dbq.BigDailyMovesRow(nil), moves...)
+	sort.SliceStable(sorted, func(i, j int) bool { return abs64(bp(sorted[i])) > abs64(bp(sorted[j])) })
+	shown := sorted[:min(len(sorted), MaxMoveLines)]
+	metal := shown[0].MetalFa
+	if lang == "en" && shown[0].MetalEn.Valid && shown[0].MetalEn.String != "" {
+		metal = shown[0].MetalEn.String
+	}
+	count := fmt.Sprint(len(sorted))
+	if lang == "fa" {
+		count = jalali.Digits(count)
+	}
+	params := []notify.Param{{Name: "METAL", Value: FitParam(metal)}, {Name: "COUNT", Value: count}}
+	var lines []string
+	for i, m := range shown {
+		line := MoveLine(name(m), FormatBp(bp(m), lang))
+		lines = append(lines, line)
+		params = append(params, notify.Param{Name: fmt.Sprintf("LINE%d", i+1), Value: line})
+	}
+	body := strings.NewReplacer("{metal}", metal, "{count}", count, "{lines}", strings.Join(lines, "\n")).Replace(texts[tmplMoveList][lang])
+	return notify.Message{Template: fmt.Sprintf("price_alert_list_%d", len(shown)), Body: body, Params: params}
+}
+
+func abs64(v int64) int64 {
+	if v < 0 {
+		return -v
+	}
+	return v
+}

@@ -167,8 +167,8 @@ ON CONFLICT (metal_id, market) DO NOTHING;
 
 -- name: MetalPriceChanges :many
 -- Per metal and domestic market (ime, free): latest prices that changed after the cursor, the last change and how many.
--- A price re-entered unchanged (the same as the previous day's close, e.g. the bulk upload's «بدون تغییر» rows) is not a
--- change: no "updated" SMS for it (client, 2026-11-15).
+-- A price re-entered unchanged (the same as yesterday's close, e.g. the bulk upload's «بدون تغییر» rows, or the same as
+-- when the last "updated" SMS was decided, e.g. the Excel uploaded again) is not a change: no "updated" SMS and no count for it (client, 2026-11-15 and 2026-12-19).
 SELECT m.id AS metal_id, m.slug AS metal_slug, m.name_fa AS metal_fa, m.name_en AS metal_en, mk.slug AS market,
        max(l.updated_at)::timestamptz AS last_change, count(*)::int AS changed
 FROM market.price_latest l
@@ -178,6 +178,11 @@ JOIN market.products p ON p.id = s.product_id
 JOIN market.metals m ON m.id = p.metal_id
 JOIN app.price_update_cursor c ON c.metal_id = m.id AND c.market = mk.slug
 WHERE l.updated_at > c.notified_through AND l.price_minor IS DISTINCT FROM l.prev_close_minor
+  AND l.price_minor IS DISTINCT FROM (
+    -- the price in force when the last "updated" SMS was decided: a price entered again, or put back, at the same value is no change
+    SELECT pp.price_minor FROM market.price_points pp
+    WHERE pp.series_id = l.series_id AND pp.status = 'published' AND pp.created_at <= c.notified_through
+    ORDER BY pp.observed_at DESC, pp.id DESC LIMIT 1)
 GROUP BY m.id, m.slug, m.name_fa, m.name_en, mk.slug;
 
 -- name: SetPriceUpdateCursor :exec
@@ -211,31 +216,49 @@ WHERE u.phone_e164 IS NOT NULL AND u.blocked_at IS NULL AND u.deleted_at IS NULL
 -- `since`. The alert is keyed by the price point, so one entry alerts once: a latest price nobody updates keeps its
 -- move against the old close, and alerted again every morning before (client, 2026-11-17).
 SELECT s.id AS series_id, s.slug AS series_slug, s.currency, s.unit, pr.metal_id, pr.name_fa AS product_fa, pr.name_en AS product_en,
+       m.name_fa AS metal_fa, m.name_en AS metal_en,
        l.price_minor, l.prev_close_minor::bigint AS prev_close_minor, l.point_id
 FROM market.price_latest l
 JOIN market.price_series s ON s.id = l.series_id AND s.active
 JOIN market.markets mk ON mk.id = s.market_id AND mk.scope = 'domestic'
 JOIN market.products pr ON pr.id = s.product_id
+JOIN market.metals m ON m.id = pr.metal_id
 WHERE l.prev_close_minor IS NOT NULL AND l.prev_close_minor > 0
   AND l.updated_at >= sqlc.arg(since)::timestamptz
   AND abs(l.price_minor - l.prev_close_minor) * 10000 >= sqlc.arg(min_bp)::bigint * l.prev_close_minor;
 
 
+-- name: LastMoveAlertPoint :one
+-- The newest price point a user's big-move SMS for one metal already covered (0 = none): the move alert is one SMS per
+-- metal listing its products, keyed price_move:<user>:m<metal>:<newest point> (client, 2026-12-19).
+SELECT coalesce(max(split_part(n.dedupe_key, ':', 4)::bigint), 0)::bigint
+FROM app.notifications n
+WHERE n.user_id = sqlc.arg(user_id) AND n.template = 'price_move' AND n.status = 'sent'
+  AND n.dedupe_key LIKE 'price_move:' || sqlc.arg(user_id)::text || ':m' || (sqlc.arg(metal_id)::int)::text || ':%';
+
 -- name: UncoveredPriceChanges :one
 -- How many of a metal's changed prices in one market (since its cursor) the user hasn't had a move alert for since
--- that change: a product whose ±10 % alert already went out isn't counted again in an "updated" SMS (client, 2026-10-27).
+-- that change: a product whose ±10 % alert already went out isn't counted again in an "updated" SMS (client, 2026-10-27),
+-- and neither is a price equal to yesterday's close or to the one at the last "updated" decision (client, 2026-12-19).
 SELECT count(*)::int
 FROM market.price_latest l
 JOIN market.price_series s ON s.id = l.series_id AND s.active
 JOIN market.markets mk ON mk.id = s.market_id AND mk.slug = sqlc.arg(market)::text
 JOIN market.products p ON p.id = s.product_id AND p.metal_id = sqlc.arg(metal_id)
 JOIN app.price_update_cursor c ON c.metal_id = p.metal_id AND c.market = mk.slug
-WHERE l.updated_at > c.notified_through
+WHERE l.updated_at > c.notified_through AND l.price_minor IS DISTINCT FROM l.prev_close_minor
+  AND l.price_minor IS DISTINCT FROM (
+    -- the price in force when the last "updated" SMS was decided: a price entered again, or put back, at the same value is no change
+    SELECT pp.price_minor FROM market.price_points pp
+    WHERE pp.series_id = l.series_id AND pp.status = 'published' AND pp.created_at <= c.notified_through
+    ORDER BY pp.observed_at DESC, pp.id DESC LIMIT 1)
   AND NOT EXISTS (
     SELECT 1 FROM app.notifications n
     WHERE n.user_id = sqlc.arg(user_id) AND n.template = 'price_move' AND n.status = 'sent'
-      AND n.dedupe_key LIKE 'price_move:' || sqlc.arg(user_id)::text || ':' || s.id || ':%'
-      AND n.created_at >= l.updated_at);
+      AND n.dedupe_key LIKE 'price_move:' || sqlc.arg(user_id)::text || ':m' || p.metal_id || ':%'
+      AND n.created_at >= l.updated_at
+      AND l.prev_close_minor > 0
+      AND abs(l.price_minor - l.prev_close_minor) * 10000 >= sqlc.arg(min_bp)::bigint * l.prev_close_minor);
 
 -- name: SubscriptionBoughtAt :one
 -- When a subscription was created (bought or granted): the "choose your SMS metals" notice runs 7 days from it.

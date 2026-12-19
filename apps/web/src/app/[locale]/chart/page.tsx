@@ -182,12 +182,11 @@ export default async function ChartPage({ params, searchParams }: Params) {
   const historyOnly = "locked" in history && history.locked ? history.locked.feature === "chart.full" : false;
   const related = (await relatedPromise)?.items ?? [];
 
-  // High, low and average over the range: beside the price from sm up, under the chart on phones (the chart comes first).
+  // High and low over the range: beside the price from sm up, under the chart on phones (the chart comes first).
   const rangeStats = stats && (
     <>
       <Stat label={t("high")} value={fmt(stats.high)} />
       <Stat label={t("low")} value={fmt(stats.low)} />
-      <Stat label={t("avg")} value={fmt(stats.avg)} />
     </>
   );
 
@@ -435,7 +434,6 @@ function statsOf(vs: number[]) {
     changeBp: first ? Math.trunc(((last - first) * 10_000) / first) : 0,
     high: Math.max(...vs),
     low: Math.min(...vs),
-    avg: vs.reduce((a, b) => a + b, 0) / vs.length,
   };
 }
 

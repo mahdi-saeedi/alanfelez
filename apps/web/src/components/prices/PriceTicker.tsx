@@ -16,16 +16,20 @@ function Item({ entry }: { entry: TickerEntry }) {
   const [first] = entry.members;
   const single = useLive(first![0]);
   let price: Price | undefined;
+  let high: Price | undefined; // the top of a group's range
   let bp: number | undefined;
   if (entry.members.length === 1) {
     // The live value, else the server's (the provider starts from the same members, so this is only a safety net).
     price = single?.price ?? { amount: first![1], currency: entry.currency, unit: entry.unit } as Price;
     bp = single ? single.change?.bp : first![2] ?? undefined;
   } else {
-    // The average of the group's prices (all in the first one's currency and unit) and of their changes.
+    // A group shows the lowest–highest of its prices (all in the first one's currency and unit; owner 2026-12-19: no averages) and the mean of their changes.
     const live = entry.members.map(([slug, amount, mbp]) => map[slug] ?? { price: { amount, currency: entry.currency, unit: entry.unit } as Price, change: mbp === null ? undefined : { bp: mbp } });
-    const sum = live.reduce((a, v) => a + BigInt(v.price.amount), 0n);
-    price = { amount: (sum / BigInt(live.length)).toString(), currency: entry.currency, unit: entry.unit } as Price;
+    const amounts = live.map((v) => BigInt(v.price.amount));
+    const lo = amounts.reduce((a, b) => (b < a ? b : a));
+    const hi = amounts.reduce((a, b) => (b > a ? b : a));
+    price = { amount: lo.toString(), currency: entry.currency, unit: entry.unit } as Price;
+    if (hi !== lo) high = { amount: hi.toString(), currency: entry.currency, unit: entry.unit } as Price;
     const bps = live.flatMap((v) => (v.change ? [v.change.bp] : []));
     bp = bps.length ? Math.round(bps.reduce((a, b) => a + b, 0) / bps.length) : undefined;
   }
@@ -37,8 +41,10 @@ function Item({ entry }: { entry: TickerEntry }) {
       <span className={`rounded px-1.5 py-px text-[10px] ${entry.world ? "bg-info/25 text-info-bg" : "bg-gold/25 text-gold-light"}`}>
         {entry.world ? t("tickerWorld") : entry.marketSlug === "ime" ? t("tickerIme") : entry.marketName}
       </span>
-      {entry.members.length > 1 && <span className="text-[10px] text-silver-light">{t("groupAvg")}</span>}
-      <span className="font-bold tabular-nums text-white">{price ? `${entry.currency === "USD" ? "$" : ""}${formatPriceValue(price, locale)}` : "—"}</span>
+      <span className="font-bold tabular-nums text-white">
+        {price ? `${entry.currency === "USD" ? "$" : ""}${formatPriceValue(price, locale)}` : "—"}
+        {price && high ? `–${formatPriceValue(high, locale)}` : ""}
+      </span>
       <span className="text-[10px] text-silver-light">{unit}</span>
       <ChangePill bp={bp} locale={locale} size="sm" />
     </li>

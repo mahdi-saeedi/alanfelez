@@ -143,3 +143,16 @@ func cut(s string, n int) string {
 	}
 	return strings.TrimSpace(string(r[:n-1])) + "…"
 }
+
+// MoveLine is one line of the list SMS, «name change», within MaxParam: the name is shortened first (the producer in
+// brackets, then cut with «…»), the change is never cut.
+func MoveLine(name, change string) string {
+	name = strings.Join(strings.Fields(name), " ")
+	room := MaxParam - utf8.RuneCountInString(change) - 1
+	for _, c := range []string{name, withoutInnerBracket(name), withoutBrackets(name)} {
+		if c != "" && utf8.RuneCountInString(c) <= room {
+			return c + " " + change
+		}
+	}
+	return cut(withoutBrackets(name), room) + " " + change
+}

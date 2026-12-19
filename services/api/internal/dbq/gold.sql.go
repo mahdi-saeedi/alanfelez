@@ -105,11 +105,13 @@ func (q *Queries) AlertsSentSince(ctx context.Context, arg AlertsSentSinceParams
 
 const bigDailyMoves = `-- name: BigDailyMoves :many
 SELECT s.id AS series_id, s.slug AS series_slug, s.currency, s.unit, pr.metal_id, pr.name_fa AS product_fa, pr.name_en AS product_en,
+       m.name_fa AS metal_fa, m.name_en AS metal_en,
        l.price_minor, l.prev_close_minor::bigint AS prev_close_minor, l.point_id
 FROM market.price_latest l
 JOIN market.price_series s ON s.id = l.series_id AND s.active
 JOIN market.markets mk ON mk.id = s.market_id AND mk.scope = 'domestic'
 JOIN market.products pr ON pr.id = s.product_id
+JOIN market.metals m ON m.id = pr.metal_id
 WHERE l.prev_close_minor IS NOT NULL AND l.prev_close_minor > 0
   AND l.updated_at >= $1::timestamptz
   AND abs(l.price_minor - l.prev_close_minor) * 10000 >= $2::bigint * l.prev_close_minor
@@ -128,6 +130,8 @@ type BigDailyMovesRow struct {
 	MetalID        int16
 	ProductFa      string
 	ProductEn      pgtype.Text
+	MetalFa        string
+	MetalEn        pgtype.Text
 	PriceMinor     int64
 	PrevCloseMinor int64
 	PointID        int64
@@ -153,6 +157,8 @@ func (q *Queries) BigDailyMoves(ctx context.Context, arg BigDailyMovesParams) ([
 			&i.MetalID,
 			&i.ProductFa,
 			&i.ProductEn,
+			&i.MetalFa,
+			&i.MetalEn,
 			&i.PriceMinor,
 			&i.PrevCloseMinor,
 			&i.PointID,
@@ -490,6 +496,27 @@ func (q *Queries) InsertCalculation(ctx context.Context, arg InsertCalculationPa
 	return i, err
 }
 
+const lastMoveAlertPoint = `-- name: LastMoveAlertPoint :one
+SELECT coalesce(max(split_part(n.dedupe_key, ':', 4)::bigint), 0)::bigint
+FROM app.notifications n
+WHERE n.user_id = $1 AND n.template = 'price_move' AND n.status = 'sent'
+  AND n.dedupe_key LIKE 'price_move:' || $1::text || ':m' || ($2::int)::text || ':%'
+`
+
+type LastMoveAlertPointParams struct {
+	UserID  pgtype.UUID
+	MetalID int32
+}
+
+// The newest price point a user's big-move SMS for one metal already covered (0 = none): the move alert is one SMS per
+// metal listing its products, keyed price_move:<user>:m<metal>:<newest point> (client, 2026-12-19).
+func (q *Queries) LastMoveAlertPoint(ctx context.Context, arg LastMoveAlertPointParams) (int64, error) {
+	row := q.db.QueryRow(ctx, lastMoveAlertPoint, arg.UserID, arg.MetalID)
+	var column_1 int64
+	err := row.Scan(&column_1)
+	return column_1, err
+}
+
 const listAuctions = `-- name: ListAuctions :many
 
 SELECT a.id, a.title_fa, a.title_en, m.slug AS metal_slug, m.name_fa AS metal_fa, m.name_en AS metal_en, a.category,
@@ -765,6 +792,11 @@ JOIN market.products p ON p.id = s.product_id
 JOIN market.metals m ON m.id = p.metal_id
 JOIN app.price_update_cursor c ON c.metal_id = m.id AND c.market = mk.slug
 WHERE l.updated_at > c.notified_through AND l.price_minor IS DISTINCT FROM l.prev_close_minor
+  AND l.price_minor IS DISTINCT FROM (
+    -- the price in force when the last "updated" SMS was decided: a price entered again, or put back, at the same value is no change
+    SELECT pp.price_minor FROM market.price_points pp
+    WHERE pp.series_id = l.series_id AND pp.status = 'published' AND pp.created_at <= c.notified_through
+    ORDER BY pp.observed_at DESC, pp.id DESC LIMIT 1)
 GROUP BY m.id, m.slug, m.name_fa, m.name_en, mk.slug
 `
 
@@ -779,8 +811,8 @@ type MetalPriceChangesRow struct {
 }
 
 // Per metal and domestic market (ime, free): latest prices that changed after the cursor, the last change and how many.
-// A price re-entered unchanged (the same as the previous day's close, e.g. the bulk upload's «بدون تغییر» rows) is not a
-// change: no "updated" SMS for it (client, 2026-11-15).
+// A price re-entered unchanged (the same as yesterday's close, e.g. the bulk upload's «بدون تغییر» rows, or the same as
+// when the last "updated" SMS was decided, e.g. the Excel uploaded again) is not a change: no "updated" SMS and no count for it (client, 2026-11-15 and 2026-12-19).
 func (q *Queries) MetalPriceChanges(ctx context.Context) ([]MetalPriceChangesRow, error) {
 	rows, err := q.db.Query(ctx, metalPriceChanges)
 	if err != nil {
@@ -951,24 +983,38 @@ JOIN market.price_series s ON s.id = l.series_id AND s.active
 JOIN market.markets mk ON mk.id = s.market_id AND mk.slug = $1::text
 JOIN market.products p ON p.id = s.product_id AND p.metal_id = $2
 JOIN app.price_update_cursor c ON c.metal_id = p.metal_id AND c.market = mk.slug
-WHERE l.updated_at > c.notified_through
+WHERE l.updated_at > c.notified_through AND l.price_minor IS DISTINCT FROM l.prev_close_minor
+  AND l.price_minor IS DISTINCT FROM (
+    -- the price in force when the last "updated" SMS was decided: a price entered again, or put back, at the same value is no change
+    SELECT pp.price_minor FROM market.price_points pp
+    WHERE pp.series_id = l.series_id AND pp.status = 'published' AND pp.created_at <= c.notified_through
+    ORDER BY pp.observed_at DESC, pp.id DESC LIMIT 1)
   AND NOT EXISTS (
     SELECT 1 FROM app.notifications n
     WHERE n.user_id = $3 AND n.template = 'price_move' AND n.status = 'sent'
-      AND n.dedupe_key LIKE 'price_move:' || $3::text || ':' || s.id || ':%'
-      AND n.created_at >= l.updated_at)
+      AND n.dedupe_key LIKE 'price_move:' || $3::text || ':m' || p.metal_id || ':%'
+      AND n.created_at >= l.updated_at
+      AND l.prev_close_minor > 0
+      AND abs(l.price_minor - l.prev_close_minor) * 10000 >= $4::bigint * l.prev_close_minor)
 `
 
 type UncoveredPriceChangesParams struct {
 	Market  string
 	MetalID int16
 	UserID  pgtype.UUID
+	MinBp   int64
 }
 
 // How many of a metal's changed prices in one market (since its cursor) the user hasn't had a move alert for since
-// that change: a product whose ±10 % alert already went out isn't counted again in an "updated" SMS (client, 2026-10-27).
+// that change: a product whose ±10 % alert already went out isn't counted again in an "updated" SMS (client, 2026-10-27),
+// and neither is a price equal to yesterday's close or to the one at the last "updated" decision (client, 2026-12-19).
 func (q *Queries) UncoveredPriceChanges(ctx context.Context, arg UncoveredPriceChangesParams) (int32, error) {
-	row := q.db.QueryRow(ctx, uncoveredPriceChanges, arg.Market, arg.MetalID, arg.UserID)
+	row := q.db.QueryRow(ctx, uncoveredPriceChanges,
+		arg.Market,
+		arg.MetalID,
+		arg.UserID,
+		arg.MinBp,
+	)
 	var column_1 int32
 	err := row.Scan(&column_1)
 	return column_1, err

@@ -113,6 +113,14 @@ func TestGoldPriceSMS(t *testing.T) {
 	if n, _ := svc.AutoAt(t.Context(), noon(1)); n != 0 {
 		t.Fatalf("sent for an unchanged price: %v", sms.sent)
 	}
+	// Entered again at the price the last "updated" SMS already counted (staff upload the Excel again, client 2026-12-19):
+	// it differs from yesterday's close, but nothing changed since the SMS, so no SMS and no count.
+	if _, err := e.prices.Ingest(t.Context(), prices.Origin{SourceID: src.ID}, []prices.Quote{{Series: "copper-telecom-free", ObservedAt: now.Add(500 * time.Millisecond), Price: 7_150_000}}, prices.IngestOptions{}); err != nil {
+		t.Fatal(err)
+	}
+	if n, _ := svc.AutoAt(t.Context(), noon(1)); n != 0 {
+		t.Fatalf("sent for a price entered again at the same value: %v", sms.sent)
+	}
 
 	// IME (client, 2026-11-04): zinc ticked at sign-up only → the IME "updated" SMS; aluminium ticked nowhere → nothing.
 	if _, err := e.pool.Exec(t.Context(), `UPDATE app.users SET metals = '{zinc}' WHERE id = '00000000-0000-0000-0000-000000000003'`); err != nil {

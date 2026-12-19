@@ -263,6 +263,9 @@ type Querier interface {
 	InsertTicketMessage(ctx context.Context, arg InsertTicketMessageParams) (InsertTicketMessageRow, error)
 	// The last published price before a moment (used for prev_close when the latest point is replaced out of order).
 	LastCloseBefore(ctx context.Context, arg LastCloseBeforeParams) (int64, error)
+	// The newest price point a user's big-move SMS for one metal already covered (0 = none): the move alert is one SMS per
+	// metal listing its products, keyed price_move:<user>:m<metal>:<newest point> (client, 2026-12-19).
+	LastMoveAlertPoint(ctx context.Context, arg LastMoveAlertPointParams) (int64, error)
 	// For manual grants: extend after the latest active subscription of the same plan.
 	LatestEndForPlan(ctx context.Context, arg LatestEndForPlanParams) (pgtype.Timestamptz, error)
 	LatestPriceBySlug(ctx context.Context) ([]LatestPriceBySlugRow, error)
@@ -321,8 +324,8 @@ type Querier interface {
 	MarkAlert(ctx context.Context, arg MarkAlertParams) error
 	MetalHasProducts(ctx context.Context, slug string) (bool, error)
 	// Per metal and domestic market (ime, free): latest prices that changed after the cursor, the last change and how many.
-	// A price re-entered unchanged (the same as the previous day's close, e.g. the bulk upload's «بدون تغییر» rows) is not a
-	// change: no "updated" SMS for it (client, 2026-11-15).
+	// A price re-entered unchanged (the same as yesterday's close, e.g. the bulk upload's «بدون تغییر» rows, or the same as
+	// when the last "updated" SMS was decided, e.g. the Excel uploaded again) is not a change: no "updated" SMS and no count for it (client, 2026-11-15 and 2026-12-19).
 	MetalPriceChanges(ctx context.Context) ([]MetalPriceChangesRow, error)
 	MetalSlugExists(ctx context.Context, slug string) (bool, error)
 	// Every visitor's metal page views from from_day to to_day (dashboard range), most viewed first.
@@ -430,7 +433,8 @@ type Querier interface {
 	SubscriptionsToThank(ctx context.Context, since pgtype.Timestamptz) ([]SubscriptionsToThankRow, error)
 	SupportCounts(ctx context.Context) (SupportCountsRow, error)
 	// How many of a metal's changed prices in one market (since its cursor) the user hasn't had a move alert for since
-	// that change: a product whose ±10 % alert already went out isn't counted again in an "updated" SMS (client, 2026-10-27).
+	// that change: a product whose ±10 % alert already went out isn't counted again in an "updated" SMS (client, 2026-10-27),
+	// and neither is a price equal to yesterday's close or to the one at the last "updated" decision (client, 2026-12-19).
 	UncoveredPriceChanges(ctx context.Context, arg UncoveredPriceChangesParams) (int32, error)
 	// Publishing for the first time stamps published_at (unless one is given, e.g. a scheduled time).
 	UpdateArticle(ctx context.Context, arg UpdateArticleParams) (pgtype.UUID, error)
