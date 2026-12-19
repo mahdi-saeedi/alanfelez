@@ -216,7 +216,7 @@ WHERE u.phone_e164 IS NOT NULL AND u.blocked_at IS NULL AND u.deleted_at IS NULL
 -- `since`. The alert is keyed by the price point, so one entry alerts once: a latest price nobody updates keeps its
 -- move against the old close, and alerted again every morning before (client, 2026-11-17).
 SELECT s.id AS series_id, s.slug AS series_slug, s.currency, s.unit, pr.metal_id, pr.name_fa AS product_fa, pr.name_en AS product_en,
-       m.name_fa AS metal_fa, m.name_en AS metal_en,
+       m.name_fa AS metal_fa, m.name_en AS metal_en, m.slug AS metal_slug, l.updated_at,
        l.price_minor, l.prev_close_minor::bigint AS prev_close_minor, l.point_id
 FROM market.price_latest l
 JOIN market.price_series s ON s.id = l.series_id AND s.active

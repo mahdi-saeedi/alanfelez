@@ -39,6 +39,16 @@ const (
 	QuietUntil = 8
 )
 
+// mutedMoves: metals whose big-move SMS is off for the prices entered before the given time (owner, 2026-12-19: zinc prices
+// are being entered today, no jump SMS for them). TEMPORARY: remove this on 2026-12-20 (docs/TODO.md).
+var mutedMoves = map[string]time.Time{"zinc": time.Date(2026, 12, 20, 0, 0, 0, 0, prices.Tehran)}
+
+// moveMuted reports whether a move entered at updatedAt on a metal gets no SMS (see mutedMoves).
+func moveMuted(metalSlug string, updatedAt time.Time) bool {
+	until, ok := mutedMoves[metalSlug]
+	return ok && updatedAt.Before(until)
+}
+
 // autoLockKey is the Postgres advisory lock that keeps Auto to one run at a time (any fixed number unique in the app).
 const autoLockKey int64 = 0x616c657274 // "alert"
 
@@ -143,7 +153,7 @@ func (s *Service) AutoAt(ctx context.Context, now time.Time) (sent int, err erro
 	for _, u := range subs {
 		var mine []dbq.BigDailyMovesRow
 		for _, m := range moves {
-			if m.MetalID == u.MetalID {
+			if m.MetalID == u.MetalID && !moveMuted(m.MetalSlug, m.UpdatedAt.Time) {
 				mine = append(mine, m)
 			}
 		}

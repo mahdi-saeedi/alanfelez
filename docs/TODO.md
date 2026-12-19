@@ -659,3 +659,5 @@ Last updated: 2026-12-08 (Release checks pushed images; registry garbage-collect
 - 2026-10-12 Sign-up name step («تکمیل ثبت‌نام»); fixed "Server error" when signing in from another host name.
 
 - [ ] **Owner asks 2026-12-19, waiting for plan OK:** (a) PDF/Excel export per product group with logo, phone and logo background; (b) one big-move SMS per metal listing the products (needs a new sms.ir template). Averages removed from the site and "updated" SMS count only real changes: done on `feat/remove-average`.
+
+- [ ] **TEMPORARY, remove on 2026-12-20:** zinc big-move SMS is muted for prices entered before 20 Dec 00:00 Tehran (`mutedMoves` in `services/api/internal/alerts/auto.go`, owner 2026-12-19). Tomorrow: delete `mutedMoves`/`moveMuted` and `mute_test.go`, ship, publish.
