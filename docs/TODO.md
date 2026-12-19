@@ -664,3 +664,5 @@ Last updated: 2026-12-08 (Release checks pushed images; registry garbage-collect
 - [ ] **TEMPORARY, remove on 2026-12-20:** zinc and iron big-move SMS is muted for prices entered before 20 Dec 08:00 Tehran (`mutedMoves` in `services/api/internal/alerts/auto.go`, owner 2026-12-19). Tomorrow: delete `mutedMoves`/`moveMuted` and `mute_test.go`, ship, publish.
 
 - [x] 2026-12-19: Next.js 16.4.1 → 16.5.3 and `qs` pinned to >=6.16.1 (pnpm audit: no known vulnerabilities). Owner approved; on staging, publish waits for his OK.
+
+- [x] 2026-12-19: HSTS header on the API (`api.alanfelez.ir`). Still open from the security list: Keycloak master console is public (ingress; auth/deploy, ask owner first).
