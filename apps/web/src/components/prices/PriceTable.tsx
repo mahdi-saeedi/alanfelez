@@ -352,8 +352,9 @@ function MarketBadge({ s }: { s: Series }) {
  * each group a card of its own that opens and closes (client, 2026-11-18).
  * A search box and a sort by daily change (client, 2026-10-28) work in the browser on the rows already here.
  */
-export function PriceTable({ rows, locked = [], plan = "", display = {}, grouped = false }: { rows: Row[]; locked?: Series[]; plan?: string; display?: PriceDisplay; grouped?: boolean }) {
+export function PriceTable({ rows, locked = [], plan = "", display = {}, grouped = false, exportAllowed = false, exportPlan = "" }: { rows: Row[]; locked?: Series[]; plan?: string; display?: PriceDisplay; grouped?: boolean; exportAllowed?: boolean; exportPlan?: string }) {
   const t = useTranslations("prices");
+  const te = useTranslations("export");
   const [q, setQ] = useState("");
   const [sort, setSort] = useState<Sort>("");
   // «باز کردن همه» / «بستن همه» set every box; without them every box starts closed (client, 2026-11-18).
@@ -455,6 +456,18 @@ export function PriceTable({ rows, locked = [], plan = "", display = {}, grouped
           {isOpen && (
             <ul id={id} className="border-s-4 border-gold-light">
               {sec.items.map((it) => (it.kind === "row" ? <GroupLine key={it.row.series.slug} row={it.row} display={display} /> : <GroupLockedLine key={it.s.slug} s={it.s} plan={plan} />))}
+              {s0.group && (
+                <li className="flex flex-wrap items-center gap-2 border-t border-border bg-surface-2 px-4 py-2.5 text-xs font-bold">
+                  {exportAllowed ? (
+                    <>
+                      <a href={`/api/prices-export?group=${s0.group.id}&format=pdf&locale=${locale}`} download className="rounded-full border border-border-strong bg-surface px-3 py-1 hover:border-gold">{te("pdf")}</a>
+                      <a href={`/api/prices-export?group=${s0.group.id}&format=xlsx&locale=${locale}`} download className="rounded-full border border-border-strong bg-surface px-3 py-1 hover:border-gold">{te("xlsx")}</a>
+                    </>
+                  ) : (
+                    <Link href="/plans" className="inline-flex items-center gap-1.5 text-gold-dark"><LockIcon className="h-4 w-4" />{te("locked", { plan: exportPlan })}</Link>
+                  )}
+                </li>
+              )}
             </ul>
           )}
         </section>

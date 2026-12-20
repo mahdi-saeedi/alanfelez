@@ -1,4 +1,23 @@
 {
+  "export": {
+    "pdf": "Download PDF",
+    "xlsx": "Download Excel",
+    "locked": "PDF and Excel download is for the {plan} plan",
+    "title": "{group} prices",
+    "sheet": "Prices",
+    "colProduct": "Product",
+    "colMarket": "Market",
+    "colPrice": "Price",
+    "colUnit": "Unit",
+    "colChange": "Daily change",
+    "colSource": "Source",
+    "colUpdated": "Last update",
+    "generated": "Generated {time}",
+    "note": "Prices are information and estimates only, not advice to buy or sell. Using or publishing this file without naming Alan Felez is not allowed.",
+    "phone": "Phone",
+    "page": "Page {n} of {total}",
+    "none": "No prices are recorded for this group."
+  },
   "brand": {
     "name": "Alan Felez",
     "tagline": "Metals market information at a glance",

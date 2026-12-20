@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { formatDate, formatNumber, formatTime, formatToman, type Locale } from "@alanfelez/ui/format";
 import { Link } from "@/i18n/navigation";
 import { api } from "@/lib/api";
-import { filterPrices, getPrices } from "@/lib/prices";
+import { filterPrices, getEntitlements, getPrices } from "@/lib/prices";
 import { getDollarRate, getMetals } from "@/lib/content";
 import { PriceTable } from "@/components/prices/PriceTable";
 import { Movers } from "@/components/prices/Movers";
@@ -67,6 +67,8 @@ export async function PricesView({ locale, metal, query, title, subtitle, form }
   const marketTabs: Tab[] = (markets.data?.items ?? []).map((m) => ({ slug: m.slug, name: m.name }));
   // ?? []: during a rollout the website can be newer than the API.
   const lockedSeries = filtered.lockedSeries ?? [];
+  // The download buttons sit in the boxes of a metal's page; only there is the member's plan asked (owner, 2026-12-19: Silver and Gold).
+  const exportAllowed = metal ? !!(await getEntitlements())?.features["prices.export"] : false;
   const plan = filtered.lockedFeature ? tl(`plan.${filtered.lockedFeature.requiredPlan}`) : "";
   // A metal is part of the path (/prices/copper); the rest stay query parameters.
   const href = (q: { metal?: string } & PricesQuery) => {
@@ -172,7 +174,7 @@ export async function PricesView({ locale, metal, query, title, subtitle, form }
           ) : (
           <div className="overflow-hidden rounded-card border border-border bg-surface shadow-soft">
             {rows.length || lockedSeries.length ? (
-              <PriceTable rows={rows} locked={lockedSeries.slice(0, LOCKED_ROWS)} plan={plan} grouped={!!metal} />
+              <PriceTable rows={rows} locked={lockedSeries.slice(0, LOCKED_ROWS)} plan={plan} grouped={!!metal} exportAllowed={exportAllowed} exportPlan={tl("plan.silver")} />
             ) : (
               /* Brass is an alloy: nothing of it is offered on the IME (client, 2026-12-01), so choosing that market says so.
                  Brass and cast iron are alloys with no mineral raw materials (client, 2026-12-04): their «مواد اولیه» says so. */
