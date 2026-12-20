@@ -46,6 +46,7 @@ const (
 	SupportPriority Feature = "support.priority" // priority ticket handling
 	CommunityRead   Feature = "community.read"   // members' analyses: read them (client, 2026-10-30)
 	CommunityPost   Feature = "community.post"   // members' analyses: post one
+	PricesExport    Feature = "prices.export"    // download a product group's prices as PDF or Excel (owner, 2026-12-19: Silver and Gold)
 	ArticlesRead    Feature = "articles.read"    // educational articles «مقالات» (client, 2026-11-04: open to everyone)
 )
 
@@ -65,6 +66,7 @@ var minTier = map[Feature]Tier{
 	SupportPriority: Gold,
 	CommunityRead:   Silver,
 	CommunityPost:   Silver,
+	PricesExport:    Silver,
 	ArticlesRead:    Free,
 }
 
