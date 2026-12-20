@@ -677,3 +677,4 @@ Last updated: 2026-12-08 (Release checks pushed images; registry garbage-collect
 - [x] 2026-12-20: 7 auction notices of 28 Azar (migration 00316, ids b081-b087). To confirm with owner: notice 1 end date typed «13/9/1405» (read as 13/10), its shifted deposit/phone lines; notice 5 (iron + 500 kg non-ferrous) counted as iron.
 - [x] 2026-12-20: the Release of the 28 Azar auctions failed at the registry login (transient); re-run by this docs-only change.
 - [ ] 2026-12-20: Release failed twice at «Log in to the registry» (ArvanCloud registry answers 401 as normal from here); staging stays on sha-3665e9b9006b, so the 28 Azar auctions (00316) are merged but not deployed yet. Check REGISTRY_USERNAME/PASSWORD secrets if it keeps failing.
+- [x] 2026-12-20: IME trades of 28 and 29 Azar (migration 00317): 72 prices for 70 symbols, 2 new products (aluminium ingot 1000P-99 IRALCO, coil rebar 7-RST34_2 Sahand Azar Asia).
