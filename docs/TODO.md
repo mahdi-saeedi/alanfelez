@@ -675,3 +675,4 @@ Last updated: 2026-12-08 (Release checks pushed images; registry garbage-collect
 
 - [x] 2026-12-20: picture (site's world aluminium chart) added to the aluminium sheet guide by migration 00315 (seed is insert-only). Footer «قیمت‌های پرجستجو» published v0.102.0. Still open: Keycloak master console, PDF/Excel export, sms.ir list templates (owner), remove the zinc/iron mute on 2026-12-22.
 - [x] 2026-12-20: 7 auction notices of 28 Azar (migration 00316, ids b081-b087). To confirm with owner: notice 1 end date typed «13/9/1405» (read as 13/10), its shifted deposit/phone lines; notice 5 (iron + 500 kg non-ferrous) counted as iron.
+- [x] 2026-12-20: the Release of the 28 Azar auctions failed at the registry login (transient); re-run by this docs-only change.
