@@ -9,6 +9,7 @@ ARG BUILD_STAGE=build
 FROM ${NODE_IMAGE} AS build
 RUN corepack enable pnpm
 WORKDIR /src
+# Note: cp of a directory INTO one that exists nests it (public/public). The standalone output already holds public/export-assets (traced files read by the price export), so copy the CONTENTS of public (2026-12-21: all static files returned 404 for a day).
 ENV NEXT_TELEMETRY_DISABLED=1
 COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY packages ./packages
@@ -18,7 +19,7 @@ RUN pnpm --filter @alanfelez/web build \
     && mkdir -p /out/apps/web/.next \
     && cp -r apps/web/.next/standalone/. /out/ \
     && cp -r apps/web/.next/static /out/apps/web/.next/static \
-    && cp -r apps/web/public /out/apps/web/public
+    && mkdir -p /out/apps/web/public && cp -r apps/web/public/. /out/apps/web/public/
 
 FROM scratch AS prebuilt
 COPY apps/web/.next/standalone/ /out/
