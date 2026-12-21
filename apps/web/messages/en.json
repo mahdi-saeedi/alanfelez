@@ -247,6 +247,17 @@
     "code": "Reference: {code}"
   },
   "prices": {
+    "guides": "Related guides",
+    "guideTitles": {
+      "aluminum-ingot-purity-grades": "Aluminium ingots and purity: why purity and iron content affect the price",
+      "aluminum-price-factors": "What makes the aluminium price go up and down?",
+      "aluminum-alloy-series-guide": "Aluminium alloys: what is the difference between the 1000 and 7000 series?",
+      "copper-price-factors": "Why does the copper price change? Five main factors",
+      "zinc-ingot-grades": "Zinc ingots and their purity grades: from 98.5 to 99.995 percent",
+      "lead-uses-and-safety": "What is lead? Uses and safety tips for working with it",
+      "rebar-types-iran": "Types of rebar: plain, ribbed, A2 and A3 and how they differ",
+      "ime-how-it-works": "How does the Iran Mercantile Exchange work? A simple introduction to metal offers"
+    },
     "title": "Live metal prices",
     "subtitle": "The latest prices and market changes at a glance.",
     "all": "All",
