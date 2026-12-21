@@ -12,6 +12,7 @@ import { LiveDot } from "@/components/prices/LiveDot";
 import { LockIcon } from "@/components/Locked";
 import { MetalIcon } from "@/components/prices/MetalIcon";
 import { formMatcher, formsOf, formKey, type PriceForm } from "@/lib/price-landing";
+import { RELATED_GUIDES } from "@/lib/related-guides";
 
 /**
  * Metal prices (SCOPE §5 #2, design 07-metal-prices): /prices (every metal) and /prices/<metal> (one metal, its own
@@ -202,6 +203,16 @@ export async function PricesView({ locale, metal, query, title, subtitle, form }
           </div>
           )}
           <p className="text-xs text-text-3">{t("info")}</p>
+          {form && (RELATED_GUIDES[formKey(form)] ?? []).length > 0 && (
+            <nav aria-label={t("guides")} className="rounded-card border border-border bg-surface p-4 shadow-soft">
+              <h2 className="mb-2 text-sm font-bold">{t("guides")}</h2>
+              <ul className="space-y-1.5 text-sm">
+                {(RELATED_GUIDES[formKey(form)] ?? []).map((g) => (
+                  <li key={g}><Link href={`/articles/${g}`} className="text-info hover:underline">{t(`guideTitles.${g}`)}</Link></li>
+                ))}
+              </ul>
+            </nav>
+          )}
 
           <div className="flex flex-wrap items-center justify-between gap-4 rounded-card border border-border bg-surface p-5 shadow-soft">
             <div>
