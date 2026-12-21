@@ -10,7 +10,7 @@ Font.registerHyphenationCallback((w) => [w]); // never break a word
 
 const s = StyleSheet.create({
   page: { fontFamily: "Vazirmatn", fontSize: 10, padding: 30, paddingBottom: 46, color: "#1c2331" },
-  mark: { position: "absolute", top: 150, left: 190, width: 460, height: 460, opacity: 0.06, transform: "rotate(-28deg)" },
+  mark: { position: "absolute", top: 150, left: 190, width: 460, height: 460, opacity: 0.09, transform: "rotate(-28deg)" },
   head: { alignItems: "center", marginBottom: 14 },
   logo: { width: 46, height: 46 },
   headText: { marginHorizontal: 10 },
