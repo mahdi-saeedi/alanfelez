@@ -12,4 +12,14 @@ export const RELATED_GUIDES: Record<string, string[]> = {
   "zinc-ingot": ["zinc-ingot-grades", "ime-how-it-works"],
   "lead-ingot": ["lead-uses-and-safety"],
   "iron-rebar": ["rebar-types-iran", "ime-how-it-works"],
+  // The other iron forms (beam, sheet, angle, channel, billet, slab, sponge iron, ore) have no article of their own yet:
+  // the general ones that help any price reader.
+  "iron-beam": ["how-to-read-metal-price-chart", "dollar-effect-on-metal-prices"],
+  "iron-sheet": ["how-to-read-metal-price-chart", "dollar-effect-on-metal-prices"],
+  "iron-angle": ["how-to-read-metal-price-chart", "dollar-effect-on-metal-prices"],
+  "iron-channel": ["how-to-read-metal-price-chart", "dollar-effect-on-metal-prices"],
+  "iron-billet": ["ime-how-it-works", "how-to-read-metal-price-chart"],
+  "iron-slab": ["ime-how-it-works", "how-to-read-metal-price-chart"],
+  "iron-sponge-iron": ["ime-how-it-works", "how-to-read-metal-price-chart"],
+  "iron-iron-ore": ["ime-how-it-works", "how-to-read-metal-price-chart"],
 };
