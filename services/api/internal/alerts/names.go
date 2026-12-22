@@ -11,16 +11,17 @@ import (
 // (25 کاراکتر) میباشد», status 114). A longer value makes sms.ir refuse the whole message.
 const MaxParam = 25
 
-// Templates for a product name that doesn't fit one parameter: the name is cut at word boundaries into 2 or 4 parameters
-// (PRODUCT1..PRODUCT4), each up to MaxParam characters, so a name is never cut inside a word and nothing is dropped.
+// Templates for a product name that doesn't fit one parameter: the name is cut at word boundaries into 2 parameters
+// (PRODUCT1, PRODUCT2), each up to MaxParam characters, so a name is never cut inside a word. The 4-piece template
+// (price_alert_4) was deleted by the owner on 2026-12-22 to make room for the list template: a name that needs more than
+// 2 pieces loses its trailing bracket parts first, and as a last resort its second piece ends with «…».
 const (
 	tmplAlert1 = "price_alert"   // PRODUCT PRICE CHANGE
 	tmplAlert2 = "price_alert_2" // PRODUCT1 PRODUCT2 PRICE CHANGE
-	tmplAlert4 = "price_alert_4" // PRODUCT1..PRODUCT4 PRICE CHANGE
 )
 
 // ProductParams returns the sms.ir template and the product parameters for a product name: one parameter when the name
-// fits, else 2 or 4 pieces split at word boundaries. A name that still can't be split to fit loses its trailing bracket
+// fits, else 2 pieces split at word boundaries. A name that still can't be split to fit loses its trailing bracket
 // parts first (the producer), and as a last resort is cut with «…».
 func ProductParams(name string) (template string, params []notify.Param) {
 	name = strings.Join(strings.Fields(name), " ")
@@ -31,18 +32,28 @@ func ProductParams(name string) (template string, params []notify.Param) {
 		if utf8.RuneCountInString(candidate) <= MaxParam {
 			return tmplAlert1, []notify.Param{{Name: "PRODUCT", Value: candidate}}
 		}
-		for _, k := range []int{2, 4} {
-			if parts := splitWords(candidate, k); parts != nil {
-				names := []string{"PRODUCT1", "PRODUCT2", "PRODUCT3", "PRODUCT4"}
-				ps := make([]notify.Param, len(parts))
-				for i, p := range parts {
-					ps[i] = notify.Param{Name: names[i], Value: p}
-				}
-				return map[int]string{2: tmplAlert2, 4: tmplAlert4}[k], ps
-			}
+		if parts := splitWords(candidate, 2); parts != nil {
+			return tmplAlert2, []notify.Param{{Name: "PRODUCT1", Value: parts[0]}, {Name: "PRODUCT2", Value: parts[1]}}
 		}
 	}
+	if parts := packTwo(withoutBrackets(name)); parts != nil {
+		return tmplAlert2, []notify.Param{{Name: "PRODUCT1", Value: parts[0]}, {Name: "PRODUCT2", Value: parts[1]}}
+	}
 	return tmplAlert1, []notify.Param{{Name: "PRODUCT", Value: cut(name, MaxParam)}}
+}
+
+// packTwo is the last resort for a name too long for two pieces: whole words fill the first piece up to MaxParam, the rest
+// goes to the second piece, cut with «…» if needed. nil when the name has no words or its first word alone is too long.
+func packTwo(name string) []string {
+	words := strings.Fields(name)
+	first := 0
+	for first < len(words) && utf8.RuneCountInString(strings.Join(words[:first+1], " ")) <= MaxParam {
+		first++
+	}
+	if first == 0 || first == len(words) {
+		return nil // nothing fits, or it fits one piece (handled before)
+	}
+	return []string{strings.Join(words[:first], " "), cut(strings.Join(words[first:], " "), MaxParam)}
 }
 
 // FitParam makes a parameter value fit MaxParam: a price loses its «/unit» first, anything else is cut with «…».
