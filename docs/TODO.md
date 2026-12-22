@@ -665,7 +665,7 @@ Last updated: 2026-12-08 (Release checks pushed images; registry garbage-collect
 
 - [ ] **Owner asks 2026-12-19, waiting for plan OK:** (a) PDF/Excel export per product group with logo, phone and logo background; (b) one big-move SMS per metal listing the products (needs a new sms.ir template). Averages removed from the site and "updated" SMS count only real changes: done on `feat/remove-average`.
 
-- [ ] **TEMPORARY, remove on 2026-12-20:** zinc and iron big-move SMS is muted for prices entered before 20 Dec 08:00 Tehran (`mutedMoves` in `services/api/internal/alerts/auto.go`, owner 2026-12-19). Tomorrow: delete `mutedMoves`/`moveMuted` and `mute_test.go`, ship, publish.
+- [x] 2026-12-22: the temporary zinc/iron big-move SMS mute (`mutedMoves`) is removed (it had no effect after 21 Dec 20:00).
 
 - [x] 2026-12-19: Next.js 16.4.1 → 16.5.3 and `qs` pinned to >=6.16.1 (pnpm audit: no known vulnerabilities). Owner approved; on staging, publish waits for his OK.
 
@@ -686,3 +686,5 @@ Last updated: 2026-12-08 (Release checks pushed images; registry garbage-collect
 - [x] 2026-12-21: IME prices of 30 Azar 1405 (migration 00321, 16 symbols; every trade at base price). Owner tests the «prices updated» SMS with it (account: his own).
 - [ ] 2026-12-21: the owner's «save again at the current price» upload (30 Azar, 12:59) hid the IME loads 00317/00318/00321 behind old prices again (as before 00305) and so no «prices updated» SMS: migration 00322 re-saves the last trade prices as prices of now. It will happen again whenever that upload runs after an IME load: make the upload skip a series whose latest trade-day price is newer than the sheet's value, or tell the owner to upload it BEFORE the IME load.
 - [x] 2026-12-22: launch gift extended by one day (owner): `LaunchGoldEnds` = end of 1 Dey (22 Dec 20:30 UTC), migration 00323 moves existing launch-gift subscriptions, texts say «پایان ۱ دی». After that the flag `launch.gold` should go off and the banner/gift code be removed once the gateway is real.
+- [ ] 2026-12-22 daily SEO check (read-only): all public pages answer 200, `/prices` first byte 1.2 s. Found: an article whose author field is the team name («تحریریه الان‌فلز») is sent to Google as a `Person` (apps/web/src/components/content/ArticleView.tsx:61); a team should be `Organization`. Also article titles run long (copper cathode chart article: 84 chars, Google shows ~60). Idea, not built: treat a «تحریریه…» author as the site Organization, and a shorter SEO title for long article titles. Owner to decide.
+- [x] 2026-12-21 daily SEO 2: the other 8 iron product-type pages (beam, sheet, angle, channel, billet, slab, sponge iron, ore) also link to general guides (chart reading, dollar effect, how the IME works).
