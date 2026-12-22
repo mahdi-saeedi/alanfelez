@@ -48,10 +48,12 @@ const (
 	tmplUpdate = "price_update" // {metal} {count}; sms.ir: METAL, COUNT
 	tmplMove   = "price_move"   // {product} {price} {change}; sms.ir: the price_alert template (PRODUCT, PRICE, CHANGE)
 	// Several products of one metal moved: one SMS listing the biggest MaxMoveLines (client, 2026-12-19). Body only for
-	// logs and the template text; sms.ir templates price_alert_list_2..4 (METAL, COUNT, LINE1..LINEn).
+	// logs and the template text; sms.ir template price_alert_list (id 540917, owner 2026-12-22): METAL, COUNT, LINE1..LINE3.
 	tmplMoveList = "price_move_list" // {metal} {count} {lines}
+	// tmplMoveListSMS is the sms.ir template of the list SMS (METAL, COUNT, LINE1..LINE3).
+	tmplMoveListSMS = "price_alert_list"
 	// MaxMoveLines is how many products the list SMS names (the biggest moves); COUNT says how many moved in all.
-	MaxMoveLines = 4
+	MaxMoveLines = 3
 )
 
 var autoDefaults = map[string]map[string]string{
@@ -398,7 +400,11 @@ func moveMessage(texts map[string]map[string]string, moves []dbq.BigDailyMovesRo
 		params = append(params, notify.Param{Name: fmt.Sprintf("LINE%d", i+1), Value: line})
 	}
 	body := strings.NewReplacer("{metal}", metal, "{count}", count, "{lines}", strings.Join(lines, "\n")).Replace(texts[tmplMoveList][lang])
-	return notify.Message{Template: fmt.Sprintf("price_alert_list_%d", len(shown)), Body: body, Params: params}
+	// The template always has MaxMoveLines lines: fewer moves leave a dash (sms.ir takes no empty value).
+	for i := len(shown); i < MaxMoveLines; i++ {
+		params = append(params, notify.Param{Name: fmt.Sprintf("LINE%d", i+1), Value: "-"})
+	}
+	return notify.Message{Template: tmplMoveListSMS, Body: body, Params: params}
 }
 
 func abs64(v int64) int64 {

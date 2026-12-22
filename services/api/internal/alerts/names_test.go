@@ -7,16 +7,18 @@ import (
 )
 
 func TestProductParams(t *testing.T) {
+	// A name that fits is kept whole in one piece or two; one that needs more than two pieces (the 4-piece template is
+	// gone) still goes out as two pieces, each within the limit, never as a refused SMS.
 	cases := []struct {
 		name, tmpl string
 		pieces     int
-		dropped    string // what the SMS shows when even 4 pieces can't hold the whole name
+		whole      bool // the two pieces rejoin to the full name
 	}{
-		{"مس مفتول", "price_alert", 1, ""},
-		{"شمش بلوم (150*150)5SP (فولاد خوزستان)", "price_alert_2", 2, ""},
-		{"میلگرد آلیاژ CK45 (فولاد آلیاژی ایران)", "price_alert_2", 2, ""},
-		{"شمش بلوم طول کوتاه (150*150)RST34-2 (صنایع فولاد آلیاژی پاسارگاد (مجتمع صنعتی ذوب آهن پاسارگاد))", "price_alert_4", 4, "شمش بلوم طول کوتاه (150*150)RST34-2 (صنایع فولاد آلیاژی پاسارگاد)"},
-		{"ورق برنجی ضخامت 0.3 میلیمتر با ابعاد 660*2000 آلیاژ 70b به صورت شیت", "price_alert_4", 4, ""},
+		{"مس مفتول", "price_alert", 1, true},
+		{"شمش بلوم (150*150)5SP (فولاد خوزستان)", "price_alert_2", 2, true},
+		{"میلگرد آلیاژ CK45 (فولاد آلیاژی ایران)", "price_alert_2", 2, true},
+		{"شمش بلوم طول کوتاه (150*150)RST34-2 (صنایع فولاد آلیاژی پاسارگاد (مجتمع صنعتی ذوب آهن پاسارگاد))", "price_alert_2", 2, false},
+		{"ورق برنجی ضخامت 0.3 میلیمتر با ابعاد 660*2000 آلیاژ 70b به صورت شیت", "price_alert_2", 2, false},
 	}
 	for _, c := range cases {
 		tmpl, ps := ProductParams(c.name)
@@ -26,17 +28,13 @@ func TestProductParams(t *testing.T) {
 		}
 		var joined []string
 		for _, p := range ps {
-			if utf8.RuneCountInString(p.Value) > MaxParam {
-				t.Errorf("%q: piece %q is longer than %d", c.name, p.Value, MaxParam)
+			if utf8.RuneCountInString(p.Value) > MaxParam || p.Value == "" {
+				t.Errorf("%q: piece %q is empty or longer than %d", c.name, p.Value, MaxParam)
 			}
 			joined = append(joined, p.Value)
 		}
-		want := c.name
-		if c.dropped != "" {
-			want = c.dropped
-		}
-		if got := strings.Join(joined, " "); got != want {
-			t.Errorf("%q: pieces rejoin as %q (a name must stay complete)", c.name, got)
+		if got := strings.Join(joined, " "); c.whole && got != c.name {
+			t.Errorf("%q: pieces rejoin as %q (a name that fits must stay complete)", c.name, got)
 		}
 	}
 }

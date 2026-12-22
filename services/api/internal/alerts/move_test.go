@@ -21,14 +21,14 @@ func TestMoveMessageList(t *testing.T) {
 		move("نبشی", 1100), move("ورق", 1150), move("قوطی (تولیدکننده بسیار طولانی)", 1300),
 	}
 	m := moveMessage(texts, moves, "fa")
-	if m.Template != "price_alert_list_4" || len(m.Params) != 6 {
-		t.Fatalf("4 biggest of 6: %s %v", m.Template, m.Params)
+	if m.Template != "price_alert_list" || len(m.Params) != 5 {
+		t.Fatalf("3 biggest of 6: %s %v", m.Template, m.Params)
 	}
 	if m.Params[1].Value != "۶" || !strings.Contains(m.Body, "هشدار نوسان شدید") || !strings.Contains(m.Body, "فلز: آهن") {
 		t.Fatalf("count and header: %v\n%s", m.Params, m.Body)
 	}
-	// Biggest first: قوطی +30 %, then تیرآهن −13.5 %, ورق +15 % … by size: 30, 15, 13.5, 12.5.
-	if !strings.HasPrefix(m.Params[2].Value, "قوطی") || !strings.HasPrefix(m.Params[3].Value, "ورق") || !strings.HasPrefix(m.Params[4].Value, "تیرآهن") || !strings.HasPrefix(m.Params[5].Value, "ضایعات") {
+	// Biggest first: قوطی +30 %, then تیرآهن −13.5 %, ورق +15 % … by size: 30, 15, 13.5 (the fourth, 12.5, is not named).
+	if !strings.HasPrefix(m.Params[2].Value, "قوطی") || !strings.HasPrefix(m.Params[3].Value, "ورق") || !strings.HasPrefix(m.Params[4].Value, "تیرآهن") {
 		t.Fatalf("order: %v", m.Params)
 	}
 	for _, p := range m.Params {
@@ -37,8 +37,8 @@ func TestMoveMessageList(t *testing.T) {
 		}
 	}
 	two := moveMessage(texts, moves[:2], "fa")
-	if two.Template != "price_alert_list_2" || len(two.Params) != 4 {
-		t.Fatalf("two: %s %v", two.Template, two.Params)
+	if two.Template != "price_alert_list" || len(two.Params) != 5 || two.Params[4].Name != "LINE3" || two.Params[4].Value != "-" {
+		t.Fatalf("two moves fill the third line with a dash: %s %v", two.Template, two.Params)
 	}
 	one := moveMessage(texts, moves[:1], "fa")
 	if one.Template != "price_alert" {
