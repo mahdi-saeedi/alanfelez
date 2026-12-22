@@ -18,8 +18,9 @@ import (
 	"github.com/alanfelez/alanfelez/services/api/internal/dbq"
 )
 
-// LaunchGoldEnds is when the launch gift ends: the end of 30 Azar 1405 (22 Dec 2026 00:00 in Tehran, UTC+3:30).
-var LaunchGoldEnds = time.Date(2026, time.December, 21, 20, 30, 0, 0, time.UTC)
+// LaunchGoldEnds is when the launch gift ends: the end of 1 Dey 1405 (23 Dec 2026 00:00 in Tehran, UTC+3:30). It was the end of
+// 30 Azar; the owner added one more day on 2026-12-22 (migration 00323 moves the gifts already given).
+var LaunchGoldEnds = time.Date(2026, time.December, 22, 20, 30, 0, 0, time.UTC)
 
 var iranMobile = regexp.MustCompile(`^09\d{9}$`)
 
