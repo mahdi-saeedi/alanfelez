@@ -3,6 +3,7 @@ import { useGetLocale, useTranslate } from "@refinedev/core";
 import { formatDate, type Locale } from "@alanfelez/ui/format";
 import { api, unwrap } from "../api";
 import { Badge, Card, Page, Td, Th } from "./ui";
+import { WorldPriceKeyCard } from "./WorldPriceKey";
 
 /** Source health (SCOPE §13): a stale source means staff should enter prices manually. */
 export function SourcesPage() {
@@ -12,6 +13,7 @@ export function SourcesPage() {
   const when = (v?: string) => (v ? formatDate(v, locale, true) : "—");
   return (
     <Page title={t("sources.title")}>
+      <WorldPriceKeyCard />
       <Card>
         <table className="w-full text-sm">
           <thead className="bg-surface-2">

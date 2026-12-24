@@ -2795,6 +2795,37 @@ paths:
               schema: { $ref: '#/components/schemas/DollarRate' }
         default: { $ref: '#/components/responses/Problem' }
 
+  /v1/admin/world-price-key:
+    get:
+      operationId: adminGetWorldPriceKey
+      tags: [admin]
+      summary: Whether the brsapi.ir key for automatic world prices is saved, and how the last fetch went. The key itself is never returned. Role admin
+      security: [{ bearerAuth: [] }]
+      responses:
+        '200':
+          description: State
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WorldPriceKeyState' }
+        default: { $ref: '#/components/responses/Problem' }
+    put:
+      operationId: adminUpdateWorldPriceKey
+      tags: [admin]
+      summary: Save the brsapi.ir key (an empty key removes it). Role admin
+      security: [{ bearerAuth: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/WorldPriceKeyInput' }
+      responses:
+        '200':
+          description: Saved
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/WorldPriceKeyState' }
+        default: { $ref: '#/components/responses/Problem' }
+
   # --- admin: support (roles support, admin) -------------------------------------------
 
   /v1/admin/support/summary:
@@ -4390,6 +4421,21 @@ components:
       required: [rial]
       properties:
         rial: { type: integer, format: int64, minimum: 1, description: Dollar price in Rial (the admin types Toman and the page sends Rial) }
+    WorldPriceKeyInput:
+      type: object
+      required: [key]
+      properties:
+        key: { type: string, maxLength: 200, description: The brsapi.ir key; empty removes it }
+    WorldPriceKeyState:
+      type: object
+      required: [configured]
+      properties:
+        configured: { type: boolean }
+        updatedAt: { type: string, format: date-time }
+        lastRunAt: { type: string, format: date-time }
+        lastRunOk: { type: boolean }
+        lastError: { type: string }
+        lastPointAt: { type: string, format: date-time, description: When the newest price from this source was stored }
     SiteInfo:
       type: object
       required: [contact, social, licensesPage, englishSite]
