@@ -30,7 +30,7 @@ export default async function AboutPage({ params }: Params) {
           <ul className="grid grid-cols-3 gap-3 sm:grid-cols-4 md:grid-cols-7">
             {metals.map((m) => (
               <li key={m.slug}>
-                <Link href={{ pathname: "/prices", query: { metal: m.slug } }} className="flex flex-col items-center gap-2 rounded-card border border-border bg-surface p-3 text-sm font-bold shadow-soft hover:border-gold">
+                <Link href={`/prices/${m.slug}`} className="flex flex-col items-center gap-2 rounded-card border border-border bg-surface p-3 text-sm font-bold shadow-soft hover:border-gold">
                   <span className="h-5 w-5 rounded-full shadow-inner" style={{ backgroundColor: metalTone(m.slug) }} aria-hidden />
                   {m.name}
                 </Link>

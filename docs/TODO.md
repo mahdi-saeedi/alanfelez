@@ -697,3 +697,7 @@ Last updated: 2026-12-08 (Release checks pushed images; registry garbage-collect
 - [x] 2026-12-24 SEO (owner asked for the day's work): locked analyses with a metal link to its price page; the team byline is sent to Google as the Organization, not a Person; headlines over 48 characters drop the « | الان‌فلز» suffix in the page title.
 - [x] 2026-12-24: 6 auction notices of 1 Dey (migration 00326, ids b116-b121). To confirm with owner: mixed lots 3 and 6 filed as scrap iron (8,000 kg and 23,000 kg).
 - [ ] 2026-12-24 (owner): «دکمه‌ی ارزش افزوده» (a value-added-tax button). Waiting for the owner to say what he wants; do not build before that.
+- [ ] 2026-12-24 (owner, do not forget): no real list jump SMS seen on PRODUCTION yet; check the first one with the owner.
+- [x] 2026-12-24: shorter product names in the jump SMS (`alerts/compact.go`, golden list in testdata; whole-percent changes), names approved by the owner.
+- [ ] 2026-12-24: SEO brief and audit round 2 done (notes kept on the owner's computer, not in the repository). Next: the audit's small fixes.
+- [x] 2026-12-24 SEO small fixes: about page links to /prices/<metal> (no 308), space in the home H1, long titles without the brand suffix on every page. Still open: BreadcrumbList on top-level pages, related links for 6 lonely articles, price page speed (TTFB up to 3.8 s).

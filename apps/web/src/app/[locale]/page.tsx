@@ -134,7 +134,7 @@ export default async function HomePage({ params }: { params: Promise<{ locale: "
             {t("home.badge")}
           </span>
           <h1 className="mt-6 max-w-3xl font-extrabold leading-tight">
-            <span className="block text-5xl text-gold sm:text-7xl">{t("brand.name")}</span>
+            <span className="block text-5xl text-gold sm:text-7xl">{t("brand.name")}</span>{" "}
             <span className="mt-3 block text-2xl sm:text-5xl">{t("home.titleTagline")}</span>
           </h1>
           <p className="mt-5 max-w-2xl text-lg leading-8 text-silver-light">{t("home.subtitle")}</p>
