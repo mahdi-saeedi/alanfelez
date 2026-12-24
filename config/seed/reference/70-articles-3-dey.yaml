@@ -1,0 +1,409 @@
+# Three «مقالات» and six analyses of 3 Dey 1405 (2026-12-24). Written by Claude at the owner's request, read by them as a draft first.
+# The four chart pictures are the owner's TradingView screenshots of that day with the levels drawn on them (apps/web/public/analysis/<slug>/chart.png).
+# LME numbers are cash settlements and stocks up to 2026-12-23 as tabled by westmetall.com. The three articles reuse covers of related articles.
+# insert_missing: added once; afterwards they are ordinary articles the client edits or archives in the admin (this file never overwrites them).
+version: 1
+datasets:
+  - name: articles
+    rows:
+      - slug: aluminum-dross-chips-guide
+        type: article
+        status: published
+        metal: aluminum
+        category: scrap
+        published_days_ago: 0.0009
+        read_minutes: 4
+        author_fa: "تحریریه الان‌فلز"
+        author_en: "Alan Felez Editorial"
+        keywords_fa: "سوفاله آلومینیوم، پلیسه آلومینیوم، خاک آلومینیوم، ضایعات آلومینیوم، قیمت سوفاله آلومینیوم"
+        keywords_en: "aluminium dross, aluminium chips, aluminium scrap, dross recovery"
+        title_fa: "سوفاله، پلیسه و خاک آلومینیوم چه فرقی دارند؟"
+        title_en: "Aluminium dross, chips and dross residue: what is the difference?"
+        summary_fa: "سه نام پرتکرار در بازار ضایعات آلومینیوم. هر کدام منبع، مقدار فلز و روش قیمت‌گذاری متفاوتی دارند."
+        summary_en: "Three common names in the aluminium scrap market. Each has its own source, metal content and way of being priced."
+        cover_url: /articles/soft-vs-hard-aluminum-scrap/cover.jpg
+        body_fa: |
+          <p>سوفاله، پلیسه و خاک هر سه «ضایعات آلومینیوم» نامیده می‌شوند، ولی از یک کیلوی آن‌ها مقدار متفاوتی فلز به دست می‌آید. همین تفاوت، قیمتشان را از هم جدا می‌کند.</p>
+          <h2>پلیسه (براده) چیست؟</h2>
+          <p>تراشه‌هایی است که هنگام تراشکاری، فرزکاری، برش و سوراخ‌کاری قطعه‌ی آلومینیومی جدا می‌شود. فلز است، اما معمولاً روغن، آب‌صابون و رطوبت همراه دارد و گاهی با براده‌ی آهن مخلوط است.</p>
+          <h2>سوفاله چیست؟</h2>
+          <p>موادی است که هنگام ذوب آلومینیوم روی سطح مذاب جمع می‌شود و از کوره گرفته می‌شود. مخلوطی است از اکسید آلومینیوم، ناخالصی‌ها و مقداری فلز که لابه‌لای آن مانده است. مقدار فلز آن از محموله‌ای به محموله‌ی دیگر بسیار فرق می‌کند.</p>
+          <h2>خاک آلومینیوم چیست؟</h2>
+          <p>بخش ریز و پودری‌ای است که معمولاً بعد از جدا کردن فلز از سوفاله باقی می‌ماند. فلز کمتری دارد و اکسید و نمک آن بیشتر است.</p>
+          <h2>مقایسه</h2>
+          <table>
+          <thead><tr><th>نوع</th><th>منبع</th><th>مقدار فلز</th><th>چه چیزی قیمت را عوض می‌کند</th></tr></thead>
+          <tbody>
+          <tr><td>پلیسه</td><td>ماشین‌کاری</td><td>معمولاً بالا</td><td>آلیاژ، روغن و رطوبت، آهن همراه</td></tr>
+          <tr><td>سوفاله</td><td>سطح مذاب کوره</td><td>متغیر</td><td>درصد فلز قابل بازیافت</td></tr>
+          <tr><td>خاک</td><td>باقی‌مانده‌ی سوفاله</td><td>کم</td><td>درصد فلز، نمک و رطوبت</td></tr>
+          </tbody>
+          </table>
+          <h2>هنگام معامله به چه دقت کنیم؟</h2>
+          <ul>
+          <li><strong>نمونه‌گیری و ذوب آزمایشی:</strong> مقدار فلز با چشم مشخص نمی‌شود.</li>
+          <li><strong>رطوبت و روغن:</strong> وزن را بالا می‌برند ولی فلز نیستند. رطوبت هنگام ذوب خطرناک هم هست.</li>
+          <li><strong>آلیاژ:</strong> پلیسه‌ی آلیاژهای مخلوط ارزش کمتری از پلیسه‌ی یک‌دست دارد.</li>
+          <li><strong>نگهداری:</strong> خاک و سوفاله را خشک نگه دارید؛ برخی ترکیب‌های آن‌ها با آب واکنش می‌دهند و گاز آزاد می‌کنند.</li>
+          </ul>
+          <h2>سؤال‌های رایج</h2>
+          <h3>پلیسه بهتر است یا سوفاله؟</h3>
+          <p>در حالت معمول از پلیسه فلز بیشتری به دست می‌آید، ولی نتیجه به تمیزی و آلیاژ بستگی دارد.</p>
+          <h3>قیمت ضایعات آلومینیوم را از کجا ببینم؟</h3>
+          <p>در <a href="/prices/aluminum">صفحه‌ی قیمت آلومینیوم</a>. قیمت‌ها اطلاعات و برآورد بازار هستند.</p>
+        body_en: |
+          <p>Dross, chips and dross residue are all called aluminium scrap, but a kilogram of each gives a different amount of metal. That is why they are priced differently.</p>
+          <h2>Chips (turnings)</h2>
+          <p>Shavings left by turning, milling, cutting and drilling aluminium parts. They are metal, but usually carry oil, coolant and moisture, and are sometimes mixed with steel swarf.</p>
+          <h2>Dross</h2>
+          <p>The material that gathers on top of molten aluminium and is skimmed from the furnace: aluminium oxide, impurities and some trapped metal. The metal content varies a lot from lot to lot.</p>
+          <h2>Dross residue</h2>
+          <p>The fine, powdery part usually left after metal has been recovered from dross. It holds less metal and more oxide and salt.</p>
+          <h2>What to check when trading</h2>
+          <ul>
+          <li><strong>Sampling and test melting:</strong> metal content cannot be judged by eye.</li>
+          <li><strong>Moisture and oil:</strong> they add weight but are not metal, and moisture is dangerous in a furnace.</li>
+          <li><strong>Alloy:</strong> mixed-alloy chips are worth less than a single alloy.</li>
+          <li><strong>Storage:</strong> keep dross and residue dry; some of their compounds react with water and release gas.</li>
+          </ul>
+          <p>See current figures on the <a href="/prices/aluminum">aluminium price page</a>. Prices are market information and estimates.</p>
+
+      - slug: ingot-billet-slab-difference
+        type: article
+        status: published
+        metal: aluminum
+        category: economy
+        published_days_ago: 0.0008
+        read_minutes: 3
+        author_fa: "تحریریه الان‌فلز"
+        author_en: "Alan Felez Editorial"
+        keywords_fa: "تفاوت شمش و بیلت، اسلب چیست، بیلت آلومینیوم، شمش آلومینیوم، بیلت فولادی"
+        keywords_en: "ingot vs billet, what is a slab, aluminium billet, steel billet"
+        title_fa: "تفاوت شمش، بیلت و اسلب چیست؟"
+        title_en: "Ingot, billet and slab: what is the difference?"
+        summary_fa: "هر سه فلزِ ریخته‌شده‌اند، اما شکلشان تعیین می‌کند در کارخانه‌ی بعدی به چه محصولی تبدیل شوند."
+        summary_en: "All three are cast metal, but their shape decides what the next factory can make from them."
+        cover_url: /articles/aluminum-ingot-purity-grades/cover.jpg
+        body_fa: |
+          <p>فلز مذاب برای حمل و استفاده در قالب ریخته می‌شود. نام محصول به شکل و کاربرد آن برمی‌گردد.</p>
+          <table>
+          <thead><tr><th>نام</th><th>شکل</th><th>بیشتر برای</th></tr></thead>
+          <tbody>
+          <tr><td>شمش (اینگات)</td><td>بلوک یا قطعه‌ی نسبتاً کوچک</td><td>ذوب دوباره، ریخته‌گری قطعه، آلیاژسازی</td></tr>
+          <tr><td>بیلت</td><td>میله‌ی بلند با مقطع گرد (آلومینیوم) یا مربع (فولاد)</td><td>اکستروژن پروفیل و لوله؛ در فولاد، نورد میلگرد</td></tr>
+          <tr><td>اسلب</td><td>تخته‌ی پهن و ضخیم</td><td>نورد ورق و فویل</td></tr>
+          </tbody>
+          </table>
+          <h2>در آلومینیوم</h2>
+          <p>شمش خالص با درصد خلوص شناخته می‌شود (مثلاً ۹۹٫۷). بیلت معمولاً آلیاژی است؛ آلیاژ ۶۰۶۳ برای پروفیل ساختمانی بسیار رایج است. قطر بیلت معمولاً به اینچ گفته می‌شود.</p>
+          <h2>در فولاد</h2>
+          <p>به محصول ریخته‌گری با مقطع مربع کوچک «شمش» یا «بیلت» و با مقطع بزرگ‌تر «بلوم» می‌گویند. میلگرد از بیلت و ورق از اسلب ساخته می‌شود.</p>
+          <h2>چرا قیمتشان فرق دارد؟</h2>
+          <p>بیلت و اسلب آماده‌ی شکل‌دهی‌اند و ساختشان هزینه‌ی آلیاژسازی و کنترل کیفیت دارد. اختلاف قیمت بیلت با شمش را «پریمیوم بیلت» می‌نامند و با عرضه و تقاضا تغییر می‌کند.</p>
+          <p>قیمت‌ها: <a href="/prices/aluminum/ingot">شمش آلومینیوم</a> · <a href="/prices/aluminum/billet">بیلت آلومینیوم</a> · <a href="/prices/iron/billet">بیلت فولادی</a> · <a href="/prices/iron/slab">اسلب</a></p>
+        body_en: |
+          <p>Molten metal is cast into shapes for transport and further work. The name follows the shape and the use.</p>
+          <ul>
+          <li><strong>Ingot:</strong> a fairly small block, for remelting, foundry casting and alloying.</li>
+          <li><strong>Billet:</strong> a long bar, round in aluminium and square in steel, for extruding profiles and tubes or rolling rebar.</li>
+          <li><strong>Slab:</strong> a wide, thick plate for rolling into sheet and foil.</li>
+          </ul>
+          <p>Pure aluminium ingot is graded by purity (for example 99.7). Billet is usually an alloy; 6063 is very common for building profiles. In steel, a larger square section is called a bloom.</p>
+          <p>Billet costs more than ingot because it is ready for forming and carries alloying and quality-control costs. The difference is called the billet premium and moves with supply and demand.</p>
+          <p>Prices: <a href="/prices/aluminum/ingot">aluminium ingot</a> · <a href="/prices/aluminum/billet">aluminium billet</a> · <a href="/prices/iron/billet">steel billet</a> · <a href="/prices/iron/slab">slab</a></p>
+
+      - slug: how-scrap-price-is-calculated
+        type: article
+        status: published
+        metal: copper
+        category: scrap
+        published_days_ago: 0.0007
+        read_minutes: 3
+        author_fa: "تحریریه الان‌فلز"
+        author_en: "Alan Felez Editorial"
+        keywords_fa: "محاسبه قیمت ضایعات، قیمت ضایعات فلزی، قیمت ضایعات مس، قیمت ضایعات آلومینیوم، افت ذوب"
+        keywords_en: "how scrap is priced, scrap metal value, recovery rate, melt loss"
+        title_fa: "قیمت ضایعات فلزی چطور حساب می‌شود؟"
+        title_en: "How is the price of metal scrap worked out?"
+        summary_fa: "قیمت ضایعات از ارزش فلزی که واقعاً بازیافت می‌شود شروع می‌شود و هزینه‌ها از آن کم می‌شود."
+        summary_en: "A scrap price starts from the value of the metal that can really be recovered, minus costs."
+        cover_url: /articles/scrap-trading-checklist/cover.jpg
+        body_fa: |
+          <h2>منطق کلی</h2>
+          <p>خریدار ضایعات در اصل فلزِ داخل آن را می‌خرد:</p>
+          <p><strong>ارزش تقریبی = وزن × درصد فلز قابل بازیافت × قیمت فلز − هزینه‌ی ذوب، حمل و سود خریدار</strong></p>
+          <h2>یک مثال فرضی</h2>
+          <p>عددها فقط برای توضیح روش‌اند و قیمت بازار نیستند. اگر هر کیلو فلز ۱۰۰ واحد بیرزد، از محموله ۸۵ درصد فلز به دست بیاید و هزینه و سود خریدار ۱۵ واحد باشد، ارزش هر کیلو ضایعات حدود ۷۰ واحد است (۱۰۰ × ۰٫۸۵ − ۱۵).</p>
+          <h2>شش چیزی که قیمت را بالا یا پایین می‌برد</h2>
+          <ol>
+          <li><strong>نوع فلز و آلیاژ</strong></li>
+          <li><strong>خلوص و تمیزی:</strong> رنگ، عایق، روغن، آهن چسبیده</li>
+          <li><strong>شکل و ابعاد:</strong> بار حجیم و سبک سخت‌تر ذوب می‌شود</li>
+          <li><strong>رطوبت</strong></li>
+          <li><strong>مقدار محموله و محل تحویل</strong></li>
+          <li><strong>نرخ ارز و قیمت جهانی فلز</strong></li>
+          </ol>
+          <h2>پیش از فروش</h2>
+          <p>بار را بر اساس نوع جدا کنید، وزن‌کشی را خودتان ببینید و قیمت روز را از چند خریدار بپرسید. بیشتر بخوانید: <a href="/articles/scrap-trading-checklist">چک‌لیست خرید و فروش ضایعات</a>.</p>
+        body_en: |
+          <p>A scrap buyer is really buying the metal inside:</p>
+          <p><strong>Approximate value = weight × recoverable share × metal price − melting, transport and the buyer's margin</strong></p>
+          <h2>An invented example</h2>
+          <p>These numbers only show the method and are not market prices. If a kilogram of metal is worth 100 units, 85% of the lot is recovered and costs plus margin are 15 units, a kilogram of scrap is worth about 70 units (100 × 0.85 − 15).</p>
+          <h2>What moves the price</h2>
+          <p>Metal and alloy, purity and cleanliness, shape and size, moisture, lot size and delivery point, and the exchange rate and world metal price.</p>
+          <p>Read more: <a href="/articles/scrap-trading-checklist">the scrap trading checklist</a>.</p>
+
+      - slug: copper-technical-dec-2026
+        type: analysis
+        analysis_kind: technical
+        status: published
+        metal: copper
+        category: global
+        outlook: neutral
+        published_days_ago: 0.0006
+        read_minutes: 3
+        author_fa: "تحریریه الان‌فلز"
+        author_en: "Alan Felez Editorial"
+        keywords_fa: "تحلیل تکنیکال مس، قیمت جهانی مس، حمایت و مقاومت مس، XCUUSD"
+        keywords_en: "copper technical analysis, world copper price, copper support and resistance, XCUUSD"
+        title_fa: "تحلیل تکنیکال مس: بین ۱۱٬۵۰۰ و ۱۲٬۵۰۰ دلار"
+        title_en: "Copper technical analysis: between $11,500 and $12,500"
+        summary_fa: "مس پس از افت تند نوامبر در یک محدوده نوسان می‌کند. سطح‌هایی که می‌توانند مسیر بعدی را مشخص کنند."
+        summary_en: "After November's sharp fall copper is moving in a range. The levels that may decide the next move."
+        cover_url: /analysis/copper-technical-dec-2026/chart.png
+        body_fa: |
+          <figure><img src="/analysis/copper-technical-dec-2026/chart.png" alt="نمودار روزانه‌ی مس در برابر دلار با حمایت ۱۱۵۰۰ و مقاومت ۱۲۵۰۰" width="1400" height="598" loading="lazy"><figcaption>نمودار روزانه‌ی مس (XCUUSD، داده‌ی Fusion Markets در TradingView)، ۳ دی ۱۴۰۵. خط‌ها را الان‌فلز کشیده است.</figcaption></figure>
+          <h2>وضعیت</h2>
+          <p>مس پس از سقف حدود ۱۴٬۸۵۰ دلار در سپتامبر، در نوامبر به‌تندی پایین آمد و در زمان تهیه‌ی تحلیل نزدیک ۱۲٬۰۵۰ دلار بود؛ حدود ۱۹ درصد پایین‌تر از سقف. از اواخر نوامبر قیمت در یک محدوده‌ی افقی نوسان می‌کند.</p>
+          <h2>سطح‌های مهم</h2>
+          <ul>
+          <li><strong>حمایت ۱۱٬۵۰۰ دلار:</strong> کف دسامبر. قیمت از آن برگشته است.</li>
+          <li><strong>مقاومت ۱۲٬۵۰۰ دلار:</strong> سقف اوایل دسامبر و مرز بالایی محدوده.</li>
+          </ul>
+          <h2>سناریوها</h2>
+          <ul>
+          <li><strong>خروج رو به بالا:</strong> بسته شدن پایدار بالای ۱۲٬۵۰۰ می‌تواند راه اصلاح تا حدود ۱۳٬۴۰۰ را باز کند.</li>
+          <li><strong>ادامه‌ی نوسان:</strong> تا وقتی قیمت میان دو سطح است، روند تازه‌ای شکل نگرفته است. با کم شدن معامله‌ها در تعطیلات پایان سال این حالت محتمل است.</li>
+          <li><strong>شکست رو به پایین:</strong> بسته شدن پایدار زیر ۱۱٬۵۰۰ نگاه را ضعیف می‌کند و سقف پاییز ۲۰۲۵، حدود ۱۱٬۲۰۰، سطح بعدی است.</li>
+          </ul>
+          <p>سطح‌ها و سناریوها برآورد هستند، نه توصیه‌ی خرید و فروش. قیمت این نمودار با تسویه‌ی نقدی بورس لندن کمی فرق دارد.</p>
+        body_en: |
+          <figure><img src="/analysis/copper-technical-dec-2026/chart.png" alt="Daily copper chart against the dollar with support at 11,500 and resistance at 12,500" width="1400" height="598" loading="lazy"><figcaption>Daily copper chart (XCUUSD, Fusion Markets data on TradingView), 24 December 2026. Lines drawn by Alan Felez.</figcaption></figure>
+          <p>After a high near $14,850 in September, copper fell sharply in November and traded near $12,050 when this was written, about 19% below the high. Since late November it has moved sideways.</p>
+          <ul>
+          <li><strong>Support $11,500:</strong> the December low.</li>
+          <li><strong>Resistance $12,500:</strong> the early-December high.</li>
+          </ul>
+          <p>A lasting close above $12,500 could open a recovery towards $13,400. Between the two levels no new trend has formed. A lasting close below $11,500 would weaken the picture, with about $11,200 next.</p>
+          <p>Levels and scenarios are estimates, not trading advice. This chart differs slightly from the LME cash settlement.</p>
+
+      - slug: copper-fundamental-stocks-dec-2026
+        type: analysis
+        analysis_kind: fundamental
+        status: published
+        metal: copper
+        category: global
+        outlook: neutral
+        published_days_ago: 0.0005
+        read_minutes: 3
+        author_fa: "تحریریه الان‌فلز"
+        author_en: "Alan Felez Editorial"
+        keywords_fa: "تحلیل فاندامنتال مس، موجودی انبار LME، نرخ بهره و مس، تقاضای چین"
+        keywords_en: "copper fundamentals, LME copper stocks, interest rates and copper, China demand"
+        title_fa: "مس: انبارها پر شده‌اند و نرخ بهره بالا رفته است"
+        title_en: "Copper: stocks have built up and interest rates have risen"
+        summary_fa: "موجودی انبارهای لندن حدود ۴۰ درصد بیشتر شده، فدرال رزرو نرخ را بالا برده و صنعت چین هنوز در انقباض است."
+        summary_en: "London stocks are up about 40%, the Federal Reserve has raised rates and Chinese industry is still contracting."
+        cover_url: /analysis/copper-technical-dec-2026/chart.png
+        body_fa: |
+          <h2>موجودی انبارها</h2>
+          <p>موجودی مس در انبارهای بورس فلزات لندن (LME) از ۲۴۸ هزار تن در اول اکتبر به حدود ۳۵۰ هزار تن در ۲۳ دسامبر رسیده است؛ حدود ۴۰ درصد بیشتر.</p>
+          <h2>ساختار قیمت</h2>
+          <p>در ۲۳ دسامبر قیمت سه‌ماهه (۱۱٬۹۱۱ دلار) کمی بالاتر از نقدی (۱۱٬۸۴۳ دلار) بود. یعنی بازار برای تحویل فوری پول اضافه نمی‌داد.</p>
+          <h2>سیاست پولی آمریکا</h2>
+          <p>فدرال رزرو در ۹ دسامبر نرخ بهره را ۰٫۲۵ واحد درصد بالا برد و دامنه‌ی آن به ۴ تا ۴٫۲۵ درصد رسید (رأی ۱۲ به صفر). نرخ بالاتر معمولاً دلار را تقویت می‌کند و بر فلزات فشار می‌آورد.</p>
+          <h2>تقاضای چین</h2>
+          <p>شاخص PMI رسمی صنعت چین در نوامبر ۴۹٫۴ بود. عدد زیر ۵۰ یعنی انقباض. زیرشاخص تولید (۵۰٫۵) بهتر شد، ولی سفارش‌های جدید (۴۹٫۴) هنوز ضعیف است.</p>
+          <h2>چه چیزی نگاه را عوض می‌کند؟</h2>
+          <p>کاهش پیوسته‌ی موجودی انبارها، PMI بالای ۵۰ و تغییر لحن فدرال رزرو. تا وقتی این‌ها دیده نشود، فشار بر قیمت ممکن است ادامه پیدا کند.</p>
+          <p>منابع: Westmetall (قیمت و موجودی LME)، فدرال رزرو آمریکا، اداره‌ی ملی آمار چین. این متن برآورد است، نه توصیه‌ی خرید و فروش.</p>
+        body_en: |
+          <p>Copper stocks in London Metal Exchange warehouses rose from 248,000 tonnes on 1 October to about 350,000 tonnes on 23 December, roughly 40% more.</p>
+          <p>On 23 December the three-month price ($11,911) was slightly above cash ($11,843), so the market was not paying extra for immediate delivery.</p>
+          <p>On 9 December the Federal Reserve raised its target range by a quarter point to 4% to 4.25%, by 12 votes to 0. Higher rates usually strengthen the dollar and weigh on metals.</p>
+          <p>China's official manufacturing PMI was 49.4 in November, below the 50 line. Output (50.5) improved, but new orders (49.4) stayed weak.</p>
+          <p>A steady fall in stocks, a PMI above 50 and a softer Federal Reserve would change the view. Until then pressure may continue.</p>
+          <p>Sources: Westmetall (LME prices and stocks), the Federal Reserve, China's National Bureau of Statistics. An estimate, not trading advice.</p>
+
+      - slug: aluminum-technical-dec-2026-low
+        type: analysis
+        analysis_kind: technical
+        status: published
+        metal: aluminum
+        category: global
+        outlook: down
+        published_days_ago: 0.0004
+        read_minutes: 3
+        author_fa: "تحریریه الان‌فلز"
+        author_en: "Alan Felez Editorial"
+        keywords_fa: "تحلیل تکنیکال آلومینیوم، قیمت جهانی آلومینیوم، حمایت و مقاومت آلومینیوم، ALIUSD"
+        keywords_en: "aluminium technical analysis, world aluminium price, aluminium support and resistance, ALIUSD"
+        title_fa: "تحلیل تکنیکال آلومینیوم: آزمون محدوده‌ی ۲٬۶۰۰ دلار"
+        title_en: "Aluminium technical analysis: testing the $2,600 zone"
+        summary_fa: "آلومینیوم از سقف ژوئن حدود ۳۱ درصد پایین آمده و به محدوده‌ای رسیده که در سال ۲۰۲۵ بارها در آن معامله شده بود."
+        summary_en: "Aluminium is about 31% below its June high, back in a zone where it traded for much of 2025."
+        cover_url: /analysis/aluminum-technical-dec-2026-low/chart.png
+        body_fa: |
+          <figure><img src="/analysis/aluminum-technical-dec-2026-low/chart.png" alt="نمودار روزانه‌ی آلومینیوم با حمایت‌های ۲۶۰۰ و ۲۳۰۰ و مقاومت‌های ۲۷۳۰ و ۲۸۸۰" width="1400" height="598" loading="lazy"><figcaption>نمودار روزانه‌ی آلومینیوم (ALIUSD، داده‌ی Capital.com در TradingView)، ۳ دی ۱۴۰۵. خط‌ها را الان‌فلز کشیده است.</figcaption></figure>
+          <h2>وضعیت</h2>
+          <p>آلومینیوم از سقف حدود ۳٬۷۸۰ دلار در اوایل ژوئن به حدود ۲٬۶۲۰ دلار رسیده است. سقف‌ها و کف‌ها پی‌درپی پایین‌تر آمده‌اند، پس روند میان‌مدت هنوز نزولی است.</p>
+          <h2>سطح‌های مهم</h2>
+          <ul>
+          <li><strong>حمایت ۲٬۶۰۰:</strong> محدوده‌ی معامله‌ی تابستان ۲۰۲۵ و محل فعلی قیمت.</li>
+          <li><strong>حمایت بعدی ۲٬۳۰۰:</strong> کف آوریل ۲۰۲۵.</li>
+          <li><strong>مقاومت ۲٬۷۳۰:</strong> سقف اواسط دسامبر.</li>
+          <li><strong>مقاومت ۲٬۸۸۰:</strong> سقف اوایل دسامبر.</li>
+          </ul>
+          <h2>سناریوها</h2>
+          <ul>
+          <li><strong>حفظ حمایت:</strong> ماندن بالای ۲٬۶۰۰ و عبور از ۲٬۷۳۰ نخستین نشانه‌ی توقف ریزش است.</li>
+          <li><strong>شکست حمایت:</strong> بسته شدن پایدار زیر ۲٬۶۰۰ راه را به سمت ۲٬۵۰۰ و سپس محدوده‌های پایین‌تر باز می‌کند.</li>
+          </ul>
+          <p>سطح‌ها و سناریوها برآورد هستند، نه توصیه‌ی خرید و فروش. قیمت این نمودار با قیمت بورس لندن (LME) فرق دارد؛ تسویه‌ی نقدی LME در ۲۳ دسامبر ۲٬۷۷۰ دلار بود.</p>
+        body_en: |
+          <figure><img src="/analysis/aluminum-technical-dec-2026-low/chart.png" alt="Daily aluminium chart with supports at 2,600 and 2,300 and resistances at 2,730 and 2,880" width="1400" height="598" loading="lazy"><figcaption>Daily aluminium chart (ALIUSD, Capital.com data on TradingView), 24 December 2026. Lines drawn by Alan Felez.</figcaption></figure>
+          <p>Aluminium has fallen from about $3,780 in early June to about $2,620, with lower highs and lower lows, so the medium-term trend is still down.</p>
+          <ul>
+          <li><strong>Support $2,600</strong> (summer 2025 range), then <strong>$2,300</strong> (April 2025 low).</li>
+          <li><strong>Resistance $2,730</strong> (mid-December), then <strong>$2,880</strong> (early December).</li>
+          </ul>
+          <p>Holding $2,600 and clearing $2,730 would be the first sign the fall is pausing. A lasting close below $2,600 opens the way to $2,500 and lower.</p>
+          <p>Estimates, not trading advice. This chart differs from the LME price; the LME cash settlement on 23 December was $2,770.</p>
+
+      - slug: aluminum-fundamental-backwardation-dec-2026
+        type: analysis
+        analysis_kind: fundamental
+        status: published
+        metal: aluminum
+        category: global
+        outlook: neutral
+        published_days_ago: 0.0003
+        read_minutes: 3
+        author_fa: "تحریریه الان‌فلز"
+        author_en: "Alan Felez Editorial"
+        keywords_fa: "تحلیل فاندامنتال آلومینیوم، موجودی آلومینیوم LME، بک‌واردیشن، تقاضای چین"
+        keywords_en: "aluminium fundamentals, LME aluminium stocks, backwardation, China demand"
+        title_fa: "آلومینیوم: قیمت پایین، ولی فلز فوری گران‌تر"
+        title_en: "Aluminium: a low price, yet prompt metal costs more"
+        summary_fa: "موجودی انبارهای لندن حدود یک‌سوم کم شده و قیمت نقدی بالاتر از سه‌ماهه است، ولی تقاضا ضعیف مانده."
+        summary_en: "London stocks are down about a third and cash trades above three months, but demand is still weak."
+        cover_url: /analysis/aluminum-technical-dec-2026-low/chart.png
+        body_fa: |
+          <p>بازار آلومینیوم دو پیام متفاوت می‌دهد.</p>
+          <h2>موجودی کم</h2>
+          <p>موجودی آلومینیوم در انبارهای LME از ۳۳۸ هزار تن در اول ژوئن به حدود ۲۲۴ هزار تن در ۲۳ دسامبر رسیده است؛ حدود یک‌سوم کمتر. کف دسامبر ۲۰۹ هزار تن بود.</p>
+          <h2>فلز فوری گران‌تر</h2>
+          <p>در ۲۳ دسامبر قیمت نقدی (۲٬۷۷۰ دلار) حدود ۱۰۰ دلار بالاتر از سه‌ماهه (۲٬۶۶۹ دلار) بود. به این حالت «بَک‌واردِیشن» می‌گویند و معمولاً نشانه‌ی کمبود فلز برای تحویل فوری است.</p>
+          <h2>در مقابل</h2>
+          <p>نرخ بهره‌ی آمریکا بالا رفته و صنعت چین هنوز در انقباض است (PMI نوامبر ۴۹٫۴). پایین‌تر بودن قیمت سه‌ماهه نشان می‌دهد بازار انتظار دارد فشار عرضه در ماه‌های آینده کمتر شود.</p>
+          <h2>جمع‌بندی</h2>
+          <p>کمبود موجودی می‌تواند جلوی افت تند را بگیرد یا جهش‌های کوتاه بسازد، ولی برای روند صعودی پایدار تقاضای قوی‌تری لازم است. نشانه‌هایی که باید دنبال کرد: موجودی انبارها، فاصله‌ی نقدی و سه‌ماهه، و PMI چین.</p>
+          <p>منابع: Westmetall (قیمت و موجودی LME)، فدرال رزرو آمریکا، اداره‌ی ملی آمار چین. این متن برآورد است، نه توصیه‌ی خرید و فروش.</p>
+        body_en: |
+          <p>Aluminium is sending two messages.</p>
+          <p>LME warehouse stocks fell from 338,000 tonnes on 1 June to about 224,000 on 23 December, around a third less; the December low was 209,000.</p>
+          <p>On 23 December cash ($2,770) was about $100 above three months ($2,669). This backwardation usually points to tight supply for immediate delivery.</p>
+          <p>Against that, US rates have risen and Chinese industry is still contracting (November PMI 49.4). The lower three-month price suggests the market expects supply pressure to ease.</p>
+          <p>Low stocks may slow a fall or cause short spikes, but a lasting rise needs stronger demand. Watch stocks, the cash to three-month gap and China's PMI.</p>
+          <p>Sources: Westmetall, the Federal Reserve, China's National Bureau of Statistics. An estimate, not trading advice.</p>
+
+      - slug: zinc-technical-rebound-dec-2026
+        type: analysis
+        analysis_kind: technical
+        status: published
+        metal: zinc
+        category: global
+        outlook: neutral
+        published_days_ago: 0.0002
+        read_minutes: 3
+        author_fa: "تحریریه الان‌فلز"
+        author_en: "Alan Felez Editorial"
+        keywords_fa: "تحلیل تکنیکال روی، قیمت جهانی روی، مقاومت روی، XZNUSD"
+        keywords_en: "zinc technical analysis, world zinc price, zinc resistance, XZNUSD"
+        title_fa: "تحلیل تکنیکال روی: برگشت تند تا مقاومت ۳٬۶۵۰ دلار"
+        title_en: "Zinc technical analysis: a quick rebound to the $3,650 resistance"
+        summary_fa: "روی از کف دسامبر حدود ۸ درصد بالا آمده و اکنون زیر یک مقاومت مهم قرار دارد."
+        summary_en: "Zinc is about 8% above its December low and now sits just under an important resistance."
+        cover_url: /analysis/zinc-technical-rebound-dec-2026/chart.png
+        body_fa: |
+          <figure><img src="/analysis/zinc-technical-rebound-dec-2026/chart.png" alt="نمودار روزانه‌ی روی با حمایت ۳۳۶۰ و مقاومت‌های ۳۶۵۰ و ۴۰۵۰" width="1400" height="598" loading="lazy"><figcaption>نمودار روزانه‌ی روی (XZNUSD، داده‌ی Fusion Markets در TradingView)، ۳ دی ۱۴۰۵. خط‌ها را الان‌فلز کشیده است.</figcaption></figure>
+          <h2>وضعیت</h2>
+          <p>روی از سقف حدود ۴٬۰۵۰ دلار در سپتامبر تا حدود ۳٬۳۶۰ دلار در اواسط دسامبر پایین آمد و سپس به‌سرعت به حدود ۳٬۶۴۰ دلار برگشت. در میان فلزاتی که امروز بررسی کردیم، قوی‌ترین برگشت کوتاه‌مدت را دارد.</p>
+          <h2>سطح‌های مهم</h2>
+          <ul>
+          <li><strong>مقاومت ۳٬۶۵۰:</strong> سقف ژوئن و اوایل دسامبر؛ قیمت اکنون زیر آن است.</li>
+          <li><strong>مقاومت دورتر ۴٬۰۵۰:</strong> سقف سپتامبر.</li>
+          <li><strong>حمایت ۳٬۳۶۰:</strong> کف دسامبر.</li>
+          </ul>
+          <h2>سناریوها</h2>
+          <ul>
+          <li><strong>عبور از مقاومت:</strong> بسته شدن پایدار بالای ۳٬۶۵۰ می‌تواند راه را به سمت ۳٬۹۰۰ باز کند.</li>
+          <li><strong>برگشت از مقاومت:</strong> اگر قیمت از همین‌جا برگردد، نوسان میان ۳٬۳۶۰ و ۳٬۶۵۰ محتمل است.</li>
+          <li><strong>شکست کف:</strong> زیر ۳٬۳۶۰ برگشت اخیر بی‌اثر می‌شود.</li>
+          </ul>
+          <p>سطح‌ها و سناریوها برآورد هستند، نه توصیه‌ی خرید و فروش.</p>
+        body_en: |
+          <figure><img src="/analysis/zinc-technical-rebound-dec-2026/chart.png" alt="Daily zinc chart with support at 3,360 and resistances at 3,650 and 4,050" width="1400" height="598" loading="lazy"><figcaption>Daily zinc chart (XZNUSD, Fusion Markets data on TradingView), 24 December 2026. Lines drawn by Alan Felez.</figcaption></figure>
+          <p>Zinc fell from about $4,050 in September to about $3,360 in mid-December, then rebounded quickly to about $3,640, the strongest short-term recovery among the metals reviewed today.</p>
+          <ul>
+          <li><strong>Resistance $3,650</strong>, then <strong>$4,050</strong>.</li>
+          <li><strong>Support $3,360</strong>.</li>
+          </ul>
+          <p>A lasting close above $3,650 could open the way to $3,900. A turn down from here would suggest a range between the two levels; below $3,360 the rebound is cancelled.</p>
+          <p>Estimates, not trading advice.</p>
+
+      - slug: lead-technical-range-dec-2026
+        type: analysis
+        analysis_kind: technical
+        status: published
+        metal: lead
+        category: global
+        outlook: neutral
+        published_days_ago: 0.0001
+        read_minutes: 3
+        author_fa: "تحریریه الان‌فلز"
+        author_en: "Alan Felez Editorial"
+        keywords_fa: "تحلیل تکنیکال سرب، قیمت جهانی سرب، حمایت و مقاومت سرب"
+        keywords_en: "lead technical analysis, world lead price, lead support and resistance"
+        title_fa: "تحلیل تکنیکال سرب: محدوده‌ی تنگ نزدیک کف چندساله"
+        title_en: "Lead technical analysis: a narrow range near multi-year lows"
+        summary_fa: "سرب از نیمه‌ی ۲۰۲۶ میان حدود ۱٬۸۱۵ و ۱٬۹۴۰ دلار مانده است؛ سطح‌هایی که شکستشان مهم است."
+        summary_en: "Since mid-2026 lead has stayed between about $1,815 and $1,940. The levels whose break would matter."
+        cover_url: /analysis/lead-technical-range-dec-2026/chart.png
+        body_fa: |
+          <figure><img src="/analysis/lead-technical-range-dec-2026/chart.png" alt="نمودار روزانه‌ی سرب از ۲۰۲۲ با حمایت ۱۸۱۵ و مقاومت‌های ۱۹۱۰ و ۲۰۵۰" width="1400" height="598" loading="lazy"><figcaption>نمودار روزانه‌ی سرب (داده‌ی Capital.com در TradingView)، ۳ دی ۱۴۰۵. خط‌ها را الان‌فلز کشیده است.</figcaption></figure>
+          <h2>وضعیت</h2>
+          <p>سرب نسبت به بقیه‌ی فلزات آرام‌تر است. از سقف ۲۰۲۴ (حدود ۲٬۳۵۰ دلار) سقف‌ها پایین‌تر آمده‌اند و قیمت اکنون نزدیک ۱٬۸۸۰ دلار است.</p>
+          <h2>سطح‌های مهم</h2>
+          <ul>
+          <li><strong>حمایت ۱٬۸۱۵:</strong> کف اواخر نوامبر.</li>
+          <li><strong>مقاومت ۱٬۹۱۰:</strong> سقف نزدیک محدوده‌ی اخیر.</li>
+          <li><strong>مقاومت ۲٬۰۵۰:</strong> محدوده‌ای که در ۲۰۲۵ و ۲۰۲۶ بارها قیمت را برگردانده است.</li>
+          </ul>
+          <h2>سناریوها</h2>
+          <ul>
+          <li><strong>ادامه‌ی محدوده:</strong> میان ۱٬۸۱۵ و ۱٬۹۴۰ روند روشنی وجود ندارد.</li>
+          <li><strong>عبور رو به بالا:</strong> تثبیت بالای ۱٬۹۴۰ می‌تواند راه را تا ۲٬۰۵۰ باز کند.</li>
+          <li><strong>شکست کف:</strong> زیر ۱٬۸۱۵، کف ۲۰۲۲ (حدود ۱٬۷۴۰) سطح بعدی است.</li>
+          </ul>
+          <p>سطح‌ها و سناریوها برآورد هستند، نه توصیه‌ی خرید و فروش.</p>
+        body_en: |
+          <figure><img src="/analysis/lead-technical-range-dec-2026/chart.png" alt="Daily lead chart since 2022 with support at 1,815 and resistances at 1,910 and 2,050" width="1400" height="598" loading="lazy"><figcaption>Daily lead chart (Capital.com data on TradingView), 24 December 2026. Lines drawn by Alan Felez.</figcaption></figure>
+          <p>Lead is calmer than the other metals. Highs have been falling since 2024 (about $2,350) and the price is now near $1,880.</p>
+          <ul>
+          <li><strong>Support $1,815</strong> (late November).</li>
+          <li><strong>Resistance $1,910</strong>, then <strong>$2,050</strong>.</li>
+          </ul>
+          <p>Between $1,815 and $1,940 there is no clear trend. Holding above $1,940 could open the way to $2,050; below $1,815 the 2022 low near $1,740 is next.</p>
+          <p>Estimates, not trading advice.</p>

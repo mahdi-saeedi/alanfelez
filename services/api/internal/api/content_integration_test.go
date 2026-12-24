@@ -40,6 +40,7 @@ func article(typ, slug, status string) map[string]any {
 
 func TestArticlesLockedBodiesNeverSent(t *testing.T) {
 	e := setup(t)
+	clearArticles(e) // the reference data brings real articles; this test counts only its own
 	for _, a := range []map[string]any{article("news", "copper-news", "published"), article("analysis", "copper-analysis", "published"), article("forecast", "copper-draft", "draft")} {
 		if st, body, raw := e.call(http.MethodPost, "/v1/admin/articles", "editor", a); st != 201 || body["readMinutes"].(float64) != 1 {
 			t.Fatalf("create %s: %d %s", a["slug"], st, raw)
@@ -57,8 +58,7 @@ func TestArticlesLockedBodiesNeverSent(t *testing.T) {
 	}
 
 	// Anonymous: both published articles listed as locked teasers (news needs Silver since 2026-10-30, the analysis
-	// Gold); the draft is invisible. (Only copper news and analyses: the reference data also has free educational articles
-	// and, since 2026-12-06, real analyses of zinc, iron and the PMI.)
+	// Gold); the draft is invisible.
 	st, body, raw := e.call(http.MethodGet, "/v1/articles?type=news&type=analysis&metal=copper", "", nil)
 	if st != 200 || body["total"].(float64) != 2 || strings.Contains(raw, "copper-draft") || strings.Contains(raw, `"body"`) {
 		t.Fatalf("list: %d %s", st, raw)
@@ -133,12 +133,20 @@ func TestArticlesLockedBodiesNeverSent(t *testing.T) {
 	}
 }
 
+func clearArticles(e *env) {
+	e.t.Helper()
+	if _, err := e.pool.Exec(e.t.Context(), `DELETE FROM app.articles`); err != nil {
+		e.t.Fatal(err)
+	}
+}
+
 // The analysis kind (technical / fundamental) is saved, returned, filterable, and «technical» also lists the unclassified ones.
 func TestArticlesAnalysisKind(t *testing.T) {
 	e := setup(t)
+	clearArticles(e) // the reference data brings real articles; this test counts only its own
 	for slug, kind := range map[string]any{"kind-tech": "technical", "kind-fund": "fundamental", "kind-none": nil} {
 		a := article("analysis", slug, "published")
-		a["metal"] = "lead" // keeps these apart from the other tests' and the reference data's copper rows
+		a["metal"] = "lead" // keeps these apart from the other tests' copper rows
 		if kind != nil {
 			a["analysisKind"] = kind
 		}
