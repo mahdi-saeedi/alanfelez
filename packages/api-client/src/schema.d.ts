@@ -1967,6 +1967,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/world-price-key": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Whether the brsapi.ir key for automatic world prices is saved, and how the last fetch went. The key itself is never returned. Role admin */
+        get: operations["adminGetWorldPriceKey"];
+        /** Save the brsapi.ir key (an empty key removes it). Role admin */
+        put: operations["adminUpdateWorldPriceKey"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/support/summary": {
         parameters: {
             query?: never;
@@ -3290,6 +3308,24 @@ export interface components {
              * @description Dollar price in Rial (the admin types Toman and the page sends Rial)
              */
             rial: number;
+        };
+        WorldPriceKeyInput: {
+            /** @description The brsapi.ir key; empty removes it */
+            key: string;
+        };
+        WorldPriceKeyState: {
+            configured: boolean;
+            /** Format: date-time */
+            updatedAt?: string;
+            /** Format: date-time */
+            lastRunAt?: string;
+            lastRunOk?: boolean;
+            lastError?: string;
+            /**
+             * Format: date-time
+             * @description When the newest price from this source was stored
+             */
+            lastPointAt?: string;
         };
         SiteInfo: {
             launchGold?: components["schemas"]["LaunchGold"];
@@ -7634,6 +7670,52 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["DollarRate"];
+                };
+            };
+            default: components["responses"]["Problem"];
+        };
+    };
+    adminGetWorldPriceKey: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description State */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorldPriceKeyState"];
+                };
+            };
+            default: components["responses"]["Problem"];
+        };
+    };
+    adminUpdateWorldPriceKey: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WorldPriceKeyInput"];
+            };
+        };
+        responses: {
+            /** @description Saved */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WorldPriceKeyState"];
                 };
             };
             default: components["responses"]["Problem"];

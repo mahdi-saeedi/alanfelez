@@ -52,6 +52,7 @@ import (
 	"github.com/alanfelez/alanfelez/services/api/internal/prices"
 	"github.com/alanfelez/alanfelez/services/api/internal/prices/live"
 	"github.com/alanfelez/alanfelez/services/api/internal/prices/source"
+	"github.com/alanfelez/alanfelez/services/api/internal/prices/source/brsapi"
 	"github.com/alanfelez/alanfelez/services/api/internal/prices/source/demo"
 	"github.com/alanfelez/alanfelez/services/api/internal/seed"
 	"github.com/alanfelez/alanfelez/services/api/internal/storage"
@@ -221,6 +222,7 @@ func worker(ctx context.Context, cfg config.Config, log *slog.Logger) error {
 	if cfg.Prices.DemoAllowed {
 		reg.Register(demo.Provider, demo.New)
 	}
+	reg.Register(brsapi.Provider, brsapi.Factory(brsapi.BaseURL, jobs.StoredWorldPriceKey(pool)))
 	gw, _, err := newGateway(cfg, rdb)
 	if err != nil {
 		return err
