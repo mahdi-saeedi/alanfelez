@@ -14,6 +14,7 @@ import (
 	"github.com/alanfelez/alanfelez/services/api/internal/auth"
 	"github.com/alanfelez/alanfelez/services/api/internal/dbq"
 	"github.com/alanfelez/alanfelez/services/api/internal/prices"
+	"github.com/alanfelez/alanfelez/services/api/internal/prices/source/brsapi"
 )
 
 // priceListTTL and historyTTL are how long a built response stays in the Redis cache (a price write bumps the cache
@@ -319,6 +320,10 @@ func priceRow(lang string, r dbq.ListLatestPricesRow) PriceRow {
 	// The source shown is the market, one of the three the client names («بورس کالای ایران», «بازار», «قیمت جهانی»;
 	// 2026-10-28), never the feed or "manual entry" behind it (SECURITY §6).
 	src := localized(lang, r.MarketFa, r.MarketEn)
+	// The automatic world prices also name their exchange (owner, 2026-12-24); the feed behind them stays unnamed.
+	if r.SourceProvider.String == brsapi.Provider {
+		src += " (LME)"
+	}
 	row.Source = &src
 	return row
 }

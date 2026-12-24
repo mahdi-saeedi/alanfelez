@@ -183,6 +183,7 @@ Last updated: 2026-12-08 (Release checks pushed images; registry garbage-collect
 - [ ] Google Search Console + Bing: verify the domain (DNS TXT), submit the sitemap.
 
 ## Done (last 30 days)
+- 2026-12-24 Charts from 1 month up show one point a day, the closing price; automatic world prices show «قیمت جهانی (LME)». On staging; not published.
 - 2026-12-24 Automatic world prices from brsapi.ir (source «LME», 4 metals, every 5 min). The admin saves the key himself on «منابع قیمت» (role admin, write-only). On staging; not published.
 - 2026-12-24 Three articles (aluminium dross/chips, ingot vs billet vs slab, how scrap is priced) and six analyses (copper ×2, aluminium ×2, zinc, lead) with the owner's charts: `config/seed/reference/70-articles-3-dey.yaml`. On staging for the owner to read; not published.
 - 2026-12-08 Broken image after garbage collection (owner): the registry's garbage collection ran while Release pushed,

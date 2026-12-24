@@ -137,6 +137,8 @@ func (r Range) AllowedBy(limitDays int) bool {
 // maxPoints is the target number of chart points per request.
 const maxPoints = 300
 
+const daySeconds = 86400
+
 // bucketSteps are the bucket sizes the chart downsamples to, in seconds.
 var bucketSteps = []int{60, 300, 900, 1800, 3600, 2 * 3600, 4 * 3600, 6 * 3600, 12 * 3600, 86400, 2 * 86400, 3 * 86400, 7 * 86400}
 
@@ -161,6 +163,14 @@ func Window(r Range, now, first time.Time) (since time.Time, bucketSeconds int, 
 			bucketSeconds = b
 			break
 		}
+	}
+	// From one month up a day is one point, that day's last (closing) price (owner, 2026-12-24). Up to a year every day
+	// is drawn, even past maxPoints; longer charts keep the wider buckets.
+	switch {
+	case days >= 30 && days <= 365:
+		bucketSeconds = daySeconds
+	case r != Range1D && r != Range1W && bucketSeconds < daySeconds:
+		bucketSeconds = daySeconds
 	}
 	return since, bucketSeconds, nil
 }
