@@ -103,11 +103,12 @@ func TestWindow(t *testing.T) {
 		wantSince  time.Time
 		wantBucket int
 	}{
-		{Range1D, now.AddDate(0, 0, -1), 300},         // 86400/300 = 288 points
-		{Range1W, now.AddDate(0, 0, -7), 3600},        // 168 points
-		{Range1M, now.AddDate(0, 0, -30), 4 * 3600},   // 180 points
-		{Range1Y, now.AddDate(0, 0, -365), 2 * 86400}, // 182 points (daily would be 365)
-		{RangeMax, first, 3 * 86400},                  // 2 years → 243 points
+		{Range1D, now.AddDate(0, 0, -1), 300},     // 86400/300 = 288 points
+		{Range1W, now.AddDate(0, 0, -7), 3600},    // 168 points
+		{Range1M, now.AddDate(0, 0, -30), 86400},  // one closing price a day
+		{Range3M, now.AddDate(0, 0, -90), 86400},  // one closing price a day
+		{Range1Y, now.AddDate(0, 0, -365), 86400}, // every day, 365 points
+		{RangeMax, first, 3 * 86400},              // 2 years → 243 points
 	}
 	for _, c := range cases {
 		since, bucket, err := Window(c.r, now, first)
