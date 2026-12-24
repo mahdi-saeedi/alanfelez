@@ -22,7 +22,8 @@ type Section = "/analysis" | "/articles";
 export async function articleMetadata(locale: Locale, slug: string): Promise<Metadata> {
   const a = await getArticle(locale, slug);
   if (!a) return {};
-  const base = await seo(locale, articleHref(a), { title: a.title, description: a.summary, type: "article" });
+  // A long headline drops the « | brand» suffix: Google shows about 60 characters and would cut the headline itself.
+  const base = await seo(locale, articleHref(a), { title: a.title, absoluteTitle: a.title.length > 48, description: a.summary, type: "article" });
   return { ...base, openGraph: { ...base.openGraph, type: "article", publishedTime: a.publishedAt, ...(a.coverUrl ? { images: [a.coverUrl] } : {}) } };
 }
 
@@ -46,6 +47,9 @@ export async function ArticleView({ locale, slug, section }: { locale: Locale; s
     .slice(0, 3);
   const url = `${SITE_URL}${locale === "en" ? "/en" : ""}${articleHref(a)}`;
 
+  // A named person only: the team's byline («تحریریه الان‌فلز», and every analysis/forecast, shown as the team's) is the site.
+  const person = !insight && a.author && !/^(تحریریه|Alan Felez)/.test(a.author) ? a.author : undefined;
+
   // Structured data only for what the page really shows (a locked body isn't there, so no articleBody).
   const jsonLd = {
     "@context": "https://schema.org",
@@ -58,7 +62,7 @@ export async function ArticleView({ locale, slug, section }: { locale: Locale; s
     mainEntityOfPage: url,
     publisher: { "@type": "Organization", "@id": `${SITE_URL}/#org`, name: t("brand.name"), logo: { "@type": "ImageObject", url: `${SITE_URL}/logo.png` } },
     // Google wants an author: the editor if named, otherwise the site itself.
-    author: a.author ? { "@type": "Person", name: a.author } : { "@type": "Organization", "@id": `${SITE_URL}/#org`, name: t("brand.name") },
+    author: person ? { "@type": "Person", name: person } : { "@type": "Organization", "@id": `${SITE_URL}/#org`, name: t("brand.name") },
     ...(a.keywords?.length ? { keywords: a.keywords.join(", ") } : {}),
     ...((a.category ?? a.metal)?.name ? { articleSection: (a.category ?? a.metal)?.name } : {}),
     ...(a.coverUrl ? { image: [a.coverUrl.startsWith("/") ? `${SITE_URL}${a.coverUrl}` : a.coverUrl] } : {}), // a picture of the site itself: a full address
@@ -110,7 +114,8 @@ export async function ArticleView({ locale, slug, section }: { locale: Locale; s
         )}
       </div>
 
-      {a.metal && !a.locked && (
+      {/* Also on a locked analysis: the price page is public, and the link reveals nothing locked. */}
+      {a.metal && (
         <p className="mt-8 text-sm font-bold">
           <Link href={`/prices/${a.metal.slug}`} className="text-gold-dark underline underline-offset-4 hover:text-gold">{t("analysis.priceLink", { metal: a.metal.name })}</Link>
         </p>
