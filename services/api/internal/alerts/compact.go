@@ -156,7 +156,7 @@ func compactName(metal, name string, room int) string {
 	}
 	order := make([]int, 0, len(words))
 	for i, w := range words {
-		if !littleWords[w] && !(weakWords[w] && producer[w]) {
+		if !littleWords[w] && (!weakWords[w] || !producer[w]) {
 			order = append(order, i)
 		}
 	}
