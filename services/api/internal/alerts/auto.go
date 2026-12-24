@@ -395,7 +395,7 @@ func moveMessage(texts map[string]map[string]string, moves []dbq.BigDailyMovesRo
 	params := []notify.Param{{Name: "METAL", Value: FitParam(metal)}, {Name: "COUNT", Value: count}}
 	var lines []string
 	for i, m := range shown {
-		line := MoveLine(name(m), FormatBp(bp(m), lang))
+		line := MoveLine(shown[0].MetalFa, name(m), shortChange(bp(m), lang))
 		lines = append(lines, line)
 		params = append(params, notify.Param{Name: fmt.Sprintf("LINE%d", i+1), Value: line})
 	}
@@ -405,6 +405,18 @@ func moveMessage(texts map[string]map[string]string, moves []dbq.BigDailyMovesRo
 		params = append(params, notify.Param{Name: fmt.Sprintf("LINE%d", i+1), Value: "-"})
 	}
 	return notify.Message{Template: tmplMoveListSMS, Body: body, Params: params}
+}
+
+// shortChange is a change of the list SMS in whole percent («+۱۲٪»): the two decimals cost the product name four letters.
+func shortChange(bp int64, lang string) string {
+	s := fmt.Sprintf("%+d%%", (abs64(bp)+50)/100)
+	if bp < 0 {
+		s = "−" + s[1:]
+	}
+	if lang == "fa" {
+		s = strings.Replace(jalali.Digits(s), "%", "٪", 1)
+	}
+	return s
 }
 
 func abs64(v int64) int64 {

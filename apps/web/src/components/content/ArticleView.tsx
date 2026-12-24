@@ -22,8 +22,7 @@ type Section = "/analysis" | "/articles";
 export async function articleMetadata(locale: Locale, slug: string): Promise<Metadata> {
   const a = await getArticle(locale, slug);
   if (!a) return {};
-  // A long headline drops the « | brand» suffix: Google shows about 60 characters and would cut the headline itself.
-  const base = await seo(locale, articleHref(a), { title: a.title, absoluteTitle: a.title.length > 48, description: a.summary, type: "article" });
+  const base = await seo(locale, articleHref(a), { title: a.title, description: a.summary, type: "article" });
   return { ...base, openGraph: { ...base.openGraph, type: "article", publishedTime: a.publishedAt, ...(a.coverUrl ? { images: [a.coverUrl] } : {}) } };
 }
 

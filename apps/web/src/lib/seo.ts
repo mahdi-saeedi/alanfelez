@@ -14,7 +14,8 @@ export async function seo(locale: string, path: string, m: { title?: string; abs
   const alternates = alternatesFor(locale, path, await englishEnabled());
   return {
     // absoluteTitle: the whole title as given, without the layout's " | الان‌فلز" (the home page names the brand itself).
-    ...(m.title ? { title: m.absoluteTitle ? { absolute: m.title } : m.title } : {}),
+    // A long title drops the « | brand» suffix: Google shows about 60 characters and would cut the title itself.
+    ...(m.title ? { title: m.absoluteTitle || m.title.length > 48 ? { absolute: m.title } : m.title } : {}),
     ...(m.description ? { description: m.description } : {}),
     alternates,
     // A page's openGraph replaces the layout's as a whole, so the share picture is repeated here (pages may override it).
