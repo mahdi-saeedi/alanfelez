@@ -1,3 +1,4 @@
+import { CrumbsLd } from "@/components/CrumbsLd";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Locale } from "@alanfelez/ui/format";
@@ -25,6 +26,7 @@ export default async function MethodologyPage({ params }: Params) {
   const sections = t.raw("sections") as { h: string; p: string }[];
   return (
     <div className="mx-auto max-w-3xl px-4 py-10">
+      <CrumbsLd locale={locale} path="/methodology" name={t("title")} />
       <header className="mb-8">
         <h1 className="text-2xl font-extrabold leading-10 sm:text-3xl">{t("title")}</h1>
         <p className="mt-3 leading-8 text-text-2">{t("intro")}</p>

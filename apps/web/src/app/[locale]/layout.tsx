@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
-import type { ReactNode } from "react";
+import { Suspense, type ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
+import { NavProgress } from "@/components/NavProgress";
 import { BottomTabs } from "@/components/MobileNav";
 import { VisitBeacon } from "@/components/VisitBeacon";
 import { LivePricesProvider } from "@/components/prices/LivePrices";
@@ -61,6 +62,11 @@ export default async function LocaleLayout({ children, params }: { children: Rea
             <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:start-2 focus:top-2 focus:z-50 focus:rounded-lg focus:bg-gold focus:px-4 focus:py-2 focus:font-bold focus:text-graphite">
               {t("nav.skip")}
             </a>
+            {/* React moves this into <head>; here because each page's own metadata replaces the layout's alternates. */}
+            <link rel="alternate" type="application/rss+xml" title={t("brand.name")} href="/feed.xml" />
+            <Suspense fallback={null}>
+              <NavProgress label={t("navProgress")} />
+            </Suspense>
             <PriceTicker entries={entries} />
             <Header />
             <main id="main" className="flex-1">{children}</main>

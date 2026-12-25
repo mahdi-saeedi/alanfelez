@@ -1,3 +1,4 @@
+import { CrumbsLd } from "@/components/CrumbsLd";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { formatNumber, type Locale } from "@alanfelez/ui/format";
@@ -31,6 +32,7 @@ export default async function ArticlesPage({ params, searchParams }: Params) {
 
   return (
     <section className="mx-auto max-w-6xl px-4 py-10">
+      <CrumbsLd locale={locale} path="/articles" name={t("title")} />
       <h1 className="text-3xl font-extrabold">{t("title")}</h1>
       <p className="mt-2 text-text-2">{t("subtitle")}</p>
       {list.items.length === 0 ? (

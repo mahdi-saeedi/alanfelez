@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { displayAmount, formatBp, formatChangeValue, formatDate, formatPriceValue, formatTime, formatToman, formatTons, parseDecimal, priceUnitLabel, tehranDaysAgo } from "./format.ts";
+import { displayAmount, formatBp, formatChangeValue, formatDate, formatPriceValue, formatTime, formatToman, formatTons, parseDecimal, priceUnitLabel, tehranDaysAgo, withVat } from "./format.ts";
 
 const copper = { amount: "6400000", currency: "IRR", unit: "kg" } as const; // 6,400,000 Rial/kg
 const lme = { amount: "980012", currency: "USD", unit: "ton" } as const; // $9,800.12/ton
@@ -90,4 +90,10 @@ test("a per-metre series (متر, cables) is never converted to kg or ton", () =
   assert.equal(displayAmount(cable, { perTon: true }), 740_910n);
   assert.equal(priceUnitLabel(cable, "fa"), "تومان/متر");
   assert.equal(priceUnitLabel(cable, "en", { rial: true }), "Rial/m");
+});
+
+test("VAT adds 10% to Rial amounts only", () => {
+  assert.equal(withVat("20000000", "IRR"), "22000000");
+  assert.equal(withVat("-105", "IRR"), "-116");
+  assert.equal(withVat("262930", "USD"), "262930");
 });

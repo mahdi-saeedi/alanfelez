@@ -28,6 +28,8 @@ export async function GET() {
 Metals covered / فلزهای تحت پوشش: aluminum, copper, iron, lead, zinc, cast iron, brass.
 
 ## Prices / قیمت‌ها
+Domestic (Toman) prices are listed without VAT; each price table has a switch that adds 10% VAT. / قیمت‌های داخلی بدون ارزش افزوده‌اند و بالای هر جدول کلید افزودن ۱۰٪ هست.
+
 - [قیمت فلزات امروز](${SITE_URL}/prices): all metals, domestic and world prices
 - [قیمت آلومینیوم](${SITE_URL}/prices/aluminum)
 - [قیمت مس](${SITE_URL}/prices/copper)
@@ -47,6 +49,7 @@ Metals covered / فلزهای تحت پوشش: aluminum, copper, iron, lead, zin
 - [مقالات آموزشی](${SITE_URL}/articles): guides on metals, scrap types, the Iran Mercantile Exchange, the LME
 - [اخبار و تحلیل](${SITE_URL}/analysis): market news and analysis
 - [مزایده‌ها](${SITE_URL}/auctions): Iran Mercantile Exchange auctions
+- [خوراک RSS](${SITE_URL}/feed.xml): newest articles and analyses
 ${articleLines ? `\n## Educational articles / مقالات آموزشی\n${articleLines}\n` : ""}
 
 ## About / درباره

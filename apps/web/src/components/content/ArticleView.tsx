@@ -10,6 +10,7 @@ import { Link } from "@/i18n/navigation";
 import { JsonLd } from "@/components/JsonLd";
 import { SITE_URL } from "@/lib/site";
 import { getArticle, getArticles } from "@/lib/content";
+import { relatedAfter } from "@/lib/related-articles";
 import { Cover, KeywordChips, Meta, RichText, TopicChip } from "@/components/content/parts";
 import { Locked } from "@/components/Locked";
 import { VideoPoster } from "@/components/content/VideoPoster";
@@ -41,9 +42,7 @@ export async function ArticleView({ locale, slug, section }: { locale: Locale; s
   const plan = a.requiredPlan ?? "gold";
   const insight = a.type === "analysis" || a.type === "forecast";
   // More on the same metal (or category) at the end, so a reader (or a locked one) has somewhere to go next.
-  const related = ((await getArticles(locale, { ...(educational ? { type: ["article"] } : {}), ...(a.metal ? { metal: a.metal.slug } : a.category ? { category: a.category.slug } : {}), limit: 4 }))?.items ?? [])
-    .filter((r) => r.slug !== a.slug)
-    .slice(0, 3);
+  const related = relatedAfter(a.slug, (await getArticles(locale, { ...(educational ? { type: ["article"] } : {}), ...(a.metal ? { metal: a.metal.slug } : a.category ? { category: a.category.slug } : {}), limit: 50 }))?.items ?? [], 3);
   const url = `${SITE_URL}${locale === "en" ? "/en" : ""}${articleHref(a)}`;
 
   // A named person only: the team's byline («تحریریه الان‌فلز», and every analysis/forecast, shown as the team's) is the site.

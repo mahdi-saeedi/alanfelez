@@ -1,3 +1,4 @@
+import { CrumbsLd } from "@/components/CrumbsLd";
 import type { Metadata } from "next";
 import { seo } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -97,6 +98,7 @@ export default async function AuctionsPage({ params, searchParams }: Params) {
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-6 sm:py-10">
+      <CrumbsLd locale={locale} path="/auctions" name={t("title")} />
       <header className="mb-6">
         <h1 className="text-2xl font-extrabold sm:text-3xl">{t("title")}</h1>
         <p className="mt-2 max-w-3xl text-text-2">{t("subtitle")}</p>

@@ -1,4 +1,5 @@
 {
+  "navProgress": "Loading…",
   "export": {
     "pdf": "Download PDF",
     "xlsx": "Download Excel",
@@ -249,6 +250,7 @@
   "prices": {
     "guides": "Related guides",
     "guideTitles": {
+      "ingot-billet-slab-difference": "Ingot, billet and slab: what is the difference?",
       "how-to-read-metal-price-chart": "A simple guide to reading metal price charts",
       "dollar-effect-on-metal-prices": "How does the dollar affect metal prices in Iran?",
       "aluminum-ingot-purity-grades": "Aluminium ingots and purity: why purity and iron content affect the price",
@@ -342,6 +344,7 @@
     "summaryOpen": "{metal} prices",
     "groupClose": "Close",
     "groupShow": "Show {n, plural, one {# product} other {# products}}",
+    "vat": { "label": "Add VAT (10%)", "on": "Toman prices include 10% VAT", "off": "Prices are without VAT" },
     "groupsTotal": "{groups, plural, one {# group} other {# groups}} · {n, plural, one {# product} other {# products}}",
     "openAll": "Open all",
     "closeAll": "Close all",
@@ -1347,6 +1350,8 @@
     "note": "Prices are market information and estimates, not trading advice; the source and the time of the last update are shown next to each price.",
     "todayQ": "What is the price of {metal} today?",
     "todayA": "Today's price of each {metal} product is in the table at the top of this page, with the source and the time of the last update. Prices differ by product type, purity and delivery place, and are market information and estimates.",
+    "vatQ": "Do the {metal} prices include VAT?",
+    "vatA": "The prices in the table are without VAT. The “Add VAT” switch above the table adds 10% to the Toman prices. World prices (in US dollars) do not change.",
     "worldQ": "What is the difference between the world price and the domestic price of {metal}?",
     "worldA": "The world price is usually quoted in US dollars per tonne on reference markets such as the LME. The domestic price is in toman, usually per kilogram, and besides the world price it depends on the exchange rate, domestic supply and demand, the product and transport costs. To compare them, use the same currency and unit of weight.",
     "metals": {

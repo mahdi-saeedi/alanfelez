@@ -1,3 +1,4 @@
+import { CrumbsLd } from "@/components/CrumbsLd";
 import type { Metadata } from "next";
 import { permanentRedirect } from "next/navigation";
 import { seo } from "@/lib/seo";
@@ -42,5 +43,10 @@ export default async function PricesPage({ params, searchParams }: Params) {
   setRequestLocale(locale);
   const t = await getTranslations("prices");
   const land = await landingFor(locale, query);
-  return <PricesView locale={locale} query={query} title={land?.text.h1 ?? t("title")} subtitle={t("subtitle")} />;
+  return (
+    <>
+      <CrumbsLd locale={locale} path="/prices" name={(await getTranslations("nav"))("prices")} />
+      <PricesView locale={locale} query={query} title={land?.text.h1 ?? t("title")} subtitle={t("subtitle")} />
+    </>
+  );
 }

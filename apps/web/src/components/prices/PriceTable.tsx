@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { createContext, useContext, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import type { Schemas } from "@alanfelez/api-client";
-import { formatChangeValue, formatDate, formatPriceValue, formatTime, tehranDaysAgo, type Locale, type PriceDisplay } from "@alanfelez/ui/format";
+import { formatChangeValue, formatDate, formatPriceValue, formatTime, tehranDaysAgo, withVat, type Locale, type PriceDisplay } from "@alanfelez/ui/format";
 import { Link, useRouter } from "@/i18n/navigation";
 import { LockIcon } from "@/components/LockIcon";
 import { useLive } from "./LivePrices";
@@ -33,6 +33,38 @@ function useUpdated() {
     if (days === 1) return t("yesterday", { time: formatTime(iso, locale) });
     return formatDate(iso, locale);
   };
+}
+
+/** «با ارزش افزوده» is on: every Toman price of the table shows with VAT added. Display only. */
+const VatContext = createContext(false);
+
+/** A row's price and change amount as they show: with VAT when the reader asked for it. Percentages don't change. */
+function useShown(row: Row) {
+  const vat = useContext(VatContext);
+  const live = useLive(row.series.slug, row);
+  if (!live || !vat) return live;
+  const currency = row.series.currency;
+  return {
+    ...live,
+    price: { ...live.price, amount: withVat(live.price.amount, currency) },
+    change: live.change?.amount !== undefined ? { ...live.change, amount: withVat(live.change.amount, currency) } : live.change,
+  };
+}
+
+/** The switch above the table that adds VAT (owner, 2026-12-25), with a line saying which prices are on screen. */
+function VatSwitch({ on, onChange }: { on: boolean; onChange: (on: boolean) => void }) {
+  const t = useTranslations("prices");
+  return (
+    <div className={`flex flex-wrap items-center justify-between gap-2 border-b border-border px-3 py-2.5 sm:px-4 ${on ? "bg-gold/10" : "bg-gold/5"}`}>
+      <button type="button" role="switch" aria-checked={on} onClick={() => onChange(!on)} className="flex items-center gap-2.5 text-sm font-bold">
+        <span aria-hidden className={`flex h-6 w-11 shrink-0 rounded-full p-0.5 transition-colors ${on ? "justify-end bg-gold" : "justify-start bg-border-strong"}`}>
+          <span className="h-5 w-5 rounded-full bg-white shadow-soft" />
+        </span>
+        {t("vat.label")}
+      </button>
+      <span className="text-xs text-text-2" aria-live="polite">{t(on ? "vat.on" : "vat.off")}</span>
+    </div>
+  );
 }
 
 function ChartIcon() {
@@ -67,7 +99,7 @@ function PriceRowView({ row, display, child }: { row: Row; display: PriceDisplay
   const unit = useUnitLabel();
   const updated = useUpdated();
   const router = useRouter();
-  const live = useLive(row.series.slug, row);
+  const live = useShown(row);
   const s = row.series;
   const chart = { pathname: "/chart", query: { series: s.slug } };
   const flash = live?.flash === "up" ? "animate-flash-up" : live?.flash === "down" ? "animate-flash-down" : "";
@@ -135,7 +167,7 @@ function PriceCardView({ row, display, child }: { row: Row; display: PriceDispla
   const t = useTranslations("prices");
   const unit = useUnitLabel();
   const updated = useUpdated();
-  const live = useLive(row.series.slug, row);
+  const live = useShown(row);
   const s = row.series;
   const flash = live?.flash === "up" ? "animate-flash-up" : live?.flash === "down" ? "animate-flash-down" : "";
   return (
@@ -293,7 +325,7 @@ function GroupLine({ row, display }: { row: Row; display: PriceDisplay }) {
   const t = useTranslations("prices");
   const unit = useUnitLabel();
   const updated = useUpdated();
-  const live = useLive(row.series.slug, row);
+  const live = useShown(row);
   const s = row.series;
   const flash = live?.flash === "up" ? "animate-flash-up" : live?.flash === "down" ? "animate-flash-down" : "";
   return (
@@ -357,6 +389,7 @@ export function PriceTable({ rows, locked = [], plan = "", display = {}, grouped
   const te = useTranslations("export");
   const [q, setQ] = useState("");
   const [sort, setSort] = useState<Sort>("");
+  const [vat, setVat] = useState(false);
   // «باز کردن همه» / «بستن همه» set every box; without them every box starts closed (client, 2026-11-18).
   const [all, setAll] = useState<"" | "open" | "closed">("");
   // The boxes the reader opened or closed one by one since.
@@ -384,11 +417,15 @@ export function PriceTable({ rows, locked = [], plan = "", display = {}, grouped
   const fold = !sort && !q;
   const blocks = (sec: Section) => (fold && !sec.key.startsWith("g") ? blocksOf(sec.items, seriesOf) : sec.items.map((it) => ({ kind: "item" as const, it })));
   const firstSeries = (items: Item[]) => seriesOf(items[0]!);
-  const price = (m: { amount: string; currency: "IRR" | "USD"; unit: "kg" | "ton" | "bar" | "meter" }, usd?: boolean) => `${usd ? "$" : ""}${formatPriceValue(m as never, locale, display)}`;
+  const price = (m: { amount: string; currency: "IRR" | "USD"; unit: "kg" | "ton" | "bar" | "meter" }, usd?: boolean) =>
+    `${usd ? "$" : ""}${formatPriceValue({ ...m, amount: vat ? withVat(m.amount, m.currency) : m.amount } as never, locale, display)}`;
   // An average only means something for the sizes of one product (a group), not for a category's mixed products.
   const summary = (key: string, items: Item[]) => (key.startsWith("g") ? summaryOf(items) : { ...summaryOf(items), avg: undefined, bp: undefined, locked: false });
 
+  const hasToman = rows.some((r) => r.series.currency === "IRR");
   const toolbar = (
+    <>
+    {hasToman && <VatSwitch on={vat} onChange={setVat} />}
     <div className="flex items-center gap-2 border-b border-border px-3 py-2.5 sm:px-4 sm:py-3">
       <label className="relative min-w-0 flex-1">
         <span className="sr-only">{t("search")}</span>
@@ -413,6 +450,7 @@ export function PriceTable({ rows, locked = [], plan = "", display = {}, grouped
         </select>
       </label>
     </div>
+    </>
   );
   const none = shown.length === 0 && shownLocked.length === 0 && <p className="p-8 text-center text-sm text-text-2">{t("noMatch")}</p>;
 
@@ -486,7 +524,7 @@ export function PriceTable({ rows, locked = [], plan = "", display = {}, grouped
     );
     const both = [top, rest].filter((x) => x.length > 0).length > 1;
     return (
-      <>
+      <VatContext value={vat}>
         {toolbar}
         <div className="space-y-4 bg-bg p-3 sm:p-4">
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -510,7 +548,7 @@ export function PriceTable({ rows, locked = [], plan = "", display = {}, grouped
           {part(t("sectionTop"), top, both)}
           {part(t("sectionRest"), rest, both)}
         </div>
-      </>
+      </VatContext>
     );
   }
 
@@ -586,7 +624,7 @@ export function PriceTable({ rows, locked = [], plan = "", display = {}, grouped
   };
 
   return (
-    <>
+    <VatContext value={vat}>
     {toolbar}
     {none}
     <ul className="divide-y divide-border md:hidden">
@@ -621,6 +659,6 @@ export function PriceTable({ rows, locked = [], plan = "", display = {}, grouped
         </tbody>
       </table>
     </div>
-    </>
+    </VatContext>
   );
 }
