@@ -54,6 +54,16 @@ export function displayAmount(p: Pick<ApiPrice, "amount" | "currency" | "unit">,
 }
 
 /** Formats a price's number part, e.g. "۶۴۰٬۰۰۰" or "9,800". */
+/** Iran's value added tax, in percent. Listed prices are without it (owner, 2026-12-25). */
+export const VAT_PERCENT = 10;
+
+/** A Rial amount with VAT, rounded to the nearest Rial. World prices (USD) carry no Iranian VAT, so they stay. */
+export function withVat(amount: string, currency: string): string {
+  if (currency !== "IRR") return amount;
+  const n = BigInt(amount) * BigInt(100 + VAT_PERCENT);
+  return ((n + (n < 0n ? -50n : 50n)) / 100n).toString();
+}
+
 export function formatPriceValue(p: ApiPrice, locale: Locale, d: PriceDisplay = {}): string {
   return nf(locale).format(displayAmount(p, d));
 }

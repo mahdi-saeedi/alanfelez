@@ -183,6 +183,7 @@ Last updated: 2026-12-08 (Release checks pushed images; registry garbage-collect
 - [ ] Google Search Console + Bing: verify the domain (DNS TXT), submit the sitemap.
 
 ## Done (last 30 days)
+- 2026-12-25 Price tables got a VAT switch (+10% on Toman prices only; PDF/Excel stay without VAT). SEO: VAT question in the metal pages' FAQ, three new guides beside the product-type pages, breadcrumb data on /prices, /chart, /analysis, /articles, /auctions, /methodology, /about, RSS at /feed.xml, llms.txt updated. Also a loading indicator on every link and links between neighbouring articles. Sent to staging; not published.
 - 2026-12-24 Charts from 1 month up show one point a day, the closing price; automatic world prices show «قیمت جهانی (LME)». On staging; not published.
 - 2026-12-24 Automatic world prices from brsapi.ir (source «LME», 4 metals, every 5 min). The admin saves the key himself on «منابع قیمت» (role admin, write-only). On staging; not published.
 - 2026-12-24 Three articles (aluminium dross/chips, ingot vs billet vs slab, how scrap is priced) and six analyses (copper ×2, aluminium ×2, zinc, lead) with the owner's charts: `config/seed/reference/70-articles-3-dey.yaml`. On staging for the owner to read; not published.
@@ -703,4 +704,5 @@ Last updated: 2026-12-08 (Release checks pushed images; registry garbage-collect
 - [ ] 2026-12-24 (owner, do not forget): no real list jump SMS seen on PRODUCTION yet; check the first one with the owner.
 - [x] 2026-12-24: shorter product names in the jump SMS (`alerts/compact.go`, golden list in testdata; whole-percent changes), names approved by the owner.
 - [ ] 2026-12-24: SEO brief and audit round 2 done (notes kept on the owner's computer, not in the repository). Next: the audit's small fixes.
-- [x] 2026-12-24 SEO small fixes: about page links to /prices/<metal> (no 308), space in the home H1, long titles without the brand suffix on every page. Still open: BreadcrumbList on top-level pages, related links for 6 lonely articles, price page speed (TTFB up to 3.8 s).
+- [x] 2026-12-24 SEO small fixes: about page links to /prices/<metal> (no 308), space in the home H1, long titles without the brand suffix on every page. Still open (breadcrumbs and article links done 2026-12-25): price page speed (TTFB up to 3.8 s).
+- [ ] 2026-12-25 daily SEO check (read-only): all 109 sitemap addresses answer 200; canonical, hreflang, og and JSON-LD fine. New: for visitors (and Google) the `/analysis` list links to only 3 analyses, because a locked card's only link goes to `/plans` (apps/web/src/components/content/InsightCard.tsx), though each locked analysis has a public teaser page in the sitemap; `china-pmi-november-2026-metals-demand` and `aluminum-technical-analysis` had no link from any sitemap page. Idea, not built: the locked card's title links to its own teaser page, the gold button stays on `/plans`. Owner to decide.

@@ -21,6 +21,7 @@ export async function MetalInfo({ locale, slug, name }: { locale: Locale; slug: 
     { q: t("todayQ", { metal: name }), a: t("todayA", { metal: name }) },
     ...(t.raw(`metals.${slug}.faq`) as Faq[]),
     { q: t("worldQ", { metal: name }), a: t("worldA", { metal: name }) },
+    { q: t("vatQ", { metal: name }), a: t("vatA") },
   ];
   const related = (await getArticles(locale, { metal: slug, limit: 6 }))?.items ?? [];
   return (

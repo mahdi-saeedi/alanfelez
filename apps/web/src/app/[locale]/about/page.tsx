@@ -1,3 +1,4 @@
+import { CrumbsLd } from "@/components/CrumbsLd";
 import type { Metadata } from "next";
 import { StrategyMap } from "@/components/content/StrategyMap";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -23,6 +24,7 @@ export default async function AboutPage({ params }: Params) {
   const metals = await getMetals(locale);
   return (
     <>
+    <CrumbsLd locale={locale} path="/about" name={(await getTranslations("nav"))("about")} />
     <StaticPage locale={locale} slug="about">
       {metals.length > 0 && (
         <section className="mt-8">
