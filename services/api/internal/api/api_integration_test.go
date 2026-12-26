@@ -11,6 +11,8 @@ import (
 	"log/slog"
 	"net/http"
 	"net/http/httptest"
+	"os"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -446,5 +448,45 @@ func TestPriceRowSaysWhenThePreviousPriceWas(t *testing.T) {
 	// copper-lme has one price only: no earlier price, so no date.
 	if at, listed := previous["copper-lme"]; !listed || at != "" {
 		t.Fatalf("copper-lme previousAt %q: %s", at, raw)
+	}
+}
+
+// Migration 00328 on a database shaped like the live one: wrong brass values are unpublished, the owner's file takes
+// their place (one published price a day), a matching day stays, and nothing after the file's last day changes.
+func TestBrassWorldHistoryIsReplacedByTheCorrectedFile(t *testing.T) {
+	e := setup(t)
+	if _, err := e.pool.Exec(t.Context(), `
+		INSERT INTO market.price_points (series_id, observed_at, price_minor, source_id, is_manual)
+		SELECT s.id, (v.d::date + time '12:00') AT TIME ZONE 'Asia/Tehran', v.minor,
+		       (SELECT id FROM market.sources WHERE slug = 'world-price'), true
+		FROM (VALUES ('2021-11-29', 737000), ('2024-10-01', 713000), ('2026-12-07', 800300)) AS v (d, minor)
+		JOIN market.price_series s ON s.slug = 'brass-yellow-global'`); err != nil {
+		t.Fatal(err)
+	}
+	sql, err := os.ReadFile("../../migrations/00328_brass_world_history_fix.sql")
+	if err != nil {
+		t.Fatal(err)
+	}
+	up, _, found := strings.Cut(string(sql), "-- +goose Down")
+	if !found {
+		t.Fatal("no Down marker")
+	}
+	if _, err := e.pool.Exec(t.Context(), up); err != nil {
+		t.Fatal(err)
+	}
+	const series = ` FROM market.price_points p JOIN market.price_series s ON s.id = p.series_id
+		WHERE s.slug = 'brass-yellow-global' AND p.status = 'published' AND (p.observed_at AT TIME ZONE 'Asia/Tehran')::date `
+	for day, minor := range map[string]int{"2021-11-29": 737000, "2024-10-01": 902500, "2026-12-02": 1183000, "2026-12-07": 800300} {
+		if n := e.count(`SELECT count(*)` + series + `= '` + day + `' AND p.price_minor = ` + strconv.Itoa(minor)); n != 1 {
+			t.Fatalf("%s at %d: %d rows", day, minor, n)
+		}
+	}
+	if n := e.count(`SELECT count(*)` + series + `BETWEEN '2021-11-29' AND '2026-12-02'`); n != 1276 {
+		t.Fatalf("published days in the file's range = %d, want 1276", n)
+	}
+	// The latest price is the newest point, measured from the file's last day.
+	if n := e.count(`SELECT count(*) FROM market.price_latest l JOIN market.price_series s ON s.id = l.series_id
+		WHERE s.slug = 'brass-yellow-global' AND l.price_minor = 800300 AND l.prev_close_minor = 1183000`); n != 1 {
+		t.Fatal("price_latest was not rebuilt")
 	}
 }
