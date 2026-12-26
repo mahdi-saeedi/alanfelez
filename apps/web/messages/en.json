@@ -1132,7 +1132,7 @@
         "global": {
           "h1": "World {metal} price",
           "title": "World {metal} price today",
-          "description": "Today's world {metal} price, with the source and the last update."
+          "description": "Today's world {metal} price in US dollars per tonne, with the daily change, price chart and history, the source and the last update."
         },
         "free": {
           "h1": "{metal} price in the open market",

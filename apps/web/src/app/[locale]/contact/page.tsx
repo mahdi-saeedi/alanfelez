@@ -1,3 +1,4 @@
+import { CrumbsLd } from "@/components/CrumbsLd";
 import type { Metadata } from "next";
 import { seo } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -41,6 +42,7 @@ export default async function ContactPage({ params }: Params) {
 
   return (
     <>
+      <CrumbsLd locale={locale} path="/contact" name={t("title")} />
       <section className="bg-hero px-4 py-12 text-center text-white">
         <h1 className="text-2xl font-extrabold sm:text-3xl">{t("title")}</h1>
         <p className="mx-auto mt-3 max-w-2xl text-sm text-silver-light">{t("subtitle")}</p>
