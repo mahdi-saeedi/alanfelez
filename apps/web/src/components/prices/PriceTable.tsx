@@ -7,6 +7,7 @@ import { formatChangeValue, formatDate, formatPriceValue, formatTime, tehranDays
 import { Link, useRouter } from "@/i18n/navigation";
 import { LockIcon } from "@/components/LockIcon";
 import { useLive } from "./LivePrices";
+import { useVatChoice } from "./useVatChoice";
 import { ChangePill } from "./ChangePill";
 import { MetalIcon } from "./MetalIcon";
 import { ProductIcon } from "./ProductIcon";
@@ -389,7 +390,7 @@ export function PriceTable({ rows, locked = [], plan = "", display = {}, grouped
   const te = useTranslations("export");
   const [q, setQ] = useState("");
   const [sort, setSort] = useState<Sort>("");
-  const [vat, setVat] = useState(false);
+  const [vat, setVat] = useVatChoice();
   // «باز کردن همه» / «بستن همه» set every box; without them every box starts closed (client, 2026-11-18).
   const [all, setAll] = useState<"" | "open" | "closed">("");
   // The boxes the reader opened or closed one by one since.

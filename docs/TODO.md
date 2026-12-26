@@ -183,6 +183,7 @@ Last updated: 2026-12-08 (Release checks pushed images; registry garbage-collect
 - [ ] Google Search Console + Bing: verify the domain (DNS TXT), submit the sitemap.
 
 ## Done (last 30 days)
+- 2026-12-26 The VAT switch stays on across pages and visits (kept in the browser). SEO check of all 109 sitemap pages (no errors, no broken links, no duplicate titles): meta descriptions clipped to ~160 characters, fuller ones on the world-price pages, breadcrumb data on /plans, /contact, /terms, /privacy. Sent to staging. Still open: the long flat price lists (about 900 KB of HTML, up to 3.6 s).
 - 2026-12-25 Price tables got a VAT switch (+10% on Toman prices only; PDF/Excel stay without VAT). SEO: VAT question in the metal pages' FAQ, three new guides beside the product-type pages, breadcrumb data on /prices, /chart, /analysis, /articles, /auctions, /methodology, /about, RSS at /feed.xml, llms.txt updated. Also a loading indicator on every link and links between neighbouring articles. Released v0.115.0 (with the brsapi world prices, closing-price charts and 3 Dey articles already in v0.114.0).
 - 2026-12-24 Charts from 1 month up show one point a day, the closing price; automatic world prices show «قیمت جهانی (LME)». On staging; not published.
 - 2026-12-24 Automatic world prices from brsapi.ir (source «LME», 4 metals, every 5 min). The admin saves the key himself on «منابع قیمت» (role admin, write-only). On staging; not published.
@@ -705,4 +706,4 @@ Last updated: 2026-12-08 (Release checks pushed images; registry garbage-collect
 - [x] 2026-12-24: shorter product names in the jump SMS (`alerts/compact.go`, golden list in testdata; whole-percent changes), names approved by the owner.
 - [ ] 2026-12-24: SEO brief and audit round 2 done (notes kept on the owner's computer, not in the repository). Next: the audit's small fixes.
 - [x] 2026-12-24 SEO small fixes: about page links to /prices/<metal> (no 308), space in the home H1, long titles without the brand suffix on every page. Still open (breadcrumbs and article links done 2026-12-25): price page speed (TTFB up to 3.8 s).
-- [x] 2026-12-26 a locked analysis card's title links to its public teaser page (the gold button still goes to `/plans`); «بیشترین رشد/کاهش» skips a change measured against a price more than 7 days older (`PriceRow.previousAt`). Both approved by the owner; sent to staging.
+- [x] 2026-12-26 a locked analysis card's title links to its public teaser page (the gold button still goes to `/plans`); «بیشترین رشد/کاهش» skips a change measured against a price more than 7 days older (`PriceRow.previousAt`). Both approved by the owner; released v0.116.0.

@@ -1,3 +1,4 @@
+import { CrumbsLd } from "@/components/CrumbsLd";
 import type { Metadata } from "next";
 import { seo } from "@/lib/seo";
 import { getTranslations, setRequestLocale } from "next-intl/server";
@@ -37,6 +38,7 @@ export default async function PlansPage({ params, searchParams }: Params) {
 
   return (
     <section className="mx-auto max-w-6xl px-4 py-12">
+      <CrumbsLd locale={locale} path="/plans" name={t("plans.title")} />
       <h1 className="text-center text-3xl font-extrabold">{t("plans.title")}</h1>
       <p className="mt-3 text-center text-text-2">{t("plans.subtitle")}</p>
 
