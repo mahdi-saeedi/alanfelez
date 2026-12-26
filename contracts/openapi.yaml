@@ -3547,6 +3547,7 @@ components:
         price: { $ref: '#/components/schemas/Price' }
         change: { $ref: '#/components/schemas/PriceChange' }
         observedAt: { type: string, format: date-time }
+        previousAt: { type: string, format: date-time, description: 'When the earlier price that `change` is measured from was observed' }
         source: { type: string, description: 'Where the price comes from, in the requested language' }
 
     PriceList:
