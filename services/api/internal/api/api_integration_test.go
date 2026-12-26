@@ -419,3 +419,32 @@ func TestQuarantineReview(t *testing.T) {
 		t.Fatalf("second review: %d", st)
 	}
 }
+
+// The change carries the date of the price it is measured from (the movers lists skip old ones).
+func TestPriceRowSaysWhenThePreviousPriceWas(t *testing.T) {
+	e := setup(t)
+	e.seedPrices()
+	src, _ := dbq.New(e.pool).GetSourceBySlug(t.Context(), "test")
+	now := time.Now().UTC().Truncate(time.Second)
+	old := now.Add(-30 * 24 * time.Hour)
+	if _, err := e.prices.Ingest(t.Context(), prices.Origin{SourceID: src.ID}, []prices.Quote{
+		{Series: "aluminum-ingot-ime", ObservedAt: old, Price: 2_000_000},
+		{Series: "aluminum-ingot-ime", ObservedAt: now.Add(-time.Minute), Price: 2_100_000},
+	}, prices.IngestOptions{}); err != nil {
+		t.Fatal(err)
+	}
+	_, body, raw := e.call(http.MethodGet, "/v1/prices", "", nil)
+	previous := map[string]string{}
+	for _, it := range body["items"].([]any) {
+		row := it.(map[string]any)
+		at, _ := row["previousAt"].(string)
+		previous[row["series"].(map[string]any)["slug"].(string)] = at
+	}
+	if at, err := time.Parse(time.RFC3339, previous["aluminum-ingot-ime"]); err != nil || !at.Equal(old) {
+		t.Fatalf("aluminum-ingot-ime previousAt %q, want %s: %s", previous["aluminum-ingot-ime"], old, raw)
+	}
+	// copper-lme has one price only: no earlier price, so no date.
+	if at, listed := previous["copper-lme"]; !listed || at != "" {
+		t.Fatalf("copper-lme previousAt %q: %s", at, raw)
+	}
+}

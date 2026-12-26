@@ -16,7 +16,10 @@ export async function InsightCard({ a, locale }: { a: ArticleSummary; locale: Lo
         <span className="rounded-full bg-gold/15 px-2.5 py-0.5 text-xs font-bold text-gold-dark">{t(`type.${a.type}`)}</span>
         {a.locked && <LockIcon className="h-5 w-5" />}
       </div>
-      <h3 className="font-bold leading-7">{a.title}</h3>
+      <h3 className="font-bold leading-7">
+        {/* Locked: the title leads to the public teaser page, so readers and search engines can reach it (owner, 2026-12-26). */}
+        {a.locked ? <Link href={articleHref(a)} className="relative z-10 hover:text-gold-dark">{a.title}</Link> : a.title}
+      </h3>
       {/* Written by the Alan Felez team (client, 2026-10-30); members' own analyses will carry their name instead. */}
       <p className="text-xs font-bold text-gold-dark">{t("byTeam")}</p>
       {/* Locked: the title only (client, 2026-10-30), so the teaser doesn't give the analysis away. */}

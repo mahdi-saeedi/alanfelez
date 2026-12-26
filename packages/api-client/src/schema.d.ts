@@ -2419,6 +2419,11 @@ export interface components {
             change?: components["schemas"]["PriceChange"];
             /** Format: date-time */
             observedAt?: string;
+            /**
+             * Format: date-time
+             * @description When the earlier price that `change` is measured from was observed
+             */
+            previousAt?: string;
             /** @description Where the price comes from, in the requested language */
             source?: string;
         };

@@ -316,6 +316,9 @@ func priceRow(lang string, r dbq.ListLatestPricesRow) PriceRow {
 	row.ObservedAt = timep(r.ObservedAt)
 	if ch, ok := prices.ChangeFrom(listedPrevClose(r), r.PriceMinor.Int64); ok {
 		row.Change = &PriceChange{Amount: i64s(ch.Amount), Bp: int(ch.Bp)}
+		if r.PreviousAt.Valid {
+			row.PreviousAt = timep(r.PreviousAt)
+		}
 	}
 	// The source shown is the market, one of the three the client names («بورس کالای ایران», «بازار», «قیمت جهانی»;
 	// 2026-10-28), never the feed or "manual entry" behind it (SECURITY §6).
