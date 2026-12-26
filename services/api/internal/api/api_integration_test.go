@@ -463,17 +463,20 @@ func TestBrassWorldHistoryIsReplacedByTheCorrectedFile(t *testing.T) {
 		JOIN market.price_series s ON s.slug = 'brass-yellow-global'`); err != nil {
 		t.Fatal(err)
 	}
-	sql, err := os.ReadFile("../../migrations/00328_brass_world_history_fix.sql")
-	if err != nil {
-		t.Fatal(err)
+	apply := func(name string) {
+		sql, err := os.ReadFile("../../migrations/" + name)
+		if err != nil {
+			t.Fatal(err)
+		}
+		up, _, found := strings.Cut(string(sql), "-- +goose Down")
+		if !found {
+			t.Fatal("no Down marker")
+		}
+		if _, err := e.pool.Exec(t.Context(), up); err != nil {
+			t.Fatal(err)
+		}
 	}
-	up, _, found := strings.Cut(string(sql), "-- +goose Down")
-	if !found {
-		t.Fatal("no Down marker")
-	}
-	if _, err := e.pool.Exec(t.Context(), up); err != nil {
-		t.Fatal(err)
-	}
+	apply("00328_brass_world_history_fix.sql")
 	const series = ` FROM market.price_points p JOIN market.price_series s ON s.id = p.series_id
 		WHERE s.slug = 'brass-yellow-global' AND p.status = 'published' AND (p.observed_at AT TIME ZONE 'Asia/Tehran')::date `
 	for day, minor := range map[string]int{"2021-11-29": 737000, "2024-10-01": 902500, "2026-12-02": 1183000, "2026-12-07": 800300} {
@@ -488,5 +491,14 @@ func TestBrassWorldHistoryIsReplacedByTheCorrectedFile(t *testing.T) {
 	if n := e.count(`SELECT count(*) FROM market.price_latest l JOIN market.price_series s ON s.id = l.series_id
 		WHERE s.slug = 'brass-yellow-global' AND l.price_minor = 800300 AND l.prev_close_minor = 1183000`); n != 1 {
 		t.Fatal("price_latest was not rebuilt")
+	}
+	// Migration 00329 then takes the low December values off; the latest is the file's last day again.
+	apply("00329_brass_december_low_values.sql")
+	if n := e.count(`SELECT count(*)` + series + `BETWEEN '2026-12-03' AND '2026-12-23'`); n != 0 {
+		t.Fatalf("low December values still published: %d", n)
+	}
+	if n := e.count(`SELECT count(*) FROM market.price_latest l JOIN market.price_series s ON s.id = l.series_id
+		WHERE s.slug = 'brass-yellow-global' AND l.price_minor = 1183000`); n != 1 {
+		t.Fatal("price_latest still points at a removed value")
 	}
 }
