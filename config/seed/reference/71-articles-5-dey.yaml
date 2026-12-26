@@ -1,0 +1,136 @@
+# Two «مقالات» of 5 Dey 1405 (2026-12-26). Written by Claude at the owner's request, for the search keywords of
+# docs/product/SEO_KEYWORDS.fa.md (the steel chain, and world price to Toman). No market numbers: the example figures only show
+# the method. The covers reuse those of related articles.
+# insert_missing: added once; afterwards they are ordinary articles the client edits or archives in the admin (this file never overwrites them).
+version: 1
+datasets:
+  - name: articles
+    rows:
+      - slug: iron-ore-concentrate-pellet-sponge-iron
+        type: article
+        status: published
+        metal: iron
+        category: economy
+        published_days_ago: 0.0009
+        read_minutes: 4
+        author_fa: "تحریریه الان‌فلز"
+        author_en: "Alan Felez Editorial"
+        keywords_fa: "سنگ آهن، کنسانتره آهن، گندله، آهن اسفنجی، شمش فولادی، زنجیره فولاد، قیمت سنگ آهن"
+        keywords_en: "iron ore, iron concentrate, pellets, sponge iron, DRI, steel billet, steel value chain"
+        title_fa: "سنگ آهن، کنسانتره، گندله و آهن اسفنجی چه فرقی دارند؟"
+        title_en: "Iron ore, concentrate, pellets and sponge iron: what is the difference?"
+        summary_fa: "چهار حلقه‌ی زنجیره‌ی فولاد به زبان ساده: هر کدام چیست، از چه ساخته می‌شود و چه چیزی قیمت آن را تغییر می‌دهد."
+        summary_en: "Four links of the steel chain in plain words: what each one is, what it is made from and what moves its price."
+        cover_url: /articles/cast-iron-vs-steel/cover.jpg
+        body_fa: |
+          <p>میلگرد و تیرآهن از سنگی شروع می‌شوند که از معدن بیرون می‌آید. بین این دو چند مرحله هست و هر مرحله محصولی جدا با قیمتی جدا دارد.</p>
+          <h2>سنگ آهن</h2>
+          <p>ماده‌ی معدنی آهن‌دار است. دو کانی اصلی آن مگنتیت و هماتیت‌اند. مگنتیت آهن‌ربا را جذب می‌کند و جدا کردن آن از سنگ باطله ساده‌تر است. عیار، یعنی درصد آهن سنگ، مهم‌ترین ویژگی آن است.</p>
+          <h2>کنسانتره</h2>
+          <p>سنگ را خرد و آسیا می‌کنند و بخش بزرگی از باطله را جدا می‌کنند. حاصل، پودری با عیار بالاتر است که کنسانتره نام دارد.</p>
+          <h2>گندله</h2>
+          <p>پودر کنسانتره را نمی‌توان مستقیم در کوره‌ی احیا ریخت. آن را با ماده‌ی چسباننده به گلوله‌های کوچک تبدیل می‌کنند و می‌پزند. این گلوله‌ها گندله‌اند.</p>
+          <h2>آهن اسفنجی</h2>
+          <p>در کارخانه‌ی احیای مستقیم، اکسیژن گندله با گاز یا زغال گرفته می‌شود، بدون آن‌که آهن ذوب شود. محصول متخلخل است و به همین دلیل آهن اسفنجی نام دارد. آهن اسفنجی همراه با قراضه در کوره ذوب می‌شود و از آن شمش فولادی می‌سازند.</p>
+          <h2>مقایسه</h2>
+          <table>
+          <thead><tr><th>محصول</th><th>از چه ساخته می‌شود</th><th>شکل</th><th>چه چیزی قیمت را عوض می‌کند</th></tr></thead>
+          <tbody>
+          <tr><td>سنگ آهن</td><td>معدن</td><td>سنگ و کلوخه</td><td>عیار، ناخالصی، فاصله‌ی حمل</td></tr>
+          <tr><td>کنسانتره</td><td>سنگ آهن</td><td>پودر</td><td>عیار، رطوبت، گوگرد و فسفر</td></tr>
+          <tr><td>گندله</td><td>کنسانتره</td><td>گلوله</td><td>عیار، استحکام، انرژی پخت</td></tr>
+          <tr><td>آهن اسفنجی</td><td>گندله</td><td>گلوله‌ی متخلخل</td><td>درصد آهن فلزی، کربن، دسترسی به گاز</td></tr>
+          </tbody>
+          </table>
+          <h2>سؤال‌های رایج</h2>
+          <h3>آهن اسفنجی همان قراضه است؟</h3>
+          <p>نه. قراضه آهن و فولاد استفاده‌شده است. آهن اسفنجی محصول تازه‌ای است که از سنگ آهن به دست می‌آید. هر دو خوراک کوره‌ی ذوب‌اند.</p>
+          <h3>قیمت این محصولات را کجا ببینم؟</h3>
+          <p>در <a href="/prices/iron">صفحه‌ی قیمت آهن</a>، همراه با منبع و زمان آخرین به‌روزرسانی. قیمت‌ها اطلاعات و برآورد بازار هستند.</p>
+        body_en: |
+          <p>Rebar and beams start as rock from a mine. There are several steps in between, and each gives a separate product with its own price.</p>
+          <h2>Iron ore</h2>
+          <p>A mineral that carries iron. Its two main forms are magnetite and hematite. Magnetite is magnetic, so it is easier to separate from waste rock. The grade, the share of iron in the ore, matters most.</p>
+          <h2>Concentrate</h2>
+          <p>The ore is crushed and ground and much of the waste is removed. The result is a powder with a higher iron grade.</p>
+          <h2>Pellets</h2>
+          <p>The powder cannot go straight into a reduction furnace. It is mixed with a binder, rolled into small balls and fired.</p>
+          <h2>Sponge iron (DRI)</h2>
+          <p>In a direct reduction plant, gas or coal takes the oxygen out of the pellets without melting them. The product is porous, hence the name. It is melted with scrap to make steel billet.</p>
+          <h2>Comparison</h2>
+          <table>
+          <thead><tr><th>Product</th><th>Made from</th><th>Form</th><th>What moves the price</th></tr></thead>
+          <tbody>
+          <tr><td>Iron ore</td><td>the mine</td><td>rock and lumps</td><td>grade, impurities, haulage</td></tr>
+          <tr><td>Concentrate</td><td>iron ore</td><td>powder</td><td>grade, moisture, sulphur and phosphorus</td></tr>
+          <tr><td>Pellets</td><td>concentrate</td><td>balls</td><td>grade, strength, firing energy</td></tr>
+          <tr><td>Sponge iron</td><td>pellets</td><td>porous balls</td><td>metallic iron, carbon, gas supply</td></tr>
+          </tbody>
+          </table>
+          <h2>Common questions</h2>
+          <h3>Is sponge iron the same as scrap?</h3>
+          <p>No. Scrap is used iron and steel. Sponge iron is new metal made from ore. Both feed the melting furnace.</p>
+          <h3>Where can I see these prices?</h3>
+          <p>On the <a href="/en/prices/iron">iron price page</a>, with the source and the time of the last update. Prices are market information and estimates.</p>
+      - slug: world-metal-price-to-toman
+        type: article
+        status: published
+        metal: copper
+        category: global
+        published_days_ago: 0.0008
+        read_minutes: 4
+        author_fa: "تحریریه الان‌فلز"
+        author_en: "Alan Felez Editorial"
+        keywords_fa: "تبدیل قیمت جهانی فلزات به تومان، قیمت جهانی مس به تومان، قیمت هر کیلو، قیمت دلاری فلزات، LME"
+        keywords_en: "metal price per kg, converting LME price, world copper price in Toman, exchange rate"
+        title_fa: "قیمت جهانی فلزات چطور به تومان تبدیل می‌شود؟"
+        title_en: "How is a world metal price converted to Toman?"
+        summary_fa: "تبدیل قیمت دلاری هر تن به تومانِ هر کیلو در دو قدم، و دلیل این‌که عدد به‌دست‌آمده با قیمت بازار ایران یکی نیست."
+        summary_en: "Turning a dollar-per-tonne price into Toman per kilogram in two steps, and why the result differs from the price in Iran."
+        cover_url: /articles/dollar-effect-on-metal-prices/cover.jpg
+        body_fa: |
+          <p>قیمت جهانی فلزات معمولاً به دلار برای هر تن اعلام می‌شود، در حالی که در بازار ایران با تومان برای هر کیلو سر و کار داریم. تبدیل این دو ساده است.</p>
+          <h2>دو قدم تبدیل</h2>
+          <ol>
+          <li>قیمت هر تن را بر ۱۰۰۰ تقسیم کنید تا قیمت دلاری هر کیلو به دست آید.</li>
+          <li>حاصل را در نرخ دلار (تومان) ضرب کنید.</li>
+          </ol>
+          <p><strong>تومانِ هر کیلو = (دلارِ هر تن ÷ ۱۰۰۰) × نرخ دلار</strong></p>
+          <h2>یک مثال فرضی</h2>
+          <p>این عددها فقط روش را نشان می‌دهند و قیمت بازار نیستند. اگر قیمت فلزی ۵٬۰۰۰ دلار برای هر تن و نرخ هر دلار ۱۰۰٬۰۰۰ تومان فرض شود، هر کیلو ۵ دلار و معادل ۵۰۰٬۰۰۰ تومان می‌شود.</p>
+          <h2>چرا قیمت بازار ایران با این عدد فرق دارد؟</h2>
+          <ul>
+          <li><strong>نرخ ارز:</strong> چند نرخ ارز وجود دارد و انتخاب هر کدام نتیجه را عوض می‌کند.</li>
+          <li><strong>هزینه‌ها:</strong> حمل، بیمه، تعرفه، مالیات و هزینه‌ی تأمین مالی.</li>
+          <li><strong>عرضه و تقاضای داخل:</strong> تولید داخلی، عرضه‌ی بورس کالا و رکود یا رونق مصرف.</li>
+          <li><strong>شکل و خلوص:</strong> قیمت مرجع برای فلز با مشخصات معین است، نه برای ضایعات یا محصول نوردشده.</li>
+          </ul>
+          <p>بنابراین عدد تبدیل‌شده یک نقطه‌ی مقایسه است، نه قیمت معامله.</p>
+          <h2>سؤال‌های رایج</h2>
+          <h3>قیمت LME کدام قیمت است؟</h3>
+          <p>قیمت معاملات بورس فلزات لندن است که مرجع جهانی فلزات پایه به شمار می‌رود. <a href="/articles/what-is-lme">درباره‌ی LME بیشتر بخوانید</a>.</p>
+          <h3>قیمت روز را کجا ببینم؟</h3>
+          <p>قیمت جهانی و بازار ایران در <a href="/prices/copper">صفحه‌ی قیمت مس</a> و صفحه‌ی هر فلز، همراه با منبع و زمان آخرین به‌روزرسانی آمده است. قیمت‌ها اطلاعات و برآورد بازار هستند.</p>
+        body_en: |
+          <p>World metal prices are usually quoted in US dollars per tonne, while the market in Iran works in Toman per kilogram. Converting one into the other is simple.</p>
+          <h2>Two steps</h2>
+          <ol>
+          <li>Divide the price per tonne by 1,000 to get dollars per kilogram.</li>
+          <li>Multiply by the exchange rate (Toman per dollar).</li>
+          </ol>
+          <p><strong>Toman per kg = (USD per tonne ÷ 1,000) × exchange rate</strong></p>
+          <h2>An invented example</h2>
+          <p>These numbers only show the method and are not market prices. If a metal is 5,000 dollars a tonne and a dollar is taken as 100,000 Toman, a kilogram is 5 dollars, or 500,000 Toman.</p>
+          <h2>Why the price in Iran differs</h2>
+          <ul>
+          <li><strong>Exchange rate:</strong> there is more than one, and the choice changes the result.</li>
+          <li><strong>Costs:</strong> transport, insurance, duties, tax and finance.</li>
+          <li><strong>Local supply and demand:</strong> domestic output, commodity exchange offers and how busy buyers are.</li>
+          <li><strong>Shape and purity:</strong> the reference price is for metal of a set grade, not for scrap or rolled products.</li>
+          </ul>
+          <p>So the converted number is a point of comparison, not a dealing price.</p>
+          <h2>Common questions</h2>
+          <h3>Which price is the LME price?</h3>
+          <p>The price of trades on the London Metal Exchange, the world reference for base metals. <a href="/en/articles/what-is-lme">Read more about the LME</a>.</p>
+          <h3>Where can I see today's price?</h3>
+          <p>World and Iranian prices are on the <a href="/en/prices/copper">copper price page</a> and the page of each metal, with the source and the time of the last update. Prices are market information and estimates.</p>
