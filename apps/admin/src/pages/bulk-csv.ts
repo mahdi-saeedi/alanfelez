@@ -139,7 +139,7 @@ function sellersOf(r: string[], cols: { price: number; name: number; phone: numb
 const sameSellers = (a: Offer[], b: Offer[] | undefined) =>
   a.length === (b?.length ?? 0) && a.every((o, i) => o.name === b![i]!.name && o.phone === b![i]!.phone && o.amount === b![i]!.amount);
 
-export type Skipped = { series: string; reason: "invalid" | "unknown" | "noPrice" | "today" | "duplicate" | "sellers"; text: string };
+export type Skipped = { series: string; reason: "invalid" | "unknown" | "noPrice" | "today" | "duplicate" | "sellers" | "sellersMarket"; text: string };
 
 /**
  * Turns the uploaded rows into what to save. With the downloaded file's header: a new price where one is written, the
@@ -182,7 +182,12 @@ export function planUpload(rows: string[][], bySlug: Map<string, Series>, now = 
       // Sellers: any name or phone, or a price in the second place or further. A lone first price is a plain price.
       const withSellers = sellerCols.some((c, i) => (r[c.name] ?? "").trim() || (r[c.phone] ?? "").trim() || (i > 0 && (r[c.price] ?? "").trim()));
       if (withSellers) {
-        const got = s.market === "free" ? sellersOf(r, sellerCols, s) : { problem: s.productFa };
+        // Sellers belong to market prices only; say so, or an exchange row filled by mistake looks like a broken upload.
+        if (s.market !== "free") {
+          skipped.push({ series: slug, reason: "sellersMarket", text: s.productFa });
+          continue;
+        }
+        const got = sellersOf(r, sellerCols, s);
         if ("problem" in got || got.offers.length === 0) {
           skipped.push({ series: slug, reason: "sellers", text: "problem" in got ? got.problem : s.productFa });
           continue;
