@@ -11,6 +11,14 @@ export const RELATED_GUIDES: Record<string, string[]> = {
   "copper-wire-rod": ["copper-price-factors"],
   "zinc-ingot": ["zinc-ingot-grades", "ime-how-it-works"],
   "lead-ingot": ["lead-uses-and-safety"],
+  "aluminum-sheet": ["aluminum-sheet-types-guide", "aluminum-alloy-series-guide"],
+  "aluminum-profile": ["aluminum-alloy-series-guide", "aluminum-price-factors"],
+  "aluminum-scrap": ["soft-vs-hard-aluminum-scrap", "how-scrap-price-is-calculated", "aluminum-dross-chips-guide"],
+  "copper-scrap": ["copper-scrap-types", "how-scrap-price-is-calculated"],
+  "iron-scrap": ["iron-scrap-types", "how-scrap-price-is-calculated"],
+  "brass-scrap": ["brass-scrap-types", "how-scrap-price-is-calculated"],
+  "lead-scrap": ["lead-battery-scrap-recycling", "how-scrap-price-is-calculated"],
+  "cast-iron-scrap": ["cast-iron-scrap-types", "how-scrap-price-is-calculated"],
   "iron-rebar": ["rebar-types-iran", "ime-how-it-works"],
   // The other iron forms (beam, sheet, angle, channel, billet, slab, sponge iron, ore) have no article of their own yet:
   // the general ones that help any price reader.

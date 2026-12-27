@@ -103,7 +103,7 @@ export type Skipped = { series: string; reason: "invalid" | "unknown" | "noPrice
 
 /**
  * Turns the uploaded rows into what to save. With the downloaded file's header: a new price where one is written, the
- * current price again where the cell is empty (unless it is already from today, or the row has no price yet). Without
+ * current price again where the cell is empty (unless it is an exchange row, is already from today, or has no price yet). Without
  * a header (older files and the text box): "series, amount[, ISO time]" per line, as before.
  */
 export function planUpload(rows: string[][], bySlug: Map<string, Series>, now = new Date()): { planned: Planned[]; skipped: Skipped[] } {
@@ -136,6 +136,9 @@ export function planUpload(rows: string[][], bySlug: Map<string, Series>, now = 
       if (!s) { skipped.push({ series: slug, reason: "unknown", text: r.join(", ") }); continue; }
       const raw = normalizeDigits(r[newCol] ?? "");
       if (raw === "") {
+        // Exchange (IME) prices are those of the last trade: saved again as of now, they would cover the newer trade
+        // prices loaded from the exchange files (dated at noon of their day, 2026-12-21 and 26). Left as they are.
+        if (s.market === "ime") continue;
         if (!s.latestAmount) skipped.push({ series: slug, reason: "noPrice", text: s.productFa });
         else if (s.latestAt && tehranDay(new Date(s.latestAt)) === today) skipped.push({ series: slug, reason: "today", text: s.productFa });
         else planned.push({ series: slug, amount: s.latestAmount, unchanged: true, row: at + 2 });
