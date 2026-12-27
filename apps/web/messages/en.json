@@ -253,10 +253,8 @@
       "name": "Name",
       "phone": "Phone",
       "price": "Price",
-      "none": "No seller has been recorded for this product yet.",
+      "more": "Other sellers",
       "chart": "Chart",
-      "show": "Show sellers",
-      "hide": "Hide list",
       "call": "Call {name}"
     },
     "guides": "Related guides",
@@ -293,7 +291,7 @@
       "change": "Daily change",
       "changePct": "Change %",
       "updated": "Last update",
-      "source": "Source",
+      "source": "Source / seller",
       "priceOnly": "Price"
     },
     "units": {
