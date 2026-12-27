@@ -123,7 +123,7 @@ export function normalizePhone(raw: string): string {
 /** Excel showed a long number as 9.4E+09 and saved exactly that: the digits are gone. */
 const ruinedByExcel = (raw: string) => /^\d(\.\d+)?e\+\d+$/i.test(raw.trim());
 
-/** The sellers written in one row, best first as the server orders them (scrap: highest price first), or what is wrong. */
+/** The sellers written in one row, best first as the server orders them, or what is wrong. */
 function sellersOf(r: string[], cols: { price: number; name: number; phone: number }[], s: Series): { offers: Offer[] } | { problem: string } {
   const offers: Offer[] = [];
   for (const [i, c] of cols.entries()) {
@@ -135,7 +135,8 @@ function sellersOf(r: string[], cols: { price: number; name: number; phone: numb
     if (!amount || !name || name.length > 60 || !/^\+?[0-9]{8,15}$/.test(phone)) return { problem: `${s.productFa} (${faNumber(i + 1)})` };
     offers.push({ name, phone, amount });
   }
-  const sign = s.category === "scrap" ? -1 : 1;
+  // The same order as the server: scrap and aluminium ingots highest first.
+  const sign = s.category === "scrap" || s.product?.startsWith("aluminum-ingot-") ? -1 : 1;
   offers.sort((a, b) => sign * (Number(a.amount) - Number(b.amount)));
   return { offers };
 }
