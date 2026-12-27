@@ -1135,9 +1135,9 @@
           "description": "Today's prices for mined raw materials of metals such as copper and zinc, with the source and the last update."
         },
         "intermediate": {
-          "h1": "Intermediate metal product prices",
-          "title": "Intermediate metal product prices today: ingot and billet",
-          "description": "Today's prices for intermediate metal products: aluminum ingot and billet, copper rod and cathode, zinc ingot, with the source and the last update."
+          "h1": "Metal ingot and intermediate product prices today",
+          "title": "Ingot prices today: aluminium, zinc, lead and steel",
+          "description": "Today's ingot and intermediate product prices: aluminium, zinc and lead ingot, steel bloom, billet, copper rod and cathode, with the source and the last update."
         }
       },
       "metalMarket": {

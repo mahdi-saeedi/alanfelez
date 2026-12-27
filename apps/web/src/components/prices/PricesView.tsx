@@ -11,7 +11,7 @@ import { TodayCard } from "@/components/prices/TodayCard";
 import { LiveDot } from "@/components/prices/LiveDot";
 import { LockIcon } from "@/components/Locked";
 import { MetalIcon } from "@/components/prices/MetalIcon";
-import { formMatcher, formsOf, formKey, type PriceForm } from "@/lib/price-landing";
+import { formMatcher, formsOf, formKey, PRICE_FORMS, type PriceForm } from "@/lib/price-landing";
 import { RELATED_GUIDES } from "@/lib/related-guides";
 
 /**
@@ -21,6 +21,8 @@ import { RELATED_GUIDES } from "@/lib/related-guides";
  * (client, 2026-11-01). Each row shows its own unit, so there is no Toman/Rial or kg/ton switch any more.
  */
 export type PricesQuery = { category?: string; market?: string };
+
+const INGOT_FORMS = PRICE_FORMS.filter((f) => f.slug === "ingot" || (f.metal === "iron" && f.slug === "billet"));
 
 // The 🔒 rows shown at most; the line under the table counts all of them.
 const LOCKED_ROWS = 10;
@@ -123,6 +125,15 @@ export async function PricesView({ locale, metal, query, title, subtitle, form }
               </li>
             ))}
           </ol>
+
+          {/* «قیمت شمش»: the intermediate products page links to each metal's ingot page (SEO, owner 2026-12-27). */}
+          {!metal && category === "intermediate" && !market && (
+            <nav aria-label={t("forms")} className="flex flex-wrap items-center gap-2 text-sm">
+              {INGOT_FORMS.map((f) => (
+                <Link key={formKey(f)} href={`/prices/${f.metal}/${f.slug}`} className="rounded-full border border-border bg-surface px-3 py-1 hover:border-gold">{tf(`${formKey(f)}.h1`)}</Link>
+              ))}
+            </nav>
+          )}
 
           {metal && (formsOf(metal).length > 0 || form) && (
             <nav aria-label={t("forms")} className="flex flex-wrap items-center gap-2 text-sm">
