@@ -51,7 +51,7 @@ export function SellerList({ row, vat, display }: { row: Row; vat: boolean; disp
     <div className="bg-gold/5 px-3 py-2 sm:px-4">
       <p className="mb-1 text-xs font-bold text-text-2">{t("title")}</p>
       {/* Fixed columns, so names, phone numbers and prices each line up under one another (owner, 2026-12-27). */}
-      <div className="max-w-2xl overflow-hidden rounded-lg border border-gold/40 bg-surface">
+      <div className="overflow-hidden rounded-lg border border-gold/40 bg-surface">
         <div aria-hidden className={`hidden border-b border-gold/40 bg-gold/10 px-3 py-1.5 text-xs font-bold text-text-2 sm:grid ${COLUMNS}`}>
           <span className="ps-7">{t("name")}</span>
           <span className="text-center">{t("phone")}</span>

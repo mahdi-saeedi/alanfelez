@@ -2426,7 +2426,7 @@ export interface components {
             previousAt?: string;
             /** @description Where the price comes from, in the requested language */
             source?: string;
-            /** @description The sellers behind a market price (up to 5), best first: scrap highest price first, other categories lowest first. Only in rows whose price the caller may see. */
+            /** @description The sellers behind a market price (up to 5), best first: scrap and aluminium ingots highest price first, the rest lowest first. Only in rows whose price the caller may see. */
             offers?: components["schemas"]["PriceOffer"][];
         };
         PriceOffer: {
@@ -2522,7 +2522,7 @@ export interface components {
              * @default false
              */
             force: boolean;
-            /** @description Market («free») series only. The sellers of this price; replaces the series' list, and `amount` becomes the best of them (scrap: highest; otherwise lowest). Absent: the list is left as it is; empty: it is removed. */
+            /** @description Market («free») series only. The sellers of this price; replaces the series' list, and `amount` becomes the best of them (scrap and aluminium ingots: highest; otherwise lowest). Absent: the list is left as it is; empty: it is removed. */
             offers?: components["schemas"]["PriceOffer"][];
         };
         AdminPoint: {

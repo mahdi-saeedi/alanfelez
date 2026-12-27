@@ -6,6 +6,7 @@ import (
 	"fmt"
 	"regexp"
 	"slices"
+	"strings"
 
 	"github.com/jackc/pgx/v5"
 	"github.com/jackc/pgx/v5/pgtype"
@@ -18,9 +19,12 @@ import (
 // The sellers behind a market price (owner, 2026-12-27): up to maxOffers names with a phone number and a price. The best
 // offer is the series' price; see migration 00332.
 const (
-	maxOffers     = 5
-	offerMarket   = "free"  // «بازار»: the only market with sellers
-	scrapCategory = "scrap" // the seller who pays the most is listed first; elsewhere the cheapest
+	maxOffers   = 5
+	offerMarket = "free" // «بازار»: the only market with sellers
+	// The seller with the highest price is listed first for scrap and for every aluminium ingot (owner, 2026-12-27);
+	// elsewhere the cheapest.
+	scrapCategory       = "scrap"
+	aluminumIngotPrefix = "aluminum-ingot-" // product slug
 )
 
 var offerPhone = regexp.MustCompile(`^\+?[0-9]{8,15}$`)
@@ -71,10 +75,10 @@ func (s *Server) offersOf(ctx context.Context, in ManualPriceInput) (*offerList,
 		}
 		list = append(list, offer{PriceOffer{Name: name, Phone: o.Phone, Amount: o.Amount}, minor})
 	}
-	scrap := sr.CategorySlug == scrapCategory
+	highestFirst := sr.CategorySlug == scrapCategory || strings.HasPrefix(sr.ProductSlug, aluminumIngotPrefix)
 	slices.SortStableFunc(list, func(a, b offer) int {
 		x, y := a.minor, b.minor
-		if scrap {
+		if highestFirst {
 			x, y = y, x
 		}
 		switch {

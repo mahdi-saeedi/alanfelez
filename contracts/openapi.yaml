@@ -3552,8 +3552,8 @@ components:
         offers:
           type: array
           description: >-
-            The sellers behind a market price (up to 5), best first: scrap highest price first, other categories lowest
-            first. Only in rows whose price the caller may see.
+            The sellers behind a market price (up to 5), best first: scrap and aluminium ingots highest price first, the
+            rest lowest first. Only in rows whose price the caller may see.
           items: { $ref: '#/components/schemas/PriceOffer' }
 
     PriceOffer:
@@ -3654,7 +3654,7 @@ components:
           maxItems: 5
           description: >-
             Market («free») series only. The sellers of this price; replaces the series' list, and `amount` becomes the
-            best of them (scrap: highest; otherwise lowest). Absent: the list is left as it is; empty: it is removed.
+            best of them (scrap and aluminium ingots: highest; otherwise lowest). Absent: the list is left as it is; empty: it is removed.
           items: { $ref: '#/components/schemas/PriceOffer' }
 
     AdminPoint:
