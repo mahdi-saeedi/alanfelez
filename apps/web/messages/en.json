@@ -250,6 +250,15 @@
   "prices": {
     "guides": "Related guides",
     "guideTitles": {
+      "soft-vs-hard-aluminum-scrap": "Soft and hard aluminium: how to tell aluminium scrap apart",
+      "how-scrap-price-is-calculated": "How is the price of metal scrap worked out?",
+      "aluminum-dross-chips-guide": "Aluminium dross, chips and dross residue: what is the difference?",
+      "copper-scrap-types": "Types of copper scrap and how they differ",
+      "iron-scrap-types": "Types of iron scrap: heavy, light, chips and how their prices differ",
+      "brass-scrap-types": "Types of brass scrap and what affects their price",
+      "lead-battery-scrap-recycling": "Recycling used batteries and lead scrap: market, types and buying tips",
+      "cast-iron-scrap-types": "Types of cast iron scrap and tips for buying and selling",
+      "aluminum-sheet-types-guide": "Aluminum sheet: types, alloy and thickness, and what moves the price",
       "ingot-billet-slab-difference": "Ingot, billet and slab: what is the difference?",
       "how-to-read-metal-price-chart": "A simple guide to reading metal price charts",
       "dollar-effect-on-metal-prices": "How does the dollar affect metal prices in Iran?",
@@ -1270,6 +1279,62 @@
         "description": "Today's zinc ingot prices on the Iran Mercantile Exchange, from 99.93 to 99.99 percent purity by producer, with the source and the last update.",
         "subtitle": "Today's zinc ingot prices on the Iran Mercantile Exchange, by purity and producer, with the source and the last update.",
         "intro": "The price of zinc ingot depends on purity (for example 99.96 or 99.97 percent) and the producer, so each row above is one purity from one producer."
+      },
+      "aluminum-scrap": {
+        "h1": "Aluminium scrap price",
+        "title": "Aluminium scrap price today in Iran, by type",
+        "description": "Types of aluminium scrap and their prices in the Iranian market, with the source and the last update.",
+        "subtitle": "Types of aluminium scrap in the Iranian market, with the source and the last update.",
+        "intro": "The price of aluminium scrap depends on its type, alloy, cleanliness, moisture and delivery point, so each row above is one type. Open-market prices show in this table for subscribers. Prices are market information and estimates."
+      },
+      "copper-scrap": {
+        "h1": "Copper scrap price",
+        "title": "Copper scrap price today in Iran, by type",
+        "description": "Types of copper scrap and their prices in the Iranian market, with the source and the last update.",
+        "subtitle": "Types of copper scrap in the Iranian market, with the source and the last update.",
+        "intro": "The price of copper scrap depends on its type, alloy, cleanliness, moisture and delivery point, so each row above is one type. Open-market prices show in this table for subscribers. Prices are market information and estimates."
+      },
+      "iron-scrap": {
+        "h1": "Iron scrap price",
+        "title": "Iron scrap price today in Iran, by type",
+        "description": "Types of iron scrap and their prices in the Iranian market, with the source and the last update.",
+        "subtitle": "Types of iron scrap in the Iranian market, with the source and the last update.",
+        "intro": "The price of iron scrap depends on its type, alloy, cleanliness, moisture and delivery point, so each row above is one type. Open-market prices show in this table for subscribers. Prices are market information and estimates."
+      },
+      "brass-scrap": {
+        "h1": "Brass scrap price",
+        "title": "Brass scrap price today in Iran, by type",
+        "description": "Types of brass scrap and their prices in the Iranian market, with the source and the last update.",
+        "subtitle": "Types of brass scrap in the Iranian market, with the source and the last update.",
+        "intro": "The price of brass scrap depends on its type, alloy, cleanliness, moisture and delivery point, so each row above is one type. Open-market prices show in this table for subscribers. Prices are market information and estimates."
+      },
+      "lead-scrap": {
+        "h1": "Lead scrap price",
+        "title": "Lead scrap price today in Iran, by type",
+        "description": "Types of lead scrap and their prices in the Iranian market, with the source and the last update.",
+        "subtitle": "Types of lead scrap in the Iranian market, with the source and the last update.",
+        "intro": "The price of lead scrap depends on its type, alloy, cleanliness, moisture and delivery point, so each row above is one type. Open-market prices show in this table for subscribers. Prices are market information and estimates."
+      },
+      "cast-iron-scrap": {
+        "h1": "Cast iron scrap price",
+        "title": "Cast iron scrap price today in Iran, by type",
+        "description": "Types of cast iron scrap and their prices in the Iranian market, with the source and the last update.",
+        "subtitle": "Types of cast iron scrap in the Iranian market, with the source and the last update.",
+        "intro": "The price of cast iron scrap depends on its type, alloy, cleanliness, moisture and delivery point, so each row above is one type. Open-market prices show in this table for subscribers. Prices are market information and estimates."
+      },
+      "aluminum-sheet": {
+        "h1": "Aluminium sheet price",
+        "title": "Aluminium sheet price today in Iran, by alloy and gauge",
+        "description": "Today's aluminium sheet prices by alloy, thickness and producer, with the source and the last update.",
+        "subtitle": "Aluminium sheet by alloy and thickness, with the source and the last update.",
+        "intro": "The price of aluminium sheet depends on alloy, thickness, surface and producer. Open-market prices show in this table for subscribers. Prices are market information and estimates."
+      },
+      "aluminum-profile": {
+        "h1": "Aluminium profile price",
+        "title": "Aluminium profile price today in Iran, by type",
+        "description": "Today's prices of aluminium profiles in the Iranian market, with the source and the last update.",
+        "subtitle": "Types of aluminium profile, with the source and the last update.",
+        "intro": "The price of an aluminium profile depends on its section, alloy, weight and surface finish. Open-market prices show in this table for subscribers. Prices are market information and estimates."
       }
     },
     "home": {

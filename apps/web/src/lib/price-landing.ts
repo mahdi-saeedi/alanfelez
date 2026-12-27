@@ -54,6 +54,15 @@ export const PRICE_FORMS = [
   { metal: "copper", slug: "cathode", code: "oac" },
   { metal: "zinc", slug: "ingot", code: "zi" },
   { metal: "lead", slug: "ingot", code: "lead" },
+  { metal: "aluminum", slug: "sheet", name: /^(ورق|sheet|aluminium sheet|aluminum sheet)/i },
+  { metal: "aluminum", slug: "profile", name: /^(پروفیل|profile)/i },
+  // Scrap is a category, not a product code: the metal's «ضایعات» rows.
+  { metal: "aluminum", slug: "scrap", category: "scrap" },
+  { metal: "copper", slug: "scrap", category: "scrap" },
+  { metal: "iron", slug: "scrap", category: "scrap" },
+  { metal: "brass", slug: "scrap", category: "scrap" },
+  { metal: "lead", slug: "scrap", category: "scrap" },
+  { metal: "cast-iron", slug: "scrap", category: "scrap" },
   // Iron products have no common code, so they are matched by name (Persian or English) and also include the locked open-market rows.
   { metal: "iron", slug: "rebar", name: /(میلگرد|rebar)/i },
   { metal: "iron", slug: "beam", name: /(تیرآهن|\bbeam)/i },
@@ -72,8 +81,9 @@ export const formsOf = (metal: string): PriceForm[] => PRICE_FORMS.filter((f) =>
 export const formOf = (metal: string, slug: string): PriceForm | undefined => PRICE_FORMS.find((f) => f.metal === metal && f.slug === slug);
 export const formKey = (f: PriceForm) => `${f.metal}-${f.slug}`;
 
-/** True when a series belongs to the form: by IME product code (same in both languages) or, for forms with a `name`, by product name. */
-export function formMatcher(f: PriceForm): (s: { product: { slug: string; name: string } }) => boolean {
+/** True when a series belongs to the form: by IME product code (same in both languages), by product name or by category. */
+export function formMatcher(f: PriceForm): (s: { product: { slug: string; name: string }; category: { slug: string } }) => boolean {
+  if ("category" in f) return (s) => s.category.slug === f.category;
   if ("name" in f) {
     const re = f.name;
     return (s) => re.test(s.product.name);

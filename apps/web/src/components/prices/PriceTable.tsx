@@ -56,9 +56,9 @@ function useShown(row: Row) {
 function VatSwitch({ on, onChange }: { on: boolean; onChange: (on: boolean) => void }) {
   const t = useTranslations("prices");
   return (
-    <div className={`flex flex-wrap items-center justify-between gap-2 border-b border-border px-3 py-2.5 sm:px-4 ${on ? "bg-gold/10" : "bg-gold/5"}`}>
-      <button type="button" role="switch" aria-checked={on} onClick={() => onChange(!on)} className="flex items-center gap-2.5 text-sm font-bold">
-        <span aria-hidden className={`flex h-6 w-11 shrink-0 rounded-full p-0.5 transition-colors ${on ? "justify-end bg-gold" : "justify-start bg-border-strong"}`}>
+    <div className={`flex flex-wrap items-center justify-between gap-2 border-b-2 border-gold px-3 py-3 sm:px-4 ${on ? "bg-gold/30" : "bg-gold/15"}`}>
+      <button type="button" role="switch" aria-checked={on} onClick={() => onChange(!on)} className="flex items-center gap-2.5 rounded-full border-2 border-gold bg-surface py-1.5 pe-4 ps-2 text-sm font-extrabold shadow-soft hover:bg-gold/10">
+        <span aria-hidden className={`flex h-6 w-11 shrink-0 rounded-full p-0.5 transition-colors ${on ? "justify-end bg-gold" : "justify-start bg-graphite"}`}>
           <span className="h-5 w-5 rounded-full bg-white shadow-soft" />
         </span>
         {t("vat.label")}
