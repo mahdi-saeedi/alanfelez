@@ -501,3 +501,47 @@ func TestBrassWorldHistoryIsReplacedByTheCorrectedFile(t *testing.T) {
 		t.Fatal("price_latest still points at a removed value")
 	}
 }
+
+// The sellers behind a market price (migration 00332): ordered, priced at the best, shown only with the price.
+func TestPriceSellers(t *testing.T) {
+	e := setup(t)
+	e.grantGold()
+	e.seedPrices()
+	seller := func(name, amount string) map[string]any {
+		return map[string]any{"name": name, "phone": "09121234567", "amount": amount}
+	}
+	items := []map[string]any{{"series": "copper-red-free", "amount": "1", "force": true, "offers": []any{seller("Ali", "7000000"), seller("Sara", "6500000")}}}
+	if st, _, _ := e.call(http.MethodPost, "/v1/admin/prices/bulk", "support", map[string]any{"items": items}); st != 403 {
+		t.Fatalf("support may not enter prices: %d", st)
+	}
+	if st, body, _ := e.call(http.MethodPost, "/v1/admin/prices/bulk", "editor", map[string]any{"items": items, "dryRun": true}); st != 200 || e.count(`SELECT count(*) FROM market.price_offers`) != 0 {
+		t.Fatalf("dry run: %d %v", st, body)
+	}
+	if st, body, _ := e.call(http.MethodPost, "/v1/admin/prices/bulk", "editor", map[string]any{"items": items}); st != 200 || body["stored"].(float64) != 1 {
+		t.Fatalf("bulk: %d %v", st, body)
+	}
+	// This series is scrap: the highest comes first, and is the price.
+	_, _, raw := e.call(http.MethodGet, "/v1/prices", "gold", nil)
+	a, b := strings.Index(raw, `"Ali"`), strings.Index(raw, `"Sara"`)
+	if a < 0 || b < 0 || a > b || !strings.Contains(raw, `"price":{"amount":"7000000"`) {
+		t.Fatalf("sellers for gold: %s", raw)
+	}
+	for _, tok := range []string{"", "user"} {
+		if _, _, raw := e.call(http.MethodGet, "/v1/prices", tok, nil); strings.Contains(raw, "09121234567") || strings.Contains(raw, `"Sara"`) {
+			t.Fatalf("sellers leaked to %q: %s", tok, raw)
+		}
+	}
+	// A price entered without sellers leaves the old list out of date: it is no longer shown.
+	time.Sleep(1100 * time.Millisecond) // a later second: the same one would be the same point
+	if st, body, _ := e.call(http.MethodPost, "/v1/admin/prices/bulk", "editor", map[string]any{"items": []map[string]any{{"series": "copper-red-free", "amount": "6600000", "force": true}}}); st != 200 {
+		t.Fatalf("plain price: %d %v", st, body)
+	}
+	if _, _, raw := e.call(http.MethodGet, "/v1/prices", "gold", nil); strings.Contains(raw, `"Sara"`) {
+		t.Fatalf("stale sellers shown: %s", raw)
+	}
+	// A bad phone number is reported on its row and nothing is stored for it.
+	bad := []map[string]any{{"series": "copper-red-free", "amount": "1", "offers": []any{map[string]any{"name": "x", "phone": "12", "amount": "5"}}}}
+	if _, body, _ := e.call(http.MethodPost, "/v1/admin/prices/bulk", "editor", map[string]any{"items": bad}); body["items"].([]any)[0].(map[string]any)["status"] != "invalid" {
+		t.Fatalf("bad phone: %v", body)
+	}
+}

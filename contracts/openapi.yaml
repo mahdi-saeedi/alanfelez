@@ -3549,6 +3549,20 @@ components:
         observedAt: { type: string, format: date-time }
         previousAt: { type: string, format: date-time, description: 'When the earlier price that `change` is measured from was observed' }
         source: { type: string, description: 'Where the price comes from, in the requested language' }
+        offers:
+          type: array
+          description: >-
+            The sellers behind a market price (up to 5), best first: scrap highest price first, other categories lowest
+            first. Only in rows whose price the caller may see.
+          items: { $ref: '#/components/schemas/PriceOffer' }
+
+    PriceOffer:
+      type: object
+      required: [name, phone, amount]
+      properties:
+        name: { type: string, description: 'Person or company, 1 to 60 characters' }
+        phone: { type: string, example: '09121234567' }
+        amount: { type: string, pattern: '^[0-9]+$', description: 'Minor units per series unit, as Price.amount' }
 
     PriceList:
       type: object
@@ -3635,6 +3649,13 @@ components:
         amount: { type: string, pattern: '^[0-9]+$', description: 'Minor units per series unit (Rial/kg, cents/ton)' }
         observedAt: { type: string, format: date-time, description: Defaults to now. Can't be in the future }
         force: { type: boolean, default: false, description: Store even if the move exceeds the outlier threshold }
+        offers:
+          type: array
+          maxItems: 5
+          description: >-
+            Market («free») series only. The sellers of this price; replaces the series' list, and `amount` becomes the
+            best of them (scrap: highest; otherwise lowest). Absent: the list is left as it is; empty: it is removed.
+          items: { $ref: '#/components/schemas/PriceOffer' }
 
     AdminPoint:
       type: object
@@ -3770,6 +3791,7 @@ components:
         latestAmount: { type: string }
         latestAt: { type: string, format: date-time }
         latestSource: { type: string }
+        offers: { type: array, items: { $ref: '#/components/schemas/PriceOffer' }, description: 'The sellers of the latest price' }
         category: { type: string, description: 'Category slug: raw (minerals), intermediate, scrap' }
         categorySort: { type: integer, description: Order of the category on the site }
         group: { type: string, description: 'Product group name (the box on the site), empty when the product has none' }

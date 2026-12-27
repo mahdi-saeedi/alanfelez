@@ -35,11 +35,19 @@
 
 Remove these from the design and the content, even where the Figma design or the Word files still show them:
 - The whole marketplace: «خرید و فروش», «اعلام بار», listings, «مشاهده اطلاعات فروشنده», buy requests, featured/urgent listings
+  (**except** the price sellers below, owner 2026-12-27)
 - Identity verification and the «تأیید شده ✓» badge (#18: no ID documents)
 - Trading groups (گروه‌های معاملاتی) and Matching / هوش بازار
 - The Enterprise (سازمانی) tier and the public API
 - Home: the «آخرین آگهی‌های بازار» section and the «ورود به بازار خرید و فروش» CTA
 - FAQ category «خرید و فروش و اعلام بار» (questions 19–26), plus Terms §8–§9 and the §4 guarantee sentence (see §11)
+
+### Price sellers ✅ owner 2026-12-27
+Market («بازار») prices only. Up to 5 sellers per price, entered by staff with the daily prices (name, phone, price), after
+the owner has each person's permission. Order: scrap highest price first; raw materials and intermediate products lowest
+first; the first one's price is the price of the row, the chart and SMS alerts. Visitors see the list by opening the row;
+the chart has its own button. Only plans with `prices.full` (Silver, Gold) receive names and numbers. This is a price
+source, not a marketplace: no listings, requests or orders.
 
 ## 5. Site map (v1)
 

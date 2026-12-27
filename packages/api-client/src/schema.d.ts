@@ -2426,6 +2426,16 @@ export interface components {
             previousAt?: string;
             /** @description Where the price comes from, in the requested language */
             source?: string;
+            /** @description The sellers behind a market price (up to 5), best first: scrap highest price first, other categories lowest first. Only in rows whose price the caller may see. */
+            offers?: components["schemas"]["PriceOffer"][];
+        };
+        PriceOffer: {
+            /** @description Person or company, 1 to 60 characters */
+            name: string;
+            /** @example 09121234567 */
+            phone: string;
+            /** @description Minor units per series unit, as Price.amount */
+            amount: string;
         };
         PriceList: {
             items: components["schemas"]["PriceRow"][];
@@ -2512,6 +2522,8 @@ export interface components {
              * @default false
              */
             force: boolean;
+            /** @description Market («free») series only. The sellers of this price; replaces the series' list, and `amount` becomes the best of them (scrap: highest; otherwise lowest). Absent: the list is left as it is; empty: it is removed. */
+            offers?: components["schemas"]["PriceOffer"][];
         };
         AdminPoint: {
             id: string;
@@ -2625,6 +2637,8 @@ export interface components {
             /** Format: date-time */
             latestAt?: string;
             latestSource?: string;
+            /** @description The sellers of the latest price */
+            offers?: components["schemas"]["PriceOffer"][];
             /** @description Category slug: raw (minerals), intermediate, scrap */
             category?: string;
             /** @description Order of the category on the site */

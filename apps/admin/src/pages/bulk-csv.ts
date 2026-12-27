@@ -8,15 +8,23 @@ import type { Schemas } from "@alanfelez/api-client";
 import { fromMinor, normalizeDigits, toMinor } from "../amount";
 
 type Series = Schemas["AdminSeries"];
+type Offer = Schemas["PriceOffer"];
+
+/** Up to this many sellers per market price (owner, 2026-12-27), each with its own price, name and phone columns. */
+export const SELLERS = 5;
+const SELLER_NUMBERS = Array.from({ length: SELLERS }, (_, i) => i + 1);
+const faNumber = (n: number) => n.toLocaleString("fa-IR");
 
 /** The client's metal order (2026-11-02); metals added later go after these. */
 const METAL_ORDER = ["aluminum", "copper", "zinc", "lead", "brass", "cast-iron", "iron"];
 
 /**
- * Column titles of the file; "series" is the machine key the upload reads (with «قیمت جدید»). The upload finds those two
- * columns by their titles, so the other columns can be added or moved without breaking it.
+ * Column titles of the file; "series" is the machine key the upload reads, with «قیمت ۱», «نام ۱», «شماره ۱» … «شماره ۵».
+ * The upload finds those columns by their titles, so the other columns can be added or moved without breaking it. A row
+ * that is not a market price only uses «قیمت ۱» (its new price). Older files with one «قیمت جدید» column still load.
  */
-export const HEADER = ["series", "فلز", "دسته", "گروه", "محصول", "بازار", "واحد", "قیمت فعلی", "تاریخ قیمت فعلی", "قیمت جدید"];
+export const HEADER = ["series", "فلز", "دسته", "گروه", "محصول", "بازار", "واحد", "قیمت فعلی", "تاریخ قیمت فعلی",
+  ...SELLER_NUMBERS.flatMap((n) => [`قیمت ${faNumber(n)}`, `نام ${faNumber(n)}`, `شماره ${faNumber(n)}`])];
 
 const rank = (list: string[], v: string | undefined) => {
   const i = list.indexOf(v ?? "");
@@ -60,7 +68,12 @@ export function currentPricesCsv(
   const rows = series.filter((s) => s.active).sort(siteOrder);
   const lines = [HEADER, ...rows.map((s) => [
     s.slug, labels.metal(s.metal ?? ""), labels.category(s.category ?? ""), s.group ?? "", s.productFa, labels.market(s.market), labels.unit(s),
-    s.latestAmount ? fromMinor(s.latestAmount, s.currency) : "", s.latestAt ? labels.date(s.latestAt) : "", "",
+    s.latestAmount ? fromMinor(s.latestAmount, s.currency) : "", s.latestAt ? labels.date(s.latestAt) : "",
+    // The sellers of today's price are written in, so only what changed needs editing.
+    ...SELLER_NUMBERS.flatMap((n) => {
+      const o = s.offers?.[n - 1];
+      return o ? [fromMinor(o.amount, s.currency), o.name, o.phone] : ["", "", ""];
+    }),
   ])];
   return "﻿" + lines.map((l) => l.map(cell).join(",")).join("\r\n") + "\r\n";
 }
@@ -98,8 +111,35 @@ export function parseCsv(text: string): string[][] {
   return rows.filter((r) => r.some((v) => v !== ""));
 }
 
-export type Planned = { series: string; amount: string; observedAt?: string; unchanged: boolean; row?: number };
-export type Skipped = { series: string; reason: "invalid" | "unknown" | "noPrice" | "today" | "duplicate"; text: string };
+export type Planned = { series: string; amount: string; observedAt?: string; unchanged: boolean; row?: number; offers?: Offer[] };
+
+/** A phone number as typed or as Excel kept it: digits only, and the leading zero Excel drops from 0912… put back. */
+export function normalizePhone(raw: string): string {
+  const v = normalizeDigits(raw).replace(/[\s\-().]/g, "");
+  return /^[1-9][0-9]{9}$/.test(v) ? `0${v}` : v;
+}
+
+/** The sellers written in one row, best first as the server orders them (scrap: highest price first), or what is wrong. */
+function sellersOf(r: string[], cols: { price: number; name: number; phone: number }[], s: Series): { offers: Offer[] } | { problem: string } {
+  const offers: Offer[] = [];
+  for (const [i, c] of cols.entries()) {
+    const price = normalizeDigits(r[c.price] ?? "").trim();
+    const name = (r[c.name] ?? "").trim();
+    const phone = normalizePhone(r[c.phone] ?? "");
+    if (!price && !name && !phone) continue;
+    const amount = price ? toMinor(price, s.currency) : null;
+    if (!amount || !name || name.length > 60 || !/^\+?[0-9]{8,15}$/.test(phone)) return { problem: `${s.productFa} (${faNumber(i + 1)})` };
+    offers.push({ name, phone, amount });
+  }
+  const sign = s.category === "scrap" ? -1 : 1;
+  offers.sort((a, b) => sign * (Number(a.amount) - Number(b.amount)));
+  return { offers };
+}
+
+const sameSellers = (a: Offer[], b: Offer[] | undefined) =>
+  a.length === (b?.length ?? 0) && a.every((o, i) => o.name === b![i]!.name && o.phone === b![i]!.phone && o.amount === b![i]!.amount);
+
+export type Skipped = { series: string; reason: "invalid" | "unknown" | "noPrice" | "today" | "duplicate" | "sellers"; text: string };
 
 /**
  * Turns the uploaded rows into what to save. With the downloaded file's header: a new price where one is written, the
@@ -111,7 +151,11 @@ export function planUpload(rows: string[][], bySlug: Map<string, Series>, now = 
   const skipped: Skipped[] = [];
   const head = rows[0]?.map((h) => h.replace(/^﻿/, "").trim().toLowerCase()) ?? [];
   const seriesCol = head.indexOf("series");
-  const newCol = head.findIndex((h) => h === "قیمت جدید" || h === "new price" || h === "new");
+  // normalizeDigits also drops spaces, so both sides are compared without them.
+  const column = (title: string) => head.findIndex((h) => normalizeDigits(h) === normalizeDigits(title));
+  const sellerCols = SELLER_NUMBERS.map((n) => ({ price: column(`قیمت ${n}`), name: column(`نام ${n}`), phone: column(`شماره ${n}`) }))
+    .filter((c) => c.price >= 0);
+  const newCol = sellerCols[0]?.price ?? head.findIndex((h) => h === "قیمت جدید" || h === "new price" || h === "new");
   const today = tehranDay(now);
   if (seriesCol >= 0 && newCol >= 0) {
     // A series written twice in the file (owner, 2026-12-12): the preview used to show the LAST row's price while the save
@@ -121,7 +165,7 @@ export function planUpload(rows: string[][], bySlug: Map<string, Series>, now = 
     for (const r of rows.slice(1)) {
       const k = (r[seriesCol] ?? "").trim();
       if (!k || k.startsWith("#")) continue;
-      const amount = normalizeDigits(r[newCol] ?? "");
+      const amount = [newCol, ...sellerCols.flatMap((c) => [c.price, c.name, c.phone])].map((i) => normalizeDigits(r[i] ?? "")).join("|");
       const first = seen.get(k);
       if (!first) seen.set(k, { amount, conflict: false });
       else if (first.amount !== amount) first.conflict = true;
@@ -135,6 +179,18 @@ export function planUpload(rows: string[][], bySlug: Map<string, Series>, now = 
       const s = bySlug.get(slug);
       if (!s) { skipped.push({ series: slug, reason: "unknown", text: r.join(", ") }); continue; }
       const raw = normalizeDigits(r[newCol] ?? "");
+      // Sellers: any name or phone, or a price in the second place or further. A lone first price is a plain price.
+      const withSellers = sellerCols.some((c, i) => (r[c.name] ?? "").trim() || (r[c.phone] ?? "").trim() || (i > 0 && (r[c.price] ?? "").trim()));
+      if (withSellers) {
+        const got = s.market === "free" ? sellersOf(r, sellerCols, s) : { problem: s.productFa };
+        if ("problem" in got || got.offers.length === 0) {
+          skipped.push({ series: slug, reason: "sellers", text: "problem" in got ? got.problem : s.productFa });
+          continue;
+        }
+        const best = got.offers[0]!.amount;
+        planned.push({ series: slug, amount: best, offers: got.offers, unchanged: best === s.latestAmount && sameSellers(got.offers, s.offers), row: at + 2 });
+        continue;
+      }
       if (raw === "") {
         // Exchange (IME) prices are those of the last trade: saved again as of now, they would cover the newer trade
         // prices loaded from the exchange files (dated at noon of their day, 2026-12-21 and 26). Left as they are.
