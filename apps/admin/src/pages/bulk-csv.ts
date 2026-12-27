@@ -72,7 +72,8 @@ export function currentPricesCsv(
     // The sellers of today's price are written in, so only what changed needs editing.
     ...SELLER_NUMBERS.flatMap((n) => {
       const o = s.offers?.[n - 1];
-      return o ? [fromMinor(o.amount, s.currency), o.name, o.phone] : ["", "", ""];
+      // ="0912…" makes Excel keep the phone as text; bare, it drops the zero and writes 9.4E+09 back into the CSV.
+      return o ? [fromMinor(o.amount, s.currency), o.name, `="${o.phone}"`] : ["", "", ""];
     }),
   ])];
   return "﻿" + lines.map((l) => l.map(cell).join(",")).join("\r\n") + "\r\n";
@@ -115,9 +116,12 @@ export type Planned = { series: string; amount: string; observedAt?: string; unc
 
 /** A phone number as typed or as Excel kept it: digits only, and the leading zero Excel drops from 0912… put back. */
 export function normalizePhone(raw: string): string {
-  const v = normalizeDigits(raw).replace(/[\s\-().]/g, "");
+  const v = normalizeDigits(raw).replace(/[\s\-().="']/g, "");
   return /^[1-9][0-9]{9}$/.test(v) ? `0${v}` : v;
 }
+
+/** Excel showed a long number as 9.4E+09 and saved exactly that: the digits are gone. */
+const ruinedByExcel = (raw: string) => /^\d(\.\d+)?e\+\d+$/i.test(raw.trim());
 
 /** The sellers written in one row, best first as the server orders them (scrap: highest price first), or what is wrong. */
 function sellersOf(r: string[], cols: { price: number; name: number; phone: number }[], s: Series): { offers: Offer[] } | { problem: string } {
@@ -139,7 +143,7 @@ function sellersOf(r: string[], cols: { price: number; name: number; phone: numb
 const sameSellers = (a: Offer[], b: Offer[] | undefined) =>
   a.length === (b?.length ?? 0) && a.every((o, i) => o.name === b![i]!.name && o.phone === b![i]!.phone && o.amount === b![i]!.amount);
 
-export type Skipped = { series: string; reason: "invalid" | "unknown" | "noPrice" | "today" | "duplicate" | "sellers" | "sellersMarket"; text: string };
+export type Skipped = { series: string; reason: "invalid" | "unknown" | "noPrice" | "today" | "duplicate" | "sellers" | "sellersMarket" | "sellersPhone"; text: string };
 
 /**
  * Turns the uploaded rows into what to save. With the downloaded file's header: a new price where one is written, the
@@ -185,6 +189,10 @@ export function planUpload(rows: string[][], bySlug: Map<string, Series>, now = 
         // Sellers belong to market prices only; say so, or an exchange row filled by mistake looks like a broken upload.
         if (s.market !== "free") {
           skipped.push({ series: slug, reason: "sellersMarket", text: s.productFa });
+          continue;
+        }
+        if (sellerCols.some((c) => ruinedByExcel(r[c.phone] ?? ""))) {
+          skipped.push({ series: slug, reason: "sellersPhone", text: s.productFa });
           continue;
         }
         const got = sellersOf(r, sellerCols, s);
