@@ -9,9 +9,24 @@ type Row = Schemas["PriceRow"];
 
 const COLUMNS = "grid-cols-[minmax(0,1fr)_auto] items-center gap-x-3 sm:grid-cols-[minmax(0,1fr)_10rem_7rem]";
 
-/** Market («بازار») rows open their sellers when clicked, and reach the chart by its own button (owner, 2026-12-27). */
-// A base series is also shown to the free plan, which gets no sellers: there the row only has a list when one was sent.
-export const hasSellerList = (row: Row) => row.series.market.slug === "free" && (!row.series.isBase || !!row.offers?.length);
+/**
+ * A market («بازار») row with sellers opens them when clicked and reaches the chart by its own button (owner, 2026-12-27).
+ * A row without sellers (none entered yet, or a plan that doesn't get them) opens the chart as every other row does.
+ */
+export const hasSellerList = (row: Row) => row.series.market.slug === "free" && !!row.offers?.length;
+
+/** «سایر فروشندگان» with its arrow, under a product's name. */
+export function MoreSellers({ open }: { open: boolean }) {
+  const t = useTranslations("prices.sellers");
+  return (
+    <span className="flex items-center gap-1 text-xs font-bold text-info">
+      {t("more")}
+      <svg aria-hidden viewBox="0 0 16 16" className={`h-3 w-3 transition-transform ${open ? "rotate-180" : ""}`} fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
+        <path d="M3.5 6l4.5 4.5L12.5 6" />
+      </svg>
+    </span>
+  );
+}
 
 /** The open/closed state of one row's seller list. */
 export function useSellersOpen() {
@@ -32,7 +47,6 @@ export function SellerList({ row, vat, display }: { row: Row; vat: boolean; disp
   const locale = useLocale() as Locale;
   const t = useTranslations("prices.sellers");
   const offers = row.offers ?? [];
-  if (offers.length === 0) return <p className="px-4 py-3 text-xs text-text-3">{t("none")}</p>;
   return (
     <div className="bg-gold/5 px-3 py-2 sm:px-4">
       <p className="mb-1 text-xs font-bold text-text-2">{t("title")}</p>

@@ -45,7 +45,7 @@ Remove these from the design and the content, even where the Figma design or the
 ### Price sellers ✅ owner 2026-12-27
 Market («بازار») prices only. Up to 5 sellers per price, entered by staff with the daily prices (name, phone, price), after
 the owner has each person's permission. Order: scrap highest price first; raw materials and intermediate products lowest
-first; the first one's price is the price of the row, the chart and SMS alerts. Visitors see the list by opening the row;
+first; the first one's price is the price of the row, the chart and SMS alerts. Visitors see the list by opening the row («سایر فروشندگان»; a row without sellers opens the chart as before);
 the chart has its own button. Only plans with `prices.full` (Silver, Gold) receive names and numbers. This is a price
 source, not a marketplace: no listings, requests or orders.
 

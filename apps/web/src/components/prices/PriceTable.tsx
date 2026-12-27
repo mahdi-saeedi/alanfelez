@@ -8,7 +8,7 @@ import { Link, useRouter } from "@/i18n/navigation";
 import { LockIcon } from "@/components/LockIcon";
 import { useLive } from "./LivePrices";
 import { useVatChoice } from "./useVatChoice";
-import { hasSellerList, SellerList, sourceOf, useSellersOpen } from "./Sellers";
+import { hasSellerList, MoreSellers, SellerList, sourceOf, useSellersOpen } from "./Sellers";
 import { ChangePill } from "./ChangePill";
 import { MetalIcon } from "./MetalIcon";
 import { ProductIcon } from "./ProductIcon";
@@ -135,9 +135,11 @@ function PriceRowView({ row, display, child }: { row: Row; display: PriceDisplay
         {listed ? (
           <span className="flex flex-wrap items-center gap-2">
             <button type="button" aria-expanded={sellers.open} onClick={(e) => { e.stopPropagation(); sellers.toggle(); }} className="inline-flex items-center gap-1.5 text-start group-hover:text-gold-dark">
-              <Chevron open={sellers.open} />
               <ProductIcon name={s.product.name} slug={s.slug} metal={s.metal.slug} className="h-6 w-6 text-silver" />
-              {s.product.name}
+              <span>
+                {s.product.name}
+                <MoreSellers open={sellers.open} />
+              </span>
             </button>
             <ChartButton slug={s.slug} />
           </span>
@@ -232,7 +234,7 @@ function PriceCardView({ row, display, child }: { row: Row; display: PriceDispla
         <>
           <button type="button" aria-expanded={sellers.open} onClick={sellers.toggle} className="block w-full px-4 pb-1 pt-3 text-start active:bg-surface-2">{body}</button>
           <div className="flex items-center justify-between gap-2 px-4 pb-2.5">
-            <button type="button" onClick={sellers.toggle} className="text-xs font-bold text-info">{t(sellers.open ? "sellers.hide" : "sellers.show")}</button>
+            <button type="button" onClick={sellers.toggle} aria-expanded={sellers.open} className="py-1"><MoreSellers open={sellers.open} /></button>
             <ChartButton slug={s.slug} />
           </div>
           {sellers.open && <SellerList row={row} vat={vat} display={display} />}
@@ -386,7 +388,7 @@ function GroupLine({ row, display }: { row: Row; display: PriceDisplay }) {
     <>
         <span className="flex min-w-0 items-center gap-2 font-semibold">
           <ProductIcon name={s.product.name} slug={s.slug} metal={s.metal.slug} className="h-7 w-7 text-silver md:ms-2" />
-          <span className="min-w-0 group-hover:text-gold-dark">{s.product.name}</span>
+          <span className="min-w-0 group-hover:text-gold-dark">{s.product.name}{listed && <MoreSellers open={sellers.open} />}</span>
           {listed ? <ChartButton slug={s.slug} /> : <ChartIcon />}
         </span>
         <span key={live?.tick} className={`text-end md:text-start ${flash}`}>
