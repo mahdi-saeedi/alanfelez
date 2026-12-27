@@ -13,6 +13,26 @@ type Result = Schemas["BulkPriceResult"];
 
 /** Rows per call to /v1/admin/prices/bulk (its maxItems). */
 const BULK_CHUNK = 500;
+/** And sellers per call: with many sellers a row, 500 rows would pass the API's 2 MB body limit. */
+const SELLERS_CHUNK = 4000;
+
+/** The rows in parts, each within both limits. */
+function chunks<T extends { offers?: unknown[] }>(items: T[]): T[][] {
+  const out: T[][] = [];
+  let sellers = 0;
+  for (const item of items) {
+    const n = item.offers?.length ?? 0;
+    const last = out[out.length - 1];
+    if (!last || last.length >= BULK_CHUNK || sellers + n > SELLERS_CHUNK) {
+      out.push([item]);
+      sellers = n;
+    } else {
+      last.push(item);
+      sellers += n;
+    }
+  }
+  return out;
+}
 
 /**
  * Bulk entry (SECURITY §6): parse in the browser → dry run shows the diff → the user confirms → store.
@@ -79,10 +99,12 @@ export function BulkPage() {
       // file) goes in parts, one after the other, with the row numbers kept (client, 2026-11-20).
       const all: Result[] = [];
       let stored = 0;
-      for (let at = 0; at < items.length; at += BULK_CHUNK) {
-        const res = unwrap(await api.POST("/v1/admin/prices/bulk", { body: { items: items.slice(at, at + BULK_CHUNK), dryRun } }));
+      let at = 0;
+      for (const part of chunks(items)) {
+        const res = unwrap(await api.POST("/v1/admin/prices/bulk", { body: { items: part, dryRun } }));
         all.push(...res.items.map((r) => ({ ...r, index: r.index >= 0 ? r.index + at : r.index })));
         stored += res.stored;
+        at += part.length;
       }
       return { items: all, stored };
     },

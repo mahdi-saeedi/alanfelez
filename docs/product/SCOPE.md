@@ -43,7 +43,7 @@ Remove these from the design and the content, even where the Figma design or the
 - FAQ category «خرید و فروش و اعلام بار» (questions 19–26), plus Terms §8–§9 and the §4 guarantee sentence (see §11)
 
 ### Price sellers ✅ owner 2026-12-27
-Market («بازار») prices only. Up to 5 sellers per price, entered by staff with the daily prices (name, phone, price), after
+Market («بازار») prices only. Any number of sellers per price (owner 2026-12-27; 100 is a backstop; the site shows 5 and «نمایش همه»), entered by staff with the daily prices (name, phone, price), after
 the owner has each person's permission. Order: scrap and all aluminium ingots highest price first; raw materials and other
 intermediate products lowest first; the first one's price is the price of the row, the chart and SMS alerts. Visitors see the list by opening the row («سایر فروشندگان»; a row without sellers opens the chart as before);
 the chart has its own button. Only plans with `prices.full` (Silver, Gold) receive names and numbers. This is a price

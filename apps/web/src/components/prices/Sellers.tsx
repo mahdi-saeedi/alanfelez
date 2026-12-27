@@ -39,14 +39,20 @@ export const sourceOf = (row: Row) => row.offers?.[0]?.name ?? row.source ?? row
 
 const phoneDigits = (phone: string, locale: Locale) => (locale === "fa" ? phone.replace(/\d/g, (d) => "۰۱۲۳۴۵۶۷۸۹"[Number(d)]!) : phone);
 
+/** How many sellers show before «show all». */
+const FIRST = 5;
+
 /**
- * Up to five sellers of a market price, best first as the API sends them: name, phone (tap to call) and price. The API
+ * The sellers of a market price, best first as the API sends them: name, phone (tap to call) and price. The API
  * only sends them with a price the reader's plan includes.
  */
 export function SellerList({ row, vat, display }: { row: Row; vat: boolean; display: PriceDisplay }) {
   const locale = useLocale() as Locale;
   const t = useTranslations("prices.sellers");
+  const [all, setAll] = useState(false);
   const offers = row.offers ?? [];
+  const shown = all ? offers : offers.slice(0, FIRST);
+  const number = (n: number) => n.toLocaleString(locale === "fa" ? "fa-IR" : "en-US");
   return (
     <div className="bg-gold/5 px-3 py-2 sm:px-4">
       <p className="mb-1 text-xs font-bold text-text-2">{t("title")}</p>
@@ -58,10 +64,10 @@ export function SellerList({ row, vat, display }: { row: Row; vat: boolean; disp
           <span className="text-end">{t("price")}</span>
         </div>
         <ol className="divide-y divide-border">
-          {offers.map((o, i) => (
+          {shown.map((o, i) => (
             <li key={`${o.name}-${o.phone}-${i}`} className={`grid gap-y-1 px-3 py-2 text-sm ${COLUMNS}`}>
               <span className="flex min-w-0 items-center gap-2 font-semibold">
-                <span aria-hidden className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-gold/20 text-[11px] font-bold">{(i + 1).toLocaleString(locale === "fa" ? "fa-IR" : "en-US")}</span>
+                <span aria-hidden className="grid h-5 w-5 shrink-0 place-items-center rounded-full bg-gold/20 text-[11px] font-bold">{number(i + 1)}</span>
                 <span className="min-w-0 break-words">{o.name}</span>
               </span>
               {/* On phones the number sits on a second line under the name, and the price stays beside the name. */}
@@ -74,6 +80,11 @@ export function SellerList({ row, vat, display }: { row: Row; vat: boolean; disp
             </li>
           ))}
         </ol>
+        {offers.length > FIRST && (
+          <button type="button" aria-expanded={all} onClick={(e) => { e.stopPropagation(); setAll((v) => !v); }} className="w-full border-t border-border px-3 py-2 text-xs font-bold text-info hover:bg-gold/10">
+            {all ? t("less") : t("all", { count: number(offers.length) })}
+          </button>
+        )}
       </div>
     </div>
   );
