@@ -582,6 +582,16 @@ type MarketPriceLatest struct {
 	UpdatedAt      pgtype.Timestamptz
 }
 
+type MarketPriceOffer struct {
+	SeriesID   int32
+	Position   int16
+	Name       string
+	Phone      string
+	PriceMinor int64
+	EnteredBy  pgtype.UUID
+	UpdatedAt  pgtype.Timestamptz
+}
+
 type MarketPricePoint struct {
 	ID         int64
 	SeriesID   int32

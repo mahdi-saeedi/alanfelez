@@ -409,6 +409,15 @@ func (q *Queries) DeleteOldSourceRuns(ctx context.Context, startedAt pgtype.Time
 	return result.RowsAffected(), nil
 }
 
+const deletePriceOffers = `-- name: DeletePriceOffers :exec
+DELETE FROM market.price_offers WHERE series_id = $1
+`
+
+func (q *Queries) DeletePriceOffers(ctx context.Context, seriesID int32) error {
+	_, err := q.db.Exec(ctx, deletePriceOffers, seriesID)
+	return err
+}
+
 const deleteProduct = `-- name: DeleteProduct :execrows
 DELETE FROM market.products WHERE slug = $1
 `
@@ -723,6 +732,32 @@ func (q *Queries) InsertPoint(ctx context.Context, arg InsertPointParams) (Inser
 	return i, err
 }
 
+const insertPriceOffer = `-- name: InsertPriceOffer :exec
+INSERT INTO market.price_offers (series_id, position, name, phone, price_minor, entered_by)
+VALUES ($1, $2, $3, $4, $5, $6)
+`
+
+type InsertPriceOfferParams struct {
+	SeriesID   int32
+	Position   int16
+	Name       string
+	Phone      string
+	PriceMinor int64
+	EnteredBy  pgtype.UUID
+}
+
+func (q *Queries) InsertPriceOffer(ctx context.Context, arg InsertPriceOfferParams) error {
+	_, err := q.db.Exec(ctx, insertPriceOffer,
+		arg.SeriesID,
+		arg.Position,
+		arg.Name,
+		arg.Phone,
+		arg.PriceMinor,
+		arg.EnteredBy,
+	)
+	return err
+}
+
 const insertProduct = `-- name: InsertProduct :one
 INSERT INTO market.products (slug, metal_id, category_id, name_fa, name_en, sort)
 SELECT $1, m.id, c.id, $2, $3,
@@ -1019,6 +1054,49 @@ func (q *Queries) ListLatestPrices(ctx context.Context, includeInactive bool) ([
 			&i.GroupSort,
 			&i.SeriesSort,
 			&i.CategorySort,
+		); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
+const listPriceOffers = `-- name: ListPriceOffers :many
+SELECT s.slug AS series_slug, o.position, o.name, o.phone, o.price_minor
+FROM market.price_offers o
+JOIN market.price_series s ON s.id = o.series_id
+ORDER BY o.series_id, o.position
+`
+
+type ListPriceOffersRow struct {
+	SeriesSlug string
+	Position   int16
+	Name       string
+	Phone      string
+	PriceMinor int64
+}
+
+// Every seller of every series (market.price_offers), best first. The API shows a series' list only while its best
+// price is still the series' latest price.
+func (q *Queries) ListPriceOffers(ctx context.Context) ([]ListPriceOffersRow, error) {
+	rows, err := q.db.Query(ctx, listPriceOffers)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	items := []ListPriceOffersRow{}
+	for rows.Next() {
+		var i ListPriceOffersRow
+		if err := rows.Scan(
+			&i.SeriesSlug,
+			&i.Position,
+			&i.Name,
+			&i.Phone,
+			&i.PriceMinor,
 		); err != nil {
 			return nil, err
 		}

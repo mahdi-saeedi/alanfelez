@@ -354,3 +354,18 @@ UPDATE market.price_points SET status = 'rejected', reviewed_by = sqlc.narg(acto
 WHERE series_id = sqlc.arg(series_id) AND status = 'published'
   AND (sqlc.narg(from_at)::timestamptz IS NULL OR observed_at >= sqlc.narg(from_at)::timestamptz)
   AND (sqlc.narg(to_at)::timestamptz IS NULL OR observed_at < sqlc.narg(to_at)::timestamptz);
+
+-- name: ListPriceOffers :many
+-- Every seller of every series (market.price_offers), best first. The API shows a series' list only while its best
+-- price is still the series' latest price.
+SELECT s.slug AS series_slug, o.position, o.name, o.phone, o.price_minor
+FROM market.price_offers o
+JOIN market.price_series s ON s.id = o.series_id
+ORDER BY o.series_id, o.position;
+
+-- name: DeletePriceOffers :exec
+DELETE FROM market.price_offers WHERE series_id = $1;
+
+-- name: InsertPriceOffer :exec
+INSERT INTO market.price_offers (series_id, position, name, phone, price_minor, entered_by)
+VALUES ($1, $2, $3, $4, $5, sqlc.narg(entered_by));

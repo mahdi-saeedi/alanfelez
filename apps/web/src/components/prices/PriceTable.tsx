@@ -8,6 +8,7 @@ import { Link, useRouter } from "@/i18n/navigation";
 import { LockIcon } from "@/components/LockIcon";
 import { useLive } from "./LivePrices";
 import { useVatChoice } from "./useVatChoice";
+import { hasSellerList, SellerList, sourceOf, useSellersOpen } from "./Sellers";
 import { ChangePill } from "./ChangePill";
 import { MetalIcon } from "./MetalIcon";
 import { ProductIcon } from "./ProductIcon";
@@ -76,6 +77,18 @@ function ChartIcon() {
   );
 }
 
+/** The button to a row's chart, on rows whose own click opens the sellers. */
+function ChartButton({ slug }: { slug: string }) {
+  const t = useTranslations("prices");
+  return (
+    <Link href={{ pathname: "/chart", query: { series: slug } }} title={t("openChart")} aria-label={t("openChart")} onClick={(e) => e.stopPropagation()}
+      className="group inline-flex shrink-0 items-center gap-1 rounded-full border border-gold/60 bg-surface px-2.5 py-1 text-xs font-bold text-gold-dark hover:bg-gold/10">
+      <ChartIcon />
+      {t("sellers.chart")}
+    </Link>
+  );
+}
+
 /**
  * One look for every group (client, 2026-11-18: alternating colours made it hard to see what was open): the rows of an
  * open group sit behind a gold line on the start edge. Full class names, so Tailwind keeps them.
@@ -105,9 +118,13 @@ function PriceRowView({ row, display, child }: { row: Row; display: PriceDisplay
   const chart = { pathname: "/chart", query: { series: s.slug } };
   const flash = live?.flash === "up" ? "animate-flash-up" : live?.flash === "down" ? "animate-flash-down" : "";
   const usd = s.currency === "USD";
-  // The whole row opens the chart; the product name stays a real link for keyboards and screen readers.
+  const vat = useContext(VatContext);
+  const sellers = useSellersOpen();
+  const listed = hasSellerList(row);
+  // A market row opens its sellers; every other row opens the chart. The product name stays a real control for keyboards.
   return (
-    <tr className={`group cursor-pointer border-t border-border hover:bg-surface-2 ${child?.row ?? ""}`} onClick={() => router.push(chart)}>
+    <>
+    <tr className={`group cursor-pointer border-t border-border hover:bg-surface-2 ${child?.row ?? ""}`} onClick={() => (listed ? sellers.toggle() : router.push(chart))}>
       <td className="px-2 py-3 xl:px-3 2xl:px-4 font-bold">
         <span className="flex items-center gap-2">
           <MetalIcon slug={s.metal.slug} className="h-8 w-8" />
@@ -115,11 +132,22 @@ function PriceRowView({ row, display, child }: { row: Row; display: PriceDisplay
         </span>
       </td>
       <td className="px-2 py-3 xl:px-3 2xl:px-4">
-        <Link href={chart} title={t("openChart")} className="inline-flex items-center gap-1.5 group-hover:text-gold-dark" onClick={(e) => e.stopPropagation()}>
-          <ProductIcon name={s.product.name} slug={s.slug} metal={s.metal.slug} className="h-6 w-6 text-silver" />
-          {s.product.name}
-          <ChartIcon />
-        </Link>
+        {listed ? (
+          <span className="flex flex-wrap items-center gap-2">
+            <button type="button" aria-expanded={sellers.open} onClick={(e) => { e.stopPropagation(); sellers.toggle(); }} className="inline-flex items-center gap-1.5 text-start group-hover:text-gold-dark">
+              <Chevron open={sellers.open} />
+              <ProductIcon name={s.product.name} slug={s.slug} metal={s.metal.slug} className="h-6 w-6 text-silver" />
+              {s.product.name}
+            </button>
+            <ChartButton slug={s.slug} />
+          </span>
+        ) : (
+          <Link href={chart} title={t("openChart")} className="inline-flex items-center gap-1.5 group-hover:text-gold-dark" onClick={(e) => e.stopPropagation()}>
+            <ProductIcon name={s.product.name} slug={s.slug} metal={s.metal.slug} className="h-6 w-6 text-silver" />
+            {s.product.name}
+            <ChartIcon />
+          </Link>
+        )}
       </td>
       <td key={live?.tick} className={`px-2 py-3 xl:px-3 2xl:px-4 text-base font-extrabold tabular-nums ${flash}`}>
         {live ? `${usd ? "$" : ""}${formatPriceValue(live.price, locale, display)}` : t("noData")}
@@ -130,8 +158,12 @@ function PriceRowView({ row, display, child }: { row: Row; display: PriceDisplay
       </td>
       <td className="px-2 py-3 xl:px-3 2xl:px-4"><ChangePill bp={live?.change?.bp} locale={locale} size="sm" /></td>
       <td className="px-2 py-3 xl:px-3 2xl:px-4 text-text-3 tabular-nums">{updated(live?.observedAt)}</td>
-      <td className="px-2 py-3 xl:px-3 2xl:px-4 text-text-3">{row.source ?? s.market.name}</td>
+      <td className="px-2 py-3 xl:px-3 2xl:px-4 text-text-3">{sourceOf(row)}</td>
     </tr>
+    {listed && sellers.open && (
+      <tr><td colSpan={9} className="p-0"><SellerList row={row} vat={vat} display={display} /></td></tr>
+    )}
+    </>
   );
 }
 
@@ -171,14 +203,16 @@ function PriceCardView({ row, display, child }: { row: Row; display: PriceDispla
   const live = useShown(row);
   const s = row.series;
   const flash = live?.flash === "up" ? "animate-flash-up" : live?.flash === "down" ? "animate-flash-down" : "";
-  return (
-    <li className={child?.li ?? ""}>
-      <Link href={{ pathname: "/chart", query: { series: s.slug } }} className="group block px-4 py-3 active:bg-surface-2">
+  const vat = useContext(VatContext);
+  const sellers = useSellersOpen();
+  const listed = hasSellerList(row);
+  const body = (
+    <>
         <div className="flex items-start justify-between gap-3">
           <span className="flex min-w-0 items-center gap-3">
             <ProductIcon name={s.product.name} slug={s.slug} metal={s.metal.slug} className="h-9 w-9 text-silver" />
             <span className="min-w-0">
-              <span className="flex items-center gap-1.5 font-bold"><span className="truncate">{s.product.name}</span><ChartIcon /></span>
+              <span className="flex items-center gap-1.5 font-bold"><span className="truncate">{s.product.name}</span>{!listed && <ChartIcon />}</span>
               <span className="text-xs text-text-3">{s.metal.name} · {unit(s, display)}</span>
             </span>
           </span>
@@ -187,10 +221,25 @@ function PriceCardView({ row, display, child }: { row: Row; display: PriceDispla
           </span>
         </div>
         <div className="mt-1.5 flex items-center justify-between gap-3 text-xs text-text-3">
-          <span className="truncate">{row.source ?? s.market.name} · {updated(live?.observedAt)}</span>
+          <span className="truncate">{sourceOf(row)} · {updated(live?.observedAt)}</span>
           <ChangePill bp={live?.change?.bp} locale={locale} size="sm" />
         </div>
-      </Link>
+    </>
+  );
+  return (
+    <li className={child?.li ?? ""}>
+      {listed ? (
+        <>
+          <button type="button" aria-expanded={sellers.open} onClick={sellers.toggle} className="block w-full px-4 pb-1 pt-3 text-start active:bg-surface-2">{body}</button>
+          <div className="flex items-center justify-between gap-2 px-4 pb-2.5">
+            <button type="button" onClick={sellers.toggle} className="text-xs font-bold text-info">{t(sellers.open ? "sellers.hide" : "sellers.show")}</button>
+            <ChartButton slug={s.slug} />
+          </div>
+          {sellers.open && <SellerList row={row} vat={vat} display={display} />}
+        </>
+      ) : (
+        <Link href={{ pathname: "/chart", query: { series: s.slug } }} className="group block px-4 py-3 active:bg-surface-2">{body}</Link>
+      )}
     </li>
   );
 }
@@ -329,14 +378,16 @@ function GroupLine({ row, display }: { row: Row; display: PriceDisplay }) {
   const live = useShown(row);
   const s = row.series;
   const flash = live?.flash === "up" ? "animate-flash-up" : live?.flash === "down" ? "animate-flash-down" : "";
-  return (
-    <li className="border-t border-border even:bg-surface-2">
-      <Link href={{ pathname: "/chart", query: { series: s.slug } }} title={t("openChart")}
-        className={`group grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-1 px-4 py-2.5 text-sm hover:bg-gold/5 md:py-3 ${LINE_COLS}`}>
+  const vat = useContext(VatContext);
+  const sellers = useSellersOpen();
+  const listed = hasSellerList(row);
+  const grid = `group grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-1 px-4 py-2.5 text-sm hover:bg-gold/5 md:py-3 ${LINE_COLS}`;
+  const body = (
+    <>
         <span className="flex min-w-0 items-center gap-2 font-semibold">
           <ProductIcon name={s.product.name} slug={s.slug} metal={s.metal.slug} className="h-7 w-7 text-silver md:ms-2" />
           <span className="min-w-0 group-hover:text-gold-dark">{s.product.name}</span>
-          <ChartIcon />
+          {listed ? <ChartButton slug={s.slug} /> : <ChartIcon />}
         </span>
         <span key={live?.tick} className={`text-end md:text-start ${flash}`}>
           <span className="text-base font-extrabold tabular-nums">{live ? `${s.currency === "USD" ? "$" : ""}${formatPriceValue(live.price, locale, display)}` : t("noData")}</span>
@@ -347,10 +398,24 @@ function GroupLine({ row, display }: { row: Row; display: PriceDisplay }) {
         </span>
         <span className="order-last justify-self-end md:order-none md:justify-self-start"><ChangePill bp={live?.change?.bp} locale={locale} size="sm" /></span>
         <span className="truncate text-xs text-text-3 tabular-nums md:whitespace-normal md:text-sm">
-          {updated(live?.observedAt)}<span className="md:hidden"> · {row.source ?? s.market.name}</span>
+          {updated(live?.observedAt)}<span className="md:hidden"> · {sourceOf(row)}</span>
         </span>
-        <span className="hidden text-text-3 md:block">{row.source ?? s.market.name}</span>
-      </Link>
+        <span className="hidden text-text-3 md:block">{sourceOf(row)}</span>
+    </>
+  );
+  return (
+    <li className="border-t border-border even:bg-surface-2">
+      {listed ? (
+        // The line opens the sellers; the chart has its own button inside it, so the line itself can't be a <button>.
+        <div role="button" tabIndex={0} aria-expanded={sellers.open} onClick={sellers.toggle}
+          onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); sellers.toggle(); } }}
+          className={`cursor-pointer ${grid}`}>
+          {body}
+        </div>
+      ) : (
+        <Link href={{ pathname: "/chart", query: { series: s.slug } }} title={t("openChart")} className={grid}>{body}</Link>
+      )}
+      {listed && sellers.open && <SellerList row={row} vat={vat} display={display} />}
     </li>
   );
 }

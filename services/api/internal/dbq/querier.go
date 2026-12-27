@@ -169,6 +169,7 @@ type Querier interface {
 	DeleteOldSourceRuns(ctx context.Context, startedAt pgtype.Timestamptz) (int64, error)
 	DeleteOldVisitSalts(ctx context.Context, before pgtype.Date) (int64, error)
 	DeleteOldVisits(ctx context.Context, before pgtype.Date) (int64, error)
+	DeletePriceOffers(ctx context.Context, seriesID int32) error
 	DeleteProduct(ctx context.Context, slug string) (int64, error)
 	DeleteProductSeries(ctx context.Context, slug string) error
 	DeleteSeries(ctx context.Context, slug string) (int64, error)
@@ -250,6 +251,7 @@ type Querier interface {
 	InsertPayment(ctx context.Context, arg InsertPaymentParams) (AppPayment, error)
 	// ON CONFLICT DO NOTHING makes re-ingesting the same quote a no-op (no row returned).
 	InsertPoint(ctx context.Context, arg InsertPointParams) (InsertPointRow, error)
+	InsertPriceOffer(ctx context.Context, arg InsertPriceOfferParams) error
 	// No row back = the slug is taken, or the metal or category doesn't exist (the handler tells which).
 	InsertProduct(ctx context.Context, arg InsertProductParams) (int16, error)
 	// Refunds ---------------------------------------------------------------------------------------------------
@@ -299,6 +301,9 @@ type Querier interface {
 	ListMarkets(ctx context.Context) ([]ListMarketsRow, error)
 	ListMetals(ctx context.Context) ([]ListMetalsRow, error)
 	ListPages(ctx context.Context) ([]ListPagesRow, error)
+	// Every seller of every series (market.price_offers), best first. The API shows a series' list only while its best
+	// price is still the series' latest price.
+	ListPriceOffers(ctx context.Context) ([]ListPriceOffersRow, error)
 	// Newest first. Filters are optional (NULL = any). analysis_kind 'technical' also lists the ones with no kind set.
 	ListPublishedArticles(ctx context.Context, arg ListPublishedArticlesParams) ([]ListPublishedArticlesRow, error)
 	// Review of quarantined points -----------------------------------------------------------------------------

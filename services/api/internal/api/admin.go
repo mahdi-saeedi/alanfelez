@@ -34,6 +34,10 @@ func (s *Server) AdminListSeries(ctx context.Context, _ AdminListSeriesRequestOb
 	if err != nil {
 		return nil, fmt.Errorf("admin list series: %w", err)
 	}
+	offers, err := s.seriesOffers(ctx)
+	if err != nil {
+		return nil, err
+	}
 	out := make([]AdminSeries, 0, len(rows))
 	for _, r := range rows {
 		a := AdminSeries{
@@ -48,6 +52,7 @@ func (s *Server) AdminListSeries(ctx context.Context, _ AdminListSeriesRequestOb
 		}
 		if r.PriceMinor.Valid {
 			a.LatestAmount = strp(i64s(r.PriceMinor.Int64))
+			a.Offers = currentOffers(offers[r.Slug], r.PriceMinor)
 		}
 		out = append(out, a)
 	}
@@ -63,7 +68,18 @@ func (s *Server) AdminCreatePrice(ctx context.Context, req AdminCreatePriceReque
 		}
 		return AdminCreatePrice403ApplicationProblemPlusJSONResponse(*pr), nil
 	}
-	quote, msg := s.quoteOf(*req.Body)
+	sellers, offerMsg, err := s.offersOf(ctx, *req.Body)
+	if err != nil {
+		return nil, err
+	}
+	in := *req.Body
+	if sellers != nil && len(sellers.offers) > 0 {
+		in.Amount = sellers.offers[0].Amount // the best offer is the price
+	}
+	quote, msg := s.quoteOf(in)
+	if offerMsg != "" {
+		msg = offerMsg
+	}
 	if msg != "" {
 		return AdminCreatePrice400ApplicationProblemPlusJSONResponse{ProblemApplicationProblemPlusJSONResponse(badRequest(ctx, msg))}, nil
 	}
@@ -80,6 +96,11 @@ func (s *Server) AdminCreatePrice(ctx context.Context, req AdminCreatePriceReque
 	r := res[0]
 	switch r.Outcome {
 	case prices.Stored:
+		if sellers != nil {
+			if err := s.saveOffers(ctx, actor, sellers); err != nil {
+				return nil, err
+			}
+		}
 		return AdminCreatePrice201JSONResponse(adminPointOf(r, quote, p)), nil
 	case prices.Jump:
 		pb := problem(ctx, http.StatusUnprocessableEntity, codePriceJump, "Price jump needs confirmation", r.Message)
@@ -117,14 +138,25 @@ func (s *Server) AdminBulkPrices(ctx context.Context, req AdminBulkPricesRequest
 	// Rows that don't parse are reported without reaching the service; the rest keep their input index.
 	var quotes []prices.Quote
 	var index []int
+	var lists []*offerList // the sellers of each quote (nil: none sent)
 	for i, it := range items {
 		out.Items[i] = BulkPriceResult{Index: i, Series: it.Series}
+		sellers, offerMsg, err := s.offersOf(ctx, it)
+		if err != nil {
+			return nil, err
+		}
+		if sellers != nil && len(sellers.offers) > 0 {
+			it.Amount = sellers.offers[0].Amount // the best offer is the price
+		}
 		q, msg := s.quoteOf(it)
+		if offerMsg != "" {
+			msg = offerMsg
+		}
 		if msg != "" {
 			out.Items[i].Status, out.Items[i].Message = BulkPriceResultStatusInvalid, &msg
 			continue
 		}
-		quotes, index = append(quotes, q), append(index, i)
+		quotes, index, lists = append(quotes, q), append(index, i), append(lists, sellers)
 	}
 	if len(quotes) > 0 {
 		actor := actorOf(ctx, p)
@@ -147,6 +179,12 @@ func (s *Server) AdminBulkPrices(ctx context.Context, req AdminBulkPricesRequest
 			}
 			if r.Outcome == prices.Stored {
 				out.Stored++
+			}
+			// Sellers follow their price: not for a row that was skipped (a jump not confirmed) or in a dry run.
+			if lists[k] != nil && !dry && (r.Outcome == prices.Stored || r.Outcome == prices.Duplicate) {
+				if err := s.saveOffers(ctx, actor, lists[k]); err != nil {
+					return nil, err
+				}
 			}
 		}
 	}

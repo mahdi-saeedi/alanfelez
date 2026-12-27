@@ -88,6 +88,12 @@ func (s *Server) buildPriceList(ctx context.Context, lang string, p ListPricesPa
 	if err != nil {
 		return PriceList{}, fmt.Errorf("list latest prices: %w", err)
 	}
+	offers := map[string][]dbq.ListPriceOffersRow{}
+	if seeAll {
+		if offers, err = s.seriesOffers(ctx); err != nil {
+			return PriceList{}, err
+		}
+	}
 	out := PriceList{Items: make([]PriceRow, 0, len(rows)), LockedSeries: []SeriesRef{}}
 	for _, r := range rows {
 		// A row without any price yet stays off the site (and out of the calculator and charts) until staff enter its
@@ -105,7 +111,12 @@ func (s *Server) buildPriceList(ctx context.Context, lang string, p ListPricesPa
 			out.LockedSeries = append(out.LockedSeries, priceRow(lang, r).Series)
 			continue
 		}
-		out.Items = append(out.Items, priceRow(lang, r))
+		row := priceRow(lang, r)
+		// The sellers' names and phone numbers go out only with a price the plan includes, never with a free one.
+		if seeAll && r.MarketSlug == offerMarket {
+			row.Offers = currentOffers(offers[r.Slug], r.PriceMinor)
+		}
+		out.Items = append(out.Items, row)
 	}
 	if out.LockedCount > 0 {
 		plan, _ := access.RequiredTier(access.PricesFull)

@@ -74,7 +74,7 @@ export function BulkPage() {
       setNewAmount(new Map(planned.map((p) => [p.series, p.amount])));
       setFileRows(planned.map((p) => p.row));
       if (planned.length === 0) return { items: [] as Result[], stored: 0 };
-      const items = planned.map((p) => ({ series: p.series, amount: p.amount, force, ...(p.observedAt ? { observedAt: p.observedAt } : {}) }));
+      const items = planned.map((p) => ({ series: p.series, amount: p.amount, force, ...(p.observedAt ? { observedAt: p.observedAt } : {}), ...(p.offers ? { offers: p.offers } : {}) }));
       // The API takes at most BULK_CHUNK rows per call; a bigger file (a metal with 1,200 products, or every metal's daily
       // file) goes in parts, one after the other, with the row numbers kept (client, 2026-11-20).
       const all: Result[] = [];

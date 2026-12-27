@@ -8,7 +8,7 @@ Last updated: 2026-12-08 (Release checks pushed images; registry garbage-collect
 
 ## Now (in progress)
 - [ ] 2026-12-27, on staging for the owner: VAT switch easier to see; product pages for scrap (6 metals), aluminium sheet and profile; empty exchange rows of the daily Excel upload are left as they are; brass scrap guide links two guides (00331).
-- [ ] Five sellers per product (owner, 2026-12-27): a chart button on each row, the row opens a list of up to 5 sellers (name, phone, price). Waiting for the owner's answers; touches SCOPE §4 (seller contact was out of v1).
+- [ ] Five sellers per market price (owner, 2026-12-27): built and sent to staging (row opens the list, chart button, Excel columns «قیمت/نام/شماره» ۱ to ۵, Silver and Gold only). Waiting for the owner's check, then production.
 - [x] Auctions of 25 Azar (migration 00314, 5 notices b076–b080; boilers and two scrap cars added as scrap iron, owner to confirm).
 - [x] The «قیمت تتر» labels (web `today.dollar`/`today.source`, admin `nav/dollar.*`, fa+en) are back, together with the sealed ArzDigital key (owner, 2026-12-17).
 - [x] Admin «قیمت‌ها»: a «نوع قیمت» filter (world price, exchange, intermediate, raw, scrap) next to the metal filter; it also narrows the table-entry mode (owner, 2026-12-17).

@@ -248,6 +248,14 @@
     "code": "Reference: {code}"
   },
   "prices": {
+    "sellers": {
+      "title": "Sellers",
+      "none": "No seller has been recorded for this product yet.",
+      "chart": "Chart",
+      "show": "Show sellers",
+      "hide": "Hide list",
+      "call": "Call {name}"
+    },
     "guides": "Related guides",
     "guideTitles": {
       "soft-vs-hard-aluminum-scrap": "Soft and hard aluminium: how to tell aluminium scrap apart",
