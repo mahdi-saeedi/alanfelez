@@ -250,6 +250,9 @@
   "prices": {
     "sellers": {
       "title": "Sellers",
+      "name": "Name",
+      "phone": "Phone",
+      "price": "Price",
       "none": "No seller has been recorded for this product yet.",
       "chart": "Chart",
       "show": "Show sellers",
