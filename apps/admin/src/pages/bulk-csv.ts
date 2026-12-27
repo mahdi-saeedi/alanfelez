@@ -10,21 +10,26 @@ import { fromMinor, normalizeDigits, toMinor } from "../amount";
 type Series = Schemas["AdminSeries"];
 type Offer = Schemas["PriceOffer"];
 
-/** Up to this many sellers per market price (owner, 2026-12-27), each with its own price, name and phone columns. */
+/**
+ * Sellers of a market price (owner, 2026-12-27), each with its own price, name and phone columns. There is no fixed
+ * number: the file has at least SELLERS groups and always one empty one, and staff may add more columns («قیمت ۹»,
+ * «نام ۹», «شماره ۹»). MAX_SELLERS is the server's backstop against a broken file.
+ */
 export const SELLERS = 5;
-const SELLER_NUMBERS = Array.from({ length: SELLERS }, (_, i) => i + 1);
+export const MAX_SELLERS = 100;
+const numbers = (n: number) => Array.from({ length: n }, (_, i) => i + 1);
 const faNumber = (n: number) => n.toLocaleString("fa-IR");
 
 /** The client's metal order (2026-11-02); metals added later go after these. */
 const METAL_ORDER = ["aluminum", "copper", "zinc", "lead", "brass", "cast-iron", "iron"];
 
 /**
- * Column titles of the file; "series" is the machine key the upload reads, with «قیمت ۱», «نام ۱», «شماره ۱» … «شماره ۵».
+ * Column titles of the file; "series" is the machine key the upload reads, with «قیمت ۱», «نام ۱», «شماره ۱» and so on.
  * The upload finds those columns by their titles, so the other columns can be added or moved without breaking it. A row
  * that is not a market price only uses «قیمت ۱» (its new price). Older files with one «قیمت جدید» column still load.
  */
-export const HEADER = ["series", "فلز", "دسته", "گروه", "محصول", "بازار", "واحد", "قیمت فعلی", "تاریخ قیمت فعلی",
-  ...SELLER_NUMBERS.flatMap((n) => [`قیمت ${faNumber(n)}`, `نام ${faNumber(n)}`, `شماره ${faNumber(n)}`])];
+export const header = (sellers = SELLERS) => ["series", "فلز", "دسته", "گروه", "محصول", "بازار", "واحد", "قیمت فعلی", "تاریخ قیمت فعلی",
+  ...numbers(sellers).flatMap((n) => [`قیمت ${faNumber(n)}`, `نام ${faNumber(n)}`, `شماره ${faNumber(n)}`])];
 
 const rank = (list: string[], v: string | undefined) => {
   const i = list.indexOf(v ?? "");
@@ -66,11 +71,13 @@ export function currentPricesCsv(
   labels: { metal: (slug: string) => string; category: (slug: string) => string; market: (slug: string) => string; unit: (s: Series) => string; date: (iso: string) => string },
 ): string {
   const rows = series.filter((s) => s.active).sort(siteOrder);
-  const lines = [HEADER, ...rows.map((s) => [
+  const most = Math.max(0, ...rows.map((s) => s.offers?.length ?? 0));
+  const sellers = Math.min(MAX_SELLERS, Math.max(SELLERS, most + 1));
+  const lines = [header(sellers), ...rows.map((s) => [
     s.slug, labels.metal(s.metal ?? ""), labels.category(s.category ?? ""), s.group ?? "", s.productFa, labels.market(s.market), labels.unit(s),
     s.latestAmount ? fromMinor(s.latestAmount, s.currency) : "", s.latestAt ? labels.date(s.latestAt) : "",
     // The sellers of today's price are written in, so only what changed needs editing.
-    ...SELLER_NUMBERS.flatMap((n) => {
+    ...numbers(sellers).flatMap((n) => {
       const o = s.offers?.[n - 1];
       // ="0912…" makes Excel keep the phone as text; bare, it drops the zero and writes 9.4E+09 back into the CSV.
       return o ? [fromMinor(o.amount, s.currency), o.name, `="${o.phone}"`] : ["", "", ""];
@@ -123,8 +130,32 @@ export function normalizePhone(raw: string): string {
 /** Excel showed a long number as 9.4E+09 and saved exactly that: the digits are gone. */
 const ruinedByExcel = (raw: string) => /^\d(\.\d+)?e\+\d+$/i.test(raw.trim());
 
+type SellerCols = { n: number; price: number; name: number; phone: number };
+
+/**
+ * The seller columns of a header, by the number in their title. Copied columns that keep their old number («قیمت ۵»
+ * twice) count as one more seller: the second «قیمت ۵» goes with the second «نام ۵» and «شماره ۵».
+ */
+function sellerColumns(head: string[]): SellerCols[] {
+  const groups = new Map<string, SellerCols>();
+  const seen = new Map<string, number>();
+  const kinds = { "قیمت": "price", "نام": "name", "شماره": "phone" } as const;
+  head.forEach((title, at) => {
+    // normalizeDigits turns Persian digits into ASCII and drops spaces: «قیمت ۶» → «قیمت6».
+    const m = /^(قیمت|نام|شماره)(\d+)$/.exec(normalizeDigits(title));
+    if (!m) return;
+    const times = (seen.get(m[0]) ?? 0) + 1;
+    seen.set(m[0], times);
+    const key = `${m[2]}-${times}`;
+    const g = groups.get(key) ?? { n: Number(m[2]), price: -1, name: -1, phone: -1 };
+    g[kinds[m[1] as keyof typeof kinds]] = at;
+    groups.set(key, g);
+  });
+  return [...groups.values()].filter((g) => g.price >= 0).sort((a, b) => a.n - b.n);
+}
+
 /** The sellers written in one row, best first as the server orders them, or what is wrong. */
-function sellersOf(r: string[], cols: { price: number; name: number; phone: number }[], s: Series): { offers: Offer[] } | { problem: string } {
+function sellersOf(r: string[], cols: SellerCols[], s: Series): { offers: Offer[] } | { problem: string } {
   const offers: Offer[] = [];
   for (const [i, c] of cols.entries()) {
     const price = normalizeDigits(r[c.price] ?? "").trim();
@@ -135,6 +166,7 @@ function sellersOf(r: string[], cols: { price: number; name: number; phone: numb
     if (!amount || !name || name.length > 60 || !/^\+?[0-9]{8,15}$/.test(phone)) return { problem: `${s.productFa} (${faNumber(i + 1)})` };
     offers.push({ name, phone, amount });
   }
+  if (offers.length > MAX_SELLERS) return { problem: `${s.productFa} (${faNumber(offers.length)})` };
   // The same order as the server: scrap and aluminium ingots highest first.
   const sign = s.category === "scrap" || s.product?.startsWith("aluminum-ingot-") ? -1 : 1;
   offers.sort((a, b) => sign * (Number(a.amount) - Number(b.amount)));
@@ -156,10 +188,7 @@ export function planUpload(rows: string[][], bySlug: Map<string, Series>, now = 
   const skipped: Skipped[] = [];
   const head = rows[0]?.map((h) => h.replace(/^﻿/, "").trim().toLowerCase()) ?? [];
   const seriesCol = head.indexOf("series");
-  // normalizeDigits also drops spaces, so both sides are compared without them.
-  const column = (title: string) => head.findIndex((h) => normalizeDigits(h) === normalizeDigits(title));
-  const sellerCols = SELLER_NUMBERS.map((n) => ({ price: column(`قیمت ${n}`), name: column(`نام ${n}`), phone: column(`شماره ${n}`) }))
-    .filter((c) => c.price >= 0);
+  const sellerCols = sellerColumns(head);
   const newCol = sellerCols[0]?.price ?? head.findIndex((h) => h === "قیمت جدید" || h === "new price" || h === "new");
   const today = tehranDay(now);
   if (seriesCol >= 0 && newCol >= 0) {

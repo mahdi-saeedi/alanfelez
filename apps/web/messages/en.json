@@ -254,6 +254,8 @@
       "phone": "Phone",
       "price": "Price",
       "more": "Other sellers",
+      "all": "Show all ({count} sellers)",
+      "less": "Show fewer",
       "chart": "Chart",
       "call": "Call {name}"
     },

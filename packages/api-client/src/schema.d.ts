@@ -2426,7 +2426,7 @@ export interface components {
             previousAt?: string;
             /** @description Where the price comes from, in the requested language */
             source?: string;
-            /** @description The sellers behind a market price (up to 5), best first: scrap and aluminium ingots highest price first, the rest lowest first. Only in rows whose price the caller may see. */
+            /** @description The sellers behind a market price (as many as entered), best first: scrap and aluminium ingots highest price first, the rest lowest first. Only in rows whose price the caller may see. */
             offers?: components["schemas"]["PriceOffer"][];
         };
         PriceOffer: {

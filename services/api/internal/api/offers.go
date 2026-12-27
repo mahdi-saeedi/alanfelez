@@ -16,10 +16,10 @@ import (
 	"github.com/alanfelez/alanfelez/services/api/internal/dbq"
 )
 
-// The sellers behind a market price (owner, 2026-12-27): up to maxOffers names with a phone number and a price. The best
-// offer is the series' price; see migration 00332.
+// The sellers behind a market price (owner, 2026-12-27): names with a phone number and a price, as many as staff enter
+// (maxOffers only stops a broken file). The best offer is the series' price; see migrations 00332 and 00335.
 const (
-	maxOffers   = 5
+	maxOffers   = 100
 	offerMarket = "free" // «بازار»: the only market with sellers
 	// The seller with the highest price is listed first for scrap and for every aluminium ingot (owner, 2026-12-27);
 	// elsewhere the cheapest.

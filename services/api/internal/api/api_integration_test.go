@@ -7,6 +7,7 @@ import (
 	"context"
 	"encoding/json"
 	"errors"
+	"fmt"
 	"io"
 	"log/slog"
 	"net/http"
@@ -538,6 +539,18 @@ func TestPriceSellers(t *testing.T) {
 	}
 	if _, _, raw := e.call(http.MethodGet, "/v1/prices", "gold", nil); strings.Contains(raw, `"Sara"`) {
 		t.Fatalf("stale sellers shown: %s", raw)
+	}
+	// More than five sellers are all kept (owner, 2026-12-27: no fixed number).
+	time.Sleep(1100 * time.Millisecond)
+	many := []any{}
+	for i := range 12 {
+		many = append(many, seller(fmt.Sprintf("seller-%02d", i), fmt.Sprint(6000000+i)))
+	}
+	if st, body, _ := e.call(http.MethodPost, "/v1/admin/prices/bulk", "editor", map[string]any{"items": []map[string]any{{"series": "copper-red-free", "amount": "1", "force": true, "offers": many}}}); st != 200 || e.count(`SELECT count(*) FROM market.price_offers`) != 12 {
+		t.Fatalf("twelve sellers: %d %v", st, body)
+	}
+	if _, _, raw := e.call(http.MethodGet, "/v1/prices", "gold", nil); !strings.Contains(raw, `"seller-00"`) || !strings.Contains(raw, `"seller-11"`) {
+		t.Fatalf("twelve sellers shown: %s", raw)
 	}
 	// A bad phone number is reported on its row and nothing is stored for it.
 	bad := []map[string]any{{"series": "copper-red-free", "amount": "1", "offers": []any{map[string]any{"name": "x", "phone": "12", "amount": "5"}}}}

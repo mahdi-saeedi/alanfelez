@@ -9,7 +9,7 @@ Last updated: 2026-12-08 (Release checks pushed images; registry garbage-collect
 ## Now (in progress)
 - [ ] 2026-12-27, on staging for the owner: VAT switch easier to see; product pages for scrap (6 metals), aluminium sheet and profile; empty exchange rows of the daily Excel upload are left as they are; brass scrap guide links two guides (00331).
 - 2026-12-27 Exchange prices of 6 Dey 1405 entered from the owner's four files (00333).
-- [ ] Five sellers per market price (owner, 2026-12-27): built and sent to staging (row opens the list, chart button, Excel columns «قیمت/نام/شماره» ۱ to ۵, Silver and Gold only). Waiting for the owner's check, then production.
+- [ ] Five sellers per market price (owner, 2026-12-27): built and sent to staging (row opens the list, chart button, Excel columns «قیمت/نام/شماره» for any number of sellers, the site shows 5 and «نمایش همه», Silver and Gold only). Waiting for the owner's check, then production.
 - [x] Auctions of 25 Azar (migration 00314, 5 notices b076–b080; boilers and two scrap cars added as scrap iron, owner to confirm).
 - [x] The «قیمت تتر» labels (web `today.dollar`/`today.source`, admin `nav/dollar.*`, fa+en) are back, together with the sealed ArzDigital key (owner, 2026-12-17).
 - [x] Admin «قیمت‌ها»: a «نوع قیمت» filter (world price, exchange, intermediate, raw, scrap) next to the metal filter; it also narrows the table-entry mode (owner, 2026-12-17).
@@ -708,8 +708,7 @@ Last updated: 2026-12-08 (Release checks pushed images; registry garbage-collect
 - [x] 2026-12-24 SEO (owner asked for the day's work): locked analyses with a metal link to its price page; the team byline is sent to Google as the Organization, not a Person; headlines over 48 characters drop the « | الان‌فلز» suffix in the page title.
 - [x] 2026-12-27: 11 auction notices of 5 Dey (migration 00334, ids b122-b132). To confirm with owner: mixed lot 2 filed as scrap iron (25,900 kg); notices 9 and 11 give no unit, stored as kg.
 - [ ] Jump SMS shows `#` around values (owner, 2026-12-27): the sms.ir template text has `##X##` where sms.ir wants `#X#`. Owner fixes the template in the sms.ir panel; no code change.
-- [ ] Exchange symbols that had not traded for months show their first new trade as a one-day jump (old price was re-saved daily). Ask owner before clearing it (data change).
-- [ ] Jump SMS came twice (2026-12-27): move alerts are keyed per account, not per phone like the «updated» SMS. Likely two accounts with one number, not verified.
+- [ ] Exchange symbols that had not traded for months show their first new trade as a one-day jump (old price was re-saved daily). Owner asked 2026-12-27: not to be changed for now.
 - [x] 2026-12-24: 6 auction notices of 1 Dey (migration 00326, ids b116-b121). To confirm with owner: mixed lots 3 and 6 filed as scrap iron (8,000 kg and 23,000 kg).
 - [ ] 2026-12-24 (owner): «دکمه‌ی ارزش افزوده» (a value-added-tax button). Waiting for the owner to say what he wants; do not build before that.
 - [ ] 2026-12-24 (owner, do not forget): no real list jump SMS seen on PRODUCTION yet; check the first one with the owner.

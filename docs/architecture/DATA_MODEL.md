@@ -50,7 +50,7 @@ Key decisions:
   `status = 'quarantined'` and isn't published until staff approve it (SECURITY §6). The column is omitted from the diagram for brevity.
 - Supporting tables: `units(code, to_kg_factor)`, `fx_rates(pair, observed_at, rate_micro)`, `holidays(day, market_id NULL = all, reason_fa)`.
 
-- **`price_offers`** (migration `00332`): the up-to-5 sellers behind a market price (`series_id, position, name, phone, price_minor`). Today's list only, replaced on each entry; shown only while its best price equals `price_latest`.
+- **`price_offers`** (migrations `00332`, `00335`): the sellers (any number, at most 100) behind a market price (`series_id, position, name, phone, price_minor`). Today's list only, replaced on each entry; shown only while its best price equals `price_latest`.
 
 **Built in M2** (migration `00002_prices.sql`): `products`, `sources`, `price_series`, `price_points`, `price_latest`, `source_runs`.
 Differences from the sketch above, and why:
