@@ -57,7 +57,9 @@
     "promo": "Launch gift: sign up by {date} and get a free Gold plan.",
     "mine": "Your Gold plan is active until {date}.",
     "buyNote": "Buying a plan isn't open yet. Anyone who signs up by {date} gets a free Gold plan.",
-    "cta": "Sign up free"
+    "cta": "Sign up free",
+    "buyOpen": "Sign up by {date} and Gold is free. A plan you buy now starts after that.",
+    "mineOpen": "Your free Gold is active until {date}. A plan you buy now starts after that."
   },
   "auth": {
     "login": "Log in",
