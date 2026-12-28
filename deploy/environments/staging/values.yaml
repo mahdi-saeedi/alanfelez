@@ -17,7 +17,7 @@ api:
   replicas: 1 # small staging server (2 CPU / 4 GB)
   seedProfiles: reference,demo
   demoPrices: false # off since 2026-10-23: staff enter prices by hand to try the price admin (the demo history stays)
-  paymentGateway: mock # fake gateway page, no real money
+  paymentGateway: zibal # owner 2026-12-28: try the real adapter; the merchant «zibal» typed in the admin pays no real money
   smsProvider: none # off since 2026-12-16 (owner): staging sent every price SMS a second time to real phones (on for a template test 22-24 Dec). Sign-in codes (otp below) stay real
   # Approved sms.ir templates (client, 2026-10-27): reminder, plan ended, price alert (PRODUCT, PRICE, CHANGE).
   smsir: {templates: "subscription_expiring=491453,subscription_ended=892531,price_alert=146260,price_alert_2=351984,price_alert_list=540917,price_update=919549,ime_update=937878,welcome=207508,purchase_thanks=493390"}
@@ -32,6 +32,7 @@ web:
   replicas: 1 # small staging server (2 CPU / 4 GB)
   # The calculator stays on staging while its formulas are worked out; the main site hides it (client, 2026-11-02).
   extraEnv: {FEATURE_CALCULATOR: "true"}
+  cspFormOrigins: ["https://gateway.zibal.ir"]
 ingress:
   basicAuth: {enabled: false} # no shared password: anyone with the address can open staging (pages stay noindex)
 # Image pulls on staging have failed on a brief DNS hiccup («lookup registry… Try again», 2026-10-28): the pull is
