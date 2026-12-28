@@ -5,10 +5,14 @@ package api_test
 import (
 	"net/http"
 	"testing"
+	"time"
+
+	"github.com/alanfelez/alanfelez/services/api/internal/subscription"
 )
 
 // The launch gift: free Gold until the end of 30 Azar for accounts with a mobile number and no plan.
 func TestLaunchGold(t *testing.T) {
+	giftRunning(t)
 	e := setup(t)
 	tier := func(tok string) any {
 		_, b, _ := e.call(http.MethodGet, "/v1/me/entitlements", tok, nil)
@@ -58,8 +62,29 @@ func TestLaunchGold(t *testing.T) {
 	}
 }
 
+// Buying is open during the gift (owner, 2026-12-28): what is bought starts when the gift ends, even for an account
+// that has not been seen before the quote.
+func TestLaunchGoldThenBuy(t *testing.T) {
+	giftRunning(t)
+	e := setup(t)
+	if _, err := e.pool.Exec(t.Context(), `UPDATE app.feature_flags SET enabled = true WHERE key = 'launch.gold'`); err != nil {
+		t.Fatal(err)
+	}
+	for plan, kind := range map[string]string{"gold": "renewal", "silver": "downgrade"} {
+		st, q, raw := e.call(http.MethodPost, "/v1/checkout/quote", "user", map[string]any{"plan": plan, "period": "month"})
+		if st != 200 {
+			t.Fatalf("%s: %d %s", plan, st, raw)
+		}
+		starts, err := time.Parse(time.RFC3339, q["startsAt"].(string))
+		if err != nil || !starts.Equal(subscription.LaunchGoldEnds) || q["kind"] != kind {
+			t.Fatalf("%s: starts %v kind %v", plan, q["startsAt"], q["kind"])
+		}
+	}
+}
+
 // On the launch gift the price-SMS metals are free (owner, 2026-12-14); on any other plan they are bought.
 func TestGiftSmsMetalsFree(t *testing.T) {
+	giftRunning(t)
 	e := setup(t)
 	pick := map[string]any{"metals": []string{"copper", "zinc"}}
 	// No gift yet (flag off, free plan): refused.
@@ -86,4 +111,11 @@ func TestGiftSmsMetalsFree(t *testing.T) {
 	if st, _, _ := e.call(http.MethodPost, "/v1/me/sms-settings/gift-metals", "user", map[string]any{"metals": []string{"gold-bar"}}); st != 400 {
 		t.Fatalf("unknown metal: %d", st)
 	}
+}
+
+// giftRunning keeps the gift's end in the future, so these tests still pass after the real one (11 Dey 1405).
+func giftRunning(t *testing.T) {
+	old := subscription.LaunchGoldEnds
+	subscription.LaunchGoldEnds = time.Now().Add(72 * time.Hour).UTC().Truncate(time.Second)
+	t.Cleanup(func() { subscription.LaunchGoldEnds = old })
 }

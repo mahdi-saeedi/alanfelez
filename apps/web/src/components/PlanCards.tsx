@@ -26,12 +26,13 @@ export const planFeatures = () => PLAN_FEATURES.filter((f) => f !== "calculator.
 export async function PlanCards({ plans: data, me, period, locale, slider = false }: { plans: PlanList; me: { tier?: string } | null; period: Period; locale: Locale; slider?: boolean }) {
   const t = await getTranslations();
   const toman = (rial: string) => formatNumber(BigInt(rial) / 10n, locale);
-  // While paying isn't open, the launch gift's note (the end is midnight after the last day: show the day before).
+  // The launch gift's note (the end is midnight after the last day: show the day before).
   // The launch gift's holder (Gold that ends with the gift) is told it is active instead of being asked to pay (owner, 2026-12-12).
   const launchGold = (await getSite(locale))?.launchGold;
   const ent = me && launchGold ? await getEntitlements() : null;
   const holder = !!launchGold && ent?.tier === "gold" && !!ent.tierEndsAt && new Date(ent.tierEndsAt) <= new Date(new Date(launchGold.endsAt).getTime() + 60_000);
-  // While the gift is on, the paid plans' buttons tell about it instead of opening the checkout (owner, 2026-12-12: the gateway is not connected yet).
+  // While the gift is on: with buying open the buttons open the checkout and a note says the paid plan starts after
+  // the gift (owner, 2026-12-28); with buying closed they only tell about the gift.
   const gift = launchGold;
   const giftDate = gift ? formatDate(new Date(new Date(gift.endsAt).getTime() - 60_000).toISOString(), locale) : "";
   // slider: on phones the three cards slide sideways (home page, owner 2026-12-13).
@@ -76,13 +77,16 @@ export async function PlanCards({ plans: data, me, period, locale, slider = fals
                   <Link href={me ? "/prices" : "/account"} className="block rounded-lg border border-border px-4 py-2.5 text-center text-sm font-bold hover:border-gold">
                     {t("plans.cta.free")}
                   </Link>
-                ) : data.purchasable && !gift ? (
+                ) : data.purchasable ? (
+                  <>
                   <Link
                     href={{ pathname: "/checkout", query: { plan: code, period } }}
                     className={`block rounded-lg px-4 py-2.5 text-center text-sm font-bold ${gold ? "bg-gold text-graphite hover:bg-gold-light" : "bg-graphite text-white hover:bg-graphite-2"}`}
                   >
                     {t(`plans.cta.${code}`)}
                   </Link>
+                  {gift && <p className="mt-2 rounded-lg bg-gold/15 px-3 py-2 text-center text-xs font-bold leading-6 text-gold-dark">{t(holder ? "launch.mineOpen" : "launch.buyOpen", { date: giftDate })}</p>}
+                  </>
                 ) : gift ? (
                   <GiftNote
                     label={t(`plans.cta.${code}`)}

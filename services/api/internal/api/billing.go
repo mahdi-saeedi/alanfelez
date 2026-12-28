@@ -203,6 +203,10 @@ func (s *Server) QuoteCheckout(ctx context.Context, req QuoteCheckoutRequestObje
 	if p == nil {
 		return QuoteCheckout401ApplicationProblemPlusJSONResponse(unauthenticated(ctx)), nil
 	}
+	// A new account gets its launch gift first, so the price shown starts after it.
+	if _, err := s.tiers.Tier(ctx, p); err != nil {
+		return nil, err
+	}
 	q, err := s.billing.Quote(ctx, p.ID, access.Tier(req.Body.Plan), billing.Period(req.Body.Period), smsMetalsOf(req.Body.SmsMetals))
 	switch {
 	case errors.Is(err, billing.ErrNotFound):
@@ -240,6 +244,10 @@ func (s *Server) StartCheckout(ctx context.Context, req StartCheckoutRequestObje
 	locale := "fa"
 	if req.Params.AcceptLanguage != nil && *req.Params.AcceptLanguage == "en" {
 		locale = "en"
+	}
+	// The launch gift comes first, so a purchase never runs over the free days.
+	if _, err := s.tiers.Tier(ctx, p); err != nil {
+		return nil, err
 	}
 	co, err := s.billing.StartCheckout(ctx, u, access.Tier(req.Body.Plan), billing.Period(req.Body.Period), smsMetalsOf(req.Body.SmsMetals), key, locale)
 	switch {
