@@ -5,7 +5,8 @@
 // redirects the browser to our callback → we Verify server-to-server. The callback itself is never trusted.
 //
 // Adding a real gateway (e.g. Zarinpal, follow-up F13): create internal/payment/<name>/ implementing Gateway with
-// recorded-fixture tests, register it in cmd/alanfelez (newGateway), read its merchant id from the environment.
+// recorded-fixture tests, register it in cmd/alanfelez (newGateway). The real gateway is internal/payment/zibal; its
+// merchant id is saved by an admin (billing.MerchantSetting).
 package payment
 
 import (

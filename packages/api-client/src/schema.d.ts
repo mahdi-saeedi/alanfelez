@@ -1985,6 +1985,24 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/admin/payment-gateway": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Which payment gateway runs and whether its merchant code is saved. The code itself is never returned. Role admin */
+        get: operations["adminGetPaymentGateway"];
+        /** Save the gateway's merchant code (an empty code removes it). Role admin */
+        put: operations["adminUpdatePaymentGateway"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/admin/support/summary": {
         parameters: {
             query?: never;
@@ -3331,6 +3349,18 @@ export interface components {
         WorldPriceKeyInput: {
             /** @description The brsapi.ir key; empty removes it */
             key: string;
+        };
+        PaymentGatewayInput: {
+            /** @description The gateway's merchant code; empty removes it */
+            merchant: string;
+        };
+        PaymentGatewayState: {
+            /** @description The gateway that runs: zibal, mock (test page) or none */
+            gateway: string;
+            /** @description A merchant code is saved */
+            configured: boolean;
+            /** Format: date-time */
+            updatedAt?: string;
         };
         WorldPriceKeyState: {
             configured: boolean;
@@ -7735,6 +7765,52 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["WorldPriceKeyState"];
+                };
+            };
+            default: components["responses"]["Problem"];
+        };
+    };
+    adminGetPaymentGateway: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description State */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaymentGatewayState"];
+                };
+            };
+            default: components["responses"]["Problem"];
+        };
+    };
+    adminUpdatePaymentGateway: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PaymentGatewayInput"];
+            };
+        };
+        responses: {
+            /** @description Saved */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaymentGatewayState"];
                 };
             };
             default: components["responses"]["Problem"];
