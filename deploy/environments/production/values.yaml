@@ -23,7 +23,7 @@ api:
   # had set in the admin (contact details). Demo rows already loaded stay until the client deletes them.
   seedProfiles: reference
   demoPrices: false # off since 2026-10-25 (owner OK): staff enter prices by hand in the admin (the demo history stays)
-  paymentGateway: mock # until launch (F13); then the real gateway
+  paymentGateway: zibal # F13 (owner, 2026-12-28); the merchant code is saved by an admin in the panel
   smsProvider: smsir # renewal reminders and Gold price SMS through sms.ir (client tested them on staging, owner OK, 2026-10-27)
   smsir: {templates: "subscription_expiring=491453,subscription_ended=892531,price_alert=146260,price_alert_2=351984,price_alert_list=540917,price_update=919549,ime_update=937878,welcome=207508,purchase_thanks=493390"}
 web:
@@ -33,7 +33,7 @@ web:
     requests: {cpu: 500m, memory: 256Mi}
     limits: {memory: 768Mi}
   indexable: true # launch: search engines may index the site (owner, 2026-12-12)
-  cspFormOrigins: [] # add the real gateway's payment page origin with F13, e.g. https://www.zarinpal.com
+  cspFormOrigins: ["https://gateway.zibal.ir"] # the payment page (F13)
 keycloak:
   replicas: 1 # 2 after launch (clustered through the database)
   revokeRefreshToken: "false" # owner OK 2026-12-13, checked on staging: parallel renewals on two web pods no longer show the guest view

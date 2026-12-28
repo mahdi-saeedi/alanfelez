@@ -168,7 +168,7 @@ Last updated: 2026-12-08 (Release checks pushed images; registry garbage-collect
       prices in the admin first (client asked to be reminded, 2026-11-08).
 - [ ] **A source for the global prices** (all 7 metals; iron, brass, cast iron sit in «بازار جهانی», migration 00008,
   entered by hand for now): the client will send the sources. Ask them again; then see whether it can be automatic.
-- [ ] **F13 payment gateway: Zibal** (owner 2026-12-28): adapter and the admin field for the merchant code are built. Left: test on staging with the merchant «zibal»; owner registers the server IP 185.226.116.217 in Zibal; on «publish» set `paymentGateway: zibal` + `cspFormOrigins: [https://gateway.zibal.ir]` in production values (after the new image is there); one small real purchase; owner turns sales on.
+- [ ] **F13 payment gateway: Zibal** (owner 2026-12-28): live on production (v0.123.0), server IP registered in Zibal. Left: owner saves the merchant code in the production admin, turns sales on, makes one small real purchase. Also update LAUNCH.md §3 when the rest of test mode is switched.
 - [ ] **F7 SMS provider** (account, sender number, approved templates). Sign-up needs it.
 - [ ] F11 scope sign-off · F8 legal review (terms, privacy, refunds) · F14 content edits · F4 English review.
 - [ ] F3 vector logo · F5 price sources · F16 IME data · F12 product list.
