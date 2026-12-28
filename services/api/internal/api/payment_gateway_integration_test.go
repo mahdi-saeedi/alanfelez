@@ -39,3 +39,17 @@ func TestPaymentMerchant(t *testing.T) {
 		t.Fatalf("remove: %d %s", st, raw)
 	}
 }
+
+// A payment that did not start leaves the gateway's code for the admin; saving a code clears it.
+func TestPaymentLastError(t *testing.T) {
+	e := setup(t)
+	if _, err := e.pool.Exec(t.Context(), `INSERT INTO app.site_settings (key, value) VALUES ('payment_last_error', '{"code":115,"at":"2026-12-28T10:00:00Z"}')`); err != nil {
+		t.Fatal(err)
+	}
+	if st, body, raw := e.call("GET", "/v1/admin/payment-gateway", "admin", nil); st != 200 || body["lastErrorCode"] != float64(115) {
+		t.Fatalf("read: %d %s", st, raw)
+	}
+	if st, body, raw := e.call("PUT", "/v1/admin/payment-gateway", "admin", map[string]any{"merchant": "zibal"}); st != 200 || body["lastErrorCode"] != nil {
+		t.Fatalf("after saving: %d %s", st, raw)
+	}
+}

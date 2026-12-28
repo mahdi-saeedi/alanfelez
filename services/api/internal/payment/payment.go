@@ -12,6 +12,7 @@ package payment
 import (
 	"context"
 	"errors"
+	"fmt"
 )
 
 // Request starts a payment.
@@ -76,3 +77,11 @@ func (Disabled) Callback(map[string]string) (string, bool) { return "", false }
 func (Disabled) Verify(context.Context, string, int64) (Verified, error) {
 	return Verified{}, ErrUnavailable
 }
+
+// CodeError is a gateway's refusal with its own result code, kept so staff can see why a payment didn't start.
+type CodeError struct{ Code int }
+
+func (e CodeError) Error() string { return fmt.Sprintf("result %d", e.Code) }
+
+// Unwrap makes a refusal count as ErrUnavailable.
+func (CodeError) Unwrap() error { return ErrUnavailable }

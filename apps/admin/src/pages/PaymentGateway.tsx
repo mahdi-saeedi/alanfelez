@@ -41,6 +41,11 @@ export function PaymentGatewayCard() {
             {s.configured ? t("gateway.saved") : t("gateway.notSaved")} {t(s.gateway === "zibal" ? "gateway.live" : "gateway.test")}
           </p>
         )}
+        {s?.lastErrorAt && (
+          <Notice tone="error">
+            {t("gateway.lastError", { code: s.lastErrorCode })} {t(`gateway.code.${[0, 102, 103, 104, 106, 113, 115].includes(s.lastErrorCode ?? -1) ? s.lastErrorCode : "other"}`)} ({new Date(s.lastErrorAt).toLocaleString("fa-IR")})
+          </Notice>
+        )}
         {state.isError && <Notice tone="error">{errorText(state.error, t)}</Notice>}
         {save.isError && <Notice tone="error">{errorText(save.error, t)}</Notice>}
         {save.isSuccess && <Notice tone="ok">{t("common.saved")}</Notice>}

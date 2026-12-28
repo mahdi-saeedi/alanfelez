@@ -105,7 +105,7 @@ func (g *Gateway) Request(ctx context.Context, r payment.Request) (payment.Start
 	}
 	if _, err := strconv.ParseInt(a.TrackID.String(), 10, 64); a.Result != resultOK || err != nil {
 		// 115: the server's IP is not the one registered in the Zibal panel; 102–104: the merchant code.
-		return payment.Started{}, fmt.Errorf("zibal request: result %d: %w", a.Result, payment.ErrUnavailable)
+		return payment.Started{}, fmt.Errorf("zibal request: %w", payment.CodeError{Code: a.Result})
 	}
 	return payment.Started{
 		Authority:   a.TrackID.String(),

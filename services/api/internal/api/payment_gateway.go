@@ -43,6 +43,10 @@ func (s *Server) AdminUpdatePaymentGateway(ctx context.Context, req AdminUpdateP
 		if err := q.PutSetting(ctx, dbq.PutSettingParams{Key: billing.MerchantSetting, Value: raw}); err != nil {
 			return err
 		}
+		// A new code starts clean: the old refusal was about the old one.
+		if err := q.PutSetting(ctx, dbq.PutSettingParams{Key: billing.LastErrorSetting, Value: []byte("{}")}); err != nil {
+			return err
+		}
 		return audit.Write(ctx, q, actorOf(ctx, p), audit.Entry{Action: "payment_merchant.update", Entity: "site_settings", EntityID: billing.MerchantSetting, Data: map[string]any{"removed": code == ""}})
 	})
 	if err != nil {
@@ -63,6 +67,13 @@ func (s *Server) paymentGatewayState(ctx context.Context) (PaymentGatewayState, 
 	out := PaymentGatewayState{Gateway: s.gateway, Configured: v.Code != ""}
 	if t, err := time.Parse(time.RFC3339, v.UpdatedAt); err == nil {
 		out.UpdatedAt = &t
+	}
+	last, err := billing.GetLastError(ctx, s.q)
+	if err != nil {
+		return PaymentGatewayState{}, err
+	}
+	if t, err := time.Parse(time.RFC3339, last.At); err == nil {
+		out.LastErrorCode, out.LastErrorAt = &last.Code, &t
 	}
 	return out, nil
 }
