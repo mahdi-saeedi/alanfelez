@@ -43,6 +43,7 @@ import (
 	"github.com/alanfelez/alanfelez/services/api/internal/notify"
 	"github.com/alanfelez/alanfelez/services/api/internal/payment"
 	"github.com/alanfelez/alanfelez/services/api/internal/payment/mock"
+	"github.com/alanfelez/alanfelez/services/api/internal/payment/zibal"
 	"github.com/alanfelez/alanfelez/services/api/internal/platform/config"
 	"github.com/alanfelez/alanfelez/services/api/internal/platform/db"
 	"github.com/alanfelez/alanfelez/services/api/internal/platform/httpx"
@@ -142,7 +143,7 @@ func serve(ctx context.Context, cfg config.Config, log *slog.Logger) error {
 		"redis":    redisPinger{rdb},
 	}, httpx.ClientInfo(trusted))
 	verifier := auth.NewOIDCVerifier(ctx, cfg.OIDC.IssuerURL, cfg.OIDC.JWKSURL, cfg.OIDC.Audience)
-	gw, mockGW, err := newGateway(cfg, rdb)
+	gw, mockGW, err := newGateway(cfg, rdb, pool)
 	if err != nil {
 		return err
 	}
@@ -223,7 +224,7 @@ func worker(ctx context.Context, cfg config.Config, log *slog.Logger) error {
 		reg.Register(demo.Provider, demo.New)
 	}
 	reg.Register(brsapi.Provider, brsapi.Factory(brsapi.BaseURL, jobs.StoredWorldPriceKey(pool)))
-	gw, _, err := newGateway(cfg, rdb)
+	gw, _, err := newGateway(cfg, rdb, pool)
 	if err != nil {
 		return err
 	}
@@ -302,11 +303,13 @@ func listen(ctx context.Context, srv *http.Server, cfg config.Config, log *slog.
 }
 
 // newGateway picks the payment gateway (PAYMENTS_GATEWAY). The mock is returned separately so serve can mount its page.
-func newGateway(cfg config.Config, rdb *redis.Client) (payment.Gateway, *mock.Gateway, error) {
+func newGateway(cfg config.Config, rdb *redis.Client, pool *pgxpool.Pool) (payment.Gateway, *mock.Gateway, error) {
 	switch cfg.Payments.Gateway {
 	case mock.Name:
 		g := mock.New(rdb, strings.TrimSuffix(cfg.PublicURL, "/"))
 		return g, g, nil
+	case zibal.Name:
+		return zibal.New(zibal.BaseURL, billing.StoredMerchant(pool)), nil, nil
 	case "none":
 		return payment.Disabled{}, nil, nil
 	default:

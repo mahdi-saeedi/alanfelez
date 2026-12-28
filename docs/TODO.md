@@ -168,7 +168,7 @@ Last updated: 2026-12-08 (Release checks pushed images; registry garbage-collect
       prices in the admin first (client asked to be reminded, 2026-11-08).
 - [ ] **A source for the global prices** (all 7 metals; iron, brass, cast iron sit in «بازار جهانی», migration 00008,
   entered by hand for now): the client will send the sources. Ask them again; then see whether it can be automatic.
-- [ ] **F13 payment gateway** (merchant id, sandbox, production keys).
+- [ ] **F13 payment gateway: Zibal** (owner 2026-12-28): adapter and the admin field for the merchant code are built. Left: test on staging with the merchant «zibal»; owner registers the server IP 185.226.116.217 in Zibal; on «publish» set `paymentGateway: zibal` + `cspFormOrigins: [https://gateway.zibal.ir]` in production values (after the new image is there); one small real purchase; owner turns sales on.
 - [ ] **F7 SMS provider** (account, sender number, approved templates). Sign-up needs it.
 - [ ] F11 scope sign-off · F8 legal review (terms, privacy, refunds) · F14 content edits · F4 English review.
 - [ ] F3 vector logo · F5 price sources · F16 IME data · F12 product list.
@@ -716,3 +716,4 @@ Last updated: 2026-12-08 (Release checks pushed images; registry garbage-collect
 - [ ] 2026-12-24: SEO brief and audit round 2 done (notes kept on the owner's computer, not in the repository). Next: the audit's small fixes.
 - [x] 2026-12-24 SEO small fixes: about page links to /prices/<metal> (no 308), space in the home H1, long titles without the brand suffix on every page. Still open (breadcrumbs and article links done 2026-12-25): price page speed (TTFB up to 3.8 s).
 - [x] 2026-12-26 a locked analysis card's title links to its public teaser page (the gold button still goes to `/plans`); «بیشترین رشد/کاهش» skips a change measured against a price more than 7 days older (`PriceRow.previousAt`). Both approved by the owner; released v0.116.0.
+- [ ] 2026-12-28 daily SEO check (read-only): all 119 sitemap addresses answer 200; titles, descriptions, canonical, hreflang, og and JSON-LD fine. New: (1) no other article links to `/articles/brass-scrap-types` (only the brass price pages do); idea, not built: link to it from `copper-brass-bronze-difference`. (2) On a phone (375x812) the first price on `/prices/copper` starts at about 940 px, below the first screen (gift banner, three filter rows, product types and the VAT box come first). Price pages are still slow (`/prices` first byte 1.5–2.0 s). Owner to decide.

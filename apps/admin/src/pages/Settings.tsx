@@ -4,6 +4,7 @@ import { useTranslate } from "@refinedev/core";
 import type { Schemas } from "@alanfelez/api-client";
 import { api, canEditSettings, currentRoles, errorText, unwrap } from "../api";
 import { Button, Card, Field, Input, Notice, Page, Select } from "./ui";
+import { PaymentGatewayCard } from "./PaymentGateway";
 
 type Settings = Schemas["AdminSettings"];
 
@@ -49,6 +50,7 @@ function SettingsForm({ initial }: { initial: Settings }) {
   );
   return (
     <Page title={t("settings.title")} hint={t("settings.hint")}>
+      <PaymentGatewayCard />
       <form
         className="max-w-3xl space-y-4"
         onSubmit={(e) => {

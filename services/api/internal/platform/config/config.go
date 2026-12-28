@@ -93,7 +93,7 @@ type ArzDigital struct {
 
 // Payments configures checkout (internal/billing, internal/payment).
 type Payments struct {
-	Gateway string `env:"GATEWAY" envDefault:"mock"` // mock | none | <real gateway, F13>
+	Gateway string `env:"GATEWAY" envDefault:"mock"` // mock | none | zibal (merchant code saved in the admin)
 	// CallbackURL is the website route the gateway redirects back to. Empty = WEB_URL + /api/checkout/callback.
 	CallbackURL string `env:"CALLBACK_URL"`
 }
