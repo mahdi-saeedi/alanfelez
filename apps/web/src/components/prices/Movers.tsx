@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import type { Schemas } from "@alanfelez/api-client";
 import type { Locale } from "@alanfelez/ui/format";
 import { ChangePill } from "./ChangePill";
-import { useLive } from "./LivePrices";
+import { useLive, useLiveMap } from "./LivePrices";
 import { pickMovers } from "@/lib/movers";
 
 type Row = Schemas["PriceRow"];
@@ -22,12 +22,18 @@ function MoverItem({ row }: { row: Row }) {
 }
 
 /**
- * «بیشترین رشد» / «بیشترین کاهش» sidebar blocks. Ranked by the server-rendered change; the values inside update
- * live (re-ranking on every tick would make the list jump around).
+ * «بیشترین رشد» / «بیشترین کاهش» sidebar blocks. Ranked by the same live change the pills show: ranked by the
+ * server-rendered one, a price entered after the page was rendered stood red under «بیشترین رشد» (owner, 2026-12-28).
+ * Only the rows the server picked are here, so a new big mover joins on the next page load.
  */
 export function Movers({ rows, count = 3 }: { rows: Row[]; count?: number }) {
   const t = useTranslations("prices");
-  const { gainers, losers } = pickMovers(rows, count);
+  const live = useLiveMap();
+  const now = rows.map((r) => {
+    const l = live[r.series.slug];
+    return l ? { ...r, change: l.change } : r;
+  });
+  const { gainers, losers } = pickMovers(now, count);
   return (
     <>
       <section className="rounded-card border border-border bg-surface p-4 shadow-soft">
