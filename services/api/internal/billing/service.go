@@ -214,6 +214,7 @@ func (s *Service) startPayment(ctx context.Context, o dbq.AppOrder, user dbq.Ups
 		Description: fmt.Sprintf("Alan Felez %s (%s)", o.PlanCode, o.Period),
 		Mobile:      user.PhoneE164.String,
 	})
+	s.noteGateway(ctx, err)
 	if err != nil {
 		_ = dbq.New(s.pool).SetOrderStatus(ctx, dbq.SetOrderStatusParams{ID: o.ID, Status: OrderFailed})
 		return "", fmt.Errorf("%w: %w", payment.ErrUnavailable, err)

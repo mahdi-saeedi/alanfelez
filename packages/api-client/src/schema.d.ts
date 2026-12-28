@@ -3361,6 +3361,10 @@ export interface components {
             configured: boolean;
             /** Format: date-time */
             updatedAt?: string;
+            /** @description Set when the latest payment did not start: the gateway result code, 0 when it gave no answer */
+            lastErrorCode?: number;
+            /** Format: date-time */
+            lastErrorAt?: string;
         };
         WorldPriceKeyState: {
             configured: boolean;

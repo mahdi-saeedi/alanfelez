@@ -4492,6 +4492,8 @@ components:
         gateway: { type: string, description: 'The gateway that runs: zibal, mock (test page) or none' }
         configured: { type: boolean, description: A merchant code is saved }
         updatedAt: { type: string, format: date-time }
+        lastErrorCode: { type: integer, description: 'Set when the latest payment did not start: the gateway result code, 0 when it gave no answer' }
+        lastErrorAt: { type: string, format: date-time }
     WorldPriceKeyState:
       type: object
       required: [configured]
