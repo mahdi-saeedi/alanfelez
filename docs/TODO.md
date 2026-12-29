@@ -187,6 +187,7 @@ Last updated: 2026-12-08 (Release checks pushed images; registry garbage-collect
 - [ ] Google Search Console + Bing: verify the domain (DNS TXT), submit the sitemap.
 
 ## Done (last 30 days)
+- 2026-12-29 Three SEO articles on raw materials (bauxite to aluminium, copper ore and concentrate, zinc and lead ores; seed file 73). On staging for the owner to read; do not publish before his OK.
 - 2026-12-29 Economic news «Guinea ratifies Nimba Mining's bauxite agreement» (fa + en, seed file 72, new cover), owner's request. A news body is for Silver/Gold. Scrap guides now link to their metal's scrap price page (from the 29 Dec SEO check).
 - 2026-12-29 **Open: production v0.127.0 (auctions of 7 Dey, 00338) was published but production still shows 144 auctions (staging 154).** The Publish workflow succeeded; needs a look at Argo CD / the migrate job on the production server.
 - 2026-12-26 Two articles added (steel chain; world price to Toman), seed file 71. Sent to staging for the owner to read.
