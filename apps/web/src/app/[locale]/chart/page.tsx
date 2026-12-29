@@ -293,7 +293,7 @@ export default async function ChartPage({ params, searchParams }: Params) {
             <AutoSubmitSelect name="cat" value={cat} label={t("category")}>
               {kinds.map((c) => <option key={c} value={c}>{t(`kinds.${c}`)}</option>)}
             </AutoSubmitSelect>
-            <AutoSubmitSelect name="src" value={src} label={t("source")}>
+            <AutoSubmitSelect name="src" value={src} label={t("sourceFilter")}>
               {sources.map((x) => <option key={x} value={x}>{t(`sources.${x}`)}</option>)}
             </AutoSubmitSelect>
             {/* With a search (client, 2026-11-20: too many to scroll through), over the products of the chosen category

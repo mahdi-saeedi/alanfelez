@@ -82,6 +82,58 @@ func (s *Server) ListPrices(ctx context.Context, req ListPricesRequestObject) (L
 	return ListPrices200JSONResponse{Body: out, Headers: ListPrices200ResponseHeaders{CacheControl: cacheControl(ctx, 5)}}, nil
 }
 
+// moversCount is how many gainers and how many losers the site lists.
+const moversCount = 3
+
+// ListPriceMovers ranks every priced series, paid ones included, and returns names and percentages only (owner,
+// 2026-12-29: everyone sees which products moved most; their prices stay behind the plan). Nothing depends on the caller.
+func (s *Server) ListPriceMovers(ctx context.Context, req ListPriceMoversRequestObject) (ListPriceMoversResponseObject, error) {
+	lang := langOf((*string)(req.Params.AcceptLanguage))
+	metal := ""
+	if req.Params.Metal != nil {
+		metal = *req.Params.Metal
+	}
+	key := fmt.Sprintf("movers|%s|%s", lang, metal)
+	out, err := cached(ctx, s, key, priceListTTL, func() (PriceMovers, error) { return s.buildMovers(ctx, lang, metal) })
+	if err != nil {
+		return nil, err
+	}
+	return ListPriceMovers200JSONResponse{Body: out, Headers: ListPriceMovers200ResponseHeaders{CacheControl: cacheControl(ctx, 5)}}, nil
+}
+
+func (s *Server) buildMovers(ctx context.Context, lang, metal string) (PriceMovers, error) {
+	out := PriceMovers{Gainers: []PriceMover{}, Losers: []PriceMover{}}
+	rows, err := s.q.ListLatestPrices(ctx, false)
+	if err != nil {
+		return out, fmt.Errorf("list latest prices: %w", err)
+	}
+	var refs []SeriesRef
+	var movers []prices.Mover
+	for _, r := range rows {
+		if !r.PriceMinor.Valid || (metal != "" && metal != r.MetalSlug) {
+			continue
+		}
+		row := priceRow(lang, r)
+		if row.Change == nil || row.ObservedAt == nil {
+			continue
+		}
+		m := prices.Mover{Index: len(refs), Market: r.MarketSlug, ObservedAt: *row.ObservedAt, BP: row.Change.Bp}
+		if row.PreviousAt != nil {
+			m.PreviousAt = *row.PreviousAt
+		}
+		refs = append(refs, row.Series)
+		movers = append(movers, m)
+	}
+	gainers, losers := prices.PickMovers(movers, moversCount)
+	for _, m := range gainers {
+		out.Gainers = append(out.Gainers, PriceMover{Series: refs[m.Index], Bp: m.BP})
+	}
+	for _, m := range losers {
+		out.Losers = append(out.Losers, PriceMover{Series: refs[m.Index], Bp: m.BP})
+	}
+	return out, nil
+}
+
 // buildPriceList reads the latest prices and shapes the response for a caller who sees all rows (seeAll) or only the base ones.
 func (s *Server) buildPriceList(ctx context.Context, lang string, p ListPricesParams, seeAll, baseOnly bool) (PriceList, error) {
 	rows, err := s.q.ListLatestPrices(ctx, false)

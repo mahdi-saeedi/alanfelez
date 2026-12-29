@@ -2,11 +2,10 @@ import { getTranslations } from "next-intl/server";
 import { formatDate, formatNumber, formatTime, formatToman, type Locale } from "@alanfelez/ui/format";
 import { Link } from "@/i18n/navigation";
 import { api } from "@/lib/api";
-import { filterPrices, getEntitlements, getPrices } from "@/lib/prices";
+import { filterPrices, getEntitlements, getMovers, getPrices } from "@/lib/prices";
 import { getDollarRate, getMetals } from "@/lib/content";
 import { PriceTable } from "@/components/prices/PriceTable";
 import { Movers } from "@/components/prices/Movers";
-import { moverRows } from "@/lib/movers";
 import { TodayCard } from "@/components/prices/TodayCard";
 import { LiveDot } from "@/components/prices/LiveDot";
 import { LockIcon } from "@/components/Locked";
@@ -34,8 +33,10 @@ export async function PricesView({ locale, metal, query, title, subtitle, form }
   const tf = await getTranslations({ locale, namespace: "seo.forms" });
 
   const lang = { params: { header: { "Accept-Language": locale } }, next: { revalidate: 300 } } as const;
-  const [all, markets, cats, metalList, dollarRate] = await Promise.all([
+  const [all, movers, markets, cats, metalList, dollarRate] = await Promise.all([
     getPrices(locale),
+    // One metal chosen: the movers are that metal's, whatever the category or market (client, 2026-12-02).
+    getMovers(locale, metal),
     api.GET("/v1/markets", lang),
     api.GET("/v1/categories", lang),
     getMetals(locale),
@@ -245,8 +246,7 @@ export async function PricesView({ locale, metal, query, title, subtitle, form }
             zoneNote={t("today.zone")}
             dollar={dollarRate ? { label: t("today.dollar"), price: formatToman(String(dollarRate.rial), locale), updated: `${t("today.updated")} ${formatDate(dollarRate.updatedAt, locale)}، ${formatTime(dollarRate.updatedAt, locale)}`, source: t("today.source") } : undefined}
           />
-          {/* One metal chosen: the movers are that metal's, whatever the category or market (client, 2026-12-02). */}
-          <Movers rows={moverRows(metal ? all.items.filter((r) => r.series.metal.slug === metal) : all.items)} />
+          {movers && <Movers movers={movers} locale={locale} />}
           <section className="rounded-card border border-border bg-surface p-4 shadow-soft">
             <h2 className="mb-2 text-sm font-bold">{t("sources")}</h2>
             <ul className="space-y-1.5 text-sm text-text-2">

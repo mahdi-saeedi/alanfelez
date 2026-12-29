@@ -420,7 +420,7 @@
     "compareOpen": "Open the chart of {name}",
     "category": "Category",
     "kinds": { "raw": "Raw minerals", "intermediate": "Products", "scrap": "Scrap" },
-    "source": "Price source",
+    "sourceFilter": "Price source",
     "sources": { "global": "Global", "ime": "Commodity exchange", "market": "Market" },
     "categories": {
       "global": "Global price",

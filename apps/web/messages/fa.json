@@ -420,7 +420,7 @@
     "compareOpen": "نمایش بزرگ نمودار {name}",
     "category": "دسته‌بندی",
     "kinds": { "raw": "مواد اولیه معدنی", "intermediate": "محصولات", "scrap": "ضایعات" },
-    "source": "منبع قیمت",
+    "sourceFilter": "منبع قیمت",
     "sources": { "global": "جهانی", "ime": "بورس کالا", "market": "بازار" },
     "categories": {
       "global": "قیمت جهانی",
