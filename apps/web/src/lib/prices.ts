@@ -1,7 +1,7 @@
 import "server-only";
 import { cache } from "react";
 import type { Schemas } from "@alanfelez/api-client";
-import { callerApi } from "./api";
+import { api, callerApi } from "./api";
 
 export type PriceRow = Schemas["PriceRow"];
 export type PriceList = Schemas["PriceList"];
@@ -47,6 +47,12 @@ async function fetchPrices(locale: Locale, query: { metal?: string; category?: s
     params: { header: { "Accept-Language": locale }, query },
     ...(personal ? { cache: "no-store" as const } : { next: { revalidate: 5 } }),
   });
+  return res.data ?? null;
+}
+
+/** The day's biggest gainers and losers: names and percentages, the same for everyone. */
+export async function getMovers(locale: Locale, metal?: string): Promise<Schemas["PriceMovers"] | null> {
+  const res = await api.GET("/v1/prices/movers", { params: { header: { "Accept-Language": locale }, query: { metal } }, next: { revalidate: 5 } });
   return res.data ?? null;
 }
 

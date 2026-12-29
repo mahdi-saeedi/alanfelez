@@ -150,6 +150,27 @@ paths:
               schema: { $ref: '#/components/schemas/PriceList' }
         default: { $ref: '#/components/responses/Problem' }
 
+  /v1/prices/movers:
+    get:
+      operationId: listPriceMovers
+      tags: [prices]
+      summary: Biggest gainers and losers of the day, the same for everyone
+      description: |
+        Public. Ranks every series, also the ones the caller's plan hides (owner, 2026-12-29): it returns their names and
+        percentage change only, never a price or an amount.
+      parameters:
+        - $ref: '#/components/parameters/AcceptLanguage'
+        - { name: metal, in: query, required: false, schema: { type: string } }
+      responses:
+        '200':
+          description: At most three of each, biggest move first
+          headers:
+            Cache-Control: { schema: { type: string } }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PriceMovers' }
+        default: { $ref: '#/components/responses/Problem' }
+
   /v1/series/{slug}/points:
     get:
       operationId: listSeriesPoints
@@ -3612,6 +3633,20 @@ components:
             prices: those stay out of the response.
           items: { $ref: '#/components/schemas/SeriesRef' }
         lockedFeature: { $ref: '#/components/schemas/FeatureLock' }
+
+    PriceMovers:
+      type: object
+      required: [gainers, losers]
+      properties:
+        gainers: { type: array, items: { $ref: '#/components/schemas/PriceMover' } }
+        losers: { type: array, items: { $ref: '#/components/schemas/PriceMover' } }
+
+    PriceMover:
+      type: object
+      required: [series, bp]
+      properties:
+        series: { $ref: '#/components/schemas/SeriesRef' }
+        bp: { type: integer, description: Change in basis points (100 = 1 %) }
 
     FeatureLock:
       type: object

@@ -187,7 +187,9 @@ Last updated: 2026-12-08 (Release checks pushed images; registry garbage-collect
 - [ ] Google Search Console + Bing: verify the domain (DNS TXT), submit the sitemap.
 
 ## Done (last 30 days)
-- 2026-12-29 Three SEO articles on raw materials (bauxite to aluminium, copper ore and concentrate, zinc and lead ores; seed file 73). On staging for the owner to read; do not publish before his OK.
+- 2026-12-29 «بیشترین رشد/کاهش» is the same for every visitor: all products, name and percent only, no price (owner OK; new public `GET /v1/prices/movers`). The lists refresh on page reload, no longer live. Tested locally; not on staging yet.
+- 2026-12-29 Fixed a live bug: two `chart.source` message keys, so the chart page and the home world-price card showed «منبع قیمت» without the source name and update time. Tested locally; not on staging yet.
+- 2026-12-29 Three SEO articles on raw materials (bauxite to aluminium, copper ore and concentrate, zinc and lead ores; seed file 73). Released v0.129.0 (owner OK).
 - 2026-12-29 Economic news «Guinea ratifies Nimba Mining's bauxite agreement» (fa + en, seed file 72, new cover), owner's request. A news body is for Silver/Gold. Scrap guides now link to their metal's scrap price page (from the 29 Dec SEO check).
 - 2026-12-29 Released v0.128.0 (Guinea bauxite news, scrap price links). Production now shows the 154 auctions that v0.127.0 had not brought (checked after the release).
 - 2026-12-26 Two articles added (steel chain; world price to Toman), seed file 71. Sent to staging for the owner to read.

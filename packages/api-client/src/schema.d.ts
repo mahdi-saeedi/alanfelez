@@ -93,6 +93,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/prices/movers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Biggest gainers and losers of the day, the same for everyone
+         * @description Public. Ranks every series, also the ones the caller's plan hides (owner, 2026-12-29): it returns their names and
+         *     percentage change only, never a price or an amount.
+         */
+        get: operations["listPriceMovers"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/series/{slug}/points": {
         parameters: {
             query?: never;
@@ -2463,6 +2484,15 @@ export interface components {
             lockedSeries: components["schemas"]["SeriesRef"][];
             lockedFeature?: components["schemas"]["FeatureLock"];
         };
+        PriceMovers: {
+            gainers: components["schemas"]["PriceMover"][];
+            losers: components["schemas"]["PriceMover"][];
+        };
+        PriceMover: {
+            series: components["schemas"]["SeriesRef"];
+            /** @description Change in basis points (100 = 1 %) */
+            bp: number;
+        };
         FeatureLock: {
             /** @example prices.full */
             feature: string;
@@ -4309,6 +4339,32 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["PriceList"];
+                };
+            };
+            default: components["responses"]["Problem"];
+        };
+    };
+    listPriceMovers: {
+        parameters: {
+            query?: {
+                metal?: string;
+            };
+            header?: {
+                "Accept-Language"?: components["parameters"]["AcceptLanguage"];
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description At most three of each, biggest move first */
+            200: {
+                headers: {
+                    "Cache-Control"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PriceMovers"];
                 };
             };
             default: components["responses"]["Problem"];
