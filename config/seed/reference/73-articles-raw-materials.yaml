@@ -1,0 +1,178 @@
+# Three «مقالات» of 8 Dey 1405 (2026-12-29) about raw materials, written by Claude at the owner's request for the search
+# keywords of docs/product/SEO_KEYWORDS.fa.md (bauxite and alumina; copper ore and concentrate; zinc and lead ores).
+# No market numbers: only general metallurgy. The covers reuse those of related articles.
+# insert_missing: added once; afterwards they are ordinary articles the client edits or archives in the admin.
+version: 1
+datasets:
+  - name: articles
+    rows:
+      - slug: bauxite-alumina-aluminum-chain
+        type: article
+        status: published
+        metal: aluminum
+        category: economy
+        published_days_ago: 0.0009
+        read_minutes: 4
+        author_fa: "تحریریه الان‌فلز"
+        author_en: "Alan Felez Editorial"
+        keywords_fa: "بوکسیت، آلومینا، پودر آلومینا، اکسید آلومینیوم، مواد اولیه تولید آلومینیوم، کرایولیت"
+        keywords_en: "bauxite, alumina, aluminium oxide, aluminium raw materials, cryolite"
+        title_fa: "از بوکسیت تا شمش آلومینیوم: آلومینا چیست؟"
+        title_en: "From bauxite to aluminium ingot: what is alumina?"
+        summary_fa: "آلومینیوم از چه ساخته می‌شود؟ مسیر بوکسیت به آلومینا و آلومینا به شمش، و آنچه روی هزینه‌ی هر مرحله اثر می‌گذارد."
+        summary_en: "What is aluminium made from? The path from bauxite to alumina and from alumina to ingot, and what drives the cost of each step."
+        cover_url: /articles/aluminum-ingot-purity-grades/cover.jpg
+        body_fa: |
+          <p>آلومینیوم در طبیعت به شکل فلز پیدا نمی‌شود. برای رسیدن به شمش، دو مرحله‌ی جدا لازم است که هر کدام صنعت و بازار خود را دارد.</p>
+          <h2>بوکسیت</h2>
+          <p>بوکسیت سنگ اصلی تولید آلومینیوم است و بیشتر از هیدروکسیدهای آلومینیوم همراه با اکسید آهن و سیلیس تشکیل شده است. هرچه سیلیس فعال آن کمتر باشد، فرآوری آن معمولاً کم‌هزینه‌تر است.</p>
+          <h2>آلومینا</h2>
+          <p>در پالایشگاه، بوکسیت را با سود سوزآور حل می‌کنند (فرایند بایر)، ناخالصی‌ها را جدا می‌کنند و رسوب به‌دست‌آمده را حرارت می‌دهند. حاصل، پودر سفید اکسید آلومینیوم یا همان آلومینا است.</p>
+          <h2>شمش آلومینیوم</h2>
+          <p>در کارخانه‌ی ذوب، آلومینا در حمام کرایولیت مذاب حل می‌شود و با برق به فلز و اکسیژن تجزیه می‌شود. این مرحله برق بسیار زیادی مصرف می‌کند.</p>
+          <h2>هزینه‌ی هر مرحله به چه بستگی دارد؟</h2>
+          <table>
+          <thead><tr><th>مرحله</th><th>ماده‌ی ورودی</th><th>عوامل اصلی هزینه</th></tr></thead>
+          <tbody>
+          <tr><td>معدن</td><td>سنگ بوکسیت</td><td>کیفیت سنگ و حمل</td></tr>
+          <tr><td>پالایشگاه</td><td>بوکسیت و سود سوزآور</td><td>انرژی حرارتی و مواد شیمیایی</td></tr>
+          <tr><td>ذوب</td><td>آلومینا، کرایولیت، فلوراید آلومینیوم و آند کربنی</td><td>برق و آلومینا</td></tr>
+          </tbody>
+          </table>
+          <p>به‌طور تقریبی حدود دو تن آلومینا برای یک تن آلومینیوم لازم است.</p>
+          <p>گینه از تأمین‌کنندگان مهم بوکسیت است؛ <a href="/analysis/guinea-nimba-mining-bauxite-agreement">خبر توافق‌نامه‌ی بوکسیت در گینه</a> را ببینید. قیمت‌ها را هم در <a href="/prices/aluminum">صفحه‌ی قیمت آلومینیوم</a> دنبال کنید.</p>
+          <h2>سؤال‌های رایج</h2>
+          <h3>آلومینا با آلومینیوم چه فرقی دارد؟</h3>
+          <p>آلومینا اکسید آلومینیوم است و فلز نیست. آلومینیوم فلزی است که از تجزیه‌ی آن به دست می‌آید.</p>
+          <h3>قراضه‌ی آلومینیوم هم به آلومینا نیاز دارد؟</h3>
+          <p>نه. قراضه دوباره ذوب می‌شود و انرژی بسیار کمتری از تولید اولیه می‌خواهد.</p>
+        body_en: |
+          <p>Aluminium is not found as a metal in nature. Two separate steps lead to an ingot, each with its own industry and market.</p>
+          <h2>Bauxite</h2>
+          <p>Bauxite is the main ore of aluminium, mostly aluminium hydroxides with iron oxide and silica. The less reactive silica it has, the cheaper it usually is to process.</p>
+          <h2>Alumina</h2>
+          <p>A refinery dissolves bauxite in caustic soda (the Bayer process), removes the impurities and heats what settles out. The result is a white powder, aluminium oxide, or alumina.</p>
+          <h2>Aluminium ingot</h2>
+          <p>A smelter dissolves alumina in molten cryolite and splits it into metal and oxygen with electricity. This step uses a great deal of power.</p>
+          <h2>What drives the cost of each step?</h2>
+          <table>
+          <thead><tr><th>Step</th><th>Input</th><th>Main costs</th></tr></thead>
+          <tbody>
+          <tr><td>Mine</td><td>bauxite rock</td><td>ore quality and transport</td></tr>
+          <tr><td>Refinery</td><td>bauxite and caustic soda</td><td>heat energy and chemicals</td></tr>
+          <tr><td>Smelter</td><td>alumina, cryolite, aluminium fluoride and carbon anodes</td><td>electricity and alumina</td></tr>
+          </tbody>
+          </table>
+          <p>Roughly two tonnes of alumina are needed for one tonne of aluminium.</p>
+          <p>Guinea is an important bauxite supplier; see <a href="/en/analysis/guinea-nimba-mining-bauxite-agreement">the news on a bauxite agreement in Guinea</a>. Follow prices on the <a href="/en/prices/aluminum">aluminium price page</a>.</p>
+          <h2>Common questions</h2>
+          <h3>How does alumina differ from aluminium?</h3>
+          <p>Alumina is aluminium oxide, not a metal. Aluminium is the metal won from it.</p>
+          <h3>Does scrap aluminium need alumina?</h3>
+          <p>No. Scrap is simply melted again and needs far less energy than primary production.</p>
+      - slug: copper-ore-concentrate-oxide-sulfide
+        type: article
+        status: published
+        metal: copper
+        category: economy
+        published_days_ago: 0.0008
+        read_minutes: 4
+        author_fa: "تحریریه الان‌فلز"
+        author_en: "Alan Felez Editorial"
+        keywords_fa: "سنگ معدن مس، کلوخه مس اکسیدی، کنسانتره مس، مس سولفیدی، خاک مس، عیار مس"
+        keywords_en: "copper ore, oxide copper ore, copper concentrate, sulphide copper, copper grade"
+        title_fa: "سنگ مس اکسیدی و سولفیدی و کنسانتره چه فرقی دارند؟"
+        title_en: "Oxide ore, sulphide ore and concentrate: the copper raw materials"
+        summary_fa: "دو نوع اصلی سنگ مس، مسیر فرآوری هر کدام، معنی عیار و آنچه روی ارزش کلوخه و کنسانتره‌ی مس اثر می‌گذارد."
+        summary_en: "The two main kinds of copper ore, how each is processed, what grade means and what sets the value of ore and concentrate."
+        cover_url: /articles/copper-price-factors/cover.jpg
+        body_fa: |
+          <p>مس پیش از آن‌که به کاتد و مفتول برسد، به شکل سنگ و کنسانتره معامله می‌شود. نوع سنگ تعیین می‌کند از چه راهی می‌توان مس آن را بیرون کشید.</p>
+          <h2>سنگ اکسیدی</h2>
+          <p>معمولاً نزدیک سطح زمین است و رنگ سبز یا آبی آن در کانی‌هایی مانند مالاکیت دیده می‌شود. مس آن را بیشتر با اسید حل می‌کنند (لیچینگ) و سپس با برق، کاتد به دست می‌آورند.</p>
+          <h2>سنگ سولفیدی</h2>
+          <p>معمولاً در عمق بیشتر است. کانی شناخته‌شده‌ی آن کالکوپیریت است. سنگ را خرد و آسیا می‌کنند و با شناورسازی (فلوتاسیون)، کنسانتره می‌سازند. کنسانتره در کوره ذوب و سپس پالایش می‌شود.</p>
+          <h2>عیار</h2>
+          <p>عیار درصد مس در ماده است. عیار سنگ معدن معمولاً پایین است، ولی کنسانتره اغلب حدود ۲۰ تا ۳۰ درصد مس دارد.</p>
+          <h2>چه چیزی ارزش بار را تعیین می‌کند؟</h2>
+          <ul>
+          <li><strong>عیار:</strong> بر اساس نتیجه‌ی آزمایشگاه، نه ظاهر سنگ.</li>
+          <li><strong>نوع سنگ:</strong> اکسیدی یا سولفیدی، چون روش فرآوری فرق دارد.</li>
+          <li><strong>ناخالصی و رطوبت:</strong> از ارزش بار کم می‌کنند.</li>
+          <li><strong>مصرف اسید و فاصله‌ی حمل:</strong> برای سنگ کم‌عیار تعیین‌کننده‌اند.</li>
+          </ul>
+          <p>پیش از معامله، نمونه‌برداری و آزمایش معتبر را جدی بگیرید. قیمت کلوخه و کنسانتره را در <a href="/prices/copper">صفحه‌ی قیمت مس</a> ببینید؛ قیمت‌ها اطلاعات و برآورد بازار هستند.</p>
+          <h2>سؤال‌های رایج</h2>
+          <h3>خاک مس همان کلوخه است؟</h3>
+          <p>معمولاً «خاک» به مواد ریزدانه و «کلوخه» به تکه‌های درشت‌تر گفته می‌شود. ارزش هر دو به عیار و قابلیت فرآوری بستگی دارد.</p>
+        body_en: |
+          <p>Before it becomes cathode and wire rod, copper is traded as ore and concentrate. The kind of ore decides how the metal can be recovered.</p>
+          <h2>Oxide ore</h2>
+          <p>Usually close to the surface, showing green or blue in minerals such as malachite. The copper is mostly dissolved with acid (leaching) and then recovered as cathode with electricity.</p>
+          <h2>Sulphide ore</h2>
+          <p>Usually deeper. Its best known mineral is chalcopyrite. The ore is crushed, ground and floated to make a concentrate, which is smelted and then refined.</p>
+          <h2>Grade</h2>
+          <p>Grade is the share of copper in the material. Mined ore is usually low grade, while concentrate often holds about 20 to 30 percent copper.</p>
+          <h2>What sets the value of a lot?</h2>
+          <ul>
+          <li><strong>Grade:</strong> by laboratory result, not by looks.</li>
+          <li><strong>Kind of ore:</strong> oxide or sulphide, because processing differs.</li>
+          <li><strong>Impurities and moisture:</strong> they lower the value.</li>
+          <li><strong>Acid use and distance:</strong> they matter a lot for low-grade ore.</li>
+          </ul>
+          <p>Take proper sampling and testing seriously before a deal. See ore and concentrate prices on the <a href="/en/prices/copper">copper price page</a>; prices are market information and estimates.</p>
+          <h2>Common questions</h2>
+          <h3>Is copper “soil” the same as lump ore?</h3>
+          <p>Usually “soil” means fine material and “lump” means larger pieces. The value of both depends on grade and how well they can be processed.</p>
+      - slug: zinc-lead-ore-concentrate-guide
+        type: article
+        status: published
+        metal: zinc
+        category: economy
+        published_days_ago: 0.0007
+        read_minutes: 4
+        author_fa: "تحریریه الان‌فلز"
+        author_en: "Alan Felez Editorial"
+        keywords_fa: "سنگ روی، خاک روی، کنسانتره روی، سنگ سرب، کنسانتره سرب، کلوخه سرب، عیار"
+        keywords_en: "zinc ore, zinc concentrate, lead ore, lead concentrate, ore grade"
+        title_fa: "سنگ، خاک و کنسانتره‌ی روی و سرب: چه فرقی دارند؟"
+        title_en: "Zinc and lead: ore, fines and concentrate explained"
+        summary_fa: "روی و سرب معمولاً کنار هم استخراج می‌شوند. فرق سنگ اکسیدی و سولفیدی، کنسانتره و نقش عیار در ارزش بار."
+        summary_en: "Zinc and lead are often mined together. Oxide and sulphide ore, concentrate, and the role of grade in a lot's value."
+        cover_url: /articles/zinc-ingot-grades/cover.jpg
+        body_fa: |
+          <p>کانی‌های روی و سرب اغلب در یک معدن کنار هم‌اند. ولی برای تولید شمش، این دو فلز از هم جدا می‌شوند و هر کدام مسیر خود را دارند.</p>
+          <h2>سولفیدی و اکسیدی</h2>
+          <p>کانی سولفیدی اصلی روی اسفالریت و کانی سولفیدی اصلی سرب گالن است. سنگ‌های اکسیدی از هوازدگی پدید می‌آیند؛ مانند اسمیت‌زونیت برای روی و سروزیت برای سرب.</p>
+          <h2>کنسانتره</h2>
+          <p>سنگ سولفیدی را خرد و آسیا می‌کنند و با شناورسازی، کنسانتره‌ی روی و کنسانتره‌ی سرب را جدا می‌سازند. شناورسازی سنگ اکسیدی دشوارتر است و بسیاری از واحدها آن را با روش‌های شیمیایی یا حرارتی فرآوری می‌کنند.</p>
+          <h2>عیار و ارزش بار</h2>
+          <ul>
+          <li><strong>عیار فلز:</strong> مهم‌ترین عامل، بر پایه‌ی آزمایش.</li>
+          <li><strong>عناصر مزاحم:</strong> مانند آهن یا آهک زیاد که فرآوری را گران می‌کنند.</li>
+          <li><strong>رطوبت و دانه‌بندی:</strong> در وزن واقعی و هزینه‌ی کار اثر دارند.</li>
+          </ul>
+          <p>قیمت مواد معدنی این دو فلز را بر اساس عیار در <a href="/prices/zinc">صفحه‌ی قیمت روی</a> و <a href="/prices/lead">صفحه‌ی قیمت سرب</a> ببینید. قیمت‌ها اطلاعات و برآورد بازار هستند.</p>
+          <h2>سؤال‌های رایج</h2>
+          <h3>چرا دو بار با عیار یکسان قیمت متفاوتی دارند؟</h3>
+          <p>چون نوع کانی، ناخالصی‌ها، رطوبت و محل تحویل می‌تواند فرق داشته باشد.</p>
+          <h3>سرب و روی را می‌توان با هم ذوب کرد؟</h3>
+          <p>روش‌های خاصی برای این کار هست، ولی معمولاً کنسانتره‌ها جدا و در واحدهای جدا فرآوری می‌شوند.</p>
+        body_en: |
+          <p>Zinc and lead minerals are often found in the same mine, but the two metals are separated and take their own routes to ingot.</p>
+          <h2>Sulphide and oxide</h2>
+          <p>The main sulphide mineral of zinc is sphalerite and of lead galena. Oxide ores form by weathering, such as smithsonite for zinc and cerussite for lead.</p>
+          <h2>Concentrate</h2>
+          <p>Sulphide ore is crushed, ground and floated into separate zinc and lead concentrates. Oxide ore is harder to float, and many plants treat it chemically or with heat.</p>
+          <h2>Grade and value</h2>
+          <ul>
+          <li><strong>Metal grade:</strong> the main factor, based on testing.</li>
+          <li><strong>Unwanted elements:</strong> a lot of iron or lime makes processing dearer.</li>
+          <li><strong>Moisture and size:</strong> they affect real weight and handling cost.</li>
+          </ul>
+          <p>See mineral prices by grade on the <a href="/en/prices/zinc">zinc price page</a> and the <a href="/en/prices/lead">lead price page</a>. Prices are market information and estimates.</p>
+          <h2>Common questions</h2>
+          <h3>Why can two lots of the same grade differ in price?</h3>
+          <p>Because the mineral, the impurities, the moisture and the delivery point can differ.</p>
+          <h3>Can lead and zinc be smelted together?</h3>
+          <p>Special processes exist, but the concentrates are usually treated separately in separate plants.</p>

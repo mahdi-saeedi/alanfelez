@@ -187,8 +187,9 @@ Last updated: 2026-12-08 (Release checks pushed images; registry garbage-collect
 - [ ] Google Search Console + Bing: verify the domain (DNS TXT), submit the sitemap.
 
 ## Done (last 30 days)
+- 2026-12-29 Three SEO articles on raw materials (bauxite to aluminium, copper ore and concentrate, zinc and lead ores; seed file 73). On staging for the owner to read; do not publish before his OK.
 - 2026-12-29 Economic news «Guinea ratifies Nimba Mining's bauxite agreement» (fa + en, seed file 72, new cover), owner's request. A news body is for Silver/Gold. Scrap guides now link to their metal's scrap price page (from the 29 Dec SEO check).
-- 2026-12-29 **Open: production v0.127.0 (auctions of 7 Dey, 00338) was published but production still shows 144 auctions (staging 154).** The Publish workflow succeeded; needs a look at Argo CD / the migrate job on the production server.
+- 2026-12-29 Released v0.128.0 (Guinea bauxite news, scrap price links). Production now shows the 154 auctions that v0.127.0 had not brought (checked after the release).
 - 2026-12-26 Two articles added (steel chain; world price to Toman), seed file 71. Sent to staging for the owner to read.
 - 2026-12-26 Exchange prices of 5 Dey 1405 entered from the owner's two files (00330, 52 symbols). Four long-untraded symbols show no change. Released v0.118.0.
 - 2026-12-26 World brass history replaced with the owner's corrected file (migration 00328: 2021-11-29 to 2026-12-02; it was up to 43 % low from October 2024). The low staff-entered values of 3–23 December were taken off too (00329, owner's yes). Released v0.117.0.
