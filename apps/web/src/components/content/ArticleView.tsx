@@ -11,6 +11,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { SITE_URL } from "@/lib/site";
 import { getArticle, getArticles } from "@/lib/content";
 import { relatedAfter } from "@/lib/related-articles";
+import { formOf } from "@/lib/price-landing";
 import { Cover, KeywordChips, Meta, RichText, TopicChip } from "@/components/content/parts";
 import { Locked } from "@/components/Locked";
 import { VideoPoster } from "@/components/content/VideoPoster";
@@ -116,6 +117,10 @@ export async function ArticleView({ locale, slug, section }: { locale: Locale; s
       {a.metal && (
         <p className="mt-8 text-sm font-bold">
           <Link href={`/prices/${a.metal.slug}`} className="text-gold-dark underline underline-offset-4 hover:text-gold">{t("analysis.priceLink", { metal: a.metal.name })}</Link>
+          {/* A scrap guide also points at the metal's own scrap price page. */}
+          {educational && a.category?.slug === "scrap" && formOf(a.metal.slug, "scrap") && (
+            <Link href={`/prices/${a.metal.slug}/scrap`} className="mt-2 block text-gold-dark underline underline-offset-4 hover:text-gold">{t("analysis.scrapPriceLink", { metal: a.metal.name })}</Link>
+          )}
         </p>
       )}
       {insight && <p className="mt-8 rounded-card border border-border bg-surface-2 p-4 text-xs leading-6 text-text-2">{t("analysis.disclaimer")}</p>}
