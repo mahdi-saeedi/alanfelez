@@ -1,0 +1,60 @@
+# Economic news of 8 Dey 1405 (2026-12-29), at the owner's request: rewritten in our own words from a report of
+# «باشگاه آلومینیوم» quoting «فلزات آنلاین», with a short analysis (an estimate, not advice). News: the body is for Silver
+# and Gold (access.NewsRead); title, keywords and cover are public.
+# insert_missing: added once; afterwards it is an ordinary article the client edits or archives in the admin.
+version: 1
+datasets:
+  - name: articles
+    rows:
+      - slug: guinea-nimba-mining-bauxite-agreement
+        type: news
+        status: published
+        metal: aluminum
+        category: economy
+        published_days_ago: 0.0009
+        read_minutes: 3
+        author_fa: "تحریریه الان‌فلز"
+        author_en: "Alan Felez Editorial"
+        keywords_fa: "بوکسیت گینه، نیمبا ماینینگ، آلومینا، پالایشگاه آلومینا، سانگاردی، قیمت آلومینیوم"
+        keywords_en: "Guinea bauxite, Nimba Mining Company, alumina refinery, Sangaredi, aluminium price"
+        title_fa: "تصویب توافق‌نامه‌ی ۲۵ ساله‌ی استخراج بوکسیت نیمبا ماینینگ در گینه"
+        title_en: "Guinea ratifies Nimba Mining's 25-year bauxite agreement"
+        summary_fa: "گینه توافق ۲۵ ساله‌ی شرکت دولتی نیمبا ماینینگ را قانونی کرد؛ پالایشگاه آلومینا هم در برنامه است. منبع: باشگاه آلومینیوم به نقل از فلزات آنلاین."
+        summary_en: "Guinea has ratified a 25-year agreement with state miner Nimba, with an alumina refinery planned. Source: Aluminium Club, citing Felezat Online."
+        cover_url: /articles/guinea-nimba-mining-bauxite-agreement/cover.jpg
+        body_fa: |
+          <p>گینه، از مهم‌ترین تأمین‌کنندگان بوکسیت جهان، مدیریت بخشی از ذخایر خود را برای ۲۵ سال به شرکت دولتی نیمبا ماینینگ (NMC) سپرده است. مامادی دومبویا، رئیس‌جمهور این کشور، ۱۹ دسامبر قانون تصویب توافق‌نامه را امضا کرد. مجلس ملی نیز اوایل همین ماه به آن رأی داده بود.</p>
+          <h2>توافق‌نامه چه چیزی را دربر می‌گیرد؟</h2>
+          <ul>
+          <li>استخراج، حمل‌ونقل و بازاریابی بوکسیت در منطقه‌ی سانگاردی بر عهده‌ی نیمبا ماینینگ است.</li>
+          <li>ساخت پالایشگاه آلومینا با ظرفیت سالانه ۱٫۲ میلیون تن در دستور کار قرار دارد و انتظار می‌رود تولید آن از سال ۲۰۳۱ آغاز شود.</li>
+          <li>کمیته‌ی معادن مجلس خواهان زمان‌بندی الزام‌آور برای ساخت پالایشگاه شده است.</li>
+          <li>گزارش پارلمانی بر نظارت دقیق‌تر بر معدن‌کاری، به‌ویژه دریافت درآمدهای معدنی و حفاظت از جوامع محلی، تأکید دارد.</li>
+          </ul>
+          <h2>پیشینه</h2>
+          <p>نیمبا ماینینگ در آگوست ۲۰۲۵ تأسیس شد. دولت گینه پس از لغو امتیاز شرکت گینه آلومینا کورپوریشن (GAC)، ذخایر تینگویلی‌نتا را به این شرکت واگذار کرد.</p>
+          <h2>تحلیل الان‌فلز</h2>
+          <p><strong>سیاست گینه:</strong> این تصمیم نشان می‌دهد دولت می‌خواهد سهم بیشتری از ارزش بوکسیت را در داخل کشور نگه دارد و به‌جای صادرات ماده‌ی خام، به سمت فرآوری برود. احتمالاً شرکت‌های خارجی فعال در گینه نیز با انتظارهای بیشتری برای سرمایه‌گذاری در فرآوری روبه‌رو می‌شوند.</p>
+          <p><strong>اثر کوتاه‌مدت:</strong> ذخایر پیش‌تر در اختیار نیمبا بوده و این قانون بیشتر چارچوب حقوقی آن را تثبیت می‌کند. بنابراین برآورد ما این است که اثر فوری آن بر قیمت آلومینا و آلومینیوم محدود باشد.</p>
+          <p><strong>اثر بلندمدت:</strong> معمولاً حدود دو تن آلومینا برای تولید یک تن آلومینیوم لازم است؛ پس ظرفیت ۱٫۲ میلیون تنی می‌تواند خوراک تقریباً ۶۰۰ هزار تن فلز در سال باشد. اگر پالایشگاه طبق برنامه ساخته شود، عرضه‌ی آلومینا متنوع‌تر می‌شود. برای بازار ایران که به تأمین آلومینا حساس است، دنبال کردن این روند اهمیت دارد.</p>
+          <p><strong>ریسک‌ها:</strong> تأمین سرمایه، برق و زیرساخت، و پیامدهای لغو امتیاز قبلی می‌توانند زمان‌بندی را عقب بیندازند. تا زمان ساخت پالایشگاه، تاریخ ۲۰۳۱ یک هدف است.</p>
+          <p>برای دنبال کردن بازار، <a href="/prices/aluminum">قیمت آلومینیوم امروز</a> و <a href="/analysis">تحلیل‌ها و اخبار بازار فلزات</a> را ببینید.</p>
+          <p><em>منبع خبر: باشگاه آلومینیوم به نقل از فلزات آنلاین. متن با بازنویسی تنظیم شده است. تحلیل، برآورد و اطلاعات بازار است و توصیه‌ی خرید یا فروش نیست.</em></p>
+        body_en: |
+          <p>Guinea, one of the world's most important bauxite suppliers, has given its state-owned Nimba Mining Company (NMC) a 25-year framework for part of its reserves. President Mamady Doumbouya signed the law ratifying the agreement on 19 December, after the National Assembly had voted for it earlier in the month.</p>
+          <h2>What the agreement covers</h2>
+          <ul>
+          <li>Nimba Mining is in charge of mining, transporting and marketing bauxite in the Sangaredi area.</li>
+          <li>An alumina refinery of 1.2 million tonnes a year is planned, with output expected from 2031.</li>
+          <li>The parliament's mining committee has asked for a binding timetable for building the refinery.</li>
+          <li>The parliamentary report stresses closer oversight of mining, especially the collection of mining revenue and the protection of local communities.</li>
+          </ul>
+          <h2>Background</h2>
+          <p>Nimba Mining was set up in August 2025. It took over the Tinguilinta deposits after the government withdrew the concession of Guinea Alumina Corporation (GAC).</p>
+          <h2>Alan Felez analysis</h2>
+          <p><strong>Guinea's policy:</strong> the decision suggests the government wants to keep more of the value of its bauxite at home and move from exporting ore towards processing it. Foreign miners in Guinea will probably face stronger expectations to invest in processing too.</p>
+          <p><strong>Short term:</strong> Nimba already held the deposits, and the law mainly settles the legal framework. Our estimate is that the immediate effect on alumina and aluminium prices will be limited.</p>
+          <p><strong>Long term:</strong> about two tonnes of alumina are usually needed for one tonne of aluminium, so 1.2 million tonnes could feed roughly 600,000 tonnes of metal a year. If the refinery is built on time, alumina supply becomes more diverse. This matters for Iran's market, which is sensitive to alumina supply.</p>
+          <p><strong>Risks:</strong> finance, power, infrastructure and the fallout from the withdrawn concession could delay the schedule. Until the refinery is built, 2031 is a target.</p>
+          <p>To follow the market, see <a href="/en/prices/aluminum">today's aluminium price</a> and <a href="/en/analysis">metal market analysis and news</a>.</p>
+          <p><em>News source: Aluminium Club, citing Felezat Online. Rewritten in our own words. The analysis is market information and an estimate, not advice to buy or sell.</em></p>
