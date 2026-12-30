@@ -3447,6 +3447,7 @@ export interface components {
         };
         SiteInfo: {
             launchGold?: components["schemas"]["LaunchGold"];
+            welcomeGold?: components["schemas"]["WelcomeGold"];
             /** @description The English site at /en is public (flag locale.en). Off: /en redirects to Persian */
             englishSite: boolean;
             contact: components["schemas"]["ContactInfo"];
@@ -3457,6 +3458,10 @@ export interface components {
             /** @description Show the licenses page and its footer link (flag page.licenses) */
             licensesPage: boolean;
             enamad?: components["schemas"]["Enamad"];
+        };
+        /** @description The welcome gift is on (flag welcome.gold, after the launch gift): an account registering for the first time gets this many days of Gold for free. Left out otherwise */
+        WelcomeGold: {
+            days: number;
         };
         /** @description The launch gift is on (flag launch.gold): every account gets Gold for free until endsAt. Left out once it ends or the flag is off. */
         LaunchGold: {

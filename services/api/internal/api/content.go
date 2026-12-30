@@ -42,6 +42,9 @@ const flagEnglishSite = "locale.en"
 // flagLaunchGold: the free-Gold launch gift is on (migration 00296, internal/subscription).
 const flagLaunchGold = "launch.gold"
 
+// flagWelcomeGold: a free week of Gold for new accounts once the launch gift is over (migration 00341).
+const flagWelcomeGold = "welcome.gold"
+
 // ListArticles lists published articles. Locked ones are teasers: the list never carries bodies anyway.
 func (s *Server) ListArticles(ctx context.Context, req ListArticlesRequestObject) (ListArticlesResponseObject, error) {
 	p := req.Params
@@ -335,6 +338,11 @@ func (s *Server) GetSite(ctx context.Context, req GetSiteRequestObject) (GetSite
 		return nil, fmt.Errorf("feature flag: %w", err)
 	} else if end := subscription.LaunchGoldEnds; on && time.Now().Before(end) {
 		info.LaunchGold = &LaunchGold{EndsAt: end}
+	}
+	if on, err := s.q.FeatureEnabled(ctx, flagWelcomeGold); err != nil {
+		return nil, fmt.Errorf("feature flag: %w", err)
+	} else if on && !time.Now().Before(subscription.LaunchGoldEnds) {
+		info.WelcomeGold = &WelcomeGold{Days: subscription.WelcomeGoldDays}
 	}
 	return GetSite200JSONResponse(info), nil
 }

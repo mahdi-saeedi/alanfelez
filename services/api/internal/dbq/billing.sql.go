@@ -604,6 +604,45 @@ func (q *Queries) GrantLaunchGold(ctx context.Context, arg GrantLaunchGoldParams
 	return result.RowsAffected(), nil
 }
 
+const grantWelcomeGold = `-- name: GrantWelcomeGold :execrows
+INSERT INTO app.subscriptions (user_id, plan_code, starts_at, ends_at, origin, note)
+SELECT $1::uuid, 'gold', now(), $2::timestamptz, 'manual', 'welcome-gift'
+WHERE coalesce((SELECT enabled FROM app.feature_flags WHERE key = 'welcome.gold'), false)
+  AND NOT EXISTS (SELECT 1 FROM app.subscriptions s WHERE s.user_id = $1::uuid)
+  AND NOT EXISTS (
+    SELECT 1 FROM app.users u
+    WHERE (u.id = $1::uuid OR u.username = $3::text)
+      AND u.created_at < $4::timestamptz
+  )
+  AND NOT EXISTS (
+    SELECT 1 FROM app.subscriptions s JOIN app.users u ON u.id = s.user_id
+    WHERE u.username = $3::text AND s.note IN ('launch-gift', 'welcome-gift')
+  )
+ON CONFLICT DO NOTHING
+`
+
+type GrantWelcomeGoldParams struct {
+	UserID          pgtype.UUID
+	EndsAt          pgtype.Timestamptz
+	Username        string
+	RegisteredAfter pgtype.Timestamptz
+}
+
+// The welcome gift: Gold until $3 for a new account: it never had a subscription, and neither it nor another account with
+// the same mobile was here before $4 (the end of the launch gift). Nothing when the flag welcome.gold is off.
+func (q *Queries) GrantWelcomeGold(ctx context.Context, arg GrantWelcomeGoldParams) (int64, error) {
+	result, err := q.db.Exec(ctx, grantWelcomeGold,
+		arg.UserID,
+		arg.EndsAt,
+		arg.Username,
+		arg.RegisteredAfter,
+	)
+	if err != nil {
+		return 0, err
+	}
+	return result.RowsAffected(), nil
+}
+
 const insertNotification = `-- name: InsertNotification :one
 INSERT INTO app.notifications (user_id, channel, template, recipient, body, status, provider, cost_rial, error, dedupe_key)
 VALUES ($1, 'sms', $2, $3, $4, $5, $6, $7, $8, $9)

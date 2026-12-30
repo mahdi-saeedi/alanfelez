@@ -223,6 +223,9 @@ type Querier interface {
 	// The launch gift: Gold until $2 for an account that has no running plan and never got the gift. Does nothing when the
 	// flag launch.gold is off. The unique index makes two requests at once safe.
 	GrantLaunchGold(ctx context.Context, arg GrantLaunchGoldParams) (int64, error)
+	// The welcome gift: Gold until $3 for a new account: it never had a subscription, and neither it nor another account with
+	// the same mobile was here before $4 (the end of the launch gift). Nothing when the flag welcome.gold is off.
+	GrantWelcomeGold(ctx context.Context, arg GrantWelcomeGoldParams) (int64, error)
 	// Users with SMS on and a phone who ticked this metal at sign-up or paid SMS for it: the IME "updated" SMS. Plan
 	// checked in Go.
 	ImeSmsSubscribers(ctx context.Context, arg ImeSmsSubscribersParams) ([]ImeSmsSubscribersRow, error)

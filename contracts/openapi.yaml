@@ -4585,6 +4585,7 @@ components:
       required: [contact, social, licensesPage, englishSite]
       properties:
         launchGold: { $ref: '#/components/schemas/LaunchGold' }
+        welcomeGold: { $ref: '#/components/schemas/WelcomeGold' }
         englishSite: { type: boolean, description: 'The English site at /en is public (flag locale.en). Off: /en redirects to Persian' }
         contact: { $ref: '#/components/schemas/ContactInfo' }
         social:
@@ -4594,6 +4595,14 @@ components:
         licensesPage: { type: boolean, description: Show the licenses page and its footer link (flag page.licenses) }
         enamad: { $ref: '#/components/schemas/Enamad' }
 
+    WelcomeGold:
+      type: object
+      description: >-
+        The welcome gift is on (flag welcome.gold, after the launch gift): an account registering for the first time gets
+        this many days of Gold for free. Left out otherwise
+      required: [days]
+      properties:
+        days: { type: integer }
     LaunchGold:
       type: object
       description: >-
