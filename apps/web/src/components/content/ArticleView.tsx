@@ -11,7 +11,8 @@ import { JsonLd } from "@/components/JsonLd";
 import { SITE_URL } from "@/lib/site";
 import { getArticle, getArticles } from "@/lib/content";
 import { relatedAfter } from "@/lib/related-articles";
-import { formOf } from "@/lib/price-landing";
+import { formOf, PRICE_FORMS, formKey } from "@/lib/price-landing";
+import { formsExplainedBy } from "@/lib/related-guides";
 import { Cover, KeywordChips, Meta, RichText, TopicChip } from "@/components/content/parts";
 import { Locked } from "@/components/Locked";
 import { VideoPoster } from "@/components/content/VideoPoster";
@@ -44,6 +45,10 @@ export async function ArticleView({ locale, slug, section }: { locale: Locale; s
   const insight = a.type === "analysis" || a.type === "forecast";
   // More on the same metal (or category) at the end, so a reader (or a locked one) has somewhere to go next.
   const related = relatedAfter(a.slug, (await getArticles(locale, { ...(educational ? { type: ["article"] } : {}), ...(a.metal ? { metal: a.metal.slug } : a.category ? { category: a.category.slug } : {}), limit: 50 }))?.items ?? [], 3);
+  // A guide points at the price pages of the products it explains (iron beams, sheets, ingots…).
+  const explained = educational ? formsExplainedBy(a.slug) : [];
+  const forms = PRICE_FORMS.filter((f) => explained.includes(formKey(f)));
+  const formTitles = forms.length ? await getTranslations({ locale, namespace: "seo.forms" }) : undefined;
   const url = `${SITE_URL}${locale === "en" ? "/en" : ""}${articleHref(a)}`;
 
   // A named person only: the team's byline («تحریریه الان‌فلز», and every analysis/forecast, shown as the team's) is the site.
@@ -122,6 +127,13 @@ export async function ArticleView({ locale, slug, section }: { locale: Locale; s
             <Link href={`/prices/${a.metal.slug}/scrap`} className="mt-2 block text-gold-dark underline underline-offset-4 hover:text-gold">{t("analysis.scrapPriceLink", { metal: a.metal.name })}</Link>
           )}
         </p>
+      )}
+      {formTitles && (
+        <ul className="mt-2 space-y-2 text-sm font-bold">
+          {forms.map((f) => (
+            <li key={formKey(f)}><Link href={`/prices/${f.metal}/${f.slug}`} className="text-gold-dark underline underline-offset-4 hover:text-gold">{formTitles(`${formKey(f)}.h1`)}</Link></li>
+          ))}
+        </ul>
       )}
       {insight && <p className="mt-8 rounded-card border border-border bg-surface-2 p-4 text-xs leading-6 text-text-2">{t("analysis.disclaimer")}</p>}
       {/* Stars and comments for readers of the article (client, 2026-11-02): the experts' analyses are Gold. */}

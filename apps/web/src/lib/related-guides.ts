@@ -1,7 +1,8 @@
 /**
  * Articles worth reading next to a product-type price page (SEO internal links, daily routine 2026-12-21): the guide that
  * explains the product or its price, never a price number. Keys are `formKey` («aluminum-ingot»); the titles are in the
- * `prices.guideTitles` messages (the articles' own titles) and the articles are the seed ones of config/seed/reference/66 and 70.
+ * `prices.guideTitles` messages (the articles' own titles) and the articles are the seed ones of config/seed/reference/66, 68 and 70. A form's first article also links
+ * back to the form's price page.
  */
 export const RELATED_GUIDES: Record<string, string[]> = {
   "aluminum-ingot": ["ingot-billet-slab-difference", "aluminum-ingot-purity-grades", "aluminum-price-factors", "ime-how-it-works"],
@@ -20,14 +21,16 @@ export const RELATED_GUIDES: Record<string, string[]> = {
   "lead-scrap": ["lead-battery-scrap-recycling", "how-scrap-price-is-calculated"],
   "cast-iron-scrap": ["cast-iron-scrap-types", "how-scrap-price-is-calculated"],
   "iron-rebar": ["rebar-types-iran", "ime-how-it-works"],
-  // The other iron forms (beam, sheet, angle, channel, billet, slab, sponge iron, ore) have no article of their own yet:
-  // the general ones that help any price reader.
-  "iron-beam": ["how-to-read-metal-price-chart", "dollar-effect-on-metal-prices"],
-  "iron-sheet": ["how-to-read-metal-price-chart", "dollar-effect-on-metal-prices"],
-  "iron-angle": ["how-to-read-metal-price-chart", "dollar-effect-on-metal-prices"],
-  "iron-channel": ["how-to-read-metal-price-chart", "dollar-effect-on-metal-prices"],
+  "iron-beam": ["iron-beam-angle-channel-guide", "how-to-read-metal-price-chart"],
+  "iron-angle": ["iron-beam-angle-channel-guide", "how-to-read-metal-price-chart"],
+  "iron-channel": ["iron-beam-angle-channel-guide", "how-to-read-metal-price-chart"],
+  "iron-sheet": ["steel-sheet-hot-cold-galvanized", "dollar-effect-on-metal-prices"],
+  // The other iron forms (billet, slab, sponge iron, ore) share general articles.
   "iron-billet": ["ingot-billet-slab-difference", "ime-how-it-works", "how-to-read-metal-price-chart"],
   "iron-slab": ["ingot-billet-slab-difference", "ime-how-it-works", "how-to-read-metal-price-chart"],
   "iron-sponge-iron": ["ime-how-it-works", "how-to-read-metal-price-chart"],
   "iron-iron-ore": ["ime-how-it-works", "how-to-read-metal-price-chart"],
 };
+
+/** The product types this article is the first guide of, for the article's links back to their price pages. */
+export const formsExplainedBy = (slug: string): string[] => Object.keys(RELATED_GUIDES).filter((k) => RELATED_GUIDES[k]![0] === slug && !k.endsWith("-scrap"));
