@@ -1299,43 +1299,43 @@
       },
       "aluminum-scrap": {
         "h1": "Aluminium scrap price",
-        "title": "Aluminium scrap price today in Iran, by type",
-        "description": "Types of aluminium scrap and their prices in the Iranian market, with the source and the last update.",
+        "title": "Aluminium scrap price today: soft, hard, profile, cans",
+        "description": "Aluminium scrap prices in Iran (soft, hard, profile, utensil, wheels, cans) with source and update time, and what each grade is.",
         "subtitle": "Types of aluminium scrap in the Iranian market, with the source and the last update.",
         "intro": "The price of aluminium scrap depends on its type, alloy, cleanliness, moisture and delivery point, so each row above is one type. Open-market prices show in this table for subscribers. Prices are market information and estimates."
       },
       "copper-scrap": {
         "h1": "Copper scrap price",
-        "title": "Copper scrap price today in Iran, by type",
-        "description": "Types of copper scrap and their prices in the Iranian market, with the source and the last update.",
+        "title": "Copper scrap price today: bright cable, armature, pipe",
+        "description": "Copper scrap prices in Iran (bright cable, telecom, armature, pipe, melting grade) with source and update time, and what each grade is.",
         "subtitle": "Types of copper scrap in the Iranian market, with the source and the last update.",
         "intro": "The price of copper scrap depends on its type, alloy, cleanliness, moisture and delivery point, so each row above is one type. Open-market prices show in this table for subscribers. Prices are market information and estimates."
       },
       "iron-scrap": {
         "h1": "Iron scrap price",
-        "title": "Iron scrap price today in Iran, by type",
-        "description": "Types of iron scrap and their prices in the Iranian market, with the source and the last update.",
+        "title": "Iron scrap price today: special, light and turnings",
+        "description": "Iron scrap prices in Iran (special, light, galvanised, alloy, turnings) with source and update time, and what each grade is.",
         "subtitle": "Types of iron scrap in the Iranian market, with the source and the last update.",
         "intro": "The price of iron scrap depends on its type, alloy, cleanliness, moisture and delivery point, so each row above is one type. Open-market prices show in this table for subscribers. Prices are market information and estimates."
       },
       "brass-scrap": {
         "h1": "Brass scrap price",
-        "title": "Brass scrap price today in Iran, by type",
-        "description": "Types of brass scrap and their prices in the Iranian market, with the source and the last update.",
+        "title": "Brass scrap price today: clippings, yellow and mixed",
+        "description": "Brass scrap prices in Iran (clippings, yellow, white, turnings, radiators, mixed) with source and update time.",
         "subtitle": "Types of brass scrap in the Iranian market, with the source and the last update.",
         "intro": "The price of brass scrap depends on its type, alloy, cleanliness, moisture and delivery point, so each row above is one type. Open-market prices show in this table for subscribers. Prices are market information and estimates."
       },
       "lead-scrap": {
         "h1": "Lead scrap price",
-        "title": "Lead scrap price today in Iran, by type",
-        "description": "Types of lead scrap and their prices in the Iranian market, with the source and the last update.",
+        "title": "Lead scrap price today: hard, soft and old batteries",
+        "description": "Lead scrap and spent battery prices in Iran with source and update time, and what each grade is.",
         "subtitle": "Types of lead scrap in the Iranian market, with the source and the last update.",
         "intro": "The price of lead scrap depends on its type, alloy, cleanliness, moisture and delivery point, so each row above is one type. Open-market prices show in this table for subscribers. Prices are market information and estimates."
       },
       "cast-iron-scrap": {
         "h1": "Cast iron scrap price",
-        "title": "Cast iron scrap price today in Iran, by type",
-        "description": "Types of cast iron scrap and their prices in the Iranian market, with the source and the last update.",
+        "title": "Cast iron scrap price today: small, large and ductile",
+        "description": "Cast iron scrap prices in Iran (small, large, ductile, turnings, Ni-Hard) with source and update time.",
         "subtitle": "Types of cast iron scrap in the Iranian market, with the source and the last update.",
         "intro": "The price of cast iron scrap depends on its type, alloy, cleanliness, moisture and delivery point, so each row above is one type. Open-market prices show in this table for subscribers. Prices are market information and estimates."
       },
@@ -1607,5 +1607,297 @@
       }
     }
   },
-  "phoneLabels": { "ceo": "CEO", "executive": "Executive manager", "support": "Support", "sales": "Sales" }
+  "phoneLabels": { "ceo": "CEO", "executive": "Executive manager", "support": "Support", "sales": "Sales" },
+  "scrapGuide": {
+    "typesHeading": "Types of {metal} scrap",
+    "faqHeading": "Frequently asked questions",
+    "metals": {
+      "aluminum-scrap": "aluminium",
+      "copper-scrap": "copper",
+      "iron-scrap": "iron",
+      "brass-scrap": "brass",
+      "lead-scrap": "lead",
+      "cast-iron-scrap": "cast iron"
+    },
+    "aluminum-scrap": {
+      "types": {
+        "aluminum-soft-scrap": {
+          "name": "Mixed soft aluminium scrap",
+          "text": "A mix of soft, formable pieces such as sheet, wire and cutting offcuts, usually wrought alloys. Paint, screws, iron and rubber in the load lower its value."
+        },
+        "aluminum-profile": {
+          "name": "Profile (extrusion) scrap",
+          "text": "Offcuts and lengths of window, door and industrial profiles. The alloy is fairly uniform, so it sells better once rubber seals, thermal strips and iron fittings are removed."
+        },
+        "aluminum-utensil": {
+          "name": "Utensil aluminium",
+          "text": "Old pots, pans and other aluminium kitchenware. Handles, screws, non-stick coating and burnt grease count as impurities and are reflected in the offer."
+        },
+        "aluminum-dry": {
+          "name": "Mixed hard aluminium scrap",
+          "text": "Cast parts that break rather than bend, such as gearbox housings and machine parts. They contain more silicon and mostly go back into casting. Keep them apart from soft scrap."
+        },
+        "aluminum-can": {
+          "name": "Used beverage cans",
+          "text": "Drink cans. Light and bulky, usually baled for transport. Moisture, leftover liquid, grit and mixed-in steel cans reduce the useful weight."
+        },
+        "aluminum-ring": {
+          "name": "Aluminium wheel scrap",
+          "text": "Car and motorcycle wheels, a clean and well-known casting alloy. Balance weights, valves, tyre rubber and heavy paint should be removed or allowed for."
+        },
+        "aluminum-piston": {
+          "name": "Piston and cylinder head scrap",
+          "text": "Engine parts with high silicon content. Steel pins, liners, valve seats and engine oil are the main impurities."
+        },
+        "aluminum-radiator": {
+          "name": "Aluminium radiator scrap",
+          "text": "Car and air-conditioner radiators. Units with copper tubes, plastic tanks or steel frames are not priced like clean ones."
+        },
+        "aluminum-soft-turnings": {
+          "name": "Soft aluminium turnings",
+          "text": "Chips from turning and milling soft alloys. Their large surface means higher melting loss. Cutting oil, coolant and iron chips lower the value."
+        },
+        "aluminum-dry-turnings": {
+          "name": "Hard aluminium turnings",
+          "text": "Chips from machining cast parts. As with soft turnings, being dry and free of iron matters, and the two should not be mixed."
+        }
+      },
+      "faq": {
+        "1": {
+          "q": "What is the difference between soft and hard aluminium scrap?",
+          "a": "Soft aluminium bends and usually comes from sheet, wire and profile. Hard aluminium is cast, holds more silicon and breaks. The two are bought separately."
+        },
+        "2": {
+          "q": "How can I get a better offer for aluminium scrap?",
+          "a": "Sort the grades, take out iron, rubber and plastic, and keep the load dry. A uniform load is easier to price."
+        },
+        "3": {
+          "q": "Where can I see today's scrap price?",
+          "a": "The table on this page shows each price with its source and last update time. Some open-market rows are for subscribers. Prices are market information and estimates; what you are offered depends on the quality of the load and the delivery point."
+        }
+      }
+    },
+    "copper-scrap": {
+      "types": {
+        "copper-red": {
+          "name": "Bare bright red cable copper",
+          "text": "Stripped copper conductor from power cable and wire: bright, with no tin, solder or burning. It is normally the cleanest and most valued grade of copper scrap."
+        },
+        "copper-telecom": {
+          "name": "Telecom copper",
+          "text": "Fine strands from telephone cables. They may be tinned or still carry insulation and cable gel, which affects how much copper the load really holds."
+        },
+        "copper-armature": {
+          "name": "Armature (motor winding) copper",
+          "text": "Varnished wire from the windings of electric motors, transformers and alternators. Varnish, insulating paper, grease and burning price it below cable copper."
+        },
+        "copper-pipe-scrap": {
+          "name": "Copper pipe scrap",
+          "text": "Pipe from air conditioners, refrigerators and plumbing. Brass fittings, solder, insulation and scale inside the pipe have to be allowed for."
+        },
+        "copper-melted": {
+          "name": "Melting-grade copper",
+          "text": "Oxidised, painted, soldered or mixed pieces that need remelting and refining. The price follows how much copper can be recovered."
+        },
+        "copper-mill": {
+          "name": "Granulated (milled) copper",
+          "text": "Copper granules produced by chopping cable and separating the insulation. The less plastic and other metal left in it, the more it is worth."
+        }
+      },
+      "faq": {
+        "1": {
+          "q": "Which copper scrap is worth most?",
+          "a": "Normally bright bare red cable copper with no insulation, tin or solder. Varnished, soldered or mixed loads sit below it."
+        },
+        "2": {
+          "q": "Should I burn the insulation off cable?",
+          "a": "No. Burning gives off toxic fumes and oxidises the copper, lowering its value. Strip it by hand or with a stripping machine."
+        },
+        "3": {
+          "q": "Where can I see today's scrap price?",
+          "a": "The table on this page shows each price with its source and last update time. Some open-market rows are for subscribers. Prices are market information and estimates; what you are offered depends on the quality of the load and the delivery point."
+        }
+      }
+    },
+    "iron-scrap": {
+      "types": {
+        "iron-special": {
+          "name": "Special iron scrap",
+          "text": "Thick, clean, sized pieces that can be charged straight into a furnace. Suitable dimensions and no closed pipes, soil or heavy rust are the main tests. Exact grade definitions differ between buyers."
+        },
+        "iron-super-special": {
+          "name": "Super special iron scrap",
+          "text": "A better version of special scrap: thicker, more uniform and cleaner, such as industrial offcuts of beams and heavy plate."
+        },
+        "iron-galvanized": {
+          "name": "New galvanised scrap",
+          "text": "Offcuts of galvanised sheet from ductwork and workshops. The zinc coating fumes during melting, so it is traded apart from plain steel."
+        },
+        "iron-alloy": {
+          "name": "Alloy steel scrap",
+          "text": "Alloy steels such as gears, springs, shafts and dies. The value depends on the alloy, so sell it separately and with an analysis where possible."
+        },
+        "iron-light": {
+          "name": "Light iron scrap",
+          "text": "Thin sections, worn sheet, appliances and light structures. Bulky for its weight and often baled before transport."
+        },
+        "iron-loose-turnings": {
+          "name": "Loose curly turnings",
+          "text": "Long, curly lathe turnings. Bulky, usually oily and quick to oxidise, so being dry and free of other metals matters."
+        },
+        "iron-tin-new": {
+          "name": "New loose tinplate",
+          "text": "Unbaled new tinplate offcuts from can makers. It carries a tin coating and does not suit every furnace."
+        },
+        "iron-oily-sheet": {
+          "name": "Cold-rolled (“oily”) sheet scrap",
+          "text": "In the Iranian market this usually means offcuts of cold-rolled sheet, called «oily sheet»: thin, clean and rust-free. Confirm the exact meaning with your buyer."
+        },
+        "iron-doors": {
+          "name": "Iron door and window scrap",
+          "text": "Old doors, windows and grilles from demolition. Glass, putty, wood and thick paint should be removed."
+        },
+        "iron-chip-turnings": {
+          "name": "Chip turnings",
+          "text": "Short, small machining chips. Denser than curly turnings and easier to haul and charge; oil and moisture still count."
+        }
+      },
+      "faq": {
+        "1": {
+          "q": "How is iron scrap graded?",
+          "a": "Mostly by thickness, size, cleanliness and density. Grade names and limits differ between buyers and mills, so ask for the buyer's criteria before selling."
+        },
+        "2": {
+          "q": "What lowers the price of iron scrap?",
+          "a": "Soil, heavy rust, oil, attached concrete, sealed containers and mixed-in metals."
+        },
+        "3": {
+          "q": "Where can I see today's scrap price?",
+          "a": "The table on this page shows each price with its source and last update time. Some open-market rows are for subscribers. Prices are market information and estimates; what you are offered depends on the quality of the load and the delivery point."
+        }
+      }
+    },
+    "brass-scrap": {
+      "types": {
+        "brass-clippings": {
+          "name": "Brass clippings",
+          "text": "Offcuts from cutting brass sheet and strip in workshops. New, clean and of a known alloy, so among the best brass loads."
+        },
+        "brass-yellow-scrap": {
+          "name": "Yellow brass scrap",
+          "text": "Yellow brass taps, fittings and parts. Washers, iron, plastic and plating have to be allowed for."
+        },
+        "brass-white": {
+          "name": "White brass scrap",
+          "text": "Brass paler than yellow brass. Its composition differs and it is priced separately, so do not mix the two."
+        },
+        "brass-turnings": {
+          "name": "Brass turnings",
+          "text": "Chips from machining brass. Oil, moisture and iron chips reduce the value; a magnet is a useful first check."
+        },
+        "brass-radiator": {
+          "name": "Brass radiators",
+          "text": "Old copper-brass car radiators. Solder, steel frames and scale put them below clean brass."
+        },
+        "brass-mixed": {
+          "name": "Mixed brass",
+          "text": "A mix of different brass items. The better it is sorted, the better the offer."
+        }
+      },
+      "faq": {
+        "1": {
+          "q": "How do I tell brass from copper and iron?",
+          "a": "A magnet does not stick to brass. Brass is golden yellow while copper is reddish. For a large load, an instrument analysis is the reliable way."
+        },
+        "2": {
+          "q": "What drives brass scrap prices?",
+          "a": "The alloy, how clean the load is, how much solder and iron it carries and the delivery point, along with copper and zinc prices, the two main metals in brass."
+        },
+        "3": {
+          "q": "Where can I see today's scrap price?",
+          "a": "The table on this page shows each price with its source and last update time. Some open-market rows are for subscribers. Prices are market information and estimates; what you are offered depends on the quality of the load and the delivery point."
+        }
+      }
+    },
+    "lead-scrap": {
+      "types": {
+        "lead-hard": {
+          "name": "Hard lead scrap",
+          "text": "Harder lead, usually containing antimony, such as battery grids and terminals and some castings."
+        },
+        "lead-soft": {
+          "name": "Soft lead scrap",
+          "text": "Near-pure lead that bends easily, such as lead sheet and cable sheathing. Usually worth more than hard lead."
+        },
+        "lead-battery-dry": {
+          "name": "Dry battery scrap",
+          "text": "Spent lead batteries drained of acid. Do not open or melt them yourself: lead and acid are toxic and recycling belongs in a licensed plant."
+        },
+        "lead-battery-motor": {
+          "name": "Motorcycle battery scrap",
+          "text": "Small motorcycle batteries. Their lead-to-plastic ratio differs from large batteries, so they are usually priced separately."
+        }
+      },
+      "faq": {
+        "1": {
+          "q": "What is the difference between hard and soft lead?",
+          "a": "Soft lead is nearly pure and bends. Hard lead is a stiffer alloy, usually with antimony. They are priced separately."
+        },
+        "2": {
+          "q": "How should I hand in old batteries?",
+          "a": "Keep them upright and intact, do not drain the acid yourself, and give them to a buyer or licensed recycler."
+        },
+        "3": {
+          "q": "Where can I see today's scrap price?",
+          "a": "The table on this page shows each price with its source and last update time. Some open-market rows are for subscribers. Prices are market information and estimates; what you are offered depends on the quality of the load and the delivery point."
+        }
+      }
+    },
+    "cast-iron-scrap": {
+      "types": {
+        "cast-iron-scrap": {
+          "name": "Cast iron scrap",
+          "text": "Broken or worn cast parts such as engine blocks and covers. Unlike steel it is brittle and breaks under impact."
+        },
+        "cast-iron-small": {
+          "name": "Small cast iron scrap",
+          "text": "Small cast pieces that fit straight into an induction furnace. Soil, oil and mixed-in steel lower the value."
+        },
+        "cast-iron-large": {
+          "name": "Large cast iron scrap",
+          "text": "Large pieces that must be broken before melting; the cost of breaking affects the price."
+        },
+        "cast-iron-ductile-small": {
+          "name": "Small ductile iron scrap",
+          "text": "Small ductile iron pieces, such as some car parts. Its composition differs from grey iron, so keep it separate."
+        },
+        "cast-iron-ductile-large": {
+          "name": "Large ductile iron scrap",
+          "text": "Large ductile items such as pipe and fittings. Tougher, and harder to cut up than grey iron."
+        },
+        "cast-iron-turnings": {
+          "name": "Cast iron turnings",
+          "text": "Chips from machining cast iron. Fine and powdery, quick to rust, so dryness matters."
+        },
+        "cast-iron-ni-hard": {
+          "name": "Ni-Hard scrap",
+          "text": "Hard white iron with nickel and chromium, such as mill liners and wear parts. Traded separately because of its alloying elements."
+        }
+      },
+      "faq": {
+        "1": {
+          "q": "How do I tell cast iron from steel?",
+          "a": "Cast iron is brittle, breaks under a blow and shows a dark grainy fracture. Steel usually bends."
+        },
+        "2": {
+          "q": "What do small and large loads mean?",
+          "a": "Small pieces go straight into the furnace; large ones must be broken first. That is why they are priced separately."
+        },
+        "3": {
+          "q": "Where can I see today's scrap price?",
+          "a": "The table on this page shows each price with its source and last update time. Some open-market rows are for subscribers. Prices are market information and estimates; what you are offered depends on the quality of the load and the delivery point."
+        }
+      }
+    }
+  }
 }

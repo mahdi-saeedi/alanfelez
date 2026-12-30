@@ -1,0 +1,49 @@
+# «ضایعات روی» guide (owner 2026-12-30, scrap keywords): zinc has no scrap price rows (hidden, migration 00060), so this
+# article answers the search without a price table or any number. The cover reuses a related article's.
+# insert_missing: added once; afterwards it is an ordinary article the client edits or archives in the admin.
+version: 1
+datasets:
+  - name: articles
+    rows:
+      - slug: zinc-scrap-types
+        type: article
+        status: published
+        metal: zinc
+        category: scrap
+        published_days_ago: 0.0006
+        read_minutes: 3
+        author_fa: "تحریریه الان‌فلز"
+        author_en: "Alan Felez Editorial"
+        keywords_fa: "ضایعات روی، ضایعات زاماک، ورق روی، خاکستر روی، سرباره روی، بازیافت روی"
+        keywords_en: "zinc scrap, zamak scrap, zinc sheet, zinc ash, zinc dross, zinc recycling"
+        title_fa: "ضایعات روی چیست؟ انواع آن و آنچه روی قیمت اثر می‌گذارد"
+        title_en: "Zinc scrap: the main kinds and what affects its value"
+        summary_fa: "ورق و لوله‌ی روی، قطعات زاماک، سرباره و خاکستر گالوانیزه: فرق انواع ضایعات روی و نکته‌های فروش آن‌ها."
+        summary_en: "Zinc sheet and pipe, zamak parts, galvanising dross and ash: the main kinds of zinc scrap and what to check before selling."
+        cover_url: /articles/zinc-ingot-grades/cover.jpg
+        body_fa: |
+          <p>ضایعات روی از دو جا می‌آید: قطعه‌های کهنه‌ی ساخته‌شده از روی و آلیاژ آن، و پسماند کارگاه‌هایی که با روی کار می‌کنند. ارزش این‌ها یکسان نیست.</p>
+          <h2>ورق و لوله‌ی روی</h2>
+          <p>ورق‌های پوشش و لوله‌های قدیمی از تمیزترین ضایعات روی‌اند. لحیم، رنگ و قیر چسبیده باید در نظر گرفته شود.</p>
+          <h2>زاماک</h2>
+          <p>زاماک آلیاژ روی با آلومینیوم است و در دستگیره، یراق و قطعه‌های ریخته‌گری تزریقی به کار می‌رود. آبکاری و پیچ و فنر فولادی ناخالصی آن است. زاماک را با روی خالص قاطی نکنید.</p>
+          <h2>سرباره و خاکستر گالوانیزه</h2>
+          <p>در وان گالوانیزه، روی با آهن ترکیب می‌شود و سرباره (دراس) ته وان می‌نشیند و خاکستر روی سطح جمع می‌شود. ارزش این مواد به مقدار روی قابل بازیافت بستگی دارد و معمولاً با آنالیز معامله می‌شود.</p>
+          <h2>ورق گالوانیزه</h2>
+          <p>ورق گالوانیزه بیشتر آهن است و پوشش نازکی از روی دارد. به همین دلیل معمولاً در دسته‌ی <a href="/prices/iron/scrap">ضایعات آهن</a> معامله می‌شود، نه ضایعات روی.</p>
+          <h2>پیش از فروش</h2>
+          <p>انواع را جدا کنید، آهن را با آهن‌ربا بیرون بیاورید و بار را خشک نگه دارید. ذوب کردن خانگی روی دود مضر دارد و توصیه نمی‌شود.</p>
+          <p>قیمت‌های روی را در <a href="/prices/zinc">صفحه‌ی قیمت روی</a> ببینید. قیمت‌ها اطلاعات و برآورد بازار هستند.</p>
+        body_en: |
+          <p>Zinc scrap comes from two places: old items made of zinc and its alloys, and residues from workshops that use zinc. They are not worth the same.</p>
+          <h2>Zinc sheet and pipe</h2>
+          <p>Old roofing sheet and pipe are among the cleanest zinc scrap. Solder, paint and tar have to be allowed for.</p>
+          <h2>Zamak</h2>
+          <p>Zamak is a zinc alloy with aluminium, used for handles, fittings and die castings. Plating, steel screws and springs are its impurities. Do not mix it with pure zinc.</p>
+          <h2>Galvanising dross and ash</h2>
+          <p>In a galvanising bath zinc combines with iron: dross settles at the bottom and ash collects on the surface. Their value depends on the recoverable zinc and they are usually traded on an analysis.</p>
+          <h2>Galvanised sheet</h2>
+          <p>Galvanised sheet is mostly steel with a thin zinc coating, so it is normally traded as <a href="/en/prices/iron/scrap">iron scrap</a>, not zinc scrap.</p>
+          <h2>Before selling</h2>
+          <p>Sort the kinds, pull out iron with a magnet and keep the load dry. Melting zinc at home gives off harmful fumes and is not advised.</p>
+          <p>See zinc prices on the <a href="/en/prices/zinc">zinc price page</a>. Prices are market information and estimates.</p>

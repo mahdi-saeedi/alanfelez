@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Suspense, type ReactNode } from "react";
 import { notFound } from "next/navigation";
 import { NextIntlClientProvider, hasLocale } from "next-intl";
-import { getTranslations, setRequestLocale } from "next-intl/server";
+import { getMessages, getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -48,6 +48,8 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
   const t = await getTranslations();
+  // Long page text that only server components read stays out of what every page sends to the browser.
+  const { scrapGuide: _serverOnly, ...clientMessages } = await getMessages();
   // Base prices feed the ticker and the live provider on every page; pages with paid rows fetch those themselves.
   const prices = await getBasePrices(locale as "fa" | "en");
   // Only what the bar needs goes into the page (lib/ticker.ts), not the whole list.
@@ -57,7 +59,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   return (
     <html lang={locale} dir={locale === "fa" ? "rtl" : "ltr"}>
       <body className="flex min-h-screen flex-col pb-16 lg:pb-0">
-        <NextIntlClientProvider>
+        <NextIntlClientProvider messages={clientMessages}>
           <LivePricesProvider initial={seeds}>
             <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:start-2 focus:top-2 focus:z-50 focus:rounded-lg focus:bg-gold focus:px-4 focus:py-2 focus:font-bold focus:text-graphite">
               {t("nav.skip")}

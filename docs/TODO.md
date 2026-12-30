@@ -188,6 +188,7 @@ Last updated: 2026-12-08 (Release checks pushed images; registry garbage-collect
 - [ ] Google Search Console + Bing: verify the domain (DNS TXT), submit the sitemap.
 
 ## Done (last 30 days)
+- 2026-12-30 SEO scrap keywords, step 1 (owner OK): the 6 scrap price pages explain all 43 scrap types (fa+en) with common questions (FAQ markup), sharper titles, links from «قیمت ضایعات», llms.txt, and a new zinc scrap guide. Owner to read the texts, especially «روغنی» and «برنج سفید بار». Step 2 (own pages for the most searched types) not started.
 - 2026-12-30 SEO: the beam/angle/channel and steel sheet guides link to the price pages they explain (and those price pages list the matching guide first). Tested locally, fa and en, phone width.
 - 2026-12-30 Eight English pages that showed Persian now have English text (migration 00340, owner OK): two scrap articles in full; title, summary and keywords of six analyses made in the admin. Their bodies and the Persian pictures are not translated.
 - 2026-12-30 `/prices` is faster: the overview reads product counts (`GET /v1/prices/summary`) instead of the 1 MB price list (owner OK). On staging; production only on his word.

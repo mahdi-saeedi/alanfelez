@@ -41,6 +41,7 @@ Domestic (Toman) prices are listed without VAT; each price table has a switch th
 - [قیمت بورس کالا](${SITE_URL}/prices?market=ime): metal prices on the Iran Mercantile Exchange, by product and producer
 - [قیمت جهانی فلزات](${SITE_URL}/prices?market=global): world prices
 - [قیمت ضایعات فلزی](${SITE_URL}/prices?category=scrap): scrap rates
+- [قیمت ضایعات آلومینیوم](${SITE_URL}/prices/aluminum/scrap), [قیمت ضایعات مس](${SITE_URL}/prices/copper/scrap), [قیمت ضایعات آهن](${SITE_URL}/prices/iron/scrap), [قیمت ضایعات برنج](${SITE_URL}/prices/brass/scrap), [قیمت ضایعات سرب](${SITE_URL}/prices/lead/scrap), [قیمت ضایعات چدن](${SITE_URL}/prices/cast-iron/scrap): each scrap type explained
 - [قیمت شمش آلومینیوم](${SITE_URL}/prices/aluminum/ingot), [قیمت بیلت آلومینیوم](${SITE_URL}/prices/aluminum/billet), [قیمت مفتول آلومینیوم](${SITE_URL}/prices/aluminum/wire-rod)
 - [قیمت مس کاتد](${SITE_URL}/prices/copper/cathode), [قیمت مفتول مس](${SITE_URL}/prices/copper/wire-rod), [قیمت شمش روی](${SITE_URL}/prices/zinc/ingot)
 - [نمودار قیمت](${SITE_URL}/chart): price charts and history

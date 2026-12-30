@@ -8,6 +8,7 @@ import { getMetals } from "@/lib/content";
 import { SITE_URL } from "@/lib/site";
 import { formKey, formOf } from "@/lib/price-landing";
 import { PricesView } from "@/components/prices/PricesView";
+import { ScrapGuide } from "@/components/prices/ScrapGuide";
 import { Link } from "@/i18n/navigation";
 
 export const dynamic = "force-dynamic";
@@ -62,6 +63,7 @@ export default async function PriceFormPage({ params }: Params) {
           </p>
           <p className="mt-6 text-xs text-text-3">{tp("info")}</p>
         </div>
+        {f.slug === "scrap" && <ScrapGuide locale={locale} formKey={key} />}
       </section>
     </>
   );

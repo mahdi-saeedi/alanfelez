@@ -10,7 +10,7 @@ export const RELATED_GUIDES: Record<string, string[]> = {
   "aluminum-wire-rod": ["aluminum-alloy-series-guide", "aluminum-price-factors"],
   "copper-cathode": ["copper-price-factors", "ime-how-it-works"],
   "copper-wire-rod": ["copper-price-factors"],
-  "zinc-ingot": ["zinc-ingot-grades", "ime-how-it-works"],
+  "zinc-ingot": ["zinc-ingot-grades", "ime-how-it-works", "zinc-scrap-types"],
   "lead-ingot": ["lead-uses-and-safety"],
   "aluminum-sheet": ["aluminum-sheet-types-guide", "aluminum-alloy-series-guide"],
   "aluminum-profile": ["aluminum-alloy-series-guide", "aluminum-price-factors"],
