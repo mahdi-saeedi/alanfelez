@@ -135,6 +135,27 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/v1/prices/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * How many products each metal has, for the /prices overview
+         * @description Public. Product counts per metal and category (plan-hidden products are counted too) and the time of the newest price
+         *     the caller may see. No price or product is returned.
+         */
+        get: operations["getPriceSummary"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/v1/prices/stream": {
         parameters: {
             query?: never;
@@ -2493,6 +2514,20 @@ export interface components {
             /** @description Change in basis points (100 = 1 %) */
             bp: number;
         };
+        PriceSummary: {
+            metals: components["schemas"]["MetalSummary"][];
+        };
+        MetalSummary: {
+            slug: string;
+            count: number;
+            /** Format: date-time */
+            newest?: string;
+            categories: components["schemas"]["CategoryCount"][];
+        };
+        CategoryCount: {
+            slug: string;
+            count: number;
+        };
         FeatureLock: {
             /** @example prices.full */
             feature: string;
@@ -4396,6 +4431,28 @@ export interface operations {
             };
             403: components["responses"]["Problem"];
             404: components["responses"]["Problem"];
+            default: components["responses"]["Problem"];
+        };
+    };
+    getPriceSummary: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description One entry per metal that has products */
+            200: {
+                headers: {
+                    "Cache-Control"?: string;
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PriceSummary"];
+                };
+            };
             default: components["responses"]["Problem"];
         };
     };

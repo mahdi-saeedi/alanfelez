@@ -50,6 +50,13 @@ async function fetchPrices(locale: Locale, query: { metal?: string; category?: s
   return res.data ?? null;
 }
 
+/** Product counts per metal for the /prices overview (no prices, so the page stays light). */
+export async function getPriceSummary(): Promise<Schemas["PriceSummary"] | null> {
+  const { client, personal } = await callerApi();
+  const res = await client.GET("/v1/prices/summary", personal ? { cache: "no-store" } : { next: { revalidate: 5 } });
+  return res.data ?? null;
+}
+
 /** The day's biggest gainers and losers: names and percentages, the same for everyone. */
 export async function getMovers(locale: Locale, metal?: string): Promise<Schemas["PriceMovers"] | null> {
   const res = await api.GET("/v1/prices/movers", { params: { header: { "Accept-Language": locale }, query: { metal } }, next: { revalidate: 5 } });

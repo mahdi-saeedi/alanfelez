@@ -187,6 +187,8 @@ Last updated: 2026-12-08 (Release checks pushed images; registry garbage-collect
 - [ ] Google Search Console + Bing: verify the domain (DNS TXT), submit the sitemap.
 
 ## Done (last 30 days)
+- 2026-12-30 Eight English pages that showed Persian now have English text (migration 00340, owner OK): two scrap articles in full; title, summary and keywords of six analyses made in the admin. Their bodies and the Persian pictures are not translated.
+- 2026-12-30 `/prices` is faster: the overview reads product counts (`GET /v1/prices/summary`) instead of the 1 MB price list (owner OK). On staging; production only on his word.
 - 2026-12-29 IME prices of 8 Dey (migration 00339, owner's four exchange files, 49 prices). Four Zob Ahan beams count only the trades above the base price; symbols with no trade for over two weeks show no change.
 - 2026-12-29 «بیشترین رشد/کاهش» is the same for every visitor: all products, name and percent only, no price (owner OK; new public `GET /v1/prices/movers`). The lists refresh on page reload, no longer live. Tested locally; not on staging yet.
 - 2026-12-29 Fixed a live bug: two `chart.source` message keys, so the chart page and the home world-price card showed «منبع قیمت» without the source name and update time. Tested locally; not on staging yet.

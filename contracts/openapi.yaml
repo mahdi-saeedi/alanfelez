@@ -196,6 +196,25 @@ paths:
         '404': { $ref: '#/components/responses/Problem' }
         default: { $ref: '#/components/responses/Problem' }
 
+  /v1/prices/summary:
+    get:
+      operationId: getPriceSummary
+      tags: [prices]
+      security: [{}, { bearerAuth: [] }]
+      summary: How many products each metal has, for the /prices overview
+      description: |
+        Public. Product counts per metal and category (plan-hidden products are counted too) and the time of the newest price
+        the caller may see. No price or product is returned.
+      responses:
+        '200':
+          description: One entry per metal that has products
+          headers:
+            Cache-Control: { schema: { type: string } }
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PriceSummary' }
+        default: { $ref: '#/components/responses/Problem' }
+
   /v1/prices/stream:
     get:
       operationId: streamPrices
@@ -3647,6 +3666,28 @@ components:
       properties:
         series: { $ref: '#/components/schemas/SeriesRef' }
         bp: { type: integer, description: Change in basis points (100 = 1 %) }
+
+    PriceSummary:
+      type: object
+      required: [metals]
+      properties:
+        metals: { type: array, items: { $ref: '#/components/schemas/MetalSummary' } }
+
+    MetalSummary:
+      type: object
+      required: [slug, count, categories]
+      properties:
+        slug: { type: string }
+        count: { type: integer }
+        newest: { type: string, format: date-time }
+        categories: { type: array, items: { $ref: '#/components/schemas/CategoryCount' } }
+
+    CategoryCount:
+      type: object
+      required: [slug, count]
+      properties:
+        slug: { type: string }
+        count: { type: integer }
 
     FeatureLock:
       type: object
