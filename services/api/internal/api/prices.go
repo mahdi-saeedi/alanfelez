@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
+	"slices"
 	"time"
 
 	"github.com/jackc/pgx/v5"
@@ -80,6 +81,57 @@ func (s *Server) ListPrices(ctx context.Context, req ListPricesRequestObject) (L
 		}
 	}
 	return ListPrices200JSONResponse{Body: out, Headers: ListPrices200ResponseHeaders{CacheControl: cacheControl(ctx, 5)}}, nil
+}
+
+// GetPriceSummary counts the products of each metal for the /prices overview, which shows no price.
+func (s *Server) GetPriceSummary(ctx context.Context, _ GetPriceSummaryRequestObject) (GetPriceSummaryResponseObject, error) {
+	cur, err := s.tiers.Tier(ctx, auth.FromContext(ctx))
+	if err != nil {
+		return nil, err
+	}
+	seeAll := access.Allowed(cur.Tier, access.PricesFull)
+	out, err := cached(ctx, s, fmt.Sprintf("prices-summary|%t", seeAll), priceListTTL, func() (PriceSummary, error) { return s.buildPriceSummary(ctx, seeAll) })
+	if err != nil {
+		return nil, err
+	}
+	// The overview counts as use of a paid plan, as it did when it loaded the full list (SCOPE §6, refund rule).
+	if seeAll && !access.Allowed(access.Free, access.PricesFull) && len(out.Metals) > 0 {
+		s.billing.RecordUsage(ctx, cur.SubscriptionID, access.PricesFull)
+	}
+	return GetPriceSummary200JSONResponse{Body: out, Headers: GetPriceSummary200ResponseHeaders{CacheControl: cacheControl(ctx, 5)}}, nil
+}
+
+func (s *Server) buildPriceSummary(ctx context.Context, seeAll bool) (PriceSummary, error) {
+	out := PriceSummary{Metals: []MetalSummary{}}
+	rows, err := s.q.ListLatestPrices(ctx, false)
+	if err != nil {
+		return out, fmt.Errorf("list latest prices: %w", err)
+	}
+	metals := map[string]int{} // slug -> position in out.Metals
+	for _, r := range rows {
+		if !r.PriceMinor.Valid {
+			continue
+		}
+		i, ok := metals[r.MetalSlug]
+		if !ok {
+			i = len(out.Metals)
+			metals[r.MetalSlug] = i
+			out.Metals = append(out.Metals, MetalSummary{Slug: r.MetalSlug, Categories: []CategoryCount{}})
+		}
+		m := &out.Metals[i]
+		m.Count++
+		c := slices.IndexFunc(m.Categories, func(c CategoryCount) bool { return c.Slug == r.CategorySlug })
+		if c < 0 {
+			c = len(m.Categories)
+			m.Categories = append(m.Categories, CategoryCount{Slug: r.CategorySlug})
+		}
+		m.Categories[c].Count++
+		// The time of a price the caller's plan hides is not told either.
+		if at := timep(r.ObservedAt); (seeAll || r.IsBase) && at != nil && (m.Newest == nil || at.After(*m.Newest)) {
+			m.Newest = at
+		}
+	}
+	return out, nil
 }
 
 // moversCount is how many gainers and how many losers the site lists.

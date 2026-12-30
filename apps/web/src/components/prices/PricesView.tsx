@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 import { formatDate, formatNumber, formatTime, formatToman, type Locale } from "@alanfelez/ui/format";
 import { Link } from "@/i18n/navigation";
 import { api } from "@/lib/api";
-import { filterPrices, getEntitlements, getMovers, getPrices } from "@/lib/prices";
+import { filterPrices, getEntitlements, getMovers, getPriceSummary, getPrices, type PriceList } from "@/lib/prices";
 import { getDollarRate, getMetals } from "@/lib/content";
 import { PriceTable } from "@/components/prices/PriceTable";
 import { Movers } from "@/components/prices/Movers";
@@ -33,8 +33,14 @@ export async function PricesView({ locale, metal, query, title, subtitle, form }
   const tf = await getTranslations({ locale, namespace: "seo.forms" });
 
   const lang = { params: { header: { "Accept-Language": locale } }, next: { revalidate: 300 } } as const;
-  const [all, movers, markets, cats, metalList, dollarRate] = await Promise.all([
-    getPrices(locale),
+  // The plain /prices (no filter chosen) is a summary: one card per metal with its categories, so the page stays light
+  // (owner, 2026-12-19: ~870 rows took 2-3 s). Every metal's prices are on its own page; a chosen filter lists rows as before.
+  // It reads only the counts (owner, 2026-12-30: the full list is 1 MB).
+  const summary = !metal && !category && !market && !form;
+  const noRows: PriceList = { items: [], lockedSeries: [], lockedCount: 0 };
+  const [all, counts, movers, markets, cats, metalList, dollarRate] = await Promise.all([
+    summary ? noRows : getPrices(locale),
+    summary ? getPriceSummary() : null,
     // One metal chosen: the movers are that metal's, whatever the category or market (client, 2026-12-02).
     getMovers(locale, metal),
     api.GET("/v1/markets", lang),
@@ -42,7 +48,7 @@ export async function PricesView({ locale, metal, query, title, subtitle, form }
     getMetals(locale),
     getDollarRate(),
   ]);
-  if (!all) {
+  if (!all || (summary && !counts)) {
     return <p className="mx-auto max-w-7xl px-4 py-16 text-down">{(await getTranslations())("error.apiDown")}</p>;
   }
 
@@ -79,22 +85,15 @@ export async function PricesView({ locale, metal, query, title, subtitle, form }
     const m = "metal" in q ? q.metal : metal;
     return { pathname: m ? `/prices/${m}` : "/prices", query: clean({ category, market, ...q, metal: undefined }) };
   };
-  // The plain /prices (no filter chosen) is a summary: one card per metal with its categories, so the page stays light
-  // (owner, 2026-12-19: ~870 rows took 2-3 s). Every metal's prices are on its own page; a chosen filter lists rows as before.
-  const summary = !metal && !category && !market && !form;
-  const summaryCards = summary
-    ? metals.flatMap((tab) => {
-        const m = { slug: tab.slug ?? "", name: tab.name };
-        if (!m.slug) return [];
-        const series = [...all.items.map((r) => r.series), ...(all.lockedSeries ?? [])].filter((s) => s.metal.slug === m.slug);
-        const perCategory = allCategories.flatMap((c) => {
-          const n = series.filter((s) => s.category.slug === c.slug).length;
-          return n && c.slug ? [{ slug: c.slug, name: c.name, n }] : [];
-        });
-        const newest = all.items.filter((r) => r.series.metal.slug === m.slug).map((r) => r.observedAt).filter(Boolean).sort().at(-1);
-        return [{ ...m, count: series.length, perCategory, newest }];
-      })
-    : [];
+  const summaryCards = metals.flatMap((tab) => {
+    const c = counts?.metals.find((m) => m.slug === tab.slug);
+    if (!c) return [];
+    const perCategory = allCategories.flatMap((cat) => {
+      const n = c.categories.find((x) => x.slug === cat.slug)?.count;
+      return n && cat.slug ? [{ slug: cat.slug, name: cat.name, n }] : [];
+    });
+    return [{ slug: c.slug, name: tab.name, count: c.count, perCategory, newest: c.newest }];
+  });
   const steps = [
     { key: "metal", items: [{ slug: undefined, name: t("all") }, ...metals], active: metal, link: (slug?: string) => href({ metal: slug }) },
     { key: "category", items: [{ slug: undefined, name: t("all") }, ...categories], active: category, link: (slug?: string) => href({ category: slug }) },

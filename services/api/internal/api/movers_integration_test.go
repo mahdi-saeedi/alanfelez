@@ -22,3 +22,18 @@ func TestPriceMoversShowPaidSeriesWithoutPrices(t *testing.T) {
 		}
 	}
 }
+
+// The /prices overview counts paid products for everyone, but sends no price.
+func TestPriceSummaryCountsWithoutPrices(t *testing.T) {
+	e := setup(t)
+	e.seedPrices()
+	st, _, raw := e.call(http.MethodGet, "/v1/prices/summary", "", nil)
+	if st != 200 || !strings.Contains(raw, `"slug":"copper"`) {
+		t.Fatalf("anonymous: %d %.500s", st, raw)
+	}
+	for _, secret := range []string{"6464000", "6400000", `"amount"`, `"price"`} {
+		if strings.Contains(raw, secret) {
+			t.Fatalf("anonymous was served %s: %.500s", secret, raw)
+		}
+	}
+}
