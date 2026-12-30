@@ -188,6 +188,7 @@ Last updated: 2026-12-08 (Release checks pushed images; registry garbage-collect
 - [ ] Google Search Console + Bing: verify the domain (DNS TXT), submit the sitemap.
 
 ## Done (last 30 days)
+- 2026-12-30 Exchange prices of 9 Dey (migration 00343): 58 IME prices from the owner's steel, copper and aluminium files.
 - 2026-12-30 SEO scrap keywords, step 1 (owner OK): the 6 scrap price pages explain all 43 scrap types (fa+en) with common questions (FAQ markup), sharper titles, links from «قیمت ضایعات», llms.txt, and a new zinc scrap guide. Owner to read the texts, especially «روغنی» and «برنج سفید بار». Step 2 (own pages for the most searched types) not started.
 - 2026-12-30 Locked prices (owner): every hidden product is named on the metal's price page, and its 30-day average (at least 3 days of prices) is open to everyone, in the locked row and in a «قیمت … (میانگین ماهانه)» list for search engines. The current price, its time and sellers stay locked.
 - 2026-12-30 SEO: the beam/angle/channel and steel sheet guides link to the price pages they explain (and those price pages list the matching guide first). Tested locally, fa and en, phone width.
