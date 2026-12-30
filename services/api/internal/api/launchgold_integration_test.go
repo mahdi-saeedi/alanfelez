@@ -113,6 +113,56 @@ func TestGiftSmsMetalsFree(t *testing.T) {
 	}
 }
 
+// After the launch gift, a first registration gets a week of Gold (owner, 2026-12-30), once per mobile.
+func TestWelcomeGold(t *testing.T) {
+	old := subscription.LaunchGoldEnds
+	subscription.LaunchGoldEnds = time.Now().Add(-time.Hour).UTC().Truncate(time.Second)
+	t.Cleanup(func() { subscription.LaunchGoldEnds = old })
+	e := setup(t)
+	tier := func(tok string) any {
+		_, b, _ := e.call(http.MethodGet, "/v1/me/entitlements", tok, nil)
+		return b["tier"]
+	}
+	gifts := func() int { return e.count(`SELECT count(*) FROM app.subscriptions WHERE note = 'welcome-gift'`) }
+
+	if tier("user") != "free" {
+		t.Fatal("gift given while the flag is off")
+	}
+	if _, err := e.pool.Exec(t.Context(), `UPDATE app.feature_flags SET enabled = true WHERE key = 'welcome.gold'`); err != nil {
+		t.Fatal(err)
+	}
+	if _, site, _ := e.call(http.MethodGet, "/v1/site", "", nil); site["welcomeGold"] == nil {
+		t.Fatal("no banner while on")
+	}
+	// An account that was here before the launch gift ended is not new.
+	if _, err := e.pool.Exec(t.Context(), `INSERT INTO app.users (id, username, created_at) VALUES ('00000000-0000-0000-0000-000000000002', 'old', now() - interval '3 days')
+		ON CONFLICT (id) DO UPDATE SET created_at = excluded.created_at`); err != nil {
+		t.Fatal(err)
+	}
+	if tier("silver") != "free" || gifts() != 0 {
+		t.Fatal("an old account got the welcome gift")
+	}
+	if tier("admin") != "free" || tier("") != "free" {
+		t.Fatal("staff or anonymous got the gift")
+	}
+	first, again := tier("user"), tier("user")
+	if first != "gold" || again != "gold" || gifts() != 1 {
+		t.Fatal("a new account must get the gift once")
+	}
+	if e.count(`SELECT count(*) FROM app.subscriptions WHERE note = 'welcome-gift' AND ends_at BETWEEN now() + interval '6 days' AND now() + interval '8 days'`) != 1 {
+		t.Fatal("the gift is not one week")
+	}
+	// The SMS metals stay a paid add-on on the welcome week.
+	if st, _, _ := e.call(http.MethodPost, "/v1/me/sms-settings/gift-metals", "user", map[string]any{"metals": []string{"copper"}}); st != 409 {
+		t.Fatalf("free SMS metals on the welcome week: %d", st)
+	}
+	// An ended gift does not come back.
+	_, _ = e.pool.Exec(t.Context(), `UPDATE app.subscriptions SET starts_at = now() - interval '9 days', ends_at = now() - interval '1 day' WHERE note = 'welcome-gift'`)
+	if tier("user") != "free" || gifts() != 1 {
+		t.Fatal("an ended gift came back")
+	}
+}
+
 // giftRunning keeps the gift's end in the future, so these tests still pass after the real one (11 Dey 1405).
 func giftRunning(t *testing.T) {
 	old := subscription.LaunchGoldEnds

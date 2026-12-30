@@ -60,6 +60,8 @@ export async function Header() {
   const launch = giftEnd && !expired && (!signedIn || (tier === "gold" && !!ent?.tierEndsAt && new Date(ent.tierEndsAt) <= new Date(giftEnd.getTime() + 60_000)))
     ? { mine: signedIn, date: formatDate(new Date(giftEnd.getTime() - 60_000).toISOString(), locale as "fa" | "en") }
     : null;
+  // After the launch gift (flag welcome.gold): visitors are told that a first sign-up gets a free week of Gold.
+  const welcome = !launch && !signedIn && !expired ? site?.welcomeGold : undefined;
 
   // «ورود»: username + password first; «ثبت‌نام»: mobile number + SMS code (see PASSWORD_FIRST).
   async function login() {
@@ -159,6 +161,16 @@ export async function Header() {
                 <button className="rounded-lg bg-gold px-3 py-1 text-sm font-bold text-graphite hover:bg-gold-light">{t("launch.cta")}</button>
               </form>
             )}
+          </div>
+        </div>
+      )}
+      {welcome && (
+        <div role="status" className="border-t border-graphite-3 bg-gold/15">
+          <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-3 gap-y-1 px-4 py-2 text-center text-sm text-white">
+            <span>{t("launch.welcome", { days: welcome.days.toLocaleString(locale === "fa" ? "fa-IR" : "en-US") })}</span>
+            <form action={signup}>
+              <button className="rounded-lg bg-gold px-3 py-1 text-sm font-bold text-graphite hover:bg-gold-light">{t("launch.cta")}</button>
+            </form>
           </div>
         </div>
       )}

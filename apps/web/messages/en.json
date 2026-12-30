@@ -58,6 +58,7 @@
     "mine": "Your Gold plan is active until {date}.",
     "buyNote": "Buying a plan isn't open yet. Anyone who signs up by {date} gets a free Gold plan.",
     "cta": "Sign up free",
+    "welcome": "First-time sign-up gift: {days} days of Gold free.",
     "buyOpen": "Sign up by {date} and Gold is free. A plan you buy now starts after that.",
     "mineOpen": "Your free Gold is active until {date}. A plan you buy now starts after that."
   },
