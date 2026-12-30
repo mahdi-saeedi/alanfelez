@@ -251,6 +251,11 @@
     "code": "Reference: {code}"
   },
   "prices": {
+    "monthlyAverage": "Monthly average",
+    "averagesTitle": "{metal} prices: monthly average",
+    "averageOf": "{name} price (monthly average)",
+    "averagesNote": "The average of the prices recorded on Alan Felez over the last 30 days, not today's price. Prices are for information only.",
+    "scrapName": "Scrap: {name}",
     "sellers": {
       "title": "Sellers",
       "name": "Name",

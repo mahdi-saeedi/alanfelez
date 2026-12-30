@@ -40,6 +40,24 @@ function useUpdated() {
 /** «با ارزش افزوده» is on: every Toman price of the table shows with VAT added. Display only. */
 const VatContext = createContext(false);
 
+/** The monthly average of the hidden series, by slug: the one number a locked row carries (owner, 2026-12-30). */
+const AveragesContext = createContext<Record<string, string>>({});
+
+function LockedAverage({ s, display }: { s: Series; display: PriceDisplay }) {
+  const amount = useContext(AveragesContext)[s.slug];
+  const vat = useContext(VatContext);
+  const locale = useLocale() as Locale;
+  const t = useTranslations("prices");
+  const unit = useUnitLabel();
+  if (!amount) return null;
+  const shown = formatPriceValue({ amount: vat ? withVat(amount, s.currency) : amount, currency: s.currency, unit: s.unit } as never, locale, display);
+  return (
+    <span className="mt-1 block text-xs font-normal text-text-2">
+      {t("monthlyAverage")}: <span className="font-bold tabular-nums">{s.currency === "USD" ? "$" : ""}{shown}</span> {unit(s, display)}
+    </span>
+  );
+}
+
 /** A row's price and change amount as they show: with VAT when the reader asked for it. Percentages don't change. */
 function useShown(row: Row) {
   const vat = useContext(VatContext);
@@ -186,6 +204,7 @@ function LockedRowView({ s, plan, display }: { s: Series; plan: string; display:
           <LockIcon className="h-4 w-4" />
           {plan}
         </Link>
+        <LockedAverage s={s} display={display} />
       </td>
       <td className="px-4 py-3">{unit(s, display)}</td>
       <td className="hidden min-[2200px]:table-cell px-4 py-3 text-text-3">—</td>
@@ -246,7 +265,7 @@ function PriceCardView({ row, display, child }: { row: Row; display: PriceDispla
   );
 }
 
-function LockedCardView({ s, plan }: { s: Series; plan: string }) {
+function LockedCardView({ s, plan, display }: { s: Series; plan: string; display: PriceDisplay }) {
   return (
     <li className="bg-gold/[0.03] px-4 py-3">
       <div className="flex items-center justify-between gap-3">
@@ -255,6 +274,7 @@ function LockedCardView({ s, plan }: { s: Series; plan: string }) {
           <span className="min-w-0">
             <span className="block truncate font-bold text-text-2">{s.product.name}</span>
             <span className="text-xs text-text-3">{s.metal.name} · {s.market.name}</span>
+            <LockedAverage s={s} display={display} />
           </span>
         </span>
         <Link href="/plans" className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-gold/50 px-2.5 py-0.5 text-xs font-bold text-gold-dark">
@@ -423,12 +443,15 @@ function GroupLine({ row, display }: { row: Row; display: PriceDisplay }) {
 }
 
 /** A product of an open group the caller's plan doesn't include: its name and a 🔒 link to the plans. */
-function GroupLockedLine({ s, plan }: { s: Series; plan: string }) {
+function GroupLockedLine({ s, plan, display }: { s: Series; plan: string; display: PriceDisplay }) {
   return (
     <li className="flex items-center justify-between gap-3 border-t border-border bg-gold/[0.03] px-4 py-2.5 text-sm text-text-2">
       <span className="flex min-w-0 items-center gap-2">
         <ProductIcon name={s.product.name} slug={s.slug} metal={s.metal.slug} className="h-7 w-7 text-silver opacity-70 md:ms-2" />
-        <span className="truncate">{s.product.name}</span>
+        <span className="min-w-0">
+          <span className="block truncate">{s.product.name}</span>
+          <LockedAverage s={s} display={display} />
+        </span>
       </span>
       <Link href="/plans" className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-gold/50 px-2.5 py-0.5 text-xs font-bold text-gold-dark hover:bg-gold/10">
         <LockIcon className="h-4 w-4" />
@@ -452,7 +475,7 @@ function MarketBadge({ s }: { s: Series }) {
  * each group a card of its own that opens and closes (client, 2026-11-18).
  * A search box and a sort by daily change (client, 2026-10-28) work in the browser on the rows already here.
  */
-export function PriceTable({ rows, locked = [], plan = "", display = {}, grouped = false, exportAllowed = false, exportPlan = "" }: { rows: Row[]; locked?: Series[]; plan?: string; display?: PriceDisplay; grouped?: boolean; exportAllowed?: boolean; exportPlan?: string }) {
+export function PriceTable({ rows, locked = [], averages = {}, plan = "", display = {}, grouped = false, exportAllowed = false, exportPlan = "" }: { rows: Row[]; locked?: Series[]; averages?: Record<string, string>; plan?: string; display?: PriceDisplay; grouped?: boolean; exportAllowed?: boolean; exportPlan?: string }) {
   const t = useTranslations("prices");
   const te = useTranslations("export");
   const [q, setQ] = useState("");
@@ -561,7 +584,7 @@ export function PriceTable({ rows, locked = [], plan = "", display = {}, grouped
           </button>
           {isOpen && (
             <ul id={id} className="border-s-4 border-gold-light">
-              {sec.items.map((it) => (it.kind === "row" ? <GroupLine key={it.row.series.slug} row={it.row} display={display} /> : <GroupLockedLine key={it.s.slug} s={it.s} plan={plan} />))}
+              {sec.items.map((it) => (it.kind === "row" ? <GroupLine key={it.row.series.slug} row={it.row} display={display} /> : <GroupLockedLine key={it.s.slug} s={it.s} plan={plan} display={display} />))}
               {s0.group && (
                 <li className="flex flex-wrap items-center gap-2 border-t border-border bg-surface-2 px-4 py-2.5 text-xs font-bold">
                   {exportAllowed ? (
@@ -592,6 +615,7 @@ export function PriceTable({ rows, locked = [], plan = "", display = {}, grouped
     );
     const both = [top, rest].filter((x) => x.length > 0).length > 1;
     return (
+      <AveragesContext value={averages}>
       <VatContext value={vat}>
         {toolbar}
         <div className="space-y-4 bg-bg p-3 sm:p-4">
@@ -617,6 +641,7 @@ export function PriceTable({ rows, locked = [], plan = "", display = {}, grouped
           {part(t("sectionRest"), rest, both)}
         </div>
       </VatContext>
+      </AveragesContext>
     );
   }
 
@@ -692,12 +717,13 @@ export function PriceTable({ rows, locked = [], plan = "", display = {}, grouped
   };
 
   return (
-    <VatContext value={vat}>
+    <AveragesContext value={averages}>
+      <VatContext value={vat}>
     {toolbar}
     {none}
     <ul className="divide-y divide-border md:hidden">
       {sections.map((sec) => {
-        const card = (it: Item, child?: Tone) => (it.kind === "row" ? <PriceCardView key={it.row.series.slug} row={it.row} display={display} child={child} /> : <LockedCardView key={it.s.slug} s={it.s} plan={plan} />);
+        const card = (it: Item, child?: Tone) => (it.kind === "row" ? <PriceCardView key={it.row.series.slug} row={it.row} display={display} child={child} /> : <LockedCardView key={it.s.slug} s={it.s} plan={plan} display={display} />);
         return blocks(sec).flatMap((b) => (b.kind === "item" ? [card(b.it)] : [groupCard(b.key, b.name, b.items), ...(opened(b.key, b.items) ? b.items.map((it) => card(it, CHILD)) : [])]));
       })}
     </ul>
@@ -728,5 +754,6 @@ export function PriceTable({ rows, locked = [], plan = "", display = {}, grouped
       </table>
     </div>
     </VatContext>
+      </AveragesContext>
   );
 }

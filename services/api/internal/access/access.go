@@ -114,6 +114,14 @@ func OpenHistory(marketSlug, marketScope string) bool {
 	return marketScope == "global" || marketSlug == "ime"
 }
 
+// The monthly average of a market price is open to everyone, also for the series whose current price the plan hides
+// (owner, 2026-12-30, for search engines): names and the average go out, never the current price, its time or its sellers.
+// An average over fewer than AverageMinDays days is left out, since with one day it would be the price itself.
+const (
+	AverageDays    = 30
+	AverageMinDays = 3
+)
+
 // Limit returns the value of limit k for tier t (0 = unlimited). Unknown tiers get the Free value.
 func Limit(t Tier, k LimitKey) int {
 	byTier := limits[k]
