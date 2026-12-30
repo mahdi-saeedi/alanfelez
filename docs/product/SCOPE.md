@@ -112,6 +112,8 @@ field) and SMS alerts for sharp moves.
 
 This lives in `services/api/internal/access` as config (exposed to the UIs via `/v1/me/entitlements`), so when the client corrects it, one file changes.
 Locked items follow the design pattern (🔒 lock, blur, «ارتقا به طلایی»), and **locked data is never sent to the browser**.
+Exception (owner, 2026-12-30, for search engines): the 30-day average of a hidden price (at least 3 days of prices) is
+open to everyone, with the product's name; the current price, its time and its sellers stay locked.
 
 Billing rules 🛠 (built in M3, `services/api/internal/billing/rules.go`):
 - Activates immediately after payment verification (server-to-server with the gateway, never from the redirect alone).

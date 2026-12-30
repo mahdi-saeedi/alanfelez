@@ -304,6 +304,8 @@ type Querier interface {
 	ListMarkets(ctx context.Context) ([]ListMarketsRow, error)
 	ListMetals(ctx context.Context) ([]ListMetalsRow, error)
 	ListPages(ctx context.Context) ([]ListPagesRow, error)
+	// The average of each series' daily closes (Asia/Tehran days) since `since`; series with too few days are left out.
+	ListPriceAverages(ctx context.Context, arg ListPriceAveragesParams) ([]ListPriceAveragesRow, error)
 	// Every seller of every series (market.price_offers), best first. The API shows a series' list only while its best
 	// price is still the series' latest price.
 	ListPriceOffers(ctx context.Context) ([]ListPriceOffersRow, error)

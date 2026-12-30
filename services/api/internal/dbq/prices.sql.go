@@ -1065,6 +1065,50 @@ func (q *Queries) ListLatestPrices(ctx context.Context, includeInactive bool) ([
 	return items, nil
 }
 
+const listPriceAverages = `-- name: ListPriceAverages :many
+SELECT s.slug, round(avg(d.price_minor))::bigint AS average_minor
+FROM (
+  SELECT DISTINCT ON (q.series_id, (q.observed_at AT TIME ZONE 'Asia/Tehran')::date) q.series_id, q.price_minor
+  FROM market.price_points q
+  WHERE q.status = 'published' AND q.observed_at >= $1::timestamptz
+  ORDER BY q.series_id, (q.observed_at AT TIME ZONE 'Asia/Tehran')::date, q.observed_at DESC
+) d
+JOIN market.price_series s ON s.id = d.series_id AND s.active
+GROUP BY s.slug
+HAVING count(*) >= $2::int
+`
+
+type ListPriceAveragesParams struct {
+	Since   pgtype.Timestamptz
+	MinDays int32
+}
+
+type ListPriceAveragesRow struct {
+	Slug         string
+	AverageMinor int64
+}
+
+// The average of each series' daily closes (Asia/Tehran days) since `since`; series with too few days are left out.
+func (q *Queries) ListPriceAverages(ctx context.Context, arg ListPriceAveragesParams) ([]ListPriceAveragesRow, error) {
+	rows, err := q.db.Query(ctx, listPriceAverages, arg.Since, arg.MinDays)
+	if err != nil {
+		return nil, err
+	}
+	defer rows.Close()
+	items := []ListPriceAveragesRow{}
+	for rows.Next() {
+		var i ListPriceAveragesRow
+		if err := rows.Scan(&i.Slug, &i.AverageMinor); err != nil {
+			return nil, err
+		}
+		items = append(items, i)
+	}
+	if err := rows.Err(); err != nil {
+		return nil, err
+	}
+	return items, nil
+}
+
 const listPriceOffers = `-- name: ListPriceOffers :many
 SELECT s.slug AS series_slug, o.position, o.name, o.phone, o.price_minor
 FROM market.price_offers o

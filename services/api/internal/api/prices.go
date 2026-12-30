@@ -6,6 +6,7 @@ import (
 	"errors"
 	"fmt"
 	"slices"
+	"strconv"
 	"time"
 
 	"github.com/jackc/pgx/v5"
@@ -223,8 +224,42 @@ func (s *Server) buildPriceList(ctx context.Context, lang string, p ListPricesPa
 		out.Items = append(out.Items, row)
 	}
 	if out.LockedCount > 0 {
+		averages, err := s.lockedAverages(ctx, out.LockedSeries)
+		if err != nil {
+			return PriceList{}, err
+		}
+		out.LockedAverages = &averages
 		plan, _ := access.RequiredTier(access.PricesFull)
 		out.LockedFeature = &FeatureLock{Feature: string(access.PricesFull), RequiredPlan: Tier(plan)}
+	}
+	return out, nil
+}
+
+// lockedAverages gives the monthly average of the hidden series (access.AverageDays): the only number about them that
+// goes out. Worked out once every ten minutes for all of them.
+func (s *Server) lockedAverages(ctx context.Context, locked []SeriesRef) ([]PriceAverage, error) {
+	all, err := cached(ctx, s, "price-averages", 10*time.Minute, func() (map[string]string, error) {
+		rows, err := s.q.ListPriceAverages(ctx, dbq.ListPriceAveragesParams{
+			Since:   pgtype.Timestamptz{Time: time.Now().AddDate(0, 0, -access.AverageDays), Valid: true},
+			MinDays: access.AverageMinDays,
+		})
+		if err != nil {
+			return nil, fmt.Errorf("list price averages: %w", err)
+		}
+		m := make(map[string]string, len(rows))
+		for _, r := range rows {
+			m[r.Slug] = strconv.FormatInt(r.AverageMinor, 10)
+		}
+		return m, nil
+	})
+	if err != nil {
+		return nil, err
+	}
+	out := []PriceAverage{}
+	for _, sr := range locked {
+		if amount, ok := all[sr.Slug]; ok {
+			out = append(out, PriceAverage{Series: sr.Slug, Amount: amount})
+		}
 	}
 	return out, nil
 }

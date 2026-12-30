@@ -3651,6 +3651,12 @@ components:
             The hidden series by name (product, metal, market, unit) so the page can list them as 🔒 rows. Never their
             prices: those stay out of the response.
           items: { $ref: '#/components/schemas/SeriesRef' }
+        lockedAverages:
+          type: array
+          description: >-
+            The last 30 days' average of the hidden series that have at least 3 days of prices (open to everyone). Never a
+            current price.
+          items: { $ref: '#/components/schemas/PriceAverage' }
         lockedFeature: { $ref: '#/components/schemas/FeatureLock' }
 
     PriceMovers:
@@ -3688,6 +3694,13 @@ components:
       properties:
         slug: { type: string }
         count: { type: integer }
+
+    PriceAverage:
+      type: object
+      required: [series, amount]
+      properties:
+        series: { type: string, description: Series slug }
+        amount: { type: string, pattern: '^[0-9]+$', description: 'Minor units per series unit, as Price.amount' }
 
     FeatureLock:
       type: object

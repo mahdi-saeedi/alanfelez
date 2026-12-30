@@ -2503,6 +2503,8 @@ export interface components {
             lockedCount: number;
             /** @description The hidden series by name (product, metal, market, unit) so the page can list them as 🔒 rows. Never their prices: those stay out of the response. */
             lockedSeries: components["schemas"]["SeriesRef"][];
+            /** @description The last 30 days' average of the hidden series that have at least 3 days of prices (open to everyone). Never a current price. */
+            lockedAverages?: components["schemas"]["PriceAverage"][];
             lockedFeature?: components["schemas"]["FeatureLock"];
         };
         PriceMovers: {
@@ -2527,6 +2529,12 @@ export interface components {
         CategoryCount: {
             slug: string;
             count: number;
+        };
+        PriceAverage: {
+            /** @description Series slug */
+            series: string;
+            /** @description Minor units per series unit, as Price.amount */
+            amount: string;
         };
         FeatureLock: {
             /** @example prices.full */

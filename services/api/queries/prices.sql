@@ -369,3 +369,16 @@ DELETE FROM market.price_offers WHERE series_id = $1;
 -- name: InsertPriceOffer :exec
 INSERT INTO market.price_offers (series_id, position, name, phone, price_minor, entered_by)
 VALUES ($1, $2, $3, $4, $5, sqlc.narg(entered_by));
+
+-- name: ListPriceAverages :many
+-- The average of each series' daily closes (Asia/Tehran days) since `since`; series with too few days are left out.
+SELECT s.slug, round(avg(d.price_minor))::bigint AS average_minor
+FROM (
+  SELECT DISTINCT ON (q.series_id, (q.observed_at AT TIME ZONE 'Asia/Tehran')::date) q.series_id, q.price_minor
+  FROM market.price_points q
+  WHERE q.status = 'published' AND q.observed_at >= sqlc.arg(since)::timestamptz
+  ORDER BY q.series_id, (q.observed_at AT TIME ZONE 'Asia/Tehran')::date, q.observed_at DESC
+) d
+JOIN market.price_series s ON s.id = d.series_id AND s.active
+GROUP BY s.slug
+HAVING count(*) >= sqlc.arg(min_days)::int;
