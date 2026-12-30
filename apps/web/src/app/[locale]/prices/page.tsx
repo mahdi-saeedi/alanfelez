@@ -6,7 +6,8 @@ import { getTranslations, setRequestLocale } from "next-intl/server";
 import type { Locale } from "@alanfelez/ui/format";
 import { PricesView, type PricesQuery } from "@/components/prices/PricesView";
 import { filterPrices, getPrices } from "@/lib/prices";
-import { landingOf, landingPath, landingText } from "@/lib/price-landing";
+import { formKey, landingOf, landingPath, landingText, PRICE_FORMS } from "@/lib/price-landing";
+import { Link } from "@/i18n/navigation";
 
 export const dynamic = "force-dynamic";
 
@@ -43,10 +44,21 @@ export default async function PricesPage({ params, searchParams }: Params) {
   setRequestLocale(locale);
   const t = await getTranslations("prices");
   const land = await landingFor(locale, query);
+  // «قیمت ضایعات» for every metal leads on to each metal's own scrap page.
+  const filter = landingOf(query);
+  const scrapPages = filter?.kind === "category" && filter.value === "scrap" ? PRICE_FORMS.filter((f) => f.slug === "scrap") : [];
+  const tf = await getTranslations("seo.forms");
   return (
     <>
       <CrumbsLd locale={locale} path="/prices" name={(await getTranslations("nav"))("prices")} />
       <PricesView locale={locale} query={query} title={land?.text.h1 ?? t("title")} subtitle={t("subtitle")} />
+      {scrapPages.length > 0 && (
+        <nav className="mx-auto flex max-w-7xl flex-wrap gap-x-6 gap-y-3 px-4 pb-12">
+          {scrapPages.map((f) => (
+            <Link key={f.metal} href={`/prices/${f.metal}/scrap`} className="font-bold text-gold-dark underline underline-offset-4 hover:text-gold">{tf(`${formKey(f)}.h1`)}</Link>
+          ))}
+        </nav>
+      )}
     </>
   );
 }
