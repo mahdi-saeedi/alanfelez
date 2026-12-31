@@ -49,7 +49,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
   setRequestLocale(locale);
   const t = await getTranslations();
   // Long page text that only server components read stays out of what every page sends to the browser.
-  const { scrapGuide: _guide, scrapPages: _pages, ...clientMessages } = await getMessages();
+  const { scrapGuide: _guide, scrapPages: _pages, seoTitles: _titles, ...clientMessages } = await getMessages();
   // Base prices feed the ticker and the live provider on every page; pages with paid rows fetch those themselves.
   const prices = await getBasePrices(locale as "fa" | "en");
   // Only what the bar needs goes into the page (lib/ticker.ts), not the whole list.

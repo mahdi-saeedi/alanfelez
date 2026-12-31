@@ -188,6 +188,7 @@ Last updated: 2026-12-08 (Release checks pushed images; registry garbage-collect
 - [ ] Google Search Console + Bing: verify the domain (DNS TXT), submit the sitemap.
 
 ## Done (last 30 days)
+- 2026-12-31 SEO: 41 long article and analysis titles have a shorter title for Google only (`seoTitles` messages; the page keeps the full one; an edited article title wins) (owner).
 - 2026-12-31 SEO scrap step 2 (owner): own pages for bright cable copper, armature copper, soft and hard aluminium scrap (`/prices/<metal>/scrap/<type>`, fa+en, FAQ markup, sitemap, llms.txt); «روغنی» and «برنج سفید بار» texts corrected (owner). Daily SEO check: 250 addresses answer 200, canonical and H1 fine, no broken links; many article titles are over 65 characters and /licenses has a very short description (owner to decide).
 - 2026-12-30 Exchange prices of 9 Dey (migration 00343): 58 IME prices from the owner's steel, copper and aluminium files.
 - 2026-12-30 SEO scrap keywords, step 1 (owner OK): the 6 scrap price pages explain all 43 scrap types (fa+en) with common questions (FAQ markup), sharper titles, links from «قیمت ضایعات», llms.txt, and a new zinc scrap guide. Owner to read the texts, especially «روغنی» and «برنج سفید بار». Step 2 (own pages for the most searched types) not started.

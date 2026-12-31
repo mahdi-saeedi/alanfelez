@@ -2027,5 +2027,127 @@
         }
       }
     }
+  },
+  "seoTitles": {
+    "iron-ore-fundamental-china-steel-demand": {
+      "from": "Weak steel demand in China: a warning for the world iron ore market",
+      "to": "Weak Chinese steel demand: a warning for iron ore"
+    },
+    "central-banks-fed-policy-metals": {
+      "from": "How do Federal Reserve and central bank decisions move metal prices?",
+      "to": "How do Fed and central bank decisions move metal prices?"
+    },
+    "iron-ore-technical-resistance-93": {
+      "from": "Iron ore technical analysis: can the price break the $93 resistance?",
+      "to": "Iron ore technical analysis: can it break $93?"
+    },
+    "zinc-fundamental-china-inventory-drop": {
+      "from": "China's zinc ingot stocks fall: is the market facing a supply limit?",
+      "to": "China's zinc stocks fall: is supply running short?"
+    },
+    "aluminum-sheet-types-guide": {
+      "from": "Aluminum sheet: types, alloy and thickness, and what moves the price",
+      "to": "Aluminium sheet: types, alloys, thickness and price drivers"
+    },
+    "iron-scrap-types": {
+      "from": "Types of iron scrap: heavy, light, chips and how their prices differ",
+      "to": "Iron scrap types: heavy, light, chips and price differences"
+    },
+    "china-steel-technical-rebar-hot-coil": {
+      "from": "China steel technical analysis: the state of rebar and hot rolled coil",
+      "to": "China steel technical analysis: rebar and hot rolled coil"
+    },
+    "treasury-yields-real-rates-gold": {
+      "from": "How do Treasury yields and real interest rates affect gold and metals?",
+      "to": "How do Treasury yields and real rates affect gold and metals?"
+    },
+    "lead-battery-scrap-recycling": {
+      "from": "Recycling used batteries and lead scrap: market, types and buying tips",
+      "to": "Used battery and lead scrap recycling: types and buying tips"
+    },
+    "scrap-trading-checklist": {
+      "from": "Checklist for buying and selling scrap metal: from weighing to payment",
+      "to": "Scrap metal trading checklist: from weighing to payment"
+    },
+    "iron-ore-concentrate-pellet-sponge-iron": {
+      "from": "Iron ore, concentrate, pellets and sponge iron: what is the difference?",
+      "to": "Iron ore, concentrate, pellets and sponge iron compared"
+    },
+    "zinc-technical-analysis": {
+      "from": "Zinc technical analysis | Long-term trend line and the sensitive price area",
+      "to": "Zinc technical analysis: trend line and key price area"
+    },
+    "cast-iron-vs-steel": {
+      "from": "What is the difference between cast iron and steel? Carbon, strength and use",
+      "to": "Cast iron vs steel: carbon, strength and uses"
+    },
+    "zinc-technical-lme-dec-2026": {
+      "from": "Zinc technical analysis: is the market ready to recover after the recent fall?",
+      "to": "Zinc technical analysis: ready to recover after the fall?"
+    },
+    "iron-beam-angle-channel-guide": {
+      "from": "Beams, angles and channels: what is the difference and what are they used for?",
+      "to": "Beams, angles and channels: differences and uses"
+    },
+    "copper-brass-bronze-difference": {
+      "from": "What is the difference between copper, brass and bronze? How to tell them apart",
+      "to": "Copper, brass and bronze: how to tell them apart"
+    },
+    "ime-aluminum-ingot-price-chart": {
+      "from": "How to read the price chart of aluminum ingot on the exchange: the 99.8 example",
+      "to": "How to read the aluminium ingot price chart on the IME"
+    },
+    "what-is-lme": {
+      "from": "What is the London Metal Exchange (LME) and why is its price a world reference?",
+      "to": "What is the LME and why is its price a world reference?"
+    },
+    "ime-copper-cathode-price-chart": {
+      "from": "Copper cathode price chart on the exchange: the six-month trend and what to know",
+      "to": "IME copper cathode price chart: the six-month trend"
+    },
+    "ime-how-it-works": {
+      "from": "How does the Iran Mercantile Exchange work? A simple introduction to metal offers",
+      "to": "How does the Iran Mercantile Exchange work for metals?"
+    },
+    "aluminum-technical-analysis": {
+      "from": "Aluminium technical analysis | Ascending channel and key levels on the daily chart",
+      "to": "Aluminium technical analysis: ascending channel and levels"
+    },
+    "us-inflation-jobs-fed-metals": {
+      "from": "How do US inflation and jobs data affect the metals market? | CPI, NFP and Fed policy",
+      "to": "How US inflation and jobs data affect metal markets"
+    },
+    "copper-scrap-types": {
+      "from": "Kinds of copper scrap and how they differ: from bright cable copper to motor windings",
+      "to": "Copper scrap types: from bright cable to motor windings"
+    },
+    "ime-vs-free-market-metal-price": {
+      "from": "Exchange price, free-market price and global price: why does one metal have several prices?",
+      "to": "IME, free market and world price: why do they differ?"
+    },
+    "how-to-follow-metal-prices-on-alanfelez": {
+      "from": "How to follow metal prices on Alan Felez: a step-by-step guide to the prices and chart pages",
+      "to": "How to follow metal prices and charts on Alan Felez"
+    },
+    "copper-ichimoku-technical-analysis": {
+      "from": "Copper (XCUUSD) technical analysis with the Ichimoku cloud | The next move of the world price",
+      "to": "Copper (XCUUSD) technical analysis: Ichimoku cloud"
+    },
+    "steel-sheet-hot-cold-galvanized": {
+      "from": "Hot-rolled, cold-rolled and galvanized sheet: what is the difference and which one to choose?",
+      "to": "Hot-rolled, cold-rolled and galvanized sheet compared"
+    },
+    "metal-density-melting-point-table": {
+      "from": "Table of density and melting point of common metals: aluminium, copper, zinc, lead, brass and iron",
+      "to": "Density and melting point table of common metals"
+    },
+    "aluminum-ingot-purity-grades": {
+      "from": "Aluminium ingots and purity: why purity and iron content affect the price",
+      "to": "Aluminium ingot purity: why iron content affects price"
+    },
+    "aluminum-alloy-series-guide": {
+      "from": "Aluminium alloys: what is the difference between the 1000 and 7000 series?",
+      "to": "Aluminium alloys: 1000 vs 7000 series"
+    }
   }
 }
