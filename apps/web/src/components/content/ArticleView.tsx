@@ -25,7 +25,12 @@ type Section = "/analysis" | "/articles";
 export async function articleMetadata(locale: Locale, slug: string): Promise<Metadata> {
   const a = await getArticle(locale, slug);
   if (!a) return {};
-  const base = await seo(locale, articleHref(a), { title: a.title, description: a.summary, type: "article" });
+  // A long title gets a shorter one for Google (owner, 2026-12-31); the page, shares and data keep the full one. It counts
+  // only while the article still has the title it was written for, so an edit in the admin wins.
+  const shortTitles = await getTranslations({ locale, namespace: "seoTitles" });
+  const short = shortTitles.has(a.slug) && shortTitles.raw(`${a.slug}.from`) === a.title ? (shortTitles.raw(`${a.slug}.to`) as string) : undefined;
+  const base = await seo(locale, articleHref(a), { title: short ?? a.title, description: a.summary, type: "article" });
+  if (short && base.openGraph) base.openGraph.title = a.title;
   return { ...base, openGraph: { ...base.openGraph, type: "article", publishedTime: a.publishedAt, ...(a.coverUrl ? { images: [a.coverUrl] } : {}) } };
 }
 
