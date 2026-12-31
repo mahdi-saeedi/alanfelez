@@ -39,7 +39,12 @@ export default async function ScrapTypePage({ params }: Params) {
   const tf = await getTranslations({ locale, namespace: "seo.forms" });
   const tn = await getTranslations("nav");
   const key = scrapPageKey(p);
-  const { sections, faq } = t.raw(key) as { sections: Record<string, { h: string; text: string }>; faq: Record<string, { q: string; a: string }> };
+  const { sections, faq, compare, checklist } = t.raw(key) as {
+    sections: Record<string, { h: string; text: string }>;
+    faq: Record<string, { q: string; a: string }>;
+    compare: { title: string; a: string; b: string; rows: Record<string, { label: string; a: string; b: string }> };
+    checklist: { title: string; items: Record<string, string> };
+  };
   const base = `${SITE_URL}${locale === "en" ? "/en" : ""}`;
   const crumbs = {
     "@context": "https://schema.org",
@@ -70,6 +75,29 @@ export default async function ScrapTypePage({ params }: Params) {
               <p className="mt-2 leading-8 text-text-2">{x.text}</p>
             </div>
           ))}
+          <h2 className="text-lg font-bold">{compare.title}</h2>
+          <table className="mt-3 w-full table-fixed border-collapse text-sm">
+            <thead>
+              <tr className="border-b border-border">
+                <th className="w-1/4 py-2 text-start" />
+                <th scope="col" className="px-2 py-2 text-start">{compare.a}</th>
+                <th scope="col" className="px-2 py-2 text-start">{compare.b}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {Object.values(compare.rows).map((r) => (
+                <tr key={r.label} className="border-b border-border align-top">
+                  <th scope="row" className="py-2 text-start font-bold">{r.label}</th>
+                  <td className="px-2 py-2 leading-7 text-text-2">{r.a}</td>
+                  <td className="px-2 py-2 leading-7 text-text-2">{r.b}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <h2 className="mt-6 text-lg font-bold">{checklist.title}</h2>
+          <ul className="mb-6 mt-2 list-disc space-y-1 ps-5 leading-8 text-text-2">
+            {Object.values(checklist.items).map((x) => <li key={x}>{x}</li>)}
+          </ul>
           <h2 className="text-lg font-bold">{tg("faqHeading")}</h2>
           <div className="mt-3 space-y-4">
             {Object.values(faq).map((x) => (
