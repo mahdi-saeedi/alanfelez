@@ -5,11 +5,15 @@ import type { Schemas } from "@alanfelez/api-client";
 import { formatBp, formatDate, type Locale } from "@alanfelez/ui/format";
 import { api, errorText, unwrap } from "../api";
 import { exactAmount } from "../amount";
-import { currentPricesCsv, decodeFile, parseCsv, planUpload, tehranDay, toCsv, type Skipped } from "./bulk-csv";
+import { currentPricesCsv, decodeFile, parseCsv, planUpload, tehranDay, toCsv, type Planned, type Skipped } from "./bulk-csv";
+import { isImeFile, planImeFile, type ImeSkipped } from "./ime-file";
 import { isZip, readXlsx } from "./xlsx";
 import { Badge, Button, Card, Notice, Page, Td, Th } from "./ui";
 
 type Result = Schemas["BulkPriceResult"];
+
+/** The exchange's own file is on trial (owner, 2026-12-31): offered everywhere but the live panel until he approves it. */
+const IME_FILE = window.location.hostname !== "admin.alanfelez.ir";
 
 /** Rows per call to /v1/admin/prices/bulk (its maxItems). */
 const BULK_CHUNK = 500;
@@ -49,9 +53,9 @@ export function BulkPage() {
   const [fileError, setFileError] = useState(false);
   const [force, setForce] = useState(false);
   const [results, setResults] = useState<Result[] | null>(null);
-  const [skipped, setSkipped] = useState<Skipped[]>([]);
+  const [skipped, setSkipped] = useState<(Skipped | ImeSkipped)[]>([]);
   const [unchanged, setUnchanged] = useState<Set<string>>(new Set());
-  const [newAmount, setNewAmount] = useState<Map<string, string>>(new Map());
+  const [newAmount, setNewAmount] = useState<string[]>([]);
   const [fileRows, setFileRows] = useState<(number | undefined)[]>([]);
   const [done, setDone] = useState<number | null>(null);
   const [series, setSeries] = useState<Map<string, Schemas["AdminSeries"]>>(new Map());
@@ -88,10 +92,12 @@ export function BulkPage() {
   const run = useMutation({
     mutationFn: async (dryRun: boolean) => {
       const bySlug = await loadSeries();
-      const { planned, skipped: skip } = planUpload(parseCsv(text), bySlug);
+      const rows = parseCsv(text);
+      const { planned, skipped: skip }: { planned: Planned[]; skipped: (Skipped | ImeSkipped)[] } =
+        IME_FILE && isImeFile(rows) ? planImeFile(rows, bySlug) : planUpload(rows, bySlug);
       setSkipped(skip);
       setUnchanged(new Set(planned.filter((p) => p.unchanged).map((p) => p.series)));
-      setNewAmount(new Map(planned.map((p) => [p.series, p.amount])));
+      setNewAmount(planned.map((p) => p.amount));
       setFileRows(planned.map((p) => p.row));
       if (planned.length === 0) return { items: [] as Result[], stored: 0 };
       const items = planned.map((p) => ({ series: p.series, amount: p.amount, force, ...(p.observedAt ? { observedAt: p.observedAt } : {}), ...(p.offers ? { offers: p.offers } : {}) }));
@@ -128,6 +134,7 @@ export function BulkPage() {
         <ol className="list-decimal space-y-1 ps-5 text-sm text-text-2">
           <li>{t("bulk.step1")}</li><li>{t("bulk.step2")}</li><li>{t("bulk.step3")}</li><li>{t("bulk.step4")}</li>
         </ol>
+        {IME_FILE && <p className="text-sm text-text-2">{t("bulk.imeHint")}</p>}
         <Button tone="dark" onClick={() => download.mutate()} disabled={download.isPending}>{t("bulk.download")}</Button>
         {download.isError && <Notice tone="error">{errorText(download.error, t)}</Notice>}
       </Card>
@@ -219,7 +226,7 @@ export function BulkPage() {
                           : <Badge tone={r.status === "ok" || r.status === "stored" ? "green" : r.status === "jump" ? "gold" : "red"}>{t(`bulk.status.${r.status}`)}</Badge>}
                       </Td>
                       <Td className="tabular-nums">{r.previousAmount ? previous(r.previousAmount, series.get(r.series), locale) : "—"}</Td>
-                      <Td className="tabular-nums">{newAmount.get(r.series) ? `${previous(newAmount.get(r.series)!, series.get(r.series), locale)} ${series.get(r.series) ? unitLabel(series.get(r.series)!) : ""}` : "—"}</Td>
+                      <Td className="tabular-nums">{newAmount[r.index] ? `${previous(newAmount[r.index]!, series.get(r.series), locale)} ${series.get(r.series) ? unitLabel(series.get(r.series)!) : ""}` : "—"}</Td>
                       <Td dir="ltr" className="tabular-nums">{r.jumpBp !== undefined ? formatBp(r.jumpBp, locale) : "—"}</Td>
                       <Td className="text-xs text-text-3">{r.status === "invalid" || r.status === "duplicate" ? r.message : ""}</Td>
                     </tr>

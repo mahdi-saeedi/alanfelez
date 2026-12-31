@@ -9,6 +9,7 @@ Last updated: 2026-12-08 (Release checks pushed images; registry garbage-collect
 ## Now (in progress)
 - [ ] 2026-12-31 (owner), branch `feat/internal-links`, not shipped: internal links (metal price pages list their guides, scrap guides and type pages link to each other, 16 more guides linked, «روش و منبع قیمت‌ها» beside the sources) and PDF/Excel of the world prices (Silver and Gold, same `prices.export`).
 - [ ] 2026-12-31 (owner): upload the IME's own downloaded offer file in the admin and have it matched to products (asked whether possible; needs a sample file, then a plan and his yes).
+- [ ] 2026-12-31 (owner), staging trial: upload the IME's downloaded file as it is on «ورود گروهی» (`apps/admin/src/pages/ime-file.ts`, matched by symbol, no API or database change). Hidden on the live panel (`IME_FILE` in `Bulk.tsx`) until he approves; if he does not, revert that one commit. Symbols the site does not have yet are only listed.
 - [ ] 2026-12-27, on staging for the owner: VAT switch easier to see; product pages for scrap (6 metals), aluminium sheet and profile; empty exchange rows of the daily Excel upload are left as they are; brass scrap guide links two guides (00331).
 - 2026-12-28 Exchange prices of 7 Dey 1405 entered from the owner's four files (00337); billets show no change (no trade for two weeks).
 - 2026-12-27 Exchange prices of 6 Dey 1405 entered from the owner's four files (00333).
