@@ -1,0 +1,174 @@
+# Three «مقالات» of 10 Dey 1405 (2026-12-31), written by Claude at the owner's request for the search keywords of
+# docs/product/SEO_KEYWORDS.fa.md (brass alloys; LME warehouse stocks; coke and ferroalloys). No market numbers or
+# forecasts: only general metallurgy and market mechanics. The covers reuse those of related articles.
+# insert_missing: added once; afterwards they are ordinary articles the client edits or archives in the admin.
+version: 1
+datasets:
+  - name: articles
+    rows:
+      - slug: brass-alloys-60-40-70-30
+        type: article
+        status: published
+        metal: brass
+        category: economy
+        published_days_ago: 0.0009
+        read_minutes: 3
+        author_fa: "تحریریه الان‌فلز"
+        author_en: "Alan Felez Editorial"
+        keywords_fa: "برنج ۶۰/۴۰، برنج ۷۰/۳۰، برنج ۶۳/۳۷، آلیاژ برنج، فلز برنج، میلگرد برنج، ورق برنج"
+        keywords_en: "brass 60/40, brass 70/30, brass 63/37, brass alloys, brass bar, brass sheet"
+        title_fa: "آلیاژهای برنج: برنج ۶۰/۴۰، ۷۰/۳۰ و ۶۳/۳۷ چه فرقی دارند؟"
+        title_en: "Brass alloys: how 60/40, 70/30 and 63/37 differ"
+        summary_fa: "عددهای کنار نام برنج نسبت مس و روی را نشان می‌دهند. فرق سه آلیاژ پرکاربرد و کاربرد هر کدام."
+        summary_en: "The numbers after brass give the ratio of copper to zinc. How three common alloys differ and where each is used."
+        cover_url: /articles/brass-scrap-types/cover.jpg
+        body_fa: |
+          <p>برنج آلیاژ مس و روی است. عددی که کنار آن می‌آید، مثل ۶۰/۴۰، درصد تقریبی مس و روی را نشان می‌دهد. با تغییر این نسبت، رنگ، نرمی و روش شکل‌دهی فلز تغییر می‌کند.</p>
+          <h2>سه آلیاژ پرکاربرد</h2>
+          <table>
+          <thead><tr><th>آلیاژ</th><th>ویژگی</th><th>کاربرد معمول</th></tr></thead>
+          <tbody>
+          <tr><td>۷۰/۳۰</td><td>بسیار شکل‌پذیر در حالت سرد</td><td>ورق کشش، پوکه، قطعات خم‌کاری</td></tr>
+          <tr><td>۶۳/۳۷</td><td>تعادل شکل‌پذیری و استحکام</td><td>ورق، تسمه، مفتول و قطعات عمومی</td></tr>
+          <tr><td>۶۰/۴۰</td><td>سخت‌تر و مناسب کار گرم</td><td>میلگرد، مقاطع و قطعات فورج</td></tr>
+          </tbody>
+          </table>
+          <h2>سرب در برنج</h2>
+          <p>به برخی میلگردهای برنج کمی سرب می‌افزایند تا تراشکاری آسان‌تر شود. این برنج‌ها برای قطعات تماس با آب آشامیدنی محدودیت دارند.</p>
+          <h2>هنگام خرید و فروش</h2>
+          <p>از روی رنگ نمی‌توان عیار را دقیق گفت. برای بارهای بزرگ، آنالیز آزمایشگاهی یا دستگاه کوانتومتر ملاک است. <a href="/prices/brass">قیمت برنج</a> و <a href="/articles/copper-brass-bronze-difference">فرق مس، برنج و برنز</a> را هم ببینید.</p>
+          <h2>سؤال‌های رایج</h2>
+          <h3>برنج زردتر است یا سرخ‌تر؟</h3>
+          <p>هرچه مس بیشتر باشد، رنگ به سرخی و طلایی تیره نزدیک‌تر می‌شود و روی بیشتر آن را روشن‌تر می‌کند.</p>
+          <h3>آهن‌ربا به برنج می‌چسبد؟</h3>
+          <p>نه. اگر بچسبد، قطعه احتمالاً آهن یا فولاد با روکش برنجی است.</p>
+        body_en: |
+          <p>Brass is an alloy of copper and zinc. The figures after its name, such as 60/40, give the approximate share of each. Changing the ratio changes the colour, the ductility and how the metal is formed.</p>
+          <h2>Three common alloys</h2>
+          <table>
+          <thead><tr><th>Alloy</th><th>Character</th><th>Typical use</th></tr></thead>
+          <tbody>
+          <tr><td>70/30</td><td>very ductile when cold</td><td>deep-drawn sheet, cartridge cases, bent parts</td></tr>
+          <tr><td>63/37</td><td>balance of ductility and strength</td><td>sheet, strip, wire and general parts</td></tr>
+          <tr><td>60/40</td><td>harder, suited to hot working</td><td>bar, sections and forgings</td></tr>
+          </tbody>
+          </table>
+          <h2>Lead in brass</h2>
+          <p>A little lead is added to some brass bar so that it machines more easily. Such brass is restricted for parts that touch drinking water.</p>
+          <h2>When buying or selling</h2>
+          <p>Colour alone does not give the grade. For large lots, a laboratory or spectrometer analysis decides. See the <a href="/en/prices/brass">brass price page</a> and <a href="/en/articles/copper-brass-bronze-difference">copper, brass and bronze compared</a>.</p>
+          <h2>Common questions</h2>
+          <h3>Is brass yellower or redder?</h3>
+          <p>More copper gives a warmer, darker gold; more zinc makes it paler.</p>
+          <h3>Does a magnet stick to brass?</h3>
+          <p>No. If it sticks, the part is probably brass-coated iron or steel.</p>
+      - slug: lme-warehouse-stocks-explained
+        type: article
+        status: published
+        metal: copper
+        category: economy
+        published_days_ago: 0.0008
+        read_minutes: 3
+        author_fa: "تحریریه الان‌فلز"
+        author_en: "Alan Felez Editorial"
+        keywords_fa: "موجودی انبار LME، موجودی مس لندن، موجودی آلومینیوم LME، بورس فلزات لندن، حواله انبار"
+        keywords_en: "LME stocks, LME warehouse stocks, cancelled warrants, London Metal Exchange"
+        title_fa: "موجودی انبارهای LME چیست و چرا دنبالش می‌کنند؟"
+        title_en: "What are LME warehouse stocks and why do people watch them?"
+        summary_fa: "موجودی انبارهای بورس فلزات لندن نشانه‌ای از عرضه و تقاضاست. معنی موجودی، حواله‌ی ابطال‌شده و آنچه این عدد نمی‌گوید."
+        summary_en: "Stocks in London Metal Exchange warehouses are one sign of supply and demand: what the figures mean and what they leave out."
+        cover_url: /articles/how-to-read-metal-price-chart/cover.jpg
+        body_fa: |
+          <p>بورس فلزات لندن (LME) شبکه‌ای از انبارهای تأییدشده در کشورهای مختلف دارد. فلزی که در این انبارها با حواله‌ی بورس ثبت شده، «موجودی LME» نامیده می‌شود و آمار آن هر روز کاری منتشر می‌شود.</p>
+          <h2>دو عدد مهم</h2>
+          <ul>
+          <li><strong>حواله‌ی فعال:</strong> فلزی که هنوز برای تحویل در معاملات بورس در دسترس است.</li>
+          <li><strong>حواله‌ی ابطال‌شده:</strong> فلزی که دارنده‌اش درخواست خروج آن از انبار را داده است.</li>
+          </ul>
+          <h2>چطور خوانده می‌شود؟</h2>
+          <p>کاهش پیوسته‌ی موجودی می‌تواند نشانه‌ی تقاضای بیشتر از عرضه باشد و افزایش آن برعکس. اما این قاعده همیشه درست نیست، چون فلز ممکن است فقط از انبار بورس به انبارهای دیگر جابه‌جا شده باشد.</p>
+          <h2>آنچه این عدد نمی‌گوید</h2>
+          <p>موجودی انبارهای خصوصی، کارخانه‌ها و بورس‌های دیگر در این آمار نیست. برای برداشت درست، آن را کنار قیمت، اختلاف قیمت نقدی و سه‌ماهه و خبرهای عرضه ببینید.</p>
+          <p><a href="/articles/what-is-lme">بورس فلزات لندن چیست</a> و <a href="/prices/copper">قیمت مس</a> را هم ببینید.</p>
+          <h2>سؤال‌های رایج</h2>
+          <h3>آیا کاهش موجودی یعنی قیمت حتماً بالا می‌رود؟</h3>
+          <p>نه. قیمت به عوامل زیادی مثل دلار، نرخ بهره و تقاضای صنعت هم بستگی دارد.</p>
+          <h3>موجودی LME برای بازار ایران مهم است؟</h3>
+          <p>به‌طور غیرمستقیم؛ چون قیمت جهانی یکی از مبناهای قیمت‌گذاری فلز در داخل است.</p>
+        body_en: |
+          <p>The London Metal Exchange (LME) has a network of approved warehouses in several countries. Metal held there under exchange warrants is called LME stock, and the figures are published every business day.</p>
+          <h2>Two figures that matter</h2>
+          <ul>
+          <li><strong>Live warrants:</strong> metal still available for delivery against exchange contracts.</li>
+          <li><strong>Cancelled warrants:</strong> metal its owner has asked to take out of the warehouse.</li>
+          </ul>
+          <h2>How are they read?</h2>
+          <p>Steadily falling stocks can point to demand running ahead of supply, and rising stocks to the opposite. It is not a firm rule: metal may simply have moved from exchange warehouses to other storage.</p>
+          <h2>What the figure leaves out</h2>
+          <p>Private warehouses, plant inventories and other exchanges are not counted. Read it together with the price, the gap between cash and three-month prices, and supply news.</p>
+          <p>See <a href="/en/articles/what-is-lme">what the London Metal Exchange is</a> and the <a href="/en/prices/copper">copper price page</a>.</p>
+          <h2>Common questions</h2>
+          <h3>Do falling stocks mean the price will rise?</h3>
+          <p>No. Price also depends on the dollar, interest rates and industrial demand, among other things.</p>
+          <h3>Do LME stocks matter for Iran's market?</h3>
+          <p>Indirectly, because the world price is one of the bases for pricing metal at home.</p>
+      - slug: coking-coal-coke-and-ferroalloys
+        type: article
+        status: published
+        metal: iron
+        category: economy
+        published_days_ago: 0.0007
+        read_minutes: 4
+        author_fa: "تحریریه الان‌فلز"
+        author_en: "Alan Felez Editorial"
+        keywords_fa: "زغال سنگ کک‌شو، کک متالورژی، فروآلیاژ، فروسیلیس، فرومنگنز، فروکروم، فرووانادیوم، مواد اولیه فولاد"
+        keywords_en: "coking coal, metallurgical coke, ferroalloys, ferrosilicon, ferromanganese, ferrochrome, ferrovanadium"
+        title_fa: "کک متالورژی و فروآلیاژها: مواد اولیه‌ی کمتر دیده‌شده‌ی فولاد"
+        title_en: "Coke and ferroalloys: the less visible raw materials of steel"
+        summary_fa: "کنار سنگ آهن، کک و فروآلیاژها هم در ساخت فولاد و چدن نقش دارند. هر کدام چیست و چه می‌کند."
+        summary_en: "Besides iron ore, coke and ferroalloys go into steel and cast iron. What each one is and does."
+        cover_url: /articles/steel-sheet-hot-cold-galvanized/cover.png
+        body_fa: |
+          <p>وقتی از مواد اولیه‌ی فولاد حرف می‌زنیم، معمولاً سنگ آهن، آهن اسفنجی و قراضه به ذهن می‌آیند. ولی کک و فروآلیاژها هم بدون جایگزین ساده در این زنجیره‌اند.</p>
+          <h2>از زغال سنگ تا کک</h2>
+          <p>زغال سنگ کک‌شو را دور از هوا حرارت می‌دهند تا مواد فرّار آن خارج شود. حاصل، کک متالورژی است که در کوره بلند هم گرما می‌دهد، هم اکسیژن سنگ آهن را می‌گیرد و هم بار کوره را نگه می‌دارد.</p>
+          <h2>فروآلیاژها</h2>
+          <p>فروآلیاژ ترکیب آهن با درصد بالایی از یک عنصر دیگر است که برای رسیدن به خواص مورد نظر به مذاب افزوده می‌شود.</p>
+          <table>
+          <thead><tr><th>فروآلیاژ</th><th>نقش اصلی</th></tr></thead>
+          <tbody>
+          <tr><td>فروسیلیس</td><td>اکسیژن‌زدایی و تنظیم سیلیسیم، در فولاد و چدن</td></tr>
+          <tr><td>فرومنگنز</td><td>افزایش استحکام و کاهش اثر گوگرد</td></tr>
+          <tr><td>فروکروم</td><td>مقاومت در برابر خوردگی، به‌ویژه در فولاد زنگ‌نزن</td></tr>
+          <tr><td>فرووانادیوم</td><td>افزایش استحکام، از جمله در برخی میلگردها</td></tr>
+          </tbody>
+          </table>
+          <h2>اثر بر قیمت</h2>
+          <p>گرانی کک، برق یا فروآلیاژ می‌تواند هزینه‌ی تولید فولاد را بالا ببرد، ولی قیمت بازار به عرضه و تقاضا و نرخ ارز هم بستگی دارد. <a href="/prices/iron">قیمت آهن و فولاد</a> و <a href="/articles/iron-ore-concentrate-pellet-sponge-iron">زنجیره‌ی سنگ آهن تا آهن اسفنجی</a> را ببینید.</p>
+          <h2>سؤال‌های رایج</h2>
+          <h3>کوره‌ی قوس الکتریکی هم کک می‌خواهد؟</h3>
+          <p>به مقدار بسیار کم. این کوره‌ها بیشتر با برق، قراضه و آهن اسفنجی کار می‌کنند.</p>
+          <h3>فرق کک متالورژی و زغال سنگ معمولی چیست؟</h3>
+          <p>کک متخلخل و محکم است و مواد فرّار کمی دارد؛ هر زغال سنگی چنین ککی نمی‌دهد.</p>
+        body_en: |
+          <p>Raw materials for steel usually bring to mind iron ore, sponge iron and scrap. Coke and ferroalloys are also part of the chain and are not easily replaced.</p>
+          <h2>From coal to coke</h2>
+          <p>Coking coal is heated without air to drive off its volatile matter. The result, metallurgical coke, supplies heat in the blast furnace, takes oxygen out of the ore and holds up the furnace charge.</p>
+          <h2>Ferroalloys</h2>
+          <p>A ferroalloy is iron with a high share of another element, added to the melt to give the steel the properties wanted.</p>
+          <table>
+          <thead><tr><th>Ferroalloy</th><th>Main role</th></tr></thead>
+          <tbody>
+          <tr><td>Ferrosilicon</td><td>removes oxygen and sets silicon, in steel and cast iron</td></tr>
+          <tr><td>Ferromanganese</td><td>adds strength and limits the harm of sulphur</td></tr>
+          <tr><td>Ferrochrome</td><td>corrosion resistance, above all in stainless steel</td></tr>
+          <tr><td>Ferrovanadium</td><td>adds strength, including in some rebar</td></tr>
+          </tbody>
+          </table>
+          <h2>Effect on price</h2>
+          <p>Dearer coke, power or ferroalloys can raise the cost of making steel, but the market price also depends on supply, demand and the exchange rate. See the <a href="/en/prices/iron">iron and steel price page</a> and <a href="/en/articles/iron-ore-concentrate-pellet-sponge-iron">from iron ore to sponge iron</a>.</p>
+          <h2>Common questions</h2>
+          <h3>Does an electric arc furnace need coke?</h3>
+          <p>Very little. It runs mainly on electricity, scrap and sponge iron.</p>
+          <h3>How does metallurgical coke differ from ordinary coal?</h3>
+          <p>Coke is porous, strong and low in volatile matter; not every coal can make it.</p>
