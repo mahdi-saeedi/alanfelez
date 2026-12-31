@@ -6,7 +6,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { PricesView } from "@/components/prices/PricesView";
 import { Link } from "@/i18n/navigation";
 import { getMetals } from "@/lib/content";
-import { scrapPageKey, scrapPageOf } from "@/lib/price-landing";
+import { scrapPageKey, scrapPageOf, SCRAP_PAGES } from "@/lib/price-landing";
 import { seo } from "@/lib/seo";
 import { SITE_URL } from "@/lib/site";
 
@@ -109,6 +109,9 @@ export default async function ScrapTypePage({ params }: Params) {
           </div>
           <p className="mt-6 text-sm">
             <Link href={`/prices/${m.slug}/scrap`} className="font-bold text-gold-dark hover:text-gold">{tf(`${m.slug}-scrap.h1`)}</Link>
+            {SCRAP_PAGES.filter((x) => x.metal === p.metal && x.type !== p.type).map((x) => (
+              <Link key={x.type} href={`/prices/${x.metal}/scrap/${x.type}`} className="ms-4 font-bold text-gold-dark hover:text-gold">{t(`${scrapPageKey(x)}.h1`)}</Link>
+            ))}
           </p>
         </div>
       </section>

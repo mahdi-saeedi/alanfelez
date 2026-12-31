@@ -11,7 +11,7 @@ import { JsonLd } from "@/components/JsonLd";
 import { SITE_URL } from "@/lib/site";
 import { getArticle, getArticles } from "@/lib/content";
 import { relatedAfter } from "@/lib/related-articles";
-import { formOf, PRICE_FORMS, formKey } from "@/lib/price-landing";
+import { formOf, PRICE_FORMS, formKey, SCRAP_PAGES, scrapPageKey } from "@/lib/price-landing";
 import { formsExplainedBy } from "@/lib/related-guides";
 import { Cover, KeywordChips, Meta, RichText, TopicChip } from "@/components/content/parts";
 import { Locked } from "@/components/Locked";
@@ -54,6 +54,8 @@ export async function ArticleView({ locale, slug, section }: { locale: Locale; s
   const explained = educational ? formsExplainedBy(a.slug) : [];
   const forms = PRICE_FORMS.filter((f) => explained.includes(formKey(f)));
   const formTitles = forms.length ? await getTranslations({ locale, namespace: "seo.forms" }) : undefined;
+  // A scrap guide also points at the metal's scrap type pages (red cable, soft aluminium…).
+  const scrapTypes = educational && a.category?.slug === "scrap" ? SCRAP_PAGES.filter((p) => p.metal === a.metal?.slug) : [];
   const url = `${SITE_URL}${locale === "en" ? "/en" : ""}${articleHref(a)}`;
 
   // A named person only: the team's byline («تحریریه الان‌فلز», and every analysis/forecast, shown as the team's) is the site.
@@ -131,6 +133,9 @@ export async function ArticleView({ locale, slug, section }: { locale: Locale; s
           {educational && a.category?.slug === "scrap" && formOf(a.metal.slug, "scrap") && (
             <Link href={`/prices/${a.metal.slug}/scrap`} className="mt-2 block text-gold-dark underline underline-offset-4 hover:text-gold">{t("analysis.scrapPriceLink", { metal: a.metal.name })}</Link>
           )}
+          {scrapTypes.map((p) => (
+            <Link key={p.type} href={`/prices/${p.metal}/scrap/${p.type}`} className="mt-2 block text-gold-dark underline underline-offset-4 hover:text-gold">{t(`scrapPages.${scrapPageKey(p)}.h1`)}</Link>
+          ))}
         </p>
       )}
       {formTitles && (
