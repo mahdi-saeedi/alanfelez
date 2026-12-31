@@ -12,7 +12,7 @@ import { LiveDot } from "@/components/prices/LiveDot";
 import { LockIcon } from "@/components/Locked";
 import { MetalIcon } from "@/components/prices/MetalIcon";
 import { formMatcher, formsOf, formKey, PRICE_FORMS, type PriceForm, type ProductForm } from "@/lib/price-landing";
-import { RELATED_GUIDES } from "@/lib/related-guides";
+import { METAL_GUIDES, RELATED_GUIDES } from "@/lib/related-guides";
 
 /**
  * Metal prices (SCOPE §5 #2, design 07-metal-prices): /prices (every metal) and /prices/<metal> (one metal, its own
@@ -80,13 +80,23 @@ export async function PricesView({ locale, metal, query, title, subtitle, form }
   const lockedSeries = filtered.lockedSeries ?? [];
   const averages = Object.fromEntries((filtered.lockedAverages ?? []).map((a) => [a.series, a.amount]));
   // The download buttons sit in the boxes of a metal's page; only there is the member's plan asked (owner, 2026-12-19: Silver and Gold).
-  const exportAllowed = metal ? !!(await getEntitlements())?.features["prices.export"] : false;
+  const exportAllowed = metal || market === "global" ? !!(await getEntitlements())?.features["prices.export"] : false;
   const plan = filtered.lockedFeature ? tl(`plan.${filtered.lockedFeature.requiredPlan}`) : "";
   // A metal is part of the path (/prices/copper); the rest stay query parameters.
   const href = (q: { metal?: string } & PricesQuery) => {
     const m = "metal" in q ? q.metal : metal;
     return { pathname: m ? `/prices/${m}` : "/prices", query: clean({ category, market, ...q, metal: undefined }) };
   };
+  // Guides under the table: a product page lists its own; a metal's page lists all of that metal's (internal links, owner 2026-12-31).
+  const guides = form
+    ? (RELATED_GUIDES[formKey(form)] ?? [])
+    : metal && !category && !market
+      ? [...new Set([...formsOf(metal).flatMap((f) => RELATED_GUIDES[formKey(f)] ?? []), ...(METAL_GUIDES[metal] ?? [])])]
+      : [];
+  // The world prices sit in no product group, so they have their own download (owner, 2026-12-31).
+  const hasWorld = !summary && rows.some((r) => r.series.market.slug === "global");
+  const te = await getTranslations("export");
+  const worldFile = (format: string) => `/api/prices-export?market=global${metal ? `&metal=${metal}` : ""}&format=${format}&locale=${locale}`;
   const summaryCards = metals.flatMap((tab) => {
     const c = counts?.metals.find((m) => m.slug === tab.slug);
     if (!c) return [];
@@ -219,11 +229,24 @@ export async function PricesView({ locale, metal, query, title, subtitle, form }
           {metal && (
             <MonthlyAverages locale={locale} metal={metals.find((m) => m.slug === metal)?.name ?? ""} series={lockedSeries} averages={averages} />
           )}
-          {form && (RELATED_GUIDES[formKey(form)] ?? []).length > 0 && (
+          {hasWorld && (
+            <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
+              <span className="text-text-2">{te("world")}</span>
+              {exportAllowed ? (
+                <>
+                  <a href={worldFile("pdf")} download className="rounded-full border border-border-strong bg-surface px-3 py-1 hover:border-gold">{te("pdf")}</a>
+                  <a href={worldFile("xlsx")} download className="rounded-full border border-border-strong bg-surface px-3 py-1 hover:border-gold">{te("xlsx")}</a>
+                </>
+              ) : (
+                <Link href="/plans" className="inline-flex items-center gap-1.5 text-gold-dark"><LockIcon className="h-4 w-4" />{te("locked", { plan: tl("plan.silver") })}</Link>
+              )}
+            </div>
+          )}
+          {guides.length > 0 && (
             <nav aria-label={t("guides")} className="rounded-card border border-border bg-surface p-4 shadow-soft">
               <h2 className="mb-2 text-sm font-bold">{t("guides")}</h2>
               <ul className="space-y-1.5 text-sm">
-                {(RELATED_GUIDES[formKey(form)] ?? []).map((g) => (
+                {guides.map((g) => (
                   <li key={g}><Link href={`/articles/${g}`} className="text-info hover:underline">{t(`guideTitles.${g}`)}</Link></li>
                 ))}
               </ul>
@@ -263,6 +286,7 @@ export async function PricesView({ locale, metal, query, title, subtitle, form }
                   </li>
                 ))}
             </ul>
+            <Link href="/methodology" className="mt-3 block text-sm font-bold text-info hover:underline">{t("methodologyLink")}</Link>
           </section>
         </aside>
       </div>

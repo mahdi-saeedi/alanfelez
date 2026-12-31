@@ -7,6 +7,8 @@ the date, and *Done* keeps only the last 30 days (git history has the rest).
 Last updated: 2026-12-08 (Release checks pushed images; registry garbage-collection runbook)
 
 ## Now (in progress)
+- [ ] 2026-12-31 (owner), on staging for his check: internal links (metal price pages list their guides, scrap guides and type pages link to each other, 16 more guides linked, «روش و منبع قیمت‌ها» beside the sources) and PDF/Excel of the world prices (Silver and Gold, same `prices.export`).
+- [ ] 2026-12-31 (owner), staging trial: upload the IME's downloaded file as it is on «ورود گروهی» (`apps/admin/src/pages/ime-file.ts`, matched by symbol, no API or database change). Hidden on the live panel (`IME_FILE` in `Bulk.tsx`) until he approves; if he does not, revert that one commit. Symbols the site does not have yet are only listed.
 - [ ] 2026-12-27, on staging for the owner: VAT switch easier to see; product pages for scrap (6 metals), aluminium sheet and profile; empty exchange rows of the daily Excel upload are left as they are; brass scrap guide links two guides (00331).
 - 2026-12-28 Exchange prices of 7 Dey 1405 entered from the owner's four files (00337); billets show no change (no trade for two weeks).
 - 2026-12-27 Exchange prices of 6 Dey 1405 entered from the owner's four files (00333).
@@ -27,6 +29,12 @@ Last updated: 2026-12-08 (Release checks pushed images; registry garbage-collect
       New: 3 analyses (`central-banks-fed-policy-metals`, `treasury-yields-real-rates-gold`, `us-inflation-jobs-fed-metals`) have a 490–600-character
       summary, used as the meta description (search engines show ~155), and 6 of 12 sampled analyses have no cover, so their Article JSON-LD has no `image`.
       Fix is content, in the admin: a 1–2 sentence summary and a cover picture (staff/owner; no code change).
+      2026-12-30 daily check (production): all 123 sitemap pages 200, no duplicate titles, meta/hreflang/JSON-LD fine. New: the articles `rebar-types-iran`,
+      `iron-beam-angle-channel-guide` and `steel-sheet-hot-cold-galvanized` link only to `/prices/iron`; idea: link them to `/prices/iron/rebar`, `/beam`, `/angle`, `/channel`, `/sheet`.
+      The VAT switch is dark when it is off, so on a phone it can look on; idea: a light grey track for off.
+      2026-12-31 daily check (production): all 124 sitemap pages 200, no duplicate titles, meta/hreflang/JSON-LD fine. New: `/prices/iron` is now the
+      heaviest page (2.17 MB HTML, 136 KB compressed, about 670 rows; first byte 2.0–4.5 s in 4 tries, `/prices/copper` 1.0–1.9 s); idea: send fewer rows first.
+      `/methodology` is linked from the footer but not from the content of the price pages; idea: a «روش جمع‌آوری قیمت‌ها» link beside the source line.
 - [x] **SEO landing pages (published v0.96.0 on 2026-12-18; owner 2026-12-17):** 6 product-type pages at `/prices/<metal>/<type>` (شمش/بیلت/مفتول آلومینیوم, مفتول و کاتد مس, شمش روی), and a page of its own (title, heading, self-canonical, sitemap) for one filter alone: `?market=ime|global|free`, `?category=scrap|raw|intermediate`, also per metal when it has ≥3 visible rows. Other filter mixes keep the plain canonical. Copy is in `seo.landing` / `seo.forms` (fa + en): the owner reads it before publishing. Next: product-type pages for scrap, internal links from articles.
       2026-12-19: lead ingot page published (v0.100.0). Written, branch `feat/seo-methodology`, not shipped: `/methodology` page (owner's source facts, footer link, sitemap) and 3 articles (config/seed/reference/69: aluminium ingot chart, copper cathode chart with screenshots of the site chart, aluminium sheet types). Owner decided (2026-12-19): show **yesterday's price** of scrap/open-market series to everyone, live price stays locked — needs a plan first (API access + contract + web), tier matrix change: explain, then build.
       2026-12-19: six more iron pages published (v0.99.0). Lead ingot page written (`feat/seo-lead-ingot`, not shipped). Brass, cast iron and zinc-dust have too little open data for a page of their own.

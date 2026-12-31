@@ -43,13 +43,16 @@ export async function exportAsset(name: string): Promise<Buffer> {
   return readFile(path.join(process.cwd(), "public", "export-assets", name));
 }
 
-/** The rows of one group for this caller, or null when the group does not exist among the rows they may see. */
-export async function buildExport(locale: Locale, groupId: number): Promise<ExportData | null> {
+/** The rows of one group (or the world prices) for this caller, or null when there is none among the rows they may see. */
+export async function buildExport(locale: Locale, target: { group: number } | { world: true; metal?: string }): Promise<ExportData | null> {
   const all = await getPrices(locale);
   if (!all) return null;
-  const items = all.items.filter((r) => r.series.group?.id === groupId);
+  const world = "world" in target;
+  const items = all.items.filter((r) =>
+    "group" in target ? r.series.group?.id === target.group : r.series.market.slug === "global" && (!target.metal || r.series.metal.slug === target.metal),
+  );
   const first = items[0]?.series;
-  if (!first?.group) return null;
+  if (!first || (!world && !first.group)) return null;
   const t = await getTranslations({ locale, namespace: "export" });
   const site = await getSite(locale);
   const contact = site?.contact ?? {};
@@ -73,8 +76,8 @@ export async function buildExport(locale: Locale, groupId: number): Promise<Expo
   return {
     locale,
     rtl: locale === "fa",
-    title: t("title", { group: first.group.name }),
-    subtitle: `${first.metal.name} · ${first.category.name}`,
+    title: world ? first.market.name : t("title", { group: first.group!.name }),
+    subtitle: world ? ("metal" in target && target.metal ? first.metal.name : t("allMetals")) : `${first.metal.name} · ${first.category.name}`,
     rows,
     generated: t("generated", { time: formatDate(new Date().toISOString(), locale, true) }),
     phones,
