@@ -1614,6 +1614,7 @@
   },
   "phoneLabels": { "ceo": "CEO", "executive": "Executive manager", "support": "Support", "sales": "Sales" },
   "scrapGuide": {
+    "more": "Full guide and price",
     "typesHeading": "Types of {metal} scrap",
     "faqHeading": "Frequently asked questions",
     "metals": {
@@ -1755,8 +1756,8 @@
           "text": "Unbaled new tinplate offcuts from can makers. It carries a tin coating and does not suit every furnace."
         },
         "iron-oily-sheet": {
-          "name": "Cold-rolled (“oily”) sheet scrap",
-          "text": "In the Iranian market this usually means offcuts of cold-rolled sheet, called «oily sheet»: thin, clean and rust-free. Confirm the exact meaning with your buyer."
+          "name": "Oily iron scrap",
+          "text": "This kind of iron scrap is traded under the name «oily» and has its own row in the table. Agree the buyer's acceptance criteria before selling."
         },
         "iron-doors": {
           "name": "Iron door and window scrap",
@@ -1794,7 +1795,7 @@
         },
         "brass-white": {
           "name": "White brass scrap",
-          "text": "Brass paler than yellow brass. Its composition differs and it is priced separately, so do not mix the two."
+          "text": "An alloy of copper and zinc that usually has more zinc and less copper than yellow brass, so it looks paler, towards white. The extra zinc adds hardness and strength but also affects formability and corrosion resistance. It is used in decorative parts, electrical and lighting goods, samovars, radiators, tanks, fasteners and fittings, pins and rivets, and taps. Do not mix it with yellow brass."
         },
         "brass-turnings": {
           "name": "Brass turnings",
@@ -1901,6 +1902,128 @@
         "3": {
           "q": "Where can I see today's scrap price?",
           "a": "The table on this page shows each price with its source and last update time. Some open-market rows are for subscribers. Prices are market information and estimates; what you are offered depends on the quality of the load and the delivery point."
+        }
+      }
+    }
+  },
+  "scrapPages": {
+    "copper-red-cable": {
+      "h1": "Bright red cable copper scrap price",
+      "title": "Bright cable copper scrap price today",
+      "description": "Bright red cable copper scrap price with source and update time, plus how to identify, prepare and sell it.",
+      "intro": "Bright red cable copper is the conductor of power cable and wire with its insulation fully removed. It is normally the cleanest and most valued copper scrap.",
+      "sections": {
+        "1": {
+          "h": "How to identify it",
+          "text": "It is reddish and shiny, with no tin, solder, varnish or burning and no plastic left on it. White or grey strands mean tinned wire, which is not this grade."
+        },
+        "2": {
+          "h": "What lowers its value",
+          "text": "Darkening and oxidation, leftover insulation, solder, brass or steel terminals, and very fine telecom strands mixed in."
+        },
+        "3": {
+          "h": "Preparing it for sale",
+          "text": "Strip the insulation with a machine or blade and do not burn it. Cut off terminals, keep it dry and apart from other copper grades."
+        }
+      },
+      "faq": {
+        "1": {
+          "q": "How is it different from armature copper?",
+          "a": "Bright cable copper is bare. Armature copper comes from motor and transformer windings and carries insulating varnish, so it is priced separately and lower."
+        },
+        "2": {
+          "q": "Why not burn the insulation off?",
+          "a": "The fumes are toxic and burning oxidises the copper, so it no longer counts as bright cable copper."
+        }
+      }
+    },
+    "copper-armature": {
+      "h1": "Armature copper scrap price",
+      "title": "Armature copper scrap price today",
+      "description": "Armature (winding wire) copper scrap price with source and update time, plus how to identify, separate and sell it.",
+      "intro": "Armature copper is the varnished winding wire of electric motors, alternators and transformers. The copper is good, but the varnish and dirt with it affect the price.",
+      "sections": {
+        "1": {
+          "h": "How to identify it",
+          "text": "Thin single-strand wire with a hard clear varnish, usually dark red or brown, in coils taken out of a winding."
+        },
+        "2": {
+          "h": "What lowers its value",
+          "text": "Iron laminations and cores, insulating paper and thread, grease, resin and burning. Some motors use aluminium wire, which must be taken out."
+        },
+        "3": {
+          "h": "Preparing it for sale",
+          "text": "Take the wire off the core, remove iron and insulation and look at a cut end: copper is red, aluminium is white."
+        }
+      },
+      "faq": {
+        "1": {
+          "q": "How do I tell copper from aluminium motor wire?",
+          "a": "Scrape the varnish or cut the wire. Copper is reddish inside; aluminium is white and light."
+        },
+        "2": {
+          "q": "Should I burn it clean?",
+          "a": "No. Burning the varnish gives off harmful fumes and oxidises the copper."
+        }
+      }
+    },
+    "aluminum-soft": {
+      "h1": "Soft aluminium scrap price",
+      "title": "Soft aluminium scrap price today",
+      "description": "Soft aluminium scrap price with source and update time, plus how to tell it from hard aluminium and sell it.",
+      "intro": "Soft aluminium means pieces that bend: sheet, wire and cutting offcuts, mostly wrought alloys.",
+      "sections": {
+        "1": {
+          "h": "How to identify it",
+          "text": "It bends rather than breaks under hand or hammer, and a magnet does not stick. Thick grainy pieces that break are hard aluminium."
+        },
+        "2": {
+          "h": "What lowers its value",
+          "text": "Paint and coatings, steel screws and rivets, rubber and plastic, soil and moisture, and cast parts mixed in."
+        },
+        "3": {
+          "h": "Preparing it for sale",
+          "text": "Keep sheet, wire and profile apart, pull out steel with a magnet and hand over a dry load."
+        }
+      },
+      "faq": {
+        "1": {
+          "q": "Can soft and hard aluminium be sold together?",
+          "a": "They can, but a mixed load usually gets a weaker offer because the alloys differ. Sorting pays off."
+        },
+        "2": {
+          "q": "Is window profile soft aluminium?",
+          "a": "Profile is a wrought alloy, but the market often lists it on its own. Offer it separately."
+        }
+      }
+    },
+    "aluminum-hard": {
+      "h1": "Hard aluminium scrap price",
+      "title": "Hard (cast) aluminium scrap price today",
+      "description": "Hard aluminium scrap price with source and update time, plus how to identify cast parts and sell them.",
+      "intro": "Hard aluminium means cast parts such as gearbox housings and machine parts. They break rather than bend and contain more silicon.",
+      "sections": {
+        "1": {
+          "h": "How to identify it",
+          "text": "The surface is often rough with mould marks, it breaks under a blow and the fracture looks grainy. A magnet does not stick."
+        },
+        "2": {
+          "h": "What lowers its value",
+          "text": "Steel pins, liners and screws, oil and grease, soil, and zinc alloy (zamak) mixed in, which is heavier than aluminium."
+        },
+        "3": {
+          "h": "Preparing it for sale",
+          "text": "Remove steel parts, drain oil as far as possible and keep the load apart from soft aluminium."
+        }
+      },
+      "faq": {
+        "1": {
+          "q": "What is hard aluminium used for?",
+          "a": "It mostly goes back into casting new parts."
+        },
+        "2": {
+          "q": "Are wheels and pistons hard aluminium?",
+          "a": "Both are cast or special alloys, but they are usually listed and priced on their own."
         }
       }
     }

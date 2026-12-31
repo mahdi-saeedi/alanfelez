@@ -4,7 +4,7 @@ import { api } from "@/lib/api";
 import { SITE_URL, englishEnabled } from "@/lib/site";
 import { calculatorEnabled } from "@/lib/features";
 import { filterPrices } from "@/lib/prices";
-import { LANDING_CATEGORIES, LANDING_MARKETS, minLandingRows, PRICE_FORMS, landingPath } from "@/lib/price-landing";
+import { LANDING_CATEGORIES, LANDING_MARKETS, minLandingRows, PRICE_FORMS, landingPath, SCRAP_PAGES } from "@/lib/price-landing";
 
 // Rendered on request, never at build time (it needs the API); the API calls below are cached for 10 minutes.
 export const dynamic = "force-dynamic";
@@ -43,7 +43,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   }
   const forms = PRICE_FORMS.filter((f) => metals.some((m) => m.slug === f.metal)).map((f) => `/prices/${f.metal}/${f.slug}`);
   const PAGES = PAGES_ALL.filter((p) => p !== "/calculator" || calculatorEnabled());
-  const paths = [...PAGES, ...metals.map((m) => `/prices/${m.slug}`), ...forms, ...landings, ...(site?.licensesPage ? ["/licenses"] : [])];
+  const paths = [...PAGES, ...metals.map((m) => `/prices/${m.slug}`), ...forms, ...SCRAP_PAGES.map((p) => `/prices/${p.metal}/scrap/${p.type}`), ...landings, ...(site?.licensesPage ? ["/licenses"] : [])];
   const entry = (path: string, lastModified?: string): MetadataRoute.Sitemap[number] => {
     const clean = path === "/" ? "" : path;
     return {

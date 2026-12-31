@@ -11,7 +11,7 @@ import { TodayCard } from "@/components/prices/TodayCard";
 import { LiveDot } from "@/components/prices/LiveDot";
 import { LockIcon } from "@/components/Locked";
 import { MetalIcon } from "@/components/prices/MetalIcon";
-import { formMatcher, formsOf, formKey, PRICE_FORMS, type PriceForm } from "@/lib/price-landing";
+import { formMatcher, formsOf, formKey, PRICE_FORMS, type PriceForm, type ProductForm } from "@/lib/price-landing";
 import { RELATED_GUIDES } from "@/lib/related-guides";
 
 /**
@@ -27,7 +27,7 @@ const INGOT_FORMS = PRICE_FORMS.filter((f) => f.slug === "ingot" || (f.metal ===
 // The 🔒 rows shown at most; the line under the table counts all of them.
 const LOCKED_ROWS = 10;
 
-export async function PricesView({ locale, metal, query, title, subtitle, form }: { locale: Locale; metal?: string; query: PricesQuery; title: string; subtitle: string; form?: PriceForm }) {
+export async function PricesView({ locale, metal, query, title, subtitle, form }: { locale: Locale; metal?: string; query: PricesQuery; title: string; subtitle: string; form?: PriceForm | ProductForm }) {
   const { category, market } = query;
   const t = await getTranslations("prices");
   const tl = await getTranslations("lock");

@@ -1,6 +1,8 @@
 import { getTranslations } from "next-intl/server";
 import type { Locale } from "@alanfelez/ui/format";
 import { JsonLd } from "@/components/JsonLd";
+import { Link } from "@/i18n/navigation";
+import { SCRAP_PAGES } from "@/lib/price-landing";
 
 /**
  * What each kind of scrap on a metal's scrap price page is, and the common questions about it (SEO/AEO, owner 2026-12-30).
@@ -33,6 +35,9 @@ export async function ScrapGuide({ locale, formKey }: { locale: Locale; formKey:
           <div key={slug} id={slug} className="scroll-mt-44 lg:scroll-mt-32">
             <h3 className="font-bold">{x.name}</h3>
             <p className="mt-1 leading-8 text-text-2">{x.text}</p>
+            {SCRAP_PAGES.filter((p) => p.product === slug).map((p) => (
+              <Link key={p.type} href={`/prices/${p.metal}/scrap/${p.type}`} className="text-sm font-bold text-gold-dark underline underline-offset-4 hover:text-gold">{t("more")}: {x.name}</Link>
+            ))}
           </div>
         ))}
       </div>
