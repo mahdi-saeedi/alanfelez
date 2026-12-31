@@ -77,12 +77,27 @@ export const PRICE_FORMS = [
 
 export type PriceForm = (typeof PRICE_FORMS)[number];
 
+/** Kinds of scrap with a page of their own (`/prices/<metal>/scrap/<type>`); `product` is the catalog's product slug. */
+export const SCRAP_PAGES = [
+  { metal: "copper", type: "red-cable", product: "copper-red" },
+  { metal: "copper", type: "armature", product: "copper-armature" },
+  { metal: "aluminum", type: "soft", product: "aluminum-soft-scrap" },
+  { metal: "aluminum", type: "hard", product: "aluminum-dry" },
+] as const;
+
+export type ScrapPage = (typeof SCRAP_PAGES)[number];
+export const scrapPageOf = (metal: string, type: string): ScrapPage | undefined => SCRAP_PAGES.find((p) => p.metal === metal && p.type === type);
+export const scrapPageKey = (p: ScrapPage) => `${p.metal}-${p.type}`;
+/** The metal's scrap form narrowed to one product, for the price table of a scrap type page. */
+export type ProductForm = { metal: string; slug: "scrap"; product: string };
+
 export const formsOf = (metal: string): PriceForm[] => PRICE_FORMS.filter((f) => f.metal === metal);
 export const formOf = (metal: string, slug: string): PriceForm | undefined => PRICE_FORMS.find((f) => f.metal === metal && f.slug === slug);
-export const formKey = (f: PriceForm) => `${f.metal}-${f.slug}`;
+export const formKey = (f: PriceForm | ProductForm) => `${f.metal}-${f.slug}`;
 
 /** True when a series belongs to the form: by IME product code (same in both languages), by product name or by category. */
-export function formMatcher(f: PriceForm): (s: { product: { slug: string; name: string }; category: { slug: string } }) => boolean {
+export function formMatcher(f: PriceForm | ProductForm): (s: { product: { slug: string; name: string }; category: { slug: string } }) => boolean {
+  if ("product" in f) return (s) => s.product.slug === f.product;
   if ("category" in f) return (s) => s.category.slug === f.category;
   if ("name" in f) {
     const re = f.name;

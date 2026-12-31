@@ -44,6 +44,7 @@ Domestic (Toman) prices are listed without VAT; each price table has a switch th
 - [قیمت ضایعات آلومینیوم](${SITE_URL}/prices/aluminum/scrap), [قیمت ضایعات مس](${SITE_URL}/prices/copper/scrap), [قیمت ضایعات آهن](${SITE_URL}/prices/iron/scrap), [قیمت ضایعات برنج](${SITE_URL}/prices/brass/scrap), [قیمت ضایعات سرب](${SITE_URL}/prices/lead/scrap), [قیمت ضایعات چدن](${SITE_URL}/prices/cast-iron/scrap): each scrap type explained
 - [قیمت شمش آلومینیوم](${SITE_URL}/prices/aluminum/ingot), [قیمت بیلت آلومینیوم](${SITE_URL}/prices/aluminum/billet), [قیمت مفتول آلومینیوم](${SITE_URL}/prices/aluminum/wire-rod)
 - [قیمت مس کاتد](${SITE_URL}/prices/copper/cathode), [قیمت مفتول مس](${SITE_URL}/prices/copper/wire-rod), [قیمت شمش روی](${SITE_URL}/prices/zinc/ingot)
+- [قیمت ضایعات مس کابلی قرمز](${SITE_URL}/prices/copper/scrap/red-cable), [قیمت ضایعات مس آرمیچری](${SITE_URL}/prices/copper/scrap/armature), [قیمت ضایعات آلومینیوم نرم](${SITE_URL}/prices/aluminum/scrap/soft), [قیمت ضایعات آلومینیوم خشک](${SITE_URL}/prices/aluminum/scrap/hard)
 - [نمودار قیمت](${SITE_URL}/chart): price charts and history
 
 ## Articles and analysis / مقاله‌ها و تحلیل‌ها
