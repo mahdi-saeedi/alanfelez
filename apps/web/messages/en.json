@@ -1924,6 +1924,10 @@
         "3": {
           "h": "Preparing it for sale",
           "text": "Strip the insulation with a machine or blade and do not burn it. Cut off terminals, keep it dry and apart from other copper grades."
+        },
+        "4": {
+          "h": "What happens after the sale?",
+          "text": "Copper scrap is remelted in a foundry or plant into ingot, billet or copper rod. The cleaner the load, the less refining it needs."
         }
       },
       "faq": {
@@ -1934,6 +1938,60 @@
         "2": {
           "q": "Why not burn the insulation off?",
           "a": "The fumes are toxic and burning oxidises the copper, so it no longer counts as bright cable copper."
+        },
+        "3": {
+          "q": "What if part of the load has darkened?",
+          "a": "Separate that part. Left mixed in, it can pull the whole load down a grade."
+        },
+        "4": {
+          "q": "Is fine stranded wire bright cable copper?",
+          "a": "If it is untinned, clean and shiny it is usually accepted, but some buyers count very fine strands separately. Ask first."
+        },
+        "5": {
+          "q": "Should I chop the cable or hand it over whole?",
+          "a": "Both are traded. What matters is that no insulation or impurity comes with it and the buyer can see the material."
+        }
+      },
+      "compare": {
+        "title": "Bright cable copper and armature copper compared",
+        "a": "Bright cable",
+        "b": "Armature",
+        "rows": {
+          "1": {
+            "label": "Look",
+            "a": "Shiny red",
+            "b": "Dark red or brown, thin coils"
+          },
+          "2": {
+            "label": "Coating",
+            "a": "Bare",
+            "b": "Insulating varnish"
+          },
+          "3": {
+            "label": "Usual source",
+            "a": "Power cable and wire",
+            "b": "Motors, alternators, transformers"
+          },
+          "4": {
+            "label": "Common impurities",
+            "a": "Leftover insulation, solder, terminals",
+            "b": "Iron cores, paper, resin, grease"
+          },
+          "5": {
+            "label": "Price position",
+            "a": "Normally the highest",
+            "b": "Below bright cable"
+          }
+        }
+      },
+      "checklist": {
+        "title": "Checklist before selling",
+        "items": {
+          "1": "The insulation is fully removed.",
+          "2": "No tinned strands, solder or terminals are in the load.",
+          "3": "Nothing is burnt or blackened.",
+          "4": "It is dry and not mixed with other copper.",
+          "5": "You have noted the weight yourself before handing it over."
         }
       }
     },
@@ -1954,6 +2012,10 @@
         "3": {
           "h": "Preparing it for sale",
           "text": "Take the wire off the core, remove iron and insulation and look at a cut end: copper is red, aluminium is white."
+        },
+        "4": {
+          "h": "What happens after the sale?",
+          "text": "Armature copper is remelted too. The varnish and dirt have to burn off or be removed at that stage, which is why a cleaner load is worth more."
         }
       },
       "faq": {
@@ -1964,6 +2026,60 @@
         "2": {
           "q": "Should I burn it clean?",
           "a": "No. Burning the varnish gives off harmful fumes and oxidises the copper."
+        },
+        "3": {
+          "q": "Should I sell the whole motor or strip the wire?",
+          "a": "The two are priced differently. Stripping takes work and time, so ask the buyer for both offers before opening it."
+        },
+        "4": {
+          "q": "Is transformer wire the same?",
+          "a": "Transformer windings are varnished wire too, but some are aluminium, so check a cut end."
+        },
+        "5": {
+          "q": "Does the varnish count as weight?",
+          "a": "Varnish and insulation are not copper, and buyers usually allow for them in the price or the weight. Agree the method beforehand."
+        }
+      },
+      "compare": {
+        "title": "Bright cable copper and armature copper compared",
+        "a": "Bright cable",
+        "b": "Armature",
+        "rows": {
+          "1": {
+            "label": "Look",
+            "a": "Shiny red",
+            "b": "Dark red or brown, thin coils"
+          },
+          "2": {
+            "label": "Coating",
+            "a": "Bare",
+            "b": "Insulating varnish"
+          },
+          "3": {
+            "label": "Usual source",
+            "a": "Power cable and wire",
+            "b": "Motors, alternators, transformers"
+          },
+          "4": {
+            "label": "Common impurities",
+            "a": "Leftover insulation, solder, terminals",
+            "b": "Iron cores, paper, resin, grease"
+          },
+          "5": {
+            "label": "Price position",
+            "a": "Normally the highest",
+            "b": "Below bright cable"
+          }
+        }
+      },
+      "checklist": {
+        "title": "Checklist before selling",
+        "items": {
+          "1": "The wire is off the core and iron laminations.",
+          "2": "Any aluminium wire is set aside.",
+          "3": "Paper, thread and insulation are removed as far as possible.",
+          "4": "The load is not oily or wet.",
+          "5": "It is not mixed with cable copper."
         }
       }
     },
@@ -1984,6 +2100,10 @@
         "3": {
           "h": "Preparing it for sale",
           "text": "Keep sheet, wire and profile apart, pull out steel with a magnet and hand over a dry load."
+        },
+        "4": {
+          "h": "What happens after the sale?",
+          "text": "Aluminium scrap is remelted into ingot or billet and goes back into profile, sheet, wire and parts. Recycling it takes far less electricity than making it from ore."
         }
       },
       "faq": {
@@ -1994,6 +2114,60 @@
         "2": {
           "q": "Is window profile soft aluminium?",
           "a": "Profile is a wrought alloy, but the market often lists it on its own. Offer it separately."
+        },
+        "3": {
+          "q": "Is painted sheet still soft aluminium?",
+          "a": "Yes, the metal is soft, but paint counts as an impurity and may be priced separately."
+        },
+        "4": {
+          "q": "What about aluminium cable?",
+          "a": "The aluminium conductor is soft. Take off the insulation and the steel core some cables have."
+        },
+        "5": {
+          "q": "Do I need to bale it?",
+          "a": "No, but baling makes a light, bulky load cheaper to haul. Some buyers want to see inside before it is baled."
+        }
+      },
+      "compare": {
+        "title": "Soft and hard aluminium compared",
+        "a": "Soft",
+        "b": "Hard",
+        "rows": {
+          "1": {
+            "label": "Under a blow",
+            "a": "Bends",
+            "b": "Breaks"
+          },
+          "2": {
+            "label": "Look",
+            "a": "Smooth: sheet, wire, rod",
+            "b": "Rough, mould marks, grainy break"
+          },
+          "3": {
+            "label": "How it was made",
+            "a": "Mostly rolled or drawn",
+            "b": "Cast"
+          },
+          "4": {
+            "label": "Common impurities",
+            "a": "Paint, screws and rivets, rubber",
+            "b": "Steel pins and liners, oil, zamak"
+          },
+          "5": {
+            "label": "Price position",
+            "a": "Usually higher",
+            "b": "Usually below clean soft"
+          }
+        }
+      },
+      "checklist": {
+        "title": "Checklist before selling",
+        "items": {
+          "1": "You have run a magnet over the load.",
+          "2": "Cast (hard) pieces are taken out.",
+          "3": "Rubber, plastic and wood are removed.",
+          "4": "The load is dry and free of soil.",
+          "5": "Profile, sheet and wire are kept apart where possible."
         }
       }
     },
@@ -2014,6 +2188,10 @@
         "3": {
           "h": "Preparing it for sale",
           "text": "Remove steel parts, drain oil as far as possible and keep the load apart from soft aluminium."
+        },
+        "4": {
+          "h": "What happens after the sale?",
+          "text": "Hard aluminium is mostly remelted into casting ingot and used again for cast parts."
         }
       },
       "faq": {
@@ -2024,6 +2202,60 @@
         "2": {
           "q": "Are wheels and pistons hard aluminium?",
           "a": "Both are cast or special alloys, but they are usually listed and priced on their own."
+        },
+        "3": {
+          "q": "Why do oil and water matter?",
+          "a": "They add false weight, and in the furnace they cause smoke and a risk of molten metal spattering. Hand over a dry load."
+        },
+        "4": {
+          "q": "How do I spot zamak?",
+          "a": "Zamak is a zinc alloy and is noticeably heavier than aluminium for the same size."
+        },
+        "5": {
+          "q": "Can I sell a whole engine as hard aluminium?",
+          "a": "A whole engine holds a lot of iron and steel and is usually priced separately. Ask whether stripping it is worthwhile."
+        }
+      },
+      "compare": {
+        "title": "Soft and hard aluminium compared",
+        "a": "Soft",
+        "b": "Hard",
+        "rows": {
+          "1": {
+            "label": "Under a blow",
+            "a": "Bends",
+            "b": "Breaks"
+          },
+          "2": {
+            "label": "Look",
+            "a": "Smooth: sheet, wire, rod",
+            "b": "Rough, mould marks, grainy break"
+          },
+          "3": {
+            "label": "How it was made",
+            "a": "Mostly rolled or drawn",
+            "b": "Cast"
+          },
+          "4": {
+            "label": "Common impurities",
+            "a": "Paint, screws and rivets, rubber",
+            "b": "Steel pins and liners, oil, zamak"
+          },
+          "5": {
+            "label": "Price position",
+            "a": "Usually higher",
+            "b": "Usually below clean soft"
+          }
+        }
+      },
+      "checklist": {
+        "title": "Checklist before selling",
+        "items": {
+          "1": "Steel pins, liners, screws and parts are removed.",
+          "2": "Oil and water are drained.",
+          "3": "Zinc alloy (zamak) pieces, which are heavier, are taken out.",
+          "4": "No soft aluminium is mixed in.",
+          "5": "Wheels and pistons are set apart if there are many."
         }
       }
     }
